@@ -20,6 +20,16 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-21 19:10 — Bulut oturumu: hizalama turu, yeni sesler/müzik, EN logo, simge, bölüm öncesi güçlendiriciler
+- KULLANICI UYARISI: "taşmalara dikkatli bakmıyorsun; ortalamaya da bak." → denetim üçe çıkarıldı (`Systems/UUDebugTour.cs`): `TASMA` (kesilen yazı), `BINME` (üst üste binen yazılar, çizilen harf kutularından), `ORTA` (pencere satırlarının ortası kart ortasından >10 birim kaçık). Tur: 21 ekran × 4 dil.
+- Düzeltilenler: Çarşı (sol ikon kaldırıldı, Usta paketi yazısı sığdırıldı, 4 güçlendirici kartı tek sırada ortalı), dükkân açılış kartı (damga halkaya binmiyor, kart kısaldı), şerit başlıkları şeritten taşmıyor (`UUUI.Ribbon`), günlük kazanma düğmeleri ortalı, Ayarlar/İstatistik boşlukları, dükkân listesi başlığı ortalı, Nasıl Oynanır satır zeminleri, Sipariş Defteri konuşma balonu, DE dükkân metni kısaltıldı.
+- SON TUR (çalışma 50807xxx, son derleme): TASMA 0, BINME 0, ORTA 0; bot örneklem (1–150, 7'şer) 22 bölüm: 19 kazandı, 3 raf doldu, hata 0.
+- Sesler ve müzik bu oyuna özgü (ElevenLabs): `mus_menu` 75 sn, `mus_game` 90 sn, 11 efekt (tap, select, found, error, fail, win, star, coin, magnet, shuffle, buy). Eski oyunun 6 efekti silindi. KİMSE DİNLEMEDİ: kullanıcı kulağıyla onaylamalı.
+- `logo_en.png` (TRIPLE BAZAAR) ve `Icon/app_icon_1024.png` üretildi; `UUEditor.Apply` simgeyi oradan alır.
+- Bölüm öncesi güçlendiriciler: ana ekranda Oyna'nın iki yanında Çırak (20. bölüm, 150 Akçe, baştaki 2 üçlüyü toplar) ve Bereket (25. bölüm, 200 Akçe, raf 8 yuva). Stok `bStartWater`/`bStartWide`. Ekranda görüldü; SEÇİP OYNAMA DENENMEDİ.
+- Kredi: müzik 1.237 + efekt 14 + 2 görsel 1.160 = 2.411.
+- HÂLÂ EKSİK: engeller; ekonomi simülasyonu (fiyatlar tahmini); Android/iOS derlemesi ve gerçek cihaz denemesi; mağaza/AdMob/Firebase kayıtları; kullanılmayan eski panel kodlarının silinmesi; mağaza ekran görüntüleri.
+
 ### 2026-12-21 17:10 — Bulut oturumu: tam kontrol turu (taşma + bot), bölüm haritası yenilendi
 - Test turu oyuna göre yeniden yazıldı (`Systems/UUDebugTour.cs`): `?tasma=1&ekran=1` = 20 ekran × 4 dil, taşan yazıları `TASMA|` satırıyla konsola yazar; `?bot=A-B` = bölümleri oyunun kendi tahtasında bot oynar (`BOT|` satırları) ve sonunda Sipariş Defteri'ni dener (`BOT_SIPARIS|`).
 - SONUÇLAR (çalışma 50793332842 / 50797717537): taşma 0 (ilk turda 3 başlık taşıyordu, `UUModal.Title` kutuya sığdırıyor); bot 150 bölümün 150'sini hatasız yükledi ve oynadı: 133 kazandı, 17'sinde raf doldu (20 22 23 34 40 41 44 59 70 71 90 95 100 110 112 120 143; bot dikkatsiz oynar, bölümler çözülebilir üretilir), istisna 0, her bölüm sonunda tek pencere. Sipariş: 3 sipariş doldu, teslim +255 Akçe, sayaç 0→3.
