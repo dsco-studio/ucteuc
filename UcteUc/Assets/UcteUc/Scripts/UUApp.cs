@@ -48,6 +48,12 @@ namespace UcteUc
             if (UUDebugTour.VideoMode) { Application.targetFrameRate = -1; Time.captureFramerate = 30; }   // v2.0 tanitim videosu: sabit 30 kare/sn, rAF ile
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
             UUSave.Load();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            {   // onizleme kolayligi: adres sonuna ?bolum=37 yazilirsa o bolumden baslar (kayit degismez, yalniz bu oturum)
+                var url = Application.absoluteURL ?? ""; int q = url.IndexOf("bolum=");
+                if (q >= 0 && int.TryParse(System.Text.RegularExpressions.Regex.Match(url.Substring(q + 6), "^[0-9]+").Value, out int bl)) UUSave.level = Mathf.Clamp(bl, 1, 9999);
+            }
+#endif
 
             if (UUDebugTour.ShotDir != null) Debug.Log("EKRAN_TURU: init kayit");
             SetupCamera();

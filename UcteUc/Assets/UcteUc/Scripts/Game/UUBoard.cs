@@ -147,15 +147,16 @@ namespace UcteUc
         void Style(View v)
         {
             float s = 1f;      // yerel olcek 1 = tileSize
-            v.baseSR.size = Vector2.one * tileSize * 0.955f * s;
-            v.sideSR.size = v.baseSR.size;
-            v.sideSR.transform.localPosition = new Vector3(0, -tileSize * 0.075f, 0);
+            v.baseSR.transform.localScale = Vector3.one * (tileSize * 0.965f / 2.56f) * s;          // karo.png 256x280, 100 PPU
+            v.baseSR.transform.localPosition = new Vector3(0, -tileSize * 0.045f, 0);
+            v.sideSR.transform.localScale = Vector3.one * (tileSize * 0.965f / 2.48f);
+            v.sideSR.transform.localPosition = new Vector3(tileSize * 0.02f, -tileSize * 0.09f, 0);
             var sp = v.itemSR.sprite;
             if (sp != null)
             {
                 float m = Mathf.Max(sp.bounds.size.x, sp.bounds.size.y);
-                v.itemSR.transform.localScale = Vector3.one * (tileSize * 0.74f / Mathf.Max(0.01f, m));
-                v.itemSR.transform.localPosition = new Vector3(0, tileSize * 0.015f, 0);
+                v.itemSR.transform.localScale = Vector3.one * (tileSize * 0.72f / Mathf.Max(0.01f, m));
+                v.itemSR.transform.localPosition = new Vector3(0, tileSize * 0.035f, 0);
             }
         }
 
@@ -190,7 +191,7 @@ namespace UcteUc
             var go = new GameObject("Karo" + i); go.transform.SetParent(tileRoot, false);
             var v = new View { idx = i, tr = go.transform, where = Where.Board };
             v.sideSR = SR("Kenar", 0, go.transform); v.baseSR = SR("Yuz", 1, go.transform); v.itemSR = SR("Esya", 2, go.transform);
-            foreach (var sr in new[] { v.sideSR, v.baseSR }) { sr.sprite = UUArt.Round; sr.drawMode = SpriteDrawMode.Sliced; }
+            v.baseSR.sprite = UUArt.Get("karo"); v.sideSR.sprite = UUArt.Get("karo_golge");
             SetItem(v);
             return v;
         }
@@ -214,8 +215,8 @@ namespace UcteUc
         {
             float k = v.shade;
             var item = v.itemSR.color; float a = item.a;
-            v.baseSR.color = new Color(TileFace.r * k, TileFace.g * k, TileFace.b * k, 1f);
-            v.sideSR.color = new Color(TileSide.r * k, TileSide.g * k, TileSide.b * k, 1f);
+            v.baseSR.color = new Color(k, k, k, 1f);
+            v.sideSR.color = new Color(1f, 1f, 1f, 0.85f);
             var basec = G != null && Resources.Load<Texture2D>("Art/" + (G.tiles[v.idx].kind < itemNames.Length ? itemNames[G.tiles[v.idx].kind] : "-")) != null ? Color.white : Fallback[G.tiles[v.idx].kind % Fallback.Length];
             v.itemSR.color = new Color(basec.r * k, basec.g * k, basec.b * k, a);
         }
@@ -231,7 +232,7 @@ namespace UcteUc
             {
                 if (v.where != Where.Board) continue;
                 v.free = G.IsFree(v.idx);
-                float want = v.free ? 1f : 0.58f;
+                float want = v.free ? 1f : 0.62f;
                 if (Mathf.Abs(want - v.shade) > 0.001f) { v.shade = want; Shade(v); }
             }
         }
@@ -249,7 +250,7 @@ namespace UcteUc
             for (int k = 0; k < G.shelf.Count; k++)
             {
                 var v = views[G.shelf[k]];
-                v.target = SlotPos(k, G.capacity); v.targetScale = slotSize * 0.9f / tileSize; Order(v, 20000 + k * 4);
+                v.target = SlotPos(k, G.capacity); v.targetScale = slotSize * 0.97f / tileSize; Order(v, 20000 + k * 4);
             }
             for (int k = 0; k < G.side.Count; k++)
             {
@@ -343,7 +344,7 @@ namespace UcteUc
             Vector3 mid = Vector3.zero; foreach (int i in m) { views[i].where = Where.Gone; mid += views[i].target; }
             mid /= m.Length;
             var start = new Vector3[m.Length]; for (int a = 0; a < m.Length; a++) start[a] = views[m[a]].tr.position;
-            float s0 = slotSize * 0.9f / tileSize;
+            float s0 = slotSize * 0.97f / tileSize;
             yield return UUAnim.Run(0.16f, t => { for (int a = 0; a < m.Length; a++) { var v = views[m[a]]; v.tr.position = Vector3.Lerp(start[a], v.target, UUAnim.OutCubic(t)); v.tr.localScale = Vector3.one * Mathf.Lerp(v.scale, s0, t); } });
             UUAudio.Play("sfx_found", 0.75f, 0.03f, 1f + Mathf.Min(Combo, 8) * 0.04f);
             UUHaptics.Play(UUHaptics.Kind.Medium);
