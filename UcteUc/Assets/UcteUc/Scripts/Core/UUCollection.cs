@@ -18,7 +18,7 @@ namespace UcteUc
             public int carpet = -1;  // room 2: UUCarpetArt sirasi
             public string NameKey => "shop." + id;
             public string DisplayName => room == 2 ? UUAlbum.Title(carpet) : UULoc2.T(NameKey);
-            public string Sprite => room == 2 ? "Carpets/" + UUCarpetArt.Name(carpet) : "Shop/" + id;
+            public string Sprite => room == 2 ? UUCarpetArt.Name(carpet) : "Shop/" + id;
         }
 
         // yerlesim: tools/art yerlesim onizlemesi; fiyatlar: tools/sim/ekonomi.py (toplam ~11.900 jeton, 270. bolume kadar)

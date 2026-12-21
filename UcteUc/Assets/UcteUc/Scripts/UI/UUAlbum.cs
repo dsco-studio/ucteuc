@@ -156,7 +156,7 @@ namespace UcteUc
             // hali gorseli (hafif golgeli)
             var sh = UUUI.Img(cardBg.transform, "Golge", UUArt.Shadow, new Color(0, 0, 0, 0.4f));
             UUUI.Place(sh.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -235), new Vector2(470, 560), new Vector2(0.5f, 1));
-            var img = UUUI.Img(cardBg.transform, "Hali", UUArt.Get("Carpets/" + UUCarpetArt.Name(i)), Color.white);
+            var img = UUUI.Img(cardBg.transform, "Hali", UUArt.Get(UUCarpetArt.Name(i)), Color.white);
             img.preserveAspect = true;
             UUUI.Place(img.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -220), new Vector2(420, 525), new Vector2(0.5f, 1));
             if (fresh && !UUSave.reduceMotion) StartCoroutine(UUAnim.Pop(img.transform, 0.5f, 0.6f));
@@ -210,7 +210,7 @@ namespace UcteUc
                                  open ? (Action)(() => Close(() => UUBookCard.Show(idx))) : () => BuyEarly(idx), UUArt.CardBg, true);
                 UUUI.Place((RectTransform)b.transform, new Vector2(0.5f, 1), new Vector2((col - 1) * (W + G), -10 - row * (H + G)), new Vector2(W, H), new Vector2(0.5f, 1));
                 var face = b.transform.Find("Yuz");
-                var img = UUUI.Img(face, "Gorsel", UUArt.Get("Carpets/" + UUCarpetArt.Name(i)), open ? Color.white : new Color(0.18f, 0.14f, 0.12f, 0.55f));
+                var img = UUUI.Img(face, "Gorsel", UUArt.Get(UUCarpetArt.Name(i)), open ? Color.white : new Color(0.18f, 0.14f, 0.12f, 0.55f));
                 img.preserveAspect = true;
                 UUUI.Place(img.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(W - 40, H - 90), new Vector2(0.5f, 1));
                 var t = UUUI.Txt(face, open ? UUAlbum.Title(i) : "?", 24, open ? UUColors.Ink : UUColors.InkSoft, true);

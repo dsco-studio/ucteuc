@@ -173,7 +173,7 @@ namespace UcteUc
             var frame = UUUI.Img(photo, "Cerceve", UUArt.CardBg, Color.white);
             UUUI.Stretch(frame.rectTransform);
             Sprite rugSpr = null;
-            try { rugSpr = UUArt.Get("Carpets/" + UUCarpetArt.Name(UULevels.Meta(level).carpet)); } catch { }
+            try { rugSpr = UUArt.Get(UUCarpetArt.Name(UULevels.Meta(level).carpet)); } catch { }
             var rug = UUUI.Img(photo, "Hali", rugSpr ?? UUArt.Px, Color.white);
             UUUI.Stretch(rug.rectTransform, 20, 20, 20, 20);
             for (int k = -1; k <= 1; k += 2)
@@ -885,7 +885,7 @@ namespace UcteUc
                 return;
             }
             // sol: hali parcasi + kir
-            var patch = UUUI.Img(stage, "Hali", UUArt.Get("Carpets/hali_usak"), Color.white);
+            var patch = UUUI.Img(stage, "Hali", UUArt.Get("es_hali_00"), Color.white);
             patch.preserveAspect = true;
             UUUI.Place(patch.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-220, 0), new Vector2(190, 230));
             if (kind != Basic && kind != Mech.Dust && kind != Mech.Tear)
@@ -919,7 +919,7 @@ namespace UcteUc
                 if (i == 0) ring.gameObject.AddComponent<UUBob>();
             }
             Arrow(stage, tools.Length == 1 ? 140 : 190);
-            var clean = UUUI.Img(stage, "Temiz", UUArt.Get("Carpets/hali_usak"), Color.white);
+            var clean = UUUI.Img(stage, "Temiz", UUArt.Get("es_hali_00"), Color.white);
             clean.preserveAspect = true;
             UUUI.Place(clean.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(tools.Length == 1 ? 250 : 290, 0), new Vector2(150, 190));
             var ck = UUUI.Img(clean.transform, "Onay", UUArt.Circle, UUColors.Green);

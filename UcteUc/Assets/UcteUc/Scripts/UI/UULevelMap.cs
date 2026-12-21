@@ -193,7 +193,7 @@ namespace UcteUc
             holder.sizeDelta = new Vector2(RugW, RugH + 120); holder.anchoredPosition = new Vector2(x, -y + 6);
             // hafif egiklik (ruzgar), her hali farkli
             holder.localRotation = Quaternion.Euler(0, 0, ((i * 37) % 7 - 3) * 0.8f);
-            var spr = UUArt.Get("Carpets/" + UUCarpetArt.Name(d.carpet));
+            var spr = UUArt.Get(UUCarpetArt.Name(d.carpet));
             Color tint = finished ? Color.white : isNext ? new Color(0.72f, 0.66f, 0.58f, 1f) : new Color(0.55f, 0.56f, 0.6f, 0.9f);
             var shadow = UUUI.Img(holder, "Golge", UUArt.Shadow, new Color(0, 0, 0, 0.30f));
             UUUI.Place(shadow.rectTransform, new Vector2(0.5f, 1), new Vector2(10, -14), new Vector2(RugW + 40, RugH + 40), new Vector2(0.5f, 1));

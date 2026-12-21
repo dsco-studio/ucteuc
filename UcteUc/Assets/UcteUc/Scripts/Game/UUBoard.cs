@@ -48,7 +48,7 @@ namespace UcteUc
         const float ViewHalf = 10f;
         Camera cam;
         Transform tileRoot;
-        SpriteRenderer shelfBg;
+        SpriteRenderer shelfBg, bg;
         readonly List<SpriteRenderer> slots = new List<SpriteRenderer>();
         View[] views = new View[0];
         string[] itemNames = new string[0];
@@ -81,6 +81,8 @@ namespace UcteUc
 
         void Build()
         {
+            bg = SR("Zemin", -100, transform);
+            if (Resources.Load<Texture2D>("Art/bg_tezgah") != null) bg.sprite = UUArt.Get("bg_tezgah");
             tileRoot = new GameObject("Karolar").transform; tileRoot.SetParent(transform, false);
             shelfBg = SR("Raf", -50, transform);
             shelfBg.sprite = UUArt.Round; shelfBg.drawMode = SpriteDrawMode.Sliced; shelfBg.color = ShelfWood;
@@ -102,6 +104,7 @@ namespace UcteUc
             cam.orthographic = true; cam.orthographicSize = ViewHalf;
             cam.transform.position = new Vector3(0, 0, -10);
             cam.backgroundColor = new Color(0.93f, 0.86f, 0.74f);
+            if (bg.sprite != null) { var bs = bg.sprite.bounds.size; bg.transform.localScale = Vector3.one * Mathf.Max(ViewW / bs.x, ViewH / bs.y); }
             Layout();
         }
 
@@ -256,7 +259,7 @@ namespace UcteUc
 
         public void SetVisible(bool vis)
         {
-            tileRoot.gameObject.SetActive(vis);
+            tileRoot.gameObject.SetActive(vis); bg.enabled = vis;
             shelfBg.enabled = vis;
             for (int i = 0; i < slots.Count; i++) slots[i].enabled = vis && i < (G != null ? G.capacity : 7);
         }
