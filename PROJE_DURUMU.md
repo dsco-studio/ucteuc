@@ -20,6 +20,17 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-22 00:55 — Bulut oturumu: zorluk büyük ölçüde artırıldı (kullanıcı geri bildirimi)
+- KULLANICI (telefonda denedi): "oyun çok kolay, 5-10 kat daha zor olmalı; ilk 10 bölümü toplam 2 dakikada bitirdim."
+- `tools/levels/Program.cs` hedefleri değişti, 150 bölüm yeniden üretildi (`Resources/Levels/levels.json`, `tools/levels/rapor.txt`; üretim ~8 dk):
+  karo sayısı B1 15 · B2 24 · B3 36 · B5 48 · B9 75 · B10 99 · B30 105 · B150 162 (eskiden B10 ~33, B150 ~100); tür sayısı 4. bölümden itibaren 10–16; katman 4–6.
+  Orta botun hedef kazanma oranı: B4–6 %70, B7–9 %60, sonrası normal %50, dalga %30, her 10. bölüm %15 (60'tan sonra %40/%22/%10). Eskiden %90 civarıydı.
+  Bantlar yeniden tanımlandı (≥%60 kolay, ≥%40 orta, ≥%22 zor, altı çok zor): 9 kolay, 62 orta, 61 zor, 18 çok zor. Bölümler yine geriye doğru kurulduğu için çözülebilir.
+- Günün Bulmacası / Usta modu (cihazda üretilen): 28–35 üçlü, 5 katman, 6 sütun (eskiden 16–23 üçlü, 4 katman).
+- Güçlendiriciler daha erken açılıyor: Geri Al 2, Karıştır 3, Mıknatıs 4, Yan Tezgâh 5. bölüm (eskiden 5/8/12/16).
+- Doğrulama: bot 1–144 arası 12 bölüm oynadı, hata yok (7 kazandı, 5 raf doldu). Ekranda B5, B10, B75, B150 görüldü; karolar sığıyor.
+- DİKKAT: ekonomi yeni zorlukla yeniden ayarlanmadı. Simülasyonda harcayan oyuncu 18–66 kez parasız kalıyor; bölümler 3-4 kat uzadığı halde bölüm ödülü aynı. Kullanıcı yeni zorluğu onaylayınca ödüller yeniden ayarlanmalı.
+
 ### 2026-12-21 23:55 — Bulut oturumu: iPhone test kurulumu, site önizlemesi, mağaza görselleri ve metinleri
 - **Site:** https://dsco-studio.github.io/ucteuc/ = oyunun kendisi (bu deponun `webgl` dalı, GitHub Pages; kullanıcı açtı), `indir/` = iPhone ad-hoc kurulum sayfası (kaynak `tools/ci/indir/`, her WebGL derlemesinde yayınlanır). Site deposuna konan kopya gereksizdi, silindi.
 - **iOS ad-hoc IPA:** `derle.yml hedef=ios` → `ios-xcode` dalı → `dsco-studio/dedemindeposu-ios` deposunun **`ucteuc` dalı** (iş akışı `.github/workflows/ucteuc.yml`, Pırıl Halı'nın ASC anahtarlarını kullanır; main dalına dokunmaz) → sürüm etiketi `adhoc-ucteuc`, `UcteUc.ipa` (55 MB, 1.0.0 derleme 2). Paket kimliği `com.dsco.ucteuc` + bildirim yeteneği iş akışında ASC API ile Apple'a kaydedildi. TestFlight YOK (ASC'de uygulama kaydı yok). Ayrı `ucteuc-ios` deposu açılmadı.

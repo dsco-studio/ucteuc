@@ -123,10 +123,10 @@ namespace UcteUc
             hardBadge.color = UULevels.IsVeryHard(board.Def) ? UUColors.TeaDark : UUColors.Tea;
             hardBadge.rectTransform.sizeDelta = new Vector2(Mathf.Max(150, hardText.preferredWidth + 40), 44);
             if (coinCo == null) { shownCoins = UUSave.coins; coinText.text = shownCoins.ToString(); }
-            SetBadge("undo", UUSave.bUndo, UndoPrice, 5);
-            SetBadge("shuffle", UUSave.bStrainer, ShufflePrice, 8);
-            SetBadge("magnet", UUSave.bMagnet, MagnetPrice, 12);
-            SetBadge("side", UUSave.bGlass, SidePrice, 16);
+            SetBadge("undo", UUSave.bUndo, UndoPrice, 2);
+            SetBadge("shuffle", UUSave.bStrainer, ShufflePrice, 3);
+            SetBadge("magnet", UUSave.bMagnet, MagnetPrice, 4);
+            SetBadge("side", UUSave.bGlass, SidePrice, 5);
         }
 
         // acilma bolumunden once dugme gizli; stok varsa adet, yoksa fiyat
