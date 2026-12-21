@@ -154,9 +154,9 @@ namespace UcteUc
         public static void Fail() { Duck(2f); Play("sfx_fail", 0.85f, 0f); }
         public static void Coin() => Play("sfx_coin", 0.6f, 0.08f);
         public static void Found() => Play("sfx_found", 0.8f, 0.05f);
-        public static void Meow() => Play("sfx_meow", 0.7f, 0.08f);
-        public static void Gum() => Play("sfx_gum", 0.8f, 0.08f);
-        public static void Bubble() => Play("sfx_bubble", 0.6f, 0.1f);
+        public static void Meow() => Play("sfx_select", 0.6f, 0.08f);
+        public static void Gum() => Play("sfx_tap", 0.7f, 0.08f);
+        public static void Bubble() => Play("sfx_tap", 0.6f, 0.1f);
         public static void Magnet() => Play("sfx_magnet", 0.8f, 0f);
 
         // surtme sesi: alet hareket ettikce kisa ornegi tekrar tetikler (hiz/kaldirilan kire gore ses)

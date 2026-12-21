@@ -403,7 +403,7 @@ namespace UcteUc
             if (G == null || Won || G.aliveCount < 2) return false;
             UUGen.Shuffle(G, rng); UsedBoosters = true;
             foreach (var v in views) if (v.where == Where.Board) { SetItem(v); v.scale = 0.75f; }
-            UUAudio.Play("sfx_bubble", 0.7f); RefreshFree(true); Changed?.Invoke();
+            UUAudio.Play("sfx_shuffle", 0.7f); RefreshFree(true); Changed?.Invoke();
             return true;
         }
 

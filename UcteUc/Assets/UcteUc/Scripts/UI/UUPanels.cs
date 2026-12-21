@@ -486,7 +486,7 @@ namespace UcteUc
             glow.rectTransform.sizeDelta = new Vector2(220, 220);
             glow.transform.SetSiblingIndex(slot.GetSiblingIndex());
             yield return UUTime.Wait(delay);
-            UUAudio.Play("sfx_reveal", 0.7f, 0f, 1.2f);
+            UUAudio.Play("sfx_star", 0.7f, 0f, 1.2f);
             UUHaptics.Play(UUHaptics.Kind.Light);
             yield return UUAnim.Run(0.45f, t =>
             {
