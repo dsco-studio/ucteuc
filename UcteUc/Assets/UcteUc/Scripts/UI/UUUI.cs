@@ -179,6 +179,7 @@ namespace UcteUc
             r.rectTransform.pivot = trt.pivot;
             float w = Mathf.Clamp(title.preferredWidth + 260, 520, 820);
             r.rectTransform.sizeDelta = new Vector2(w, Mathf.Min(w * 0.27f, 150f));
+            trt.sizeDelta = new Vector2(w - 200, trt.sizeDelta.y);   // yazi seridin duz bandindan tasmasin (uclar kuyruk)
             // seridin kumas bandi gorselin ust yarisinda (merkezi gorsel merkezinin %18 yukarisi): yazi bandin ortasina gelsin
             r.rectTransform.anchoredPosition = trt.anchoredPosition + new Vector2(0, -r.rectTransform.sizeDelta.y * 0.18f);
             r.transform.SetSiblingIndex(title.transform.GetSiblingIndex());

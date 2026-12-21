@@ -102,7 +102,7 @@ namespace UcteUc
                 Step("ana_sayfa", () => { }),
                 Step("dukkanlar", () => UUJourneyMap.Show()),
                 Step("dukkan_karti", () => UUStopCard.Show(2, null)),
-                Step("bolum_haritasi", () => UULevelMap.Show(1, 20, UUJourney.Name(0) + " · " + UUJourney.Order(0))),
+                Step("bolum_haritasi", () => UULevelMap.Show(1, 20, UUJourney.Name(0))),
                 Step("carsi", () => UUShop.Show()),
                 Step("siparis", () => UUOrdersPanel.Show()),
                 Step("ayarlar", () => UUSettings.Show(false)),
@@ -135,6 +135,7 @@ namespace UcteUc
                     yield return new WaitForSecondsRealtime(1.3f);
                     Audit(lang, st.Key);
                     AuditOverlap(lang, st.Key);
+                    AuditCenter(lang, st.Key);
                     if (ShotDir != null) Debug.Log("EKRAN_TURU: " + lang + " " + st.Key);
                     if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_" + st.Key); yield return new WaitForSecondsRealtime(2.5f); }
                     if (ShotDir != null)
@@ -294,6 +295,59 @@ namespace UcteUc
                     string k = "B|" + lang + "|" + Path(list[a].Key.transform) + "|" + Path(list[b].Key.transform);
                     if (seen.Add(k)) { count++; Debug.Log("BINME|" + lang + "|" + screen + "|" + list[a].Key.text.Replace("\n", " ") + " <> " + list[b].Key.text.Replace("\n", " ") + "|" + Path(list[a].Key.transform)); }
                 }
+        }
+
+        // Ortalama denetimi: pencere kartinin dogrudan cocuklari satir satir gruplanir; her satirin toplam
+        // genisliginin ortasi kartin ortasindan 10 birimden fazla kaciksa ORTA satiri yazar.
+        static readonly Vector3[] corners = new Vector3[4];
+        static Rect WorldRect(RectTransform rt) { rt.GetWorldCorners(corners); return Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y); }
+        static void AuditCenter(string lang, string screen)
+        {
+            foreach (Transform modal in UUApp.I.ModalRoot)
+            {
+                var zemin = modal.Find("Kart/Zemin") as RectTransform;
+                if (zemin == null || !modal.gameObject.activeInHierarchy) continue;
+                Rect card = WorldRect(zemin);
+                float unit = card.width / Mathf.Max(1f, zemin.rect.width);   // 1 tasarim birimi kac dunya birimi
+                var items = new List<KeyValuePair<string, Rect>>();
+                foreach (Transform ch in zemin)
+                {
+                    if (!ch.gameObject.activeInHierarchy) continue;
+                    string n = ch.name;
+                    if (n == "Kapat" || n == "Kemer" || n == "Isinlar" || n == "Damga" || n == "Gorunum" || n == "Cerceve" || n == "Golge") continue;
+                    var rt = ch as RectTransform; if (rt == null) continue;
+                    Rect r = WorldRect(rt);
+                    var tx = ch.GetComponent<Text>();
+                    if (tx != null)
+                    {   // yazi: kutusu degil, cizilen harflerin genisligi
+                        var verts = tx.cachedTextGenerator.verts; if (verts == null || verts.Count < 4) continue;
+                        float ppu = tx.pixelsPerUnit <= 0 ? 1f : tx.pixelsPerUnit, x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f;
+                        for (int i = 0; i < verts.Count; i++) { var w = ch.TransformPoint(verts[i].position / ppu); x0 = Mathf.Min(x0, w.x); x1 = Mathf.Max(x1, w.x); y0 = Mathf.Min(y0, w.y); y1 = Mathf.Max(y1, w.y); }
+                        r = Rect.MinMaxRect(x0, y0, x1, y1);
+                    }
+                    if (r.width < 2 * unit || r.width > card.width * 0.97f) continue;
+                    items.Add(new KeyValuePair<string, Rect>(n + (tx != null ? ":" + tx.text.Replace("\n", " ") : ""), r));
+                }
+                var used = new bool[items.Count];
+                for (int a = 0; a < items.Count; a++)
+                {
+                    if (used[a]) continue;
+                    Rect u = items[a].Value; string names = items[a].Key; used[a] = true;
+                    for (int b = a + 1; b < items.Count; b++)
+                    {
+                        if (used[b]) continue;
+                        Rect B = items[b].Value;
+                        float oy = Mathf.Min(u.yMax, B.yMax) - Mathf.Max(u.yMin, B.yMin);
+                        if (oy > Mathf.Min(u.height, B.height) * 0.5f) { u = Rect.MinMaxRect(Mathf.Min(u.xMin, B.xMin), Mathf.Min(u.yMin, B.yMin), Mathf.Max(u.xMax, B.xMax), Mathf.Max(u.yMax, B.yMax)); names += " + " + items[b].Key; used[b] = true; }
+                    }
+                    float off = (u.center.x - card.center.x) / unit;
+                    if (Mathf.Abs(off) > 10f)
+                    {
+                        string k = "O|" + lang + "|" + modal.name + "|" + names;
+                        if (seen.Add(k)) { count++; Debug.Log("ORTA|" + lang + "|" + screen + "|" + Mathf.RoundToInt(off) + "|" + names); }
+                    }
+                }
+            }
         }
 
         static Transform RootOf(Transform t)

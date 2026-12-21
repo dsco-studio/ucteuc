@@ -89,7 +89,7 @@ namespace UcteUc.EditorTools
             UUSplashSetup.Apply();                                         // v2.0: D&S Co. logolu acilis (Unity logosu yok)
             PlayerSettings.runInBackground = false;
 
-            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/UcteUc/Resources/Art/app_icon_1024.png");
+            var icon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/UcteUc/Icon/app_icon_1024.png");
             if (icon != null)
                 PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { icon }, IconKind.Any);
 

@@ -619,14 +619,14 @@ namespace UcteUc
                 next.interactable = false;
                 StartCoroutine(FlyCoins(() => Close(onNext)));
             });
-            ((RectTransform)next.transform).anchoredPosition = new Vector2(-105, 90);
+            ((RectTransform)next.transform).anchoredPosition = new Vector2(-135, 90);   // iki dugme birlikte ortali
 
             // v1.2: Gunun Cayi sonucunu paylas (ekran goruntusu + kisa metin)
             var bd = UUApp.I.Board;
             int stars = UULevels.StarsFor(bd.WaterFrac, false);
             string text = UUShare.DailyText(stars, bd.Strokes, streak);
             var share = UUUI.Btn(cardBg.transform, "Paylas", new Vector2(240, 128), UUColors.CreamDark, null);
-            UUUI.Place((RectTransform)share.transform, new Vector2(0.5f, 0), new Vector2(270, 90), new Vector2(240, 128));
+            UUUI.Place((RectTransform)share.transform, new Vector2(0.5f, 0), new Vector2(240, 90), new Vector2(240, 128));
             var sf = share.transform.Find("Yuz");
             var sic = UUUI.Icon(sf, "share", new Vector2(54, 54), UUColors.TeaDark);
             UUUI.Place(sic.rectTransform, new Vector2(0, 0.5f), new Vector2(50, 8), new Vector2(50, 50));
@@ -658,7 +658,7 @@ namespace UcteUc
             float h = fromGame ? 1500 : 1350;
             // uzun ekranli telefonlarda tum satirlar kaydirmadan sigsin
             float refH = Screen.width > 0 && (float)Screen.width / Screen.height <= 0.6f ? 1080f * Screen.height / Screen.width : 1920f;
-            h += Mathf.Clamp(refH - 300 - h, 0, 90);
+            h += Mathf.Clamp(refH - 300 - h, 0, 170);
             BuildBase(new Vector2(880, h), true);
             Title(UULoc.T("set.title"), -80, 60);
 
