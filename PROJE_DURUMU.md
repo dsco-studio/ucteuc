@@ -21,7 +21,7 @@
 ## Değişiklik günlüğü
 
 ### 2026-12-21 12:10 — Bulut oturumu: kural çekirdeği ve bölüm fabrikası
-- `Core/UURules.cs` (Unity'siz): `UUGame` (örtülme, 7'li raf, eşleşme, Geri Al, Yan Tezgâh, Mıknatıs, kapasite), `UUBot` (insan modeli + ipucu), `UUGen` (yerleşim, geriye doğru tür dağıtımı, çözülebilir Karıştır).
+- `Core/UURules.cs` (Unity'siz): `UUGame` (örtülme, 7'li raf, eşleşme, Geri Al, Yan Tezgâh, Mıknatıs, kapasite), `UUOyuncuBot` (insan modeli + ipucu), `UUGen` (yerleşim, geriye doğru tür dağıtımı, çözülebilir Karıştır).
 - `tools/levels/Program.cs` + `derle.sh` (NuGet'siz Roslyn): `dotnet out/levels.dll 150 <json> <rapor>`; `dotnet out/levels.dll test` öz sınama (300/300 tutarlı).
 - 150 bölüm üretildi → `Resources/Levels/levels.json` (alanlar n, c kapasite, b bant, t [x,y,z,tür]). Bantlar: kolay 93, orta 42, zor 14, çok zor 1 civarı; ayrıntı `tools/levels/rapor.txt` (3 oyuncu tipinin kazanma oranı).
 - Zorluk dalgası: 1–4 öğretici, 5–9 çok kolay, sonra 3 kolay / 2 orta / 1 kolay, her 10. bölüm zor (30'dan önce %60, sonra %45 hedef).

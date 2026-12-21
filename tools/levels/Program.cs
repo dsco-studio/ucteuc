@@ -70,7 +70,7 @@ class P
                 if (step == 9) { int a0 = g.aliveCount, s0 = g.shelf.Count; int u = g.Undo(); if (u >= 0 && (g.aliveCount != a0 + 1 || g.shelf.Count != s0 - 1 || !g.IsFree(u))) bad = true; }
                 if (step == 14 && g.shelf.Count >= 3) g.MoveToSide();
                 if (step == 20) g.Magnet();
-                int i = UUBot.Choose(g, rng, 0);
+                int i = UUOyuncuBot.Choose(g, rng, 0);
                 if (i == -1) break;
                 if (i == -2) { if (g.PickSide(g.side[0], out _) == UUPick.Blocked) break; continue; }
                 g.Pick(i, out _);
@@ -88,7 +88,7 @@ class P
     static double Rate(UULevel lv, double careless, int seed)
     {
         var rng = new Random(seed * 77 + 1); int win = 0; const int N = 200;
-        for (int i = 0; i < N; i++) if (UUBot.Play(lv, rng, careless)) win++;
+        for (int i = 0; i < N; i++) if (UUOyuncuBot.Play(lv, rng, careless)) win++;
         return win / (double)N;
     }
 }

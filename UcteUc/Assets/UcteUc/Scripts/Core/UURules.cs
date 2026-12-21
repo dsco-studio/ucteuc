@@ -140,11 +140,11 @@ namespace UcteUc
         public void SetCapacity(int c) { capacity = Math.Min(8, c); if (shelf.Count < capacity) lost = false; }
 
         // Ipucu: su an alinmasi en mantikli acik karo (bot ile ayni sezgi, dikkatsizlik 0).
-        public int Hint() => UUBot.Choose(this, null, 0);
+        public int Hint() => UUOyuncuBot.Choose(this, null, 0);
     }
 
     // Insan modeli bot: zorluk olcumu ve ipucu icin.
-    public static class UUBot
+    public static class UUOyuncuBot
     {
         public static int Choose(UUGame g, Random rng, double careless)
         {
