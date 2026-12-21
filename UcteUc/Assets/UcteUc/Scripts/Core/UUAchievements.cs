@@ -35,22 +35,17 @@ namespace UcteUc
         // v2.0 Ucte Uc rozetleri (oyun ici; Game Center yok)
         public static readonly Ach[] All =
         {
-            new Ach { id = "first",   icon = "brush",      reward = 20,  done = () => Completed >= 1,   progress = () => R(Completed, 1) },
-            new Ach { id = "l60",     icon = "map",        reward = 60,  done = () => Completed >= 60,  progress = () => R(Completed, 60) },
-            new Ach { id = "l120",    icon = "map",        reward = 80,  done = () => Completed >= 120, progress = () => R(Completed, 120) },
-            new Ach { id = "l240",    icon = "map",        reward = 120, done = () => Completed >= 240, progress = () => R(Completed, 240) },
-            new Ach { id = "l480",    icon = "trophy",     reward = 300, done = () => Completed >= 480, progress = () => R(Completed, 480) },
+            new Ach { id = "first",   icon = "flag",       reward = 20,  done = () => Completed >= 1,   progress = () => R(Completed, 1) },
+            new Ach { id = "l60",     icon = "shop",       reward = 60,  done = () => Completed >= 20,  progress = () => R(Completed, 20) },
+            new Ach { id = "l120",    icon = "map",        reward = 80,  done = () => Completed >= 60,  progress = () => R(Completed, 60) },
+            new Ach { id = "l240",    icon = "medal",      reward = 120, done = () => Completed >= 100, progress = () => R(Completed, 100) },
+            new Ach { id = "l480",    icon = "crown",      reward = 300, done = () => Completed >= 150, progress = () => R(Completed, 150) },
             new Ach { id = "s100",    icon = "star",       reward = 50,  done = () => UUSave.TotalStars() >= 100, progress = () => R(UUSave.TotalStars(), 100) },
-            new Ach { id = "s500",    icon = "star",       reward = 120, done = () => UUSave.TotalStars() >= 500, progress = () => R(UUSave.TotalStars(), 500) },
-            new Ach { id = "p25",     icon = "star",       reward = 60,  done = () => Perfect() >= 25, progress = () => R(Perfect(), 25) },
+            new Ach { id = "s500",    icon = "sparkle2",   reward = 120, done = () => UUSave.TotalStars() >= 300, progress = () => R(UUSave.TotalStars(), 300) },
+            new Ach { id = "p25",     icon = "trophy",     reward = 60,  done = () => Perfect() >= 25, progress = () => R(Perfect(), 25) },
             new Ach { id = "d7",      icon = "daily",      reward = 60,  done = () => UUSave.dailyBest >= 7, progress = () => R(UUSave.dailyBest, 7) },
             new Ach { id = "clean20", icon = "check",      reward = 60,  done = () => UUSave.bestStreak >= 20, progress = () => R(UUSave.bestStreak, 20) },
-            new Ach { id = "shop8",   icon = "collection", reward = 80,  done = () => OwnedCount() >= 8, progress = () => R(OwnedCount(), 8) },
-            new Ach { id = "album",   icon = "book",       reward = 100, done = () => AlbumCount() >= 12, progress = () => R(AlbumCount(), 12) },
-            new Ach { id = "gum",     icon = "scraper",    reward = 40,  done = () => UUSave.stGum >= 50, progress = () => R(UUSave.stGum, 50) },
-            new Ach { id = "items",   icon = "magnet",     reward = 60,  done = () => UUSave.stItems >= 40, progress = () => R(UUSave.stItems, 40) },
-            new Ach { id = "knots",   icon = "comb",       reward = 50,  done = () => UUSave.stKnots >= 30, progress = () => R(UUSave.stKnots, 30) },
-            new Ach { id = "tears",   icon = "needle",     reward = 60,  done = () => UUSave.stTears >= 20, progress = () => R(UUSave.stTears, 20) },
+            new Ach { id = "album",   icon = "book",       reward = 100, done = () => AlbumCount() >= 8, progress = () => R(AlbumCount(), 8) },
         };
 
         public static bool Has(string id)
