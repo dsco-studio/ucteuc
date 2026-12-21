@@ -176,6 +176,7 @@ namespace UcteUc
             { "pre.lockedShort", new[] { "Bölüm {0}", "Level {0}", "Level {0}", "Bölmə {0}" } },
             { "pre.apprentice.d", new[] { "Çırak seçildi: bölüm başında 2 üçlüyü senin yerine toplar.", "Apprentice selected: collects 2 triples for you at the start.", "Lehrling gewählt: sammelt zu Beginn 2 Dreier für dich.", "Şagird seçildi: bölmənin əvvəlində 2 üçlüyü sənin yerinə yığır." } },
             { "pre.slot.d", new[] { "Bereket seçildi: bu bölümde rafın 8 yuvası olur.", "Bounty selected: your shelf has 8 slots this level.", "Segen gewählt: dein Regal hat in diesem Level 8 Plätze.", "Bərəkət seçildi: bu bölmədə rəfin 8 yuvası olur." } },
+            { "sack.intro", new[] { "Yeni: çuvallı karolar! Üstü açılınca içindeki eşya görünür.", "New: sacked tiles! The item shows once the tile is uncovered.", "Neu: Kacheln im Sack! Der Inhalt zeigt sich, sobald die Kachel frei liegt.", "Yeni: kisəli daşlar! Üstü açılanda içindəki əşya görünür." } },
             { "mile.take", new[] { "Teşekkürler!", "Thanks!", "Danke!", "Təşəkkürlər!" } },
             { "mile.t100", new[] { "100 bölüm!", "100 levels!", "100 Level!", "100 bölmə!" } },
             { "mile.b100", new[] { "Yüz tezgâhı toparladın. Hayri Usta sana bir kese Akçe hazırladı!", "You've cleared a hundred counters. Master Hayri has a purse of coins for you!", "Du hast hundert Theken geräumt. Meister Hayri hat einen Beutel Münzen für dich!", "Yüz piştaxtanı yığışdırdın. Hayri Usta sənə bir kisə Axça hazırlayıb!" } },

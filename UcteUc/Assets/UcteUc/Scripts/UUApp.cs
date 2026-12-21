@@ -10,9 +10,9 @@ namespace UcteUc
     {
         public const string PrivacyUrl = "https://dsco-studio.github.io/ucteuc/privacy.html";
         // v2.0 Ucte Uc kazanma odulu: normal / zor / cok zor + kalan su bonusu (her %5 icin 2 jeton, en fazla 20)
-        public static readonly int[] TierReward = { 35, 50, 70 };
+        public static readonly int[] TierReward = { 18, 26, 38 };   // tools/sim/uu_ekonomi.py ile ayarlandi (21 Ara 2026)
         public const int PerWater5 = 2, WaterBonusCap = 20;
-        public static int WaterBonus(float frac) => Mathf.Min(WaterBonusCap, Mathf.FloorToInt(frac * 20f) * PerWater5);
+        public static int WaterBonus(float frac) => frac > 0.9f ? 10 : frac > 0.6f ? 5 : 2;   // 3/2/1 yildiz
         public const int DailyBase = 25;
         // seri bonusu: gun sayisi x 5, en fazla +50
         public static int DailyBonus(int streak) => Mathf.Clamp(streak * 5, 0, 50);
@@ -85,6 +85,7 @@ namespace UcteUc
             if (UUDebugTour.ShotDir != null) { Debug.Log("EKRAN_TURU: init bitti"); StartCoroutine(UUDebugTour.Heartbeat()); }
             if (UUDebugTour.Wanted) StartCoroutine(UUDebugTour.Run());
             else if (UUDebugTour.BotWanted) StartCoroutine(UUDebugTour.BotRun());
+            if (UUDebugTour.PreWanted) StartCoroutine(UUDebugTour.PreRun());
             if (UUDebugTour.VideoMode) StartCoroutine(UUDebugTour.VideoRun());       // v2.0: ?video=1 tanitim videosu            // v2.0 test: ?tasma=1 yazi tasmasi turu
         }
 
@@ -440,7 +441,7 @@ namespace UcteUc
         }
 
         public static int MileBit(int n) => n == 100 ? 1 : n == 240 ? 2 : 4;
-        public static int MileReward(int n) => n == 100 ? 400 : 800;
+        public static int MileReward(int n) => n == 100 ? 200 : 400;
 
         // magaza puan istegi: 20. ve 60. bolumden sonra birer kez (Apple kendi sinirlar; veri toplanmaz)
         void MaybeAskReview(int n, bool replay)

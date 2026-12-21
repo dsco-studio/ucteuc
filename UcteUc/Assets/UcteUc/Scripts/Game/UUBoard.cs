@@ -43,6 +43,7 @@ namespace UcteUc
         {
             public int idx; public Transform tr; public SpriteRenderer baseSR, sideSR, itemSR;
             public Vector3 target; public float scale = 1f, targetScale = 1f; public Where where; public bool free; public float shade = 1f;
+            public bool hidden;   // cuvalli karo: ustu acilana kadar icindeki esya gorunmez
         }
 
         const float ViewHalf = 10f;
@@ -179,6 +180,16 @@ namespace UcteUc
             itemNames = UULevels.ItemsFor(number, kinds);
             views = new View[G.tiles.Length];
             for (int i = 0; i < views.Length; i++) views[i] = MakeView(i);
+            // ENGEL: cuvalli karolar (30. bolumden sonra). Ustu kapali karolarin bir kismi cuval icinde baslar; kural degismez,
+            // yalnizca bilgi gizlenir (bolumler yine cozulebilir). Oran 30. bolumde %10, 150. bolumde %40.
+            float sackFrac = number >= SackLevel ? Mathf.Lerp(0.10f, 0.40f, Mathf.InverseLerp(SackLevel, 150, number)) : number <= 0 ? 0.2f : 0f;
+            if (sackFrac > 0f)
+                for (int i = 0; i < views.Length; i++)
+                {
+                    uint h = (uint)(number * 73856093) ^ (uint)(i * 19349663); h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15;
+                    if (!G.IsFree(i) && (h % 1000) < sackFrac * 1000f) { views[i].hidden = true; SetItem(views[i]); }
+                }
+            if (number == SackLevel && UUSave.level <= SackLevel) UUToast.Show(UULoc.T("sack.intro"), 4f);
             Layout();
             foreach (var v in views) { v.tr.position = v.target + new Vector3(0, 0.6f + G.tiles[v.idx].z * 0.25f, 0); v.scale = 0.2f; }
             SetVisible(true);
@@ -196,8 +207,17 @@ namespace UcteUc
             return v;
         }
 
+        public const int SackLevel = 30;
+        static readonly Color SackFace = new Color(0.30f, 0.33f, 0.62f);
+
         void SetItem(View v)
         {
+            if (v.hidden)
+            {   // cuval: lacivert karo + soru isareti
+                v.itemSR.sprite = UUArt.Get("ic_question"); v.itemSR.color = Color.white; v.itemSR.transform.localRotation = Quaternion.identity;
+                Style(v); Shade(v);
+                return;
+            }
             int kind = G.tiles[v.idx].kind;
             string name = kind < itemNames.Length ? itemNames[kind] : null;
             var tex = name != null ? Resources.Load<Texture2D>("Art/" + name) : null;
@@ -215,6 +235,13 @@ namespace UcteUc
         {
             float k = v.shade;
             var item = v.itemSR.color; float a = item.a;
+            if (v.hidden)
+            {
+                v.baseSR.color = new Color(SackFace.r * (0.6f + 0.4f * k), SackFace.g * (0.6f + 0.4f * k), SackFace.b * (0.6f + 0.4f * k), 1f);
+                v.sideSR.color = new Color(1f, 1f, 1f, 0.85f);
+                v.itemSR.color = new Color(1f, 1f, 1f, 0.9f);
+                return;
+            }
             v.baseSR.color = new Color(k, k, k, 1f);
             v.sideSR.color = new Color(1f, 1f, 1f, 0.85f);
             var basec = G != null && Resources.Load<Texture2D>("Art/" + (G.tiles[v.idx].kind < itemNames.Length ? itemNames[G.tiles[v.idx].kind] : "-")) != null ? Color.white : Fallback[G.tiles[v.idx].kind % Fallback.Length];
@@ -232,6 +259,11 @@ namespace UcteUc
             {
                 if (v.where != Where.Board) continue;
                 v.free = G.IsFree(v.idx);
+                if (v.hidden && v.free)
+                {   // ustu acildi: cuval acilir, esya gorunur
+                    v.hidden = false; SetItem(v);
+                    if (!instant) { v.scale = 1.18f; UUAudio.Play("sfx_select", 0.35f, 0.05f); }
+                }
                 float want = v.free ? 1f : 0.62f;
                 if (Mathf.Abs(want - v.shade) > 0.001f) { v.shade = want; Shade(v); }
             }
@@ -250,11 +282,13 @@ namespace UcteUc
             for (int k = 0; k < G.shelf.Count; k++)
             {
                 var v = views[G.shelf[k]];
+                if (v.hidden) { v.hidden = false; SetItem(v); }
                 v.target = SlotPos(k, G.capacity); v.targetScale = slotSize * 0.97f / tileSize; Order(v, 20000 + k * 4);
             }
             for (int k = 0; k < G.side.Count; k++)
             {
                 var v = views[G.side[k]];
+                if (v.hidden) { v.hidden = false; SetItem(v); }
                 v.target = new Vector3((k - (G.side.Count - 1) * 0.5f) * slotSize * 0.95f, sideY, 0); v.targetScale = slotSize * 0.8f / tileSize; Order(v, 19000 + k * 4);
             }
         }

@@ -7,7 +7,7 @@ namespace UcteUc
     // Gorseller: Resources/Art/cust_1..8 (musteri portreleri). Sinif adi eski kayitlarla uyum icin UUJourney kaldi.
     public static class UUJourney
     {
-        public const int StopBonus = 300, PurseEvery = 10, PurseCoins = 60;
+        public const int StopBonus = 150, PurseEvery = 10, PurseCoins = 30;
         public static int[] StopEnd => UULevels.StopEnd;
         public static int Count => StopEnd.Length;
 

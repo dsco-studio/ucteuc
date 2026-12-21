@@ -53,6 +53,25 @@ namespace UcteUc
         }
 
         // ?bot=A-B : A..B bolumlerini oyunun kendi tahtasinda bot oynar (dokunus, raf, eslesme, kazanma karti). Sonuc konsolda BOT| satirlari.
+        // ?ongu=1 : bolum oncesi guclendirici denemesi (Cirak + Bereket secili oynat, sonucu ONGUC| satirina yaz)
+        public static bool PreWanted => (Application.absoluteURL ?? "").Contains("ongu=1");
+        public static IEnumerator PreRun()
+        {
+            yield return new WaitForSecondsRealtime(2.5f);
+            var app = UUApp.I; Clean();
+            UUSave.level = 30; UUSave.bStartWater = 2; UUSave.bStartWide = 1;
+            app.ShowHome();
+            yield return new WaitForSecondsRealtime(0.5f);
+            UUHome.SelApprentice = true; UUHome.SelSlot = true;
+            app.Play();
+            yield return null;
+            int total = app.Board.G.tiles.Length, cap = app.Board.G.capacity;
+            yield return new WaitForSecondsRealtime(4f);
+            Debug.Log("ONGUC|raf yuvasi " + cap + "|karo " + total + "|tahtada kalan " + app.Board.G.aliveCount + "|rafta " + app.Board.G.shelf.Count
+                + "|Cirak stok " + UUSave.bStartWater + "|Bereket stok " + UUSave.bStartWide + "|secim " + UUHome.SelApprentice + "/" + UUHome.SelSlot + "|kilit " + app.Board.InputLocked);
+            Debug.Log("ONGUC_BITTI");
+        }
+
         public static bool BotWanted => (Application.absoluteURL ?? "").Contains("bot=");
         public static IEnumerator BotRun()
         {
@@ -116,6 +135,7 @@ namespace UcteUc
                 Step("oyun20", () => { Clean(); app.PlayLevel(20); }),
                 Step("oyun75", () => { Clean(); app.PlayLevel(75); }),
                 Step("oyun150", () => { Clean(); app.PlayLevel(150); }),
+                Step("oyun30_cuval", () => { Clean(); app.PlayLevel(30); }),
                 Step("raf_doldu", () => UUOutOfMoves.Show()),
                 Step("onay", () => UUConfirm.Show(UULoc2.T("b.bomb.t"), UULoc2.T("b.bomb.b"), "shuffle", 200, () => { }, () => { })),
                 Step("ogretici", () => { UUSave.tutorialDone &= ~(1 << 21); app.PlayLevel(1); }),
