@@ -289,7 +289,7 @@ namespace UcteUc
             var bub = UUUI.Img(row, "Balon", UUArt.Panel, Color.white);
             bub.pixelsPerUnitMultiplier = 2.4f;
             UUUI.Place(bub.rectTransform, new Vector2(0, 0.5f), new Vector2(140, 0), new Vector2(580, 118), new Vector2(0, 0.5f));
-            var tailIn = UUUI.Img(row, "KuyrukIc", UUArt.Px, new Color(0.84f, 0.94f, 0.95f, 1f));
+            var tailIn = UUUI.Img(row, "KuyrukIc", UUArt.Px, new Color(1f, 0.965f, 0.89f, 1f));
             UUUI.Place(tailIn.rectTransform, new Vector2(0, 0.5f), new Vector2(144, -6), new Vector2(20, 20));
             tailIn.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
             var t = UUUI.Txt(bub.transform, text, 32, UUColors.Ink, true, TextAnchor.MiddleCenter);
@@ -485,7 +485,7 @@ namespace UcteUc
                 bool gold = i == Slots - 1;
                 var c = UUUI.Img(row, "Gun" + (i + 1), UUArt.Circle, on ? (gold ? UUColors.Gold : UUColors.Tea) : UUColors.CreamDark);
                 UUUI.Place(c.rectTransform, new Vector2(0.5f, 0.5f), new Vector2((i - (Slots - 1) * 0.5f) * 100, 0), new Vector2(84, 84));
-                var ic = UUUI.Icon(c.transform, "sponge", new Vector2(56, 56), on ? UUColors.Cream : UUColors.A(UUColors.InkSoft, 0.35f));
+                var ic = UUUI.Icon(c.transform, "play", new Vector2(56, 56), on ? UUColors.Cream : UUColors.A(UUColors.InkSoft, 0.35f));
                 ic.rectTransform.anchoredPosition = new Vector2(0, 2);
                 if (on && gold) UUUI.Img(c.transform, "Halka", UUArt.Ring, UUColors.GoldDark).rectTransform.sizeDelta = new Vector2(84, 84);
                 if (on) last = c.rectTransform;
@@ -876,7 +876,7 @@ namespace UcteUc
         {
             if (kind == Water)
             {
-                var tank = UUUI.Icon(stage, "tank", new Vector2(190, 190), Color.white);
+                var tank = UUUI.Icon(stage, "side", new Vector2(190, 190), Color.white);
                 tank.rectTransform.anchoredPosition = new Vector2(-150, 0);
                 tank.gameObject.AddComponent<UUBob>();
                 Arrow(stage, 20);

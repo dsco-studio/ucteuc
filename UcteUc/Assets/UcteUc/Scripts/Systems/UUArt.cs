@@ -75,11 +75,12 @@ namespace UcteUc
         // v2.0: yapay zeka ile cizilen renkli ikonlar (tools/art2/yerlestir.py). Bunlar renklendirilmez,
         // istenen rengin yalnizca saydamligi kullanilir. Listede olmayanlar eski beyaz (renklendirilen) simgelerdir.
         static readonly System.Collections.Generic.HashSet<string> colorIcons = new System.Collections.Generic.HashSet<string>
-        {
-            "undo", "hint", "settings", "coin", "coins", "star", "lock", "map", "gift", "shop", "video", "music",
-            "sound_on", "sound_off", "home", "moves", "close", "check", "restart", "share", "stats", "book", "collection", "daily",
-            "globe", "vibrate", "eye", "help", "trophy", "purse", "coin_base", "cloth", "pin", "adfilm", "chest", "lantern", "key", "sparkle2",
-            "brush", "hose", "spray", "roller", "scraper", "steam", "comb", "needle", "magnet", "widebrush", "steambomb", "waterplus", "tank", "sponge",
+        {   // tools/art/ikon_kes.py ile ayni liste: tum ikonlar renkli (boyanmaz)
+            "settings", "restart", "close", "check", "home", "play", "lock", "star", "coin", "coins", "purse", "key",
+            "undo", "shuffle", "magnet", "side", "hint", "gift", "daily", "book", "map", "trophy", "stats", "shop",
+            "music", "sound_on", "sound_off", "vibrate", "globe", "eye", "question", "share", "video", "adfilm", "pin", "lantern",
+            "chest", "collection", "sparkle2", "coin_base", "apprentice", "slot", "crown", "flag", "flame", "bell", "medal", "hourglass",
+            "help", "moves", "motion", "hintarrow",
         };
         public static bool IsColorIcon(string n) => colorIcons.Contains(n);
 
@@ -104,22 +105,22 @@ namespace UcteUc
         static Font Builtin() => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
     }
 
-    // Renk paleti (arayuz) - Ucte Uc: turkuaz/kopuk/mercan (20 Ara 2026, Cay paletinden ayrildi)
+    // Renk paleti (arayuz) - Ucte Uc: lacivert / altin / krem, nar kirmizisi ve zumrut vurgu (21 Ara 2026; diger oyunlardan bagimsiz)
     public static class UUColors
     {
-        public static readonly Color Cream = Hex("F1FAFA");
-        public static readonly Color CreamDark = Hex("D3ECEE");
-        public static readonly Color Ink = Hex("17344A");
-        public static readonly Color InkSoft = Hex("4D6E80");
-        public static readonly Color Tea = Hex("E0605A");
-        public static readonly Color TeaDark = Hex("A93C43");
-        public static readonly Color Gold = Hex("E9B44C");
-        public static readonly Color GoldDark = Hex("B9822A");
-        public static readonly Color Green = Hex("22AE97");
-        public static readonly Color GreenDark = Hex("177E70");
-        public static readonly Color Night = Hex("0E2C3A");
-        public static readonly Color NightPanel = Hex("1A4558");
-        public static readonly Color Wood = Hex("1F4E62");
+        public static readonly Color Cream = Hex("FFF6E3");
+        public static readonly Color CreamDark = Hex("EBD9B4");
+        public static readonly Color Ink = Hex("2A2146");
+        public static readonly Color InkSoft = Hex("6B6388");
+        public static readonly Color Tea = Hex("C8383E");
+        public static readonly Color TeaDark = Hex("962632");
+        public static readonly Color Gold = Hex("F2B43C");
+        public static readonly Color GoldDark = Hex("B8801E");
+        public static readonly Color Green = Hex("2EA068");
+        public static readonly Color GreenDark = Hex("1E764C");
+        public static readonly Color Night = Hex("1B1F4B");
+        public static readonly Color NightPanel = Hex("2A2F6B");
+        public static readonly Color Wood = Hex("30387F");
 
         public static Color Hex(string hex)
         {

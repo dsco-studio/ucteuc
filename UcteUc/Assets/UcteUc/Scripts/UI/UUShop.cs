@@ -12,12 +12,12 @@ namespace UcteUc
         static readonly (string icon, string key, int price, Action give)[] packs =
         {
             // v2.0 Ucte Uc: 3'lu paketler (tek tek fiyatin ~%80'i). tools/sim/ekonomi.py
-            ("widebrush", "b.wide", 360, () => UUSave.bWide += 3),
-            ("steambomb", "b.bomb", 480, () => UUSave.bBomb += 3),
-            ("waterplus", "b.water", 430, () => UUSave.bWater += 3),
+            ("undo", "b.wide", 360, () => UUSave.bWide += 3),
+            ("shuffle", "b.bomb", 480, () => UUSave.bBomb += 3),
+            ("side", "b.water", 430, () => UUSave.bWater += 3),
             ("magnet", "b.magnet", 380, () => UUSave.bMagnet += 3),
-            ("tank", "b.startWater", 400, () => UUSave.bStartWater += 3),
-            ("widebrush", "b.startWide", 450, () => UUSave.bStartWide += 3),
+            ("side", "b.startWater", 400, () => UUSave.bStartWater += 3),
+            ("undo", "b.startWide", 450, () => UUSave.bStartWide += 3),
         };
 
         Text coinText;
@@ -182,7 +182,7 @@ namespace UcteUc
         static bool Big(int d) => d == 6 || d == 13 || d == 20 || d == 29;
 
         // u=super firca h=miknatis f=buhar bombasi g=su + m=bol su (baslangic) e=super baslangic
-        static string IconOf(char k) => k == 'u' ? "widebrush" : k == 'h' ? "magnet" : k == 'f' ? "steambomb" : k == 'g' ? "waterplus" : k == 'm' ? "tank" : k == 'e' ? "widebrush" : "coin";
+        static string IconOf(char k) => k == 'u' ? "undo" : k == 'h' ? "magnet" : k == 'f' ? "shuffle" : k == 'g' ? "side" : k == 'm' ? "side" : k == 'e' ? "undo" : "coin";
         static string NameOf(char k) => k == 'u' ? UULoc2.T("b.wide") : k == 'h' ? UULoc2.T("b.magnet") : k == 'f' ? UULoc2.T("b.bomb")
                                        : k == 'g' ? UULoc2.T("b.water") : k == 'm' ? UULoc2.T("b.startWater") : k == 'e' ? UULoc2.T("b.startWide") : "";
         static string Label(Day x) => x.k == 's' ? x.n.ToString() : "×" + x.n;

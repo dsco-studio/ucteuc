@@ -189,7 +189,7 @@ namespace UcteUc
             UUUI.Place(sg.rectTransform, new Vector2(0, 0.5f), new Vector2(60, 0), new Vector2(96, 96));
             var amt = UUUI.Txt(row, "+" + UUJourney.StopBonus, 56, UUColors.Ink, true, TextAnchor.MiddleLeft);
             UUUI.Place(amt.rectTransform, new Vector2(0, 0.5f), new Vector2(120, 0), new Vector2(220, 90), new Vector2(0, 0.5f));
-            string[] ic = { "widebrush", "steambomb", "waterplus", "magnet" };
+            string[] ic = { "undo", "shuffle", "side", "magnet" };
             for (int i = 0; i < ic.Length; i++)
             {
                 var b = UUUI.Icon(row, ic[i], new Vector2(84, 84), Color.white);

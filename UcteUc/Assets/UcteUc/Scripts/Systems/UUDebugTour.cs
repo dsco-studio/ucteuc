@@ -93,7 +93,7 @@ namespace UcteUc
                 Step("oyun_yirtik", () => { Clean(); app.PlayLevel(260); }),
                 Step("oyun_buyuk", () => { Clean(); app.PlayLevel(468); }),
                 Step("su_bitti", () => UUOutOfMoves.Show()),
-                Step("onay", () => UUConfirm.Show(UULoc2.T("b.bomb.t"), UULoc2.T("b.bomb.b"), "steambomb", 200, () => { }, () => { })),
+                Step("onay", () => UUConfirm.Show(UULoc2.T("b.bomb.t"), UULoc2.T("b.bomb.b"), "shuffle", 200, () => { }, () => { })),
                 Step("ogretici", () => { UUSave.tutorialDone &= ~(1 << 21); app.PlayLevel(1); }),
                 // magaza gorselleri icin temiz oyun ekranlari (tanitim kartsiz, baslangic guclendiricisiz)
                 Step("magaza_oyun1", () => { Clean(); app.PlayLevel(26); app.Board.DebugShowcase(0.55f); }),

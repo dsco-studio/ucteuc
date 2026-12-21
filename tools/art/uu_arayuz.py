@@ -1,303 +1,124 @@
-"""Ucte Uc'ya ozgu arayuz takimi (Cay Ocagi'ndan ayrilmak icin, 20 Ara 2026).
-- Beyaz (kodla renklendirilen) temel sekiller: cairo ile cizilir; dikis (kilim ilmegi) cizgili, kopuk parlakli.
-- Yapay zeka ikonlari ve suslu parcalar: /home/claude/uu_art/ui2/{ikon,kit} (izgara_kes.py ile kesildi).
-python3 uu_arayuz.py [Assets/UcteUc/Resources]"""
-import sys, os, math, shutil
-import cairocffi as cairo
-from PIL import Image, ImageFilter
+"""Ucte Uc arayuz takimi (21 Ara 2026): tamami kodla cizilir, kredi harcamaz. Baska oyunlardan gorsel ALINMAZ.
+Dil: lacivert + altin cift cizgi + krem (Osmanli cerceve), nar kirmizisi ve zumrut vurgular. Dikis/halat/kopuk YOK.
+Beyaz sekiller kodda renklendirilir (ui_round, ui_btn, ui_card...); renkli parcalar (panel, serit, plaka, dugum) hazir renklidir.
+python3 tools/art/uu_arayuz.py"""
+import os, math
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
 
-RES = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "../../UcteUc/Assets/UcteUc/Resources")
-ART = os.path.join(RES, "Art")
-SRC = "/home/claude/uu_art/ui2"
+ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../UcteUc/Assets/UcteUc/Resources/Art")
+S = 4
+INDIGO, INDIGO2, GOLD, GOLD2, CREAM, RED, RED2, GREEN, GREEN2 = (30, 36, 89), (48, 56, 128), (236, 180, 60), (184, 128, 30), (255, 246, 227), (200, 56, 62), (150, 38, 50), (46, 160, 104), (30, 118, 76)
 
+def new(w, h): return Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
+def fin(im, name): im.resize((im.width // S, im.height // S), Image.LANCZOS).save(os.path.join(ART, name + ".png"))
+def rr(d, box, r, **k): d.rounded_rectangle([v * S for v in box], r * S, **{a: (b * S if a == "width" else b) for a, b in k.items()})
+def vgrad(im, top, bot):
+    """im'in alfasini koruyarak dikey renk gecisi uygular"""
+    a = np.array(im).astype(float); h = a.shape[0]
+    t = np.linspace(0, 1, h)[:, None, None]
+    col = np.array(top, float)[None, None, :] * (1 - t) + np.array(bot, float)[None, None, :] * t
+    a[..., :3] = col; return Image.fromarray(a.astype("uint8"))
+def gloss(im, box, r, alpha=90):
+    g = new(im.width // S, im.height // S); rr(ImageDraw.Draw(g), box, r, fill=(255, 255, 255, alpha))
+    g = g.filter(ImageFilter.GaussianBlur(3 * S))
+    m = np.array(g); m[..., 3] = (m[..., 3].astype(float) * (np.array(im)[..., 3] / 255.0)).astype("uint8")
+    return Image.alpha_composite(im, Image.fromarray(m))
+def diamond(d, cx, cy, r, fill): d.polygon([(cx * S, (cy - r) * S), ((cx + r) * S, cy * S), (cx * S, (cy + r) * S), ((cx - r) * S, cy * S)], fill=fill)
 
-def surf(w, h):
-    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, w, h)
-    return s, cairo.Context(s)
+# ---------- beyaz temel sekiller ----------
+def white_round():
+    im = new(128, 128); rr(ImageDraw.Draw(im), (2, 2, 126, 126), 34, fill=(255, 255, 255, 255))
+    fin(vgrad(im, (255, 255, 255), (232, 232, 236)), "ui_round")
+def white_btn():
+    im = new(256, 128); d = ImageDraw.Draw(im)
+    rr(d, (2, 2, 254, 126), 46, fill=(206, 206, 214, 255)); rr(d, (2, 2, 254, 112), 46, fill=(255, 255, 255, 255))
+    rr(d, (12, 10, 244, 104), 38, outline=(236, 236, 240, 255), width=3)
+    fin(gloss(im, (22, 10, 234, 46), 20, 0), "ui_btn")
+    im = new(256, 256); d = ImageDraw.Draw(im)
+    d.ellipse([4 * S, 4 * S, 252 * S, 252 * S], fill=(206, 206, 214, 255)); d.ellipse([4 * S, 4 * S, 252 * S, 236 * S], fill=(255, 255, 255, 255))
+    d.ellipse([20 * S, 18 * S, 236 * S, 222 * S], outline=(236, 236, 240, 255), width=3 * S)
+    fin(im, "ui_btn_circle")
+def white_cards():
+    for n in ("ui_card", "ui_card2"):
+        im = new(256, 256); d = ImageDraw.Draw(im); rr(d, (2, 2, 254, 254), 40, fill=(255, 255, 255, 255))
+        rr(d, (13, 13, 243, 243), 30, outline=(232, 232, 236, 255), width=2); fin(im, n)
+    for n in ("ui_card_border", "ui_card_border2"):
+        im = new(256, 256); d = ImageDraw.Draw(im); rr(d, (2, 2, 254, 254), 40, outline=(255, 255, 255, 255), width=8)
+        rr(d, (15, 15, 241, 241), 28, outline=(255, 255, 255, 190), width=2); fin(im, n)
+    im = new(256, 256); ImageDraw.Draw(im).ellipse([2 * S, 2 * S, 254 * S, 254 * S], fill=(255, 255, 255, 255)); fin(vgrad(im, (255, 255, 255), (236, 236, 240)), "ui_circle")
+    im = new(256, 256); d = ImageDraw.Draw(im); d.ellipse([3 * S, 3 * S, 253 * S, 253 * S], outline=(255, 255, 255, 255), width=14 * S)
+    d.ellipse([24 * S, 24 * S, 232 * S, 232 * S], outline=(255, 255, 255, 180), width=2 * S); fin(im, "ui_ring")
+    im = new(128, 128); ImageDraw.Draw(im).ellipse([1 * S, 1 * S, 127 * S, 127 * S], fill=(255, 255, 255, 255)); fin(im, "ui_pill")
+    im = new(256, 128); d = ImageDraw.Draw(im); rr(d, (2, 2, 254, 126), 62, outline=(255, 255, 255, 255), width=7)
+    rr(d, (13, 13, 243, 115), 51, outline=(255, 255, 255, 170), width=2); fin(im, "ui_pill_border")
+    im = Image.new("RGBA", (160, 160), (0, 0, 0, 0)); ImageDraw.Draw(im).rounded_rectangle((38, 38, 122, 122), 30, fill=(0, 0, 0, 255)); im.filter(ImageFilter.GaussianBlur(17)).save(os.path.join(ART, "ui_shadow.png"))
+    Image.new("RGBA", (8, 8), (255, 255, 255, 255)).save(os.path.join(ART, "px.png"))
 
-
-def save(s, name):
-    p = os.path.join(ART, name + ".png")
-    s.write_to_png(p)
-    # cairo on-carpilmis alfa yazar -> PIL ile duz alfaya cevir (Unity duz alfa bekler)
-    Image.open(p).convert("RGBA").save(p)
-
-
-def rrect(c, x, y, w, h, r):
-    r = min(r, w / 2, h / 2)
-    c.new_sub_path()
-    c.arc(x + w - r, y + r, r, -math.pi / 2, 0)
-    c.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
-    c.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
-    c.arc(x + r, y + r, r, math.pi, 1.5 * math.pi)
-    c.close_path()
-
-
-def stitch(c, x, y, w, h, r, lw, dash, a):
-    rrect(c, x, y, w, h, r)
-    c.set_source_rgba(0.62, 0.66, 0.70, a)
-    c.set_line_width(lw)
-    c.set_dash([dash, dash * 0.8])
-    c.set_line_cap(cairo.LINE_CAP_ROUND)
-    c.stroke()
-    c.set_dash([])
-
-
-def bubble_btn(w, h, r, bevel, name, stitch_on=True):
-    """beyaz kabarcik buton: alt kenarda koyu 'su' payi, ustte kopuk parlakligi, icte kilim dikisi."""
-    s, c = surf(w, h)
-    pad = 4
-    # alt pay (3B)
-    rrect(c, pad, pad + bevel, w - 2 * pad, h - 2 * pad - bevel, r)
-    c.set_source_rgba(0.70, 0.74, 0.78, 1); c.fill()
-    # govde
-    rrect(c, pad, pad, w - 2 * pad, h - 2 * pad - bevel, r)
-    g = cairo.LinearGradient(0, pad, 0, h - bevel)
-    g.add_color_stop_rgba(0, 1, 1, 1, 1); g.add_color_stop_rgba(1, 0.93, 0.95, 0.97, 1)
-    c.set_source(g); c.fill()
-    # ust parlaklik (kopuk)
-    hh = (h - 2 * pad - bevel) * 0.42
-    rrect(c, pad + r * 0.35, pad + 5, w - 2 * pad - r * 0.7, hh, r * 0.7)
-    c.set_source_rgba(1, 1, 1, 0.55); c.fill()
-    if stitch_on:
-        ins = max(9, r * 0.28)
-        stitch(c, pad + ins, pad + ins, w - 2 * pad - 2 * ins, h - 2 * pad - bevel - 2 * ins, max(2, r - ins), 3, 7, 0.55)
-    save(s, name)
-
-
-def card(w, h, r, name, shade=True):
-    s, c = surf(w, h)
-    pad = 3
-    rrect(c, pad, pad, w - 2 * pad, h - 2 * pad, r)
-    g = cairo.LinearGradient(0, 0, 0, h)
-    g.add_color_stop_rgba(0, 1, 1, 1, 1); g.add_color_stop_rgba(1, 0.95 if shade else 1, 0.96 if shade else 1, 0.98 if shade else 1, 1)
-    c.set_source(g); c.fill()
-    stitch(c, pad + 12, pad + 12, w - 2 * pad - 24, h - 2 * pad - 24, r - 10, 2.5, 6, 0.35)
-    save(s, name)
-
-
-def border(w, h, r, lw, name):
-    s, c = surf(w, h)
-    rrect(c, lw / 2 + 3, lw / 2 + 3, w - lw - 6, h - lw - 6, r)
-    c.set_source_rgba(1, 1, 1, 1); c.set_line_width(lw); c.stroke()
-    # icte ince ikinci cizgi (cift dikis)
-    rrect(c, lw + 8, lw + 8, w - 2 * lw - 16, h - 2 * lw - 16, max(2, r - lw - 6))
-    c.set_source_rgba(1, 1, 1, 0.7); c.set_line_width(3); c.set_dash([7, 6]); c.stroke()
-    save(s, name)
-
-
-def circle(d, name, ring=0):
-    s, c = surf(d, d)
-    if ring:
-        c.arc(d / 2, d / 2, d / 2 - ring / 2 - 3, 0, 2 * math.pi)
-        c.set_source_rgba(1, 1, 1, 1); c.set_line_width(ring); c.stroke()
-        c.arc(d / 2, d / 2, d / 2 - ring - 10, 0, 2 * math.pi)
-        c.set_source_rgba(1, 1, 1, 0.75); c.set_line_width(3); c.set_dash([8, 7]); c.stroke()
-    else:
-        c.arc(d / 2, d / 2, d / 2 - 3, 0, 2 * math.pi)
-        g = cairo.RadialGradient(d * 0.4, d * 0.32, d * 0.05, d / 2, d / 2, d / 2)
-        g.add_color_stop_rgba(0, 1, 1, 1, 1); g.add_color_stop_rgba(1, 0.94, 0.96, 0.98, 1)
-        c.set_source(g); c.fill()
-    save(s, name)
-
-
-def soft(d, name, power=2.0, peak=1.0, rgb=(1, 1, 1)):
-    im = Image.new("RGBA", (d, d))
-    px = im.load()
-    for y in range(d):
-        for x in range(d):
-            r = math.hypot(x - d / 2 + 0.5, y - d / 2 + 0.5) / (d / 2)
-            a = max(0.0, 1 - r) ** power * peak
-            px[x, y] = (int(rgb[0] * 255), int(rgb[1] * 255), int(rgb[2] * 255), int(a * 255))
-    im.save(os.path.join(ART, name + ".png"))
-
-
-def shadow(name):
-    im = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
-    m = Image.new("L", (160, 160), 0)
-    from PIL import ImageDraw
-    ImageDraw.Draw(m).rounded_rectangle((36, 36, 124, 124), 30, fill=255)
-    m = m.filter(ImageFilter.GaussianBlur(14))
-    im.putalpha(m)
-    im.save(os.path.join(ART, name + ".png"))
-
-
-def rays(name):
-    d = 512
-    s, c = surf(d, d)
-    cx = cy = d / 2
-    n = 14
-    for i in range(n):
-        a0 = i * 2 * math.pi / n
-        c.move_to(cx, cy)
-        c.arc(cx, cy, d / 2, a0 - 0.09, a0 + 0.09)
-        c.close_path()
-        g = cairo.RadialGradient(cx, cy, 10, cx, cy, d / 2)
-        g.add_color_stop_rgba(0, 1, 1, 1, 0.9); g.add_color_stop_rgba(1, 1, 1, 1, 0)
-        c.set_source(g); c.fill()
-    # aralara kucuk kabarciklar
-    for i in range(n):
-        a = (i + 0.5) * 2 * math.pi / n
-        rr = d * (0.30 + 0.08 * (i % 3))
-        c.arc(cx + math.cos(a) * rr, cy + math.sin(a) * rr, 6 + 3 * (i % 2), 0, 2 * math.pi)
-        c.set_source_rgba(1, 1, 1, 0.55); c.set_line_width(2.5); c.stroke()
-    save(s, name)
-
-
-def bubble(d, name):
-    """parilti yerine sabun kabarcigi (parcacik)"""
-    s, c = surf(d, d)
-    r = d / 2 - 4
-    c.arc(d / 2, d / 2, r, 0, 2 * math.pi)
-    g = cairo.RadialGradient(d / 2, d / 2, r * 0.6, d / 2, d / 2, r)
-    g.add_color_stop_rgba(0, 1, 1, 1, 0.12); g.add_color_stop_rgba(1, 1, 1, 1, 0.85)
-    c.set_source(g); c.fill()
-    c.arc(d * 0.38, d * 0.34, r * 0.22, 0, 2 * math.pi)
-    c.set_source_rgba(1, 1, 1, 0.95); c.fill()
-    save(s, name)
-
-
-def foam(w, h, name, n=5, seed=3):
-    """buhar yerine kopuk tutami"""
-    import random
-    rnd = random.Random(seed)
-    s, c = surf(w, h)
-    for i in range(n * 3):
-        x = rnd.uniform(w * 0.2, w * 0.8); y = rnd.uniform(h * 0.15, h * 0.85)
-        r = rnd.uniform(min(w, h) * 0.06, min(w, h) * 0.16)
-        c.arc(x, y, r, 0, 2 * math.pi)
-        c.set_source_rgba(1, 1, 1, rnd.uniform(0.25, 0.6)); c.fill()
-    im = Image.frombuffer("RGBA", (w, h), bytes(s.get_data()), "raw", "BGRA", 0, 1).filter(ImageFilter.GaussianBlur(2))
-    im.save(os.path.join(ART, name + ".png"))
-
-
-def play_tri(name):
-    s, c = surf(128, 128)
-    c.move_to(42, 28); c.line_to(104, 64); c.line_to(42, 100); c.close_path()
-    c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_width(14)
-    c.set_source_rgba(1, 1, 1, 1); c.fill_preserve(); c.stroke()
-    save(s, name)
-
-
-def question(name):
-    s, c = surf(128, 128)
-    c.set_source_rgba(1, 1, 1, 1); c.set_line_width(17); c.set_line_cap(cairo.LINE_CAP_ROUND)
-    c.arc(64, 44, 22, math.pi * 1.05, math.pi * 2.35); c.line_to(64, 76); c.stroke()
-    c.arc(64, 104, 10, 0, 2 * math.pi); c.fill()
-    save(s, name)
-
-
-def motion(name):
-    s, c = surf(128, 128)
-    c.set_source_rgba(1, 1, 1, 1)
-    c.arc(80, 64, 26, 0, 2 * math.pi); c.fill()
-    c.set_line_width(8); c.set_line_cap(cairo.LINE_CAP_ROUND)
-    for i, (y, l) in enumerate([(46, 30), (64, 40), (82, 30)]):
-        c.move_to(44 - l + 4, y); c.line_to(44, y); c.stroke()
-    save(s, name)
-
-
-def coin_base(name):
-    s, c = surf(128, 128)
-    c.arc(64, 66, 58, 0, 2 * math.pi); c.set_source_rgb(0.78, 0.52, 0.12); c.fill()
-    c.arc(64, 62, 58, 0, 2 * math.pi)
-    g = cairo.RadialGradient(48, 42, 6, 64, 62, 58)
-    g.add_color_stop_rgb(0, 1.0, 0.93, 0.55); g.add_color_stop_rgb(1, 0.95, 0.70, 0.18)
-    c.set_source(g); c.fill()
-    c.arc(64, 62, 44, 0, 2 * math.pi); c.set_source_rgba(0.80, 0.50, 0.10, 0.8)
-    c.set_line_width(3); c.set_dash([6, 5]); c.stroke(); c.set_dash([])
-    save(s, name)
-
-
-def fit_canvas(im, w, h, fill=0.94, valign=0.5):
-    im = im.copy()
-    s = min(w * fill / im.width, h * fill / im.height)
-    im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
-    can = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    can.alpha_composite(im, ((w - im.width) // 2, int((h - im.height) * valign)))
-    return can
-
-
-def nine(im, tw, th, ax="x"):
-    """yatay parcayi hedef boya getir: yuksekligi esle, ortayi sikistir/uzat, uclar bozulmasin"""
-    s = th / im.height
-    im = im.resize((max(1, round(im.width * s)), th), Image.LANCZOS)
-    if im.width == tw: return im
-    m = min(im.width // 3, tw // 3)
-    left, right = im.crop((0, 0, m, th)), im.crop((im.width - m, 0, im.width, th))
-    mid = im.crop((m, 0, im.width - m, th)).resize((tw - 2 * m, th), Image.LANCZOS)
-    out = Image.new("RGBA", (tw, th)); out.paste(left, (0, 0)); out.paste(mid, (m, 0)); out.paste(right, (tw - m, 0))
-    return out
-
-
-def place_ai():
-    ikon = os.path.join(SRC, "ikon")
-    for f in sorted(os.listdir(ikon)):
-        if not f.startswith("ic_"): continue
-        im = Image.open(os.path.join(ikon, f)).convert("RGBA")
-        n = f[:-4]
-        if n == "ic_close": im = fit_canvas(im, 128, 128, 0.96)
-        elif n == "ic_hintarrow": im = fit_canvas(im, 128, 150, 0.96)
-        else: im = fit_canvas(im, 256, 256, 0.96)
-        im.save(os.path.join(ART, f))
-    k = lambda n: Image.open(os.path.join(SRC, "kit", n + ".png")).convert("RGBA")
-    # pencere: 448x541, 9 dilim kenari 70 -> once orantili buyut, sonra ortayi uzat
-    p = k("k_panel")
-    s = 448 / p.width
-    p = p.resize((448, round(p.height * s)), Image.LANCZOS)
-    m = 110
-    top, bot = p.crop((0, 0, 448, m)), p.crop((0, p.height - m, 448, p.height))
-    mid = p.crop((0, m, 448, p.height - m)).resize((448, 541 - 2 * m), Image.LANCZOS)
-    out = Image.new("RGBA", (448, 541)); out.paste(top, (0, 0)); out.paste(mid, (0, m)); out.paste(bot, (0, 541 - m))
-    out.save(os.path.join(ART, "ui_panel.png"))
-    fit_canvas(k("k_rib_red"), 768, 220, 0.98).save(os.path.join(ART, "ui_ribbon_red.png"))
-    fit_canvas(k("k_rib_green"), 768, 208, 0.98).save(os.path.join(ART, "ui_ribbon_green.png"))
-    nine(k("k_plaque"), 568, 219).save(os.path.join(ART, "ui_plaque.png"))
-    fit_canvas(k("k_divider"), 648, 82, 0.98).save(os.path.join(ART, "ui_divider.png"))
-    fit_canvas(k("k_divider"), 760, 60, 0.98).save(os.path.join(ART, "home_divider.png"))
-    for kind in ["cream", "gold", "green", "locked", "red", "vhard"]:
-        fit_canvas(k("k_n_" + kind), 312, 312, 0.98, valign=0.6 if kind == "vhard" else 0.5).save(os.path.join(ART, f"node_{kind}.png"))
-    # portre halkasi: ip dairesi tuvalin %80'i, puskuller tasabilsin (kodda boyut 1.25x)
-    r = k("k_ring")
-    import numpy as np
-    a = np.asarray(r).astype(int)
-    tq = (a[..., 3] > 128) & (a[..., 1] > a[..., 0] + 30) & (a[..., 2] > a[..., 0] + 30)
-    ys, xs = np.where(tq)
-    cx, cy = (xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2
-    D = max(xs.max() - xs.min(), ys.max() - ys.min())
-    S = int(D / 0.80)
-    can = Image.new("RGBA", (S, S)); can.alpha_composite(r, (int(S / 2 - cx), int(S / 2 - cy)))
-    can.resize((330, 330), Image.LANCZOS).save(os.path.join(ART, "portrait_ring.png"))
-
-
-def main():
-    os.makedirs(ART, exist_ok=True)
-    bubble_btn(256, 128, 46, 12, "ui_btn")
-    bubble_btn(256, 256, 124, 14, "ui_btn_circle", stitch_on=True)
-    bubble_btn(128, 128, 46, 0, "ui_round", stitch_on=False)
-    bubble_btn(128, 128, 61, 0, "ui_pill", stitch_on=False)
-    card(256, 256, 46, "ui_card")
-    card(256, 256, 46, "ui_card2", shade=False)
-    border(256, 256, 46, 12, "ui_card_border")
-    border(256, 256, 46, 12, "ui_card_border2")
-    border(256, 128, 60, 10, "ui_pill_border")
-    circle(256, "ui_circle")
-    circle(256, "ui_ring", ring=22)
-    shadow("ui_shadow")
-    soft(512, "fx_glow", 2.2, 1.0)
-    soft(128, "fx_soft", 1.6, 1.0)
-    soft(384, "fx_lamp", 2.4, 0.9, (0.75, 0.95, 1.0))
-    rays("fx_rays")
-    bubble(128, "fx_sparkle")
-    foam(256, 128, "fx_steam")
-    foam(160, 480, "fx_wisp", seed=7)
-    play_tri("ic_play"); question("ic_question"); motion("ic_motion"); coin_base("ic_coin_base")
-    place_ai()
-    fdir = os.path.join(RES, "Fonts")
-    for f in ["Nunito-Bold.ttf", "Nunito-Black.ttf"]:
-        shutil.copy(os.path.join("/tmp/fnt", f), os.path.join(fdir, f))
-    print("tamam")
-
+# ---------- renkli parcalar ----------
+def panel():
+    w, h = 448, 541; im = new(w, h); d = ImageDraw.Draw(im)
+    rr(d, (2, 2, w - 2, h - 2), 38, fill=INDIGO + (255,)); rr(d, (11, 11, w - 11, h - 11), 30, fill=GOLD + (255,))
+    rr(d, (16, 16, w - 16, h - 16), 26, fill=CREAM + (255,)); rr(d, (24, 24, w - 24, h - 24), 20, outline=(226, 204, 160, 255), width=2)
+    for cx, cy in ((36, 36), (w - 36, 36), (36, h - 36), (w - 36, h - 36)): diamond(d, cx, cy, 7, RED + (255,)); diamond(d, cx, cy, 3, GOLD + (255,))
+    fin(im, "ui_panel")
+def plaque():
+    w, h = 568, 219; im = new(w, h); d = ImageDraw.Draw(im)
+    rr(d, (4, 12, w - 4, h - 4), 60, fill=(18, 22, 60, 255)); base = new(w, h); rr(ImageDraw.Draw(base), (4, 4, w - 4, h - 16), 60, fill=(255, 255, 255, 255))
+    im = Image.alpha_composite(im, vgrad(base, INDIGO2, INDIGO)); d = ImageDraw.Draw(im)
+    rr(d, (16, 16, w - 16, h - 28), 48, outline=GOLD + (255,), width=5); rr(d, (27, 27, w - 27, h - 39), 38, outline=GOLD2 + (255,), width=2)
+    for cx in (46, w - 46): diamond(d, cx, (h - 12) / 2, 9, GOLD + (255,)); diamond(d, cx, (h - 12) / 2, 4, RED + (255,))
+    fin(im, "ui_plaque")
+def ribbon(name, c1, c2, w, h):
+    im = new(w, h); d = ImageDraw.Draw(im); P = lambda pts: [(x * S, y * S) for x, y in pts]
+    mid = h * 0.46; t = h * 0.30
+    for sx in (1, -1):                                             # kuyruklar (arkada, koyu)
+        X = lambda v: (w / 2 + sx * (v - w / 2))
+        d.polygon(P([(X(6), mid - t + 26), (X(120), mid - t + 26), (X(120), mid + t + 26), (X(6), mid + t + 26), (X(50), mid + 26)]), fill=c2 + (255,))
+        d.polygon(P([(X(92), mid + t), (X(120), mid + t + 26), (X(120), mid + t)]), fill=tuple(int(v * 0.6) for v in c2) + (255,))
+    body = new(w, h); rr(ImageDraw.Draw(body), (92, mid - t, w - 92, mid + t), 16, fill=(255, 255, 255, 255))
+    im = Image.alpha_composite(im, vgrad(body, tuple(min(255, int(v * 1.18)) for v in c1), c1)); d = ImageDraw.Draw(im)
+    d.line(P([(104, mid - t + 12), (w - 104, mid - t + 12)]), fill=GOLD + (255,), width=4 * S); d.line(P([(104, mid + t - 12), (w - 104, mid + t - 12)]), fill=GOLD + (255,), width=4 * S)
+    for cx in (124, w - 124): diamond(d, cx, mid, 8, GOLD + (255,))
+    fin(im, name)
+def divider(name, w, h):
+    im = new(w, h); d = ImageDraw.Draw(im); cy = h / 2
+    d.line([(20 * S, cy * S), ((w / 2 - 26) * S, cy * S)], fill=GOLD + (255,), width=3 * S); d.line([((w / 2 + 26) * S, cy * S), ((w - 20) * S, cy * S)], fill=GOLD + (255,), width=3 * S)
+    diamond(d, w / 2, cy, 12, GOLD + (255,)); diamond(d, w / 2, cy, 5, INDIGO + (255,))
+    for cx in (w / 2 - 40, w / 2 + 40, 14, w - 14): diamond(d, cx, cy, 5, RED + (255,))
+    fin(im, name)
+def portrait_ring():
+    n = 330; im = new(n, n); d = ImageDraw.Draw(im); c = n / 2
+    for r, col, wd in ((162, INDIGO, 8), (155, GOLD, 16), (140, GOLD2, 3), (137, INDIGO, 5)):
+        d.ellipse([(c - r) * S, (c - r) * S, (c + r) * S, (c + r) * S], outline=col + (255,), width=wd * S)
+    for k in range(8):
+        a = k * math.pi / 4; diamond(d, c + math.cos(a) * 148, c + math.sin(a) * 148, 6, (RED if k % 2 == 0 else INDIGO) + (255,))
+    fin(im, "portrait_ring")
+def node(name, c1, c2, lock=False):
+    n = 312; im = new(n, n); d = ImageDraw.Draw(im); c = n / 2
+    d.ellipse([(c - 150) * S, (c - 138) * S, (c + 150) * S, (c + 152) * S], fill=(16, 18, 52, 110))
+    d.ellipse([(c - 146) * S, (c - 146) * S, (c + 146) * S, (c + 146) * S], fill=INDIGO + (255,)); d.ellipse([(c - 134) * S, (c - 134) * S, (c + 134) * S, (c + 134) * S], fill=GOLD + (255,))
+    d.ellipse([(c - 118) * S, (c - 118) * S, (c + 118) * S, (c + 118) * S], fill=GOLD2 + (255,))
+    dome = new(n, n); ImageDraw.Draw(dome).ellipse([(c - 112) * S, (c - 112) * S, (c + 112) * S, (c + 112) * S], fill=(255, 255, 255, 255))
+    im = Image.alpha_composite(im, vgrad(dome, c1, c2)); im = gloss(im, (c - 70, c - 96, c + 70, c - 30), 34, 120); d = ImageDraw.Draw(im)
+    if lock:
+        d.arc([(c - 30) * S, (c - 58) * S, (c + 30) * S, (c + 8) * S], 180, 360, fill=(70, 72, 92, 255), width=13 * S)
+        rr(d, (c - 44, c - 24, c + 44, c + 48), 12, fill=(70, 72, 92, 255)); d.ellipse([(c - 9) * S, (c + 2) * S, (c + 9) * S, (c + 20) * S], fill=(200, 202, 214, 255))
+    fin(im, name)
+def fx():
+    def radial(n, power, name, w=None, h=None):
+        w = w or n; h = h or n; y, x = np.mgrid[0:h, 0:w]; r = np.sqrt(((x - w / 2) / (w / 2)) ** 2 + ((y - h / 2) / (h / 2)) ** 2)
+        a = np.clip(1 - r, 0, 1) ** power; im = np.zeros((h, w, 4), "uint8"); im[..., :3] = 255; im[..., 3] = (a * 255).astype("uint8"); Image.fromarray(im).save(os.path.join(ART, name + ".png"))
+    radial(512, 2.0, "fx_glow"); radial(128, 1.4, "fx_soft"); radial(384, 2.6, "fx_lamp"); radial(0, 1.6, "fx_steam", 256, 128); radial(0, 1.8, "fx_wisp", 160, 480)
+    n = 128; y, x = np.mgrid[0:n, 0:n]; dx = np.abs(x - n / 2) / (n / 2); dy = np.abs(y - n / 2) / (n / 2)
+    a = np.clip(1 - (dx ** 0.5 + dy ** 0.5) ** 2, 0, 1) ** 0.9; im = np.zeros((n, n, 4), "uint8"); im[..., :3] = 255; im[..., 3] = (a * 255).astype("uint8"); Image.fromarray(im).save(os.path.join(ART, "fx_sparkle.png"))
+    n = 512; y, x = np.mgrid[0:n, 0:n]; ang = np.arctan2(y - n / 2, x - n / 2); r = np.hypot(x - n / 2, y - n / 2) / (n / 2)
+    a = np.clip(np.cos(ang * 12) * 1.6, 0, 1) * np.clip(1 - r, 0, 1) ** 1.2 * np.clip(r * 6, 0, 1); im = np.zeros((n, n, 4), "uint8"); im[..., :3] = 255; im[..., 3] = (a * 200).astype("uint8"); Image.fromarray(im).save(os.path.join(ART, "fx_rays.png"))
 
 if __name__ == "__main__":
-    main()
+    white_round(); white_btn(); white_cards(); panel(); plaque()
+    ribbon("ui_ribbon_red", RED, RED2, 768, 220); ribbon("ui_ribbon_green", GREEN, GREEN2, 768, 208)
+    divider("ui_divider", 648, 82); divider("home_divider", 760, 60); portrait_ring()
+    node("node_cream", (255, 248, 230), (232, 212, 170)); node("node_gold", (255, 214, 92), (226, 150, 30)); node("node_green", (92, 204, 140), GREEN2)
+    node("node_red", (236, 96, 96), RED2); node("node_vhard", (150, 100, 214), (86, 50, 150)); node("node_locked", (176, 178, 194), (120, 122, 142), True)
+    fx(); print("arayuz takimi yazildi")

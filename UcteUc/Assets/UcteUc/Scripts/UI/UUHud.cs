@@ -67,9 +67,9 @@ namespace UcteUc
             UUUI.Place(boostRow, new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(1000, 170));
             float gap = 220, d = 136;
             Boost("undo", "undo", -1.5f * gap, d, () => Use("undo", UndoPrice, () => UUSave.bUndo, v => UUSave.bUndo = v, () => board.UseUndo()));
-            Boost("shuffle", "sparkle2", -0.5f * gap, d, () => Use("shuffle", ShufflePrice, () => UUSave.bStrainer, v => UUSave.bStrainer = v, () => board.UseShuffle()));
+            Boost("shuffle", "shuffle", -0.5f * gap, d, () => Use("shuffle", ShufflePrice, () => UUSave.bStrainer, v => UUSave.bStrainer = v, () => board.UseShuffle()));
             Boost("magnet", "magnet", 0.5f * gap, d, () => Use("magnet", MagnetPrice, () => UUSave.bMagnet, v => UUSave.bMagnet = v, () => board.UseMagnet() > 0));
-            Boost("side", "chest", 1.5f * gap, d, () => Use("side", SidePrice, () => UUSave.bGlass, v => UUSave.bGlass = v, () => board.CanSide && board.UseSide()));
+            Boost("side", "side", 1.5f * gap, d, () => Use("side", SidePrice, () => UUSave.bGlass, v => UUSave.bGlass = v, () => board.CanSide && board.UseSide()));
 
             board.Changed += Refresh;
             Refresh();

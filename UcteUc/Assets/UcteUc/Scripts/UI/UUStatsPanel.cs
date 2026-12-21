@@ -47,7 +47,7 @@ namespace UcteUc
                 ("daily",      UULoc.T("st.daily"),   UUSave.stDaily.ToString()),
                 ("daily",      UULoc.T("st.dbest"),   UULoc.F("share.days", UUSave.dailyBest)),
                 ("check",      UULoc.T("st.clean"),   UUSave.bestStreak.ToString()),
-                ("sponge",     UULoc2.T("st.carpets"), UUSave.stCarpets.ToString("N0")),
+                ("play",     UULoc2.T("st.carpets"), UUSave.stCarpets.ToString("N0")),
                 ("scraper",    UULoc2.T("st.gum"),     UUSave.stGum.ToString("N0")),
                 ("magnet",     UULoc2.T("st.items"),   UUSave.stItems.ToString("N0")),
                 ("needle",     UULoc2.T("st.tears"),   UUSave.stTears.ToString("N0")),

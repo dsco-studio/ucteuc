@@ -41,11 +41,11 @@ namespace UcteUc
             var bg = UUUI.Img(bubble, "Zemin", UUArt.Panel, Color.white);
             bg.pixelsPerUnitMultiplier = 1.8f;
             UUUI.Place(bg.rectTransform, new Vector2(1, 0.5f), new Vector2(-350, 0), new Vector2(700, 190));
-            var tail = UUUI.Img(bubble, "Kuyruk", UUArt.Px, new Color(0.11f, 0.31f, 0.40f, 1f));
+            var tail = UUUI.Img(bubble, "Kuyruk", UUArt.Px, new Color(0.118f, 0.141f, 0.349f, 1f));
             UUUI.Place(tail.rectTransform, new Vector2(1, 0.5f), new Vector2(-700, -8), new Vector2(44, 44));
             tail.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
             tail.transform.SetSiblingIndex(bg.transform.GetSiblingIndex());
-            var tailIn = UUUI.Img(bubble, "KuyrukIc", UUArt.Px, new Color(0.84f, 0.94f, 0.95f, 1f));
+            var tailIn = UUUI.Img(bubble, "KuyrukIc", UUArt.Px, new Color(1f, 0.965f, 0.89f, 1f));
             UUUI.Place(tailIn.rectTransform, new Vector2(1, 0.5f), new Vector2(-694, -8), new Vector2(30, 30));
             tailIn.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
             bubbleText = UUUI.Txt(bg.transform, "", 36, UUColors.Ink, true);

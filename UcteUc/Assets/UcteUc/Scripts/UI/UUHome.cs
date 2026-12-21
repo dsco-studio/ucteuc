@@ -187,7 +187,7 @@ namespace UcteUc
             var face = play.transform.Find("Yuz");
             var ring = UUUI.Img(face, "Halka", UUArt.Ring, UUColors.A(UUColors.Cream, 0.9f));
             UUUI.Stretch(ring.rectTransform, 10, 18, 10, 6);
-            var ic = UUUI.Icon(face, "sponge", new Vector2(120, 120), Color.white);
+            var ic = UUUI.Icon(face, "play", new Vector2(120, 120), Color.white);
             UUUI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 70), new Vector2(120, 120));
             playText = UUUI.Txt(face, "", 66, UUColors.Cream, true);
             UUUI.Place(playText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -24), new Vector2(290, 80));
