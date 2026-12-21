@@ -84,6 +84,7 @@ namespace UcteUc
             StartCoroutine(BootCover());                                          // v2.0: logolu acilistan yumusak gecis
             if (UUDebugTour.ShotDir != null) { Debug.Log("EKRAN_TURU: init bitti"); StartCoroutine(UUDebugTour.Heartbeat()); }
             if (UUDebugTour.Wanted) StartCoroutine(UUDebugTour.Run());
+            else if (UUDebugTour.BotWanted) StartCoroutine(UUDebugTour.BotRun());
             if (UUDebugTour.VideoMode) StartCoroutine(UUDebugTour.VideoRun());       // v2.0: ?video=1 tanitim videosu            // v2.0 test: ?tasma=1 yazi tasmasi turu
         }
 
@@ -411,7 +412,7 @@ namespace UcteUc
             Wake();
             if (tutorial != null) { Board.TutorialMode = false; Destroy(tutorial.gameObject); }
             var unlocked = replay ? null : UUCollection.UnlockedAt(-1);
-            int mile = !replay && (n == 100 || n == 240 || n == UULevels.Count) && (UUSave.milestones & MileBit(n)) == 0 ? n : 0;
+            int mile = !replay && (n == 100 || n == UULevels.Count) && (UUSave.milestones & MileBit(n)) == 0 ? n : 0;
             int next = replay && n + 1 < UUSave.level ? n + 1 : UUSave.level;
             UUWin.Show(n, hard, reward, bonus, UUSave.streak, stars, () =>
             {

@@ -52,6 +52,39 @@ namespace UcteUc
             }
         }
 
+        // ?bot=A-B : A..B bolumlerini oyunun kendi tahtasinda bot oynar (dokunus, raf, eslesme, kazanma karti). Sonuc konsolda BOT| satirlari.
+        public static bool BotWanted => (Application.absoluteURL ?? "").Contains("bot=");
+        public static IEnumerator BotRun()
+        {
+            string u = Application.absoluteURL ?? ""; int q = u.IndexOf("bot=");
+            if (q < 0) yield break;
+            string v = u.Substring(q + 4); int amp = v.IndexOf('&'); if (amp >= 0) v = v.Substring(0, amp);
+            var ab = v.Split('-'); int a = 1, b = 0, step = 1;
+            if (ab.Length < 2 || !int.TryParse(ab[0], out a) || !int.TryParse(ab[1], out b)) yield break;
+            if (ab.Length > 2) int.TryParse(ab[2], out step);
+            yield return new WaitForSecondsRealtime(2f);
+            var app = UUApp.I; Clean(); UUSave.level = Mathf.Max(UUSave.level, UULevels.Count);
+            int won = 0, lost = 0, err = 0;
+            for (int n = a; n <= b; n += Mathf.Max(1, step))
+            {
+                bool ok = true;
+                try { app.PlayLevel(n); } catch (Exception e) { ok = false; err++; Debug.Log("BOT|" + n + "|HATA yukleme|" + e.Message); }
+                if (!ok) continue;
+                yield return null; yield return null;
+                app.Board.InputLocked = false;
+                float t0 = Time.realtimeSinceStartup;
+                var g = app.Board.G;
+                while (!app.Board.Won && !g.lost && Time.realtimeSinceStartup - t0 < 120f) yield return app.Board.VideoPlay(4, 0f);
+                yield return new WaitForSecondsRealtime(1.2f);
+                string res = app.Board.Won ? "kazandi" : g.lost ? "raf doldu" : "ZAMAN ASIMI";
+                if (app.Board.Won) won++; else lost++;
+                Debug.Log("BOT|" + n + "|" + res + "|pencere " + app.ModalCount() + "|kalan " + g.aliveCount);
+                foreach (Transform c in app.ModalRoot) UnityEngine.Object.Destroy(c.gameObject);
+                yield return null;
+            }
+            Debug.Log("BOT_BITTI|kazandi " + won + "|kaybetti " + lost + "|hata " + err);
+        }
+
         public static IEnumerator Run()
         {
             yield return new WaitForSecondsRealtime(3f);
@@ -60,52 +93,25 @@ namespace UcteUc
             var steps = new List<KeyValuePair<string, Action>>
             {
                 Step("ana_sayfa", () => { }),
-                Step("yolculuk", () => UUJourneyMap.Show()),
-                Step("durak_karti", () => UUStopCard.Show(2, null)),
-                Step("bolum_haritasi", () => UULevelMap.Show(1, 60, UUJourney.Name(0) + " · " + UUJourney.Order(0))),
+                Step("dukkanlar", () => UUJourneyMap.Show()),
+                Step("dukkan_karti", () => UUStopCard.Show(2, null)),
+                Step("bolum_haritasi", () => UULevelMap.Show(1, 20, UUJourney.Name(0) + " · " + UUJourney.Order(0))),
                 Step("carsi", () => UUShop.Show()),
-                Step("hediye", () => UUGift.Show()),
+                Step("siparis", () => UUOrdersPanel.Show()),
                 Step("ayarlar", () => UUSettings.Show(false)),
                 Step("istatistik", () => UUStatsPanel.Show()),
-                Step("rozetler", () => app.OpenAchievements()),
-                Step("dukkan", () => app.OpenCollection()),
-                Step("album", () => UUBookPanel.Show()),
-                Step("album_karti", () => UUBookCard.Show(0)),
                 Step("nasil_oynanir", () => UUHowTo.Show()),
-                Step("tanitim_temel", () => UUIntroCard.Show(UUIntroCard.Basic, null)),
-                Step("tanitim_su", () => UUIntroCard.Show(UUIntroCard.Water, null)),
-                Step("tanitim1", () => UUIntroCard.Show(1, null)),
-                Step("tanitim4", () => UUIntroCard.Show(4, null)),
-                Step("tanitim5", () => UUIntroCard.Show(5, null)),
-                Step("tanitim7", () => UUIntroCard.Show(7, null)),
-                Step("tanitim9", () => UUIntroCard.Show(9, null)),
-                Step("tanitim10", () => UUIntroCard.Show(10, null)),
-                Step("tanitim11", () => UUIntroCard.Show(11, null)),
-                Step("gunun_halisi", () => UUDailyCard.Show()),
-                Step("gunun_halisi_kazan", () => UUDailyWin.Show(40, 10, 3, null)),
+                Step("gunun_bulmacasi", () => UUDailyCard.Show()),
+                Step("gunun_kazan", () => UUDailyWin.Show(40, 10, 3, null)),
                 Step("kazandin", () => UUWin.Show(12, true, 50, 14, 5, 3, null)),
-                Step("kutlama", () => UUMilestone.Show(480, null)),
-                Step("oyun", () => { Clean(); app.PlayLevel(5); }),
-                Step("oyun_camur", () => { Clean(); app.PlayLevel(12); }),
-                Step("oyun_sakiz", () => { Clean(); app.PlayLevel(45); }),
-                Step("oyun_esya", () => { Clean(); app.PlayLevel(110); }),
-                Step("oyun_dugum", () => { Clean(); app.PlayLevel(170); }),
-                Step("oyun_yirtik", () => { Clean(); app.PlayLevel(260); }),
-                Step("oyun_buyuk", () => { Clean(); app.PlayLevel(468); }),
-                Step("su_bitti", () => UUOutOfMoves.Show()),
+                Step("kutlama", () => UUMilestone.Show(150, null)),
+                Step("oyun5", () => { Clean(); app.PlayLevel(5); }),
+                Step("oyun20", () => { Clean(); app.PlayLevel(20); }),
+                Step("oyun75", () => { Clean(); app.PlayLevel(75); }),
+                Step("oyun150", () => { Clean(); app.PlayLevel(150); }),
+                Step("raf_doldu", () => UUOutOfMoves.Show()),
                 Step("onay", () => UUConfirm.Show(UULoc2.T("b.bomb.t"), UULoc2.T("b.bomb.b"), "shuffle", 200, () => { }, () => { })),
                 Step("ogretici", () => { UUSave.tutorialDone &= ~(1 << 21); app.PlayLevel(1); }),
-                // magaza gorselleri icin temiz oyun ekranlari (tanitim kartsiz, baslangic guclendiricisiz)
-                Step("magaza_oyun1", () => { Clean(); app.PlayLevel(26); app.Board.DebugShowcase(0.55f); }),
-                Step("magaza_oyun2", () => { Clean(); app.PlayLevel(101); app.Board.DebugShowcase(0.5f); }),
-                Step("magaza_oyun3", () => { Clean(); app.PlayLevel(41); app.Board.DebugShowcase(0.45f); }),
-                Step("magaza_kazan", () => { Clean(); app.PlayLevel(26); app.Board.DebugShowcase(1.2f); UUWin.Show(26, false, 35, 14, 6, 3, null); }),
-                Step("magaza_dukkan", () => { Showcase(); app.OpenCollection(); }),
-                Step("avlu", () => { Showcase(); UUSave.level = 560; UUSave.coins = 4200; UUSave.decor = 0x00DFFFFF; app.OpenCollection(); }),
-                Step("nadir", () => { Showcase(); UUSave.level = 560; UUSave.coins = 4200; UUSave.decor = 0x0FFFFFFF; app.OpenCollection(); }),
-                Step("magaza_album", () => { Showcase(); UUBookPanel.Show(); }),
-                Step("magaza_yolculuk", () => { Showcase(); UUJourneyMap.Show(); }),
-                Step("magaza_ana", () => { Showcase(); app.ShowHome(); }),
             };
             int oldTut = UUSave.tutorialDone, oldM3 = UUSave.bStartWater, oldSG = UUSave.bStartWide;
             count = 0; seen.Clear();
@@ -141,6 +147,7 @@ namespace UcteUc
             UUSave.Save();
             app.OnLanguageChanged();
             Debug.Log("TASMA_BITTI|" + count);
+            yield return BotRun();
             if (ShotDir != null) { yield return new WaitForSecondsRealtime(1f); Application.Quit(); }
         }
 

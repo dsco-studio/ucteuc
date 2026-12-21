@@ -108,7 +108,7 @@ T = {
 "oom.home": ["Ana sayfa", "Home", "Startseite", "Ana səhifə"],
 # --- kazanma ---
 "win.title": ["Üçte üç!", "Three for three!", "Volltreffer!", "Üçdə üç!"],
-"win.hard": ["Lekesiz!", "Flawless!", "Makellos!", "Ləkəsiz!"],
+"win.hard": ["Zor bölüm tamam!", "Hard level done!", "Schweres Level geschafft!", "Çətin bölmə tamam!"],
 "win.next": ["Sonraki bölüm", "Next level", "Nächstes Level", "Növbəti bölmə"],
 "win.continue": ["Devam", "Continue", "Weiter", "Davam"],
 "win.reward": ["Kazanılan Akçe", "Coins earned", "Verdiente Münzen", "Qazanılan Axça"],
@@ -121,11 +121,13 @@ T = {
 "usta.hard": ["Zor bir tezgâhtı ama altından kalktın!", "That was a tough counter, but you cracked it!", "Das war knifflig, aber du hast es geschafft!", "Çətin piştaxta idi, amma öhdəsindən gəldin!"],
 "usta.daily": ["Bugünün bulmacası seni bekliyor, hadi başlayalım!", "Today's puzzle is waiting, let's get started!", "Das Tagesrätsel wartet, los geht's!", "Bugünün tapmacası səni gözləyir, gəl başlayaq!"],
 "usta.dailyDone": ["Bugünün bulmacası tamam! Yarın yenisi gelecek.", "Today's puzzle is done! A new one comes tomorrow.", "Das Tagesrätsel ist geschafft! Morgen kommt ein neues.", "Bugünün tapmacası tamamdır! Sabah yenisi gələcək."],
+"mile.t150": ["Çarşının ustası oldun!", "You're a Bazaar Master!", "Du bist Basarmeister!", "Bazarın ustası oldun!"],
+"mile.b150": ["Sekiz dükkânın hepsini bitirdin! Usta modu açıldı: karışık tezgâhlar ve daha zor dizilişler seni bekliyor.", "You've finished all eight shops! Master mode is open: mixed counters and tougher layouts await.", "Du hast alle acht Läden geschafft! Der Meistermodus ist offen: gemischte Theken und schwierigere Aufbauten warten.", "Səkkiz dükanın hamısını bitirdin! Usta rejimi açıldı: qarışıq piştaxtalar və daha çətin düzülüşlər səni gözləyir."],
 "mile.take": ["Teşekkürler!", "Thanks!", "Danke!", "Təşəkkürlər!"],
 "mile.t100": ["100 bölüm!", "100 levels!", "100 Level!", "100 bölmə!"],
 "mile.b100": ["Yüz tezgâhı toparladın. Hayri Usta sana bir kese Akçe hazırladı!", "You've cleared a hundred counters. Master Hayri has a purse of coins for you!", "Du hast hundert Theken geräumt. Meister Hayri hat einen Beutel Münzen für dich!", "Yüz piştaxtanı yığışdırdın. Hayri Usta sənə bir kisə Axça hazırlayıb!"],
 "mile.t240": ["Yolun yarısı!", "Halfway there!", "Halbzeit!", "Yolun yarısı!"],
-"mile.b240": ["Dört müşterinin siparişini tertemiz teslim ettin. Sıradakiler kapıda bekliyor!", "You've delivered four customers' orders spotless. The next ones are already at the door!", "Du hast die Aufträge von vier Kunden blitzsauber geliefert. Die nächsten warten schon an der Tür!", "Dörd müştərinin sifarişini tərtəmiz təhvil verdin. Növbətilər qapıda gözləyir!"],
+"mile.b240": ["Çarşının yarısını gezdin. Hayri Usta sana bir kese Akçe hazırladı!", "You've seen half the bazaar. Master Hayri has a purse of Akçe for you!", "Du hast den halben Basar gesehen. Meister Hayri hat einen Beutel Akçe für dich!", "Bazarın yarısını gəzdin. Hayri Usta sənə bir kisə Akçe hazırladı!"],
 "mile.t480": ["Halı Ustası oldun!", "You're a Rug Master!", "Du bist Teppichmeister!", "Xalça ustası oldun!"],
 "mile.b480": ["Sekiz siparişin hepsini teslim ettin, müzenin halıları bile sana emanet! Usta modu açıldı: yeni halılar ve daha zor karışımlar seni bekliyor.", "You've delivered all eight orders, even the museum trusts you with its carpets! Master mode is open: new rugs and tougher mixes await.", "Du hast alle acht Aufträge geliefert, sogar das Museum vertraut dir seine Teppiche an! Der Meistermodus ist offen: neue Teppiche und schwerere Mischungen warten.", "Səkkiz sifarişin hamısını təhvil verdin, hətta muzey xalçalarını sənə etibar edir! Usta rejimi açıldı: yeni xalçalar və daha çətin qarışıqlar səni gözləyir."],
 # --- gunluk ---
