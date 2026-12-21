@@ -8,17 +8,26 @@
 
 ## Yapılacaklar
 - [x] 1a. Depo + Pırıl Halı'dan çatal + ad değişimi + tip denetimi
-- [ ] 1b. Halı oyununa özgü kodun sökülmesi, boş oyunun WebGL'de açılması (derle.yml için UNITY secret'ları gerekir)
-- [~] 2. Çekirdek: `Core/UURules.cs` HAZIR (kurallar, raf, Geri Al, Yan Tezgâh, Mıknatıs, Karıştır, ipucu); kalan: tahta görünümü, HUD, animasyonlar
+- [~] 1b. Halı çekirdeği söküldü (UUCarpet/eski UUBoard/UUHud silindi); WebGL derlemesi bekleniyor. Kalan: halıya özgü paneller (Çarşı süsleri, albüm metinleri, tanıtım kartları, yolculuk müşterileri) içerik olarak hâlâ eski
+- [~] 2. Çekirdek + tahta + raf + HUD yazıldı (`Game/UUBoard.cs`, `UI/UUHud.cs`, `Core/UULevels.cs`); EKRANDA HENÜZ DENENMEDİ (ilk WebGL derlemesinden sonra bakılacak)
 - [~] 3. Bölüm fabrikası: üretici + bot + 150 bölüm HAZIR (`tools/levels`); kalan: engeller, kolay sürümler, ayrı DFS çözücü
 - [ ] 4. Güçlendiriciler (Geri Al, Karıştır, Mıknatıs, Yan Tezgâh, Çırak, Bereket) ve engeller
 - [ ] 5. Meta (çarşı haritası, albüm, günlük ödül, seri) + ekonomi simülasyonu
-- [ ] 6. Görsel/ses (kredi onaylı), 4 dil metin
+- [~] 6. Görsel: 8 dükkân × 12 eşya (96), Hayri Usta 6 ifade, ana sayfa ve tezgâh arka planı, TR logo HAZIR. Kalan: EN logo, uygulama ikonu, dükkân/müşteri portreleri, güçlendirici ikonları, ses, metinlerin tam geçişi
 - [ ] 7. Platform: AdMob/Firebase/Meta/IAP kimlikleri, TestFlight, Play kapalı test (Android kurulumu 2. aşamadan hemen sonra)
 - [ ] 8. Mağaza, site, oynanabilir reklam, Google Ads
 - Kullanıcıda: TÜRKPATENT 9./41. sınıf kontrolü; `ucteuc-ios` deposu; GitHub secret'ları; Apple/Play/AdMob/Firebase/Meta kayıtları.
 
 ## Değişiklik günlüğü
+
+### 2026-12-21 12:30 — Bulut oturumu: tahta, raf, HUD ve ilk görseller
+- Kullanıcı tüm adımlara ve kredi harcamasına toplu onay verdi (kahvaltıdayken çalışıldı).
+- Silindi: `Core/UUCarpet.cs`, eski `Game/UUBoard.cs`, eski `UI/UUHud.cs`. Yeniden yazıldı: `Game/UUBoard.cs` (dünya uzayı karolar, örtülü karo kararması, rafa uçuş, üçlü patlama, yan tezgâh, Geri Al / Karıştır / Mıknatıs / Yan Tezgâh / Bereket / Çırak, ipucu), `UI/UUHud.cs` (4 güçlendirici; stok yoksa Akçe ile alır: 60/90/120/100), `Core/UULevels.cs` (levels.json okur, Usta modu ve günün bulmacası cihazda üretilir, bölüm → eşya görseli eşlemesi, `NoMix` benzeşen eşyalar).
+- Geçiş uyumu için bırakılan köprüler (temizlenecek): `LevelDef.carpet/intro`, `Mech`, `UUCarpetArt`, `UUBoard.WaterFrac/WaterPack/AddWaterPack/C`, `UUSave.bWide/bBomb/bWater` (= Geri Al / Karıştır / Yan Tezgâh stokları).
+- "Raf doldu" penceresi (`UI/UUOutOfMoves.cs`): reklamla 1 devam, Akçe ile 90 → 180 → 300; devam = raftan 3 eşya yan tezgâha.
+- Metinler: `tools/loc/uu_metinler.py` içinde öğretici, raf doldu, güçlendirici adları güncellendi (288 anahtar). Geri kalan metinlerde hâlâ halı/Pamuk/jeton geçiyor.
+- Görseller (ElevenLabs, gpt-image-2.5-sunburst, toplam ~3.070 kredi): 1 deneme sayfası (kullanılmadı), 8 eşya sayfası (4:3, saydam), Hayri Usta ifade sayfası, `bg_home`, `bg_tezgah`, logo. Kaynak PNG'ler bulutta `/home/claude/uu_art`; kesim aracı `tools/art/esya_kes.py` → `Resources/Art/es_<dükkân>_<00..11>.png`. Usta ifadeleri şimdilik `pamuk_*` adlarıyla; `logo_en` geçici olarak TR logonun kopyası.
+- `Editor/UUEditor.cs` "Bölümleri doğrula": bot 30 denemede çözemezse uyarır.
 
 ### 2026-12-21 12:10 — Bulut oturumu: kural çekirdeği ve bölüm fabrikası
 - `Core/UURules.cs` (Unity'siz): `UUGame` (örtülme, 7'li raf, eşleşme, Geri Al, Yan Tezgâh, Mıknatıs, kapasite), `UUOyuncuBot` (insan modeli + ipucu), `UUGen` (yerleşim, geriye doğru tür dağıtımı, çözülebilir Karıştır).

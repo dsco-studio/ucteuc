@@ -23,9 +23,12 @@ Paket kimliği `com.dsco.ucteuc`, ön ek `UU`, ad alanı `UcteUc`, kayıt öneki
 - `.github/workflows/derle.yml` — hedefler: webgl / android / ios / ekran / video. Unity işleri tek tek koşar.
 
 ## Durum notu (önemli)
-Bu depo 21 Ara 2026'da Pırıl Halı'dan çatallandı. `Core/UUCarpet.cs`, `Game/UUBoard.cs`, `UI/UUHud.cs` ve halıya özgü
-paneller hâlâ ESKİ OYUNUN kodudur; yeni çekirdek `Core/UURules.cs` ile değiştirilecek (bkz. PROJE_DURUMU "Yapılacaklar").
+Bu depo 21 Ara 2026'da Pırıl Halı'dan çatallandı. Oyun çekirdeği yenilendi: `Core/UURules.cs` (kurallar, Unity'siz),
+`Core/UULevels.cs`, `Game/UUBoard.cs`, `UI/UUHud.cs`. Paneller (Çarşı, albüm, yolculuk, tanıtım kartları) iskelet olarak
+duruyor ama İÇERİKLERİ hâlâ halı oyununa ait; geçiş köprüleri PROJE_DURUMU günlüğünde listeli.
 Reklam kimlikleri Google TEST kimlikleri; Firebase/Meta yapılandırması yok (kayıtlar açılınca eklenecek).
+Eşya görselleri: `Resources/Art/es_<dükkân>_<nn>.png` (8 dükkân × 12), kesim `tools/art/esya_kes.py`.
+Bölümler: `tools/levels/derle.sh` → `dotnet tools/levels/out/levels.dll 150 <json> <rapor>` → `Resources/Levels/levels.json`.
 
 ## Tuzaklar (önceki oyunlardan)
 - Bulutta tip denetimi: `/home/claude/unityref/derle_kontrol.sh <Assets> <ios|android|webgl|editor>`.
