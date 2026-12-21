@@ -20,6 +20,13 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-21 20:40 — Bulut oturumu: ekonomi simülasyonu, çuvallı karolar (engel), Çırak/Bereket doğrulandı
+- `tools/sim/uu_ekonomi.py` (yeni): `tools/levels/rapor.txt` kazanma oranlarıyla 3 oyuncu tipi × biriktiren/harcayan, 400'er koşu. İlk ayarda (bölüm başı ~105 Akçe) hiçbir oyuncu parasız kalmıyordu → ödüller düşürüldü: bölüm 18/26/38, yıldız 2/5/10, sipariş takım×8, dükkân 150, kese 30, kutlama 200/400. Yeni sonuç: biriktiren 150. bölümde ~8.300; orta harcayan ~2.300; dikkatsiz harcayan ~8 kez parasız kalıyor (reklam/satın alma baskısı). Harcama fiyatları değişmedi. Model varsayımlıdır (devam başarı oranı vb. tahmin).
+- ENGEL: çuvallı karolar (`UUBoard`, `SackLevel=30`). Üstü kapalı karoların bir kısmı çuvalda başlar (lacivert karo + "?"), üstü açılınca eşya görünür. Oran 30. bölümde %10 → 150. bölümde %40; günün bulmacasında %20. Kural değişmediği için bölümler çözülebilir kalır; üretici/çözücü değişmedi. Seçim bölüm numarası + karo sırasından sabit. 30. bölümde tanıtım yazısı (`sack.intro`).
+- Çırak/Bereket doğrulandı (`?ongu=1`): raf 8 yuva, 51 karodan 2 üçlü toplandı, stoklar düştü, seçim sıfırlandı.
+- Son tur (çalışma 50823309482): 22 ekran × 4 dil TASMA/BINME/ORTA 0; bot 28–124 arası 17 bölüm (çuvallarla) 12 kazandı, 5 raf doldu, hata 0.
+- EKSİK: Android/iOS derlemesi ve gerçek cihaz; mağaza ekran görüntüleri ve metinleri; kullanılmayan eski panel kodlarının silinmesi; ikinci bir engel türü (isteğe bağlı).
+
 ### 2026-12-21 19:10 — Bulut oturumu: hizalama turu, yeni sesler/müzik, EN logo, simge, bölüm öncesi güçlendiriciler
 - KULLANICI UYARISI: "taşmalara dikkatli bakmıyorsun; ortalamaya da bak." → denetim üçe çıkarıldı (`Systems/UUDebugTour.cs`): `TASMA` (kesilen yazı), `BINME` (üst üste binen yazılar, çizilen harf kutularından), `ORTA` (pencere satırlarının ortası kart ortasından >10 birim kaçık). Tur: 21 ekran × 4 dil.
 - Düzeltilenler: Çarşı (sol ikon kaldırıldı, Usta paketi yazısı sığdırıldı, 4 güçlendirici kartı tek sırada ortalı), dükkân açılış kartı (damga halkaya binmiyor, kart kısaldı), şerit başlıkları şeritten taşmıyor (`UUUI.Ribbon`), günlük kazanma düğmeleri ortalı, Ayarlar/İstatistik boşlukları, dükkân listesi başlığı ortalı, Nasıl Oynanır satır zeminleri, Sipariş Defteri konuşma balonu, DE dükkân metni kısaltıldı.
