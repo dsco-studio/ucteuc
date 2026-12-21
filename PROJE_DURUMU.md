@@ -20,6 +20,13 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-21 15:40 — Bulut oturumu: Sipariş Defteri; her oyunda tekrarlanan bölümler kaldırıldı (kullanıcı kuralı)
+- KULLANICI KURALI: "her oyunda aynı şeyleri koyma (albüm vs.)". Albüm, Hediye takvimi, Rozetler ve Dükkânım ana ekrandan kaldırıldı (kod duruyor, düğmeler `SetActive(false)`, `UUAchievements.Enabled=false`, kazanınca albüm kartı yok). Kodları ileride silinecek.
+- YENİ, oyuna özgü: **Sipariş Defteri** (`Core/UUOrders.cs`, `UI/UUOrdersPanel.cs`). 3 müşteri siparişi; bulunulan dükkânın eşyasından 4–7 takım; bölümlerde o eşyanın her üçlüsü 1 takım (`UUBoard.MatchCo` → `UUOrders.OnMatch`); teslimde takım×15 Akçe, yerine yenisi gelir. Kayıt `uu1_ord0..2`, `uu1_ordN`. Ödül rakamı tahmini.
+- Ana ekran rıhtımı 3 düğme: Çarşı, Siparişler, Günün Bulmacası. İstatistiklerden eski oyun satırları çıkarıldı.
+- Sürüm 1.0.0 (`UUEditor.Apply`); eğitimde "üçlü kayboldu" yazısı artık ilk eşleşmede.
+- Ekranda doğrulandı (çalışma 50787961852): ana ekran ve Sipariş Defteri açılıyor. DOĞRULANMADI: sipariş ilerlemesi ve teslim; sürüm/eğitim düzeltmesi (derlemeden sonra).
+
 ### 2026-12-21 15:05 — Bulut oturumu: pencere iskeleti, kazanma kartı, rozetler, ilk ekonomi ayarı
 - Ortak pencere iskeleti: kemer tacı (`ui_kemer`) + sağ üstte tek çarpı, alttan kayarak açılma (`UUModal.BuildBase`, `UUUI.ShowModal/HideModal`). Panellerin eski ikinci çarpıları kaldırıldı (Ayarlar'da çift çarpı görünüyordu).
 - `UUHowTo` 3 adımlı yeniden yazıldı; "Dükkânım" düğmesi gizli (içeriği hâlâ eski oyundan).
