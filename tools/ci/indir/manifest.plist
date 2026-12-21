@@ -9,7 +9,7 @@
       <array>
         <dict>
           <key>kind</key><string>software-package</string>
-          <key>url</key><string>https://github.com/dsco-studio/ucteuc-ios/releases/download/adhoc/UcteUc.ipa</string>
+          <key>url</key><string>https://github.com/dsco-studio/dedemindeposu-ios/releases/download/adhoc-ucteuc/UcteUc.ipa</string>
         </dict>
         <dict>
           <key>kind</key><string>display-image</string>
@@ -25,7 +25,7 @@
         <key>bundle-identifier</key><string>com.dsco.ucteuc</string>
         <key>bundle-version</key><string>1.0.0</string>
         <key>kind</key><string>software</string>
-        <key>title</key><string>Çay Ocağı</string>
+        <key>title</key><string>Üçte Üç</string>
       </dict>
     </dict>
   </array>
