@@ -14,27 +14,27 @@ namespace UcteUc
         // musteri adi
         static readonly string[][] names =
         {
-            new[] { "Ayşe Nine", "Granny Ayşe", "Oma Ayşe", "Ayşə nənə" },
-            new[] { "Leman Hanım", "Mrs. Leman", "Frau Leman", "Ləman xanım" },
-            new[] { "Hasan Hoca", "Imam Hasan", "Imam Hasan", "Həsən hoca" },
-            new[] { "Otelci Kemal Bey", "Kemal the hotelier", "Hotelier Kemal", "Otelçi Kamal bəy" },
-            new[] { "Gelin Zeynep", "Zeynep the bride", "Braut Zeynep", "Gəlin Zeynəb" },
-            new[] { "Halıcı Rıza Usta", "Rıza the rug dealer", "Teppichhändler Rıza", "Xalçaçı Rza usta" },
-            new[] { "Kafeci Deniz", "Deniz the café owner", "Café-Besitzer Deniz", "Kafeçi Dəniz" },
-            new[] { "Müzeci Nur Hanım", "Curator Nur", "Kuratorin Nur", "Muzeyçi Nur xanım" },
+            new[] { "Çay Ocağı", "Tea House", "Teestube", "Çayxana" },
+            new[] { "Lokumcu", "Sweet Shop", "Süßwarenladen", "Şirniyyat dükanı" },
+            new[] { "Nazarcı", "Charm Shop", "Glücksbringer-Laden", "Gözmuncuğu dükanı" },
+            new[] { "Bakırcılar", "Coppersmiths", "Kupferschmiede", "Misgərlər" },
+            new[] { "Baharatçı", "Spice Shop", "Gewürzladen", "Ədviyyat dükanı" },
+            new[] { "Çinici", "Tile Shop", "Keramikladen", "Kaşı dükanı" },
+            new[] { "Kahveci", "Coffee House", "Kaffeehaus", "Qəhvəxana" },
+            new[] { "Halıcı", "Carpet Shop", "Teppichladen", "Xalça dükanı" },
         };
 
-        // siparis basligi (kisa)
+        // dukkanin kisa tanitimi
         static readonly string[][] orders =
         {
-            new[] { "Bayram seccadeleri", "Holiday prayer rugs", "Feiertags-Gebetsteppiche", "Bayram səccadələri" },
-            new[] { "Köşkün salon halıları", "Mansion salon carpets", "Salonteppiche der Villa", "Köşkün salon xalçaları" },
-            new[] { "Mahalle camisinin halıları", "The neighbourhood mosque", "Teppiche der Moschee", "Məhəllə məscidinin xalçaları" },
-            new[] { "Otel lobisinin kilimleri", "Hotel lobby kilims", "Kelims der Hotellobby", "Otel foyesinin kilimləri" },
-            new[] { "Çeyiz halıları", "Dowry rugs", "Aussteuer-Teppiche", "Cehiz xalçaları" },
-            new[] { "Dükkândaki antika halılar", "Antique shop rugs", "Antike Ladenteppiche", "Dükandakı antik xalçalar" },
-            new[] { "Kafenin minder ve kilimleri", "Café cushions and kilims", "Kissen und Kelims im Café", "Kafenin döşəkçə və kilimləri" },
-            new[] { "Müzenin tarihi halıları", "The museum's historic carpets", "Historische Museumsteppiche", "Muzeyin tarixi xalçaları" },
+            new[] { "Tavşankanı çay, sıcak simit", "Fresh tea and warm simit", "Frischer Tee und warmer Simit", "Təzə çay, isti simit" },
+            new[] { "Lokum, akide, baklava", "Delight, candy, baklava", "Lokum, Bonbons, Baklava", "Lokum, konfet, paxlava" },
+            new[] { "Nazar boncukları ve tılsımlar", "Evil eye beads and charms", "Nazar-Perlen und Talismane", "Gözmuncuqları və tilsimlər" },
+            new[] { "Cezveler, ibrikler, tepsiler", "Coffee pots, ewers, trays", "Kännchen, Krüge, Tabletts", "Cəzvələr, ibriqlər, məcməyilər" },
+            new[] { "Mis kokulu baharatlar", "Fragrant spices", "Duftende Gewürze", "Ətirli ədviyyatlar" },
+            new[] { "İznik çinileri ve seramikler", "Iznik tiles and ceramics", "Iznik-Fliesen und Keramik", "İznik kaşıları və keramika" },
+            new[] { "Köpüklü kahve, tavla sesi", "Foamy coffee, backgammon", "Schaumiger Kaffee, Backgammon", "Köpüklü qəhvə, nərd səsi" },
+            new[] { "Kilimler, yünler, yastıklar", "Kilims, wool and cushions", "Kelims, Wolle und Kissen", "Kilimlər, yunlar, yastıqlar" },
         };
 
         // musterinin hikayesi (siparis defteri ve teslim kartinda)
@@ -92,7 +92,7 @@ namespace UcteUc
             return n + (endsVowel ? "y" : "") + (back ? "a" : "ə");
         }
 
-        public static string Image(int stop) => "cust_" + (Mathf.Clamp(stop, 0, Count - 1) + 1);
+        public static string Image(int stop) => UULevels.ItemName(Mathf.Clamp(stop, 0, Count - 1), 0);   // dukkanin simge esyasi
         public static string Order(int stop) => Pick(orders[Mathf.Clamp(stop, 0, Count - 1)]);
 
         public static int StartOf(int stop) => stop <= 0 ? 1 : StopEnd[stop - 1] + 1;

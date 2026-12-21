@@ -180,6 +180,7 @@ namespace UcteUc
             for (int i = 0; i < views.Length; i++) views[i] = MakeView(i);
             Layout();
             foreach (var v in views) { v.tr.position = v.target + new Vector3(0, 0.6f + G.tiles[v.idx].z * 0.25f, 0); v.scale = 0.2f; }
+            SetVisible(true);
             RefreshFree(true);
             Changed?.Invoke();
         }
