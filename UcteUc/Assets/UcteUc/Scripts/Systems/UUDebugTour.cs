@@ -134,6 +134,7 @@ namespace UcteUc
                 Step("kazandin", () => UUWin.Show(12, true, 50, 14, 5, 3, null)),
                 Step("kutlama", () => UUMilestone.Show(150, null)),
                 Step("oyun5", () => { Clean(); app.PlayLevel(5); }),
+                Step("oyun10", () => { Clean(); app.PlayLevel(10); }),
                 Step("oyun20", () => { Clean(); app.PlayLevel(20); }),
                 Step("oyun75", () => { Clean(); app.PlayLevel(75); }),
                 Step("oyun150", () => { Clean(); app.PlayLevel(150); }),

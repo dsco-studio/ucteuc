@@ -82,7 +82,7 @@ namespace UcteUc
             for (int attempt = 0; attempt < 40; attempt++)
             {
                 var rng = new System.Random(seed + attempt * 101);
-                int groups = 16 + rng.Next(8), layers = 4, cols = 5;
+                int groups = 28 + rng.Next(8), layers = 5, cols = 6;   // 21 Ara: zorluk artirildi (kullanici istegi)
                 var lay = UUGen.Layout(groups * 3, layers, cols, rng);
                 if (lay == null) continue;
                 var lv = UUGen.Assign(lay, Mathf.Clamp(Mathf.RoundToInt(groups * (0.45f + 0.35f * hard)), 6, 16), 3, 0.25 + 0.6 * hard, rng);

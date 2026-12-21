@@ -19,18 +19,22 @@ class P
         {
             // dalga: 3 kolay, 2 zor, 1 kolay; her 10. bolum "zor bolum"
             int ph = (n - 1) % 6; bool hardDay = n % 10 == 0;
-            double want = n <= 4 ? 1.0 : n < 10 ? 0.93 : hardDay ? (n < 30 ? 0.60 : 0.45) : (ph == 3 || ph == 4) ? (n < 20 ? 0.80 : 0.70) : 0.90;      // orta oyuncunun hedef kazanma orani
+            // 21 Ara 2026 (kullanici): "oyun cok kolay, 5-10 kat zor olmali; ilk 10 bolum 2 dk surdu". Hedefler ve boyutlar buyutuldu:
+            // 1 ogretici, 2-3 isinma, 4'ten itibaren kalabalik ve cok turlu tezgahlar; orta botun kazanma orani %50'nin altinda.
+            bool late = n > 60;
+            double want = n == 1 ? 1.0 : n == 2 ? 0.95 : n == 3 ? 0.85 : n <= 6 ? 0.70 : n <= 9 ? 0.60
+                        : hardDay ? (late ? 0.10 : 0.15) : (ph == 3 || ph == 4) ? (late ? 0.22 : 0.30) : (late ? 0.40 : 0.50);      // orta oyuncunun hedef kazanma orani
             double prog = Math.Min(1.0, (n - 1) / 140.0);
             UULevel best = null; double bestErr = 9, bw = 0; double[] bestW = null; string bestInfo = "";
             for (int attempt = 0; attempt < 60 && bestErr > 0.05; attempt++)
             {
                 var rng = new Random(n * 1000 + attempt);
                 double hard = Math.Max(0, Math.Min(1, (1 - want) * 1.6 + (attempt % 12) * 0.06 - 0.2));
-                int layers = n <= 2 ? 1 : n <= 6 ? 2 : Math.Min(5, 2 + (int)Math.Round(prog * 2 + hard * 1.5));
-                int groups = n <= 2 ? 4 + n : n < 10 ? 6 + n / 2 + rng.Next(2) : (int)Math.Round(9 + prog * 12 + hard * 6 + rng.Next(3));
-                int kinds = n <= 2 ? 3 + n : Math.Min(16, Math.Max(5, (int)Math.Round(groups * (0.45 + 0.35 * hard))));
-                int maxOpen = n <= 4 ? 1 : hard < 0.25 ? 2 : 3;
-                double spread = n <= 4 ? 0.15 : 0.25 + 0.6 * hard;
+                int layers = n == 1 ? 1 : n == 2 ? 2 : n == 3 ? 3 : Math.Min(5, 3 + (int)Math.Round(prog * 1.5 + hard * 1.0));
+                int groups = n == 1 ? 5 : n == 2 ? 8 : n == 3 ? 12 : n < 10 ? 14 + (n - 4) * 2 + rng.Next(2) : (int)Math.Round(24 + prog * 22 + hard * 6 + rng.Next(3));
+                int kinds = n <= 2 ? 3 + n : Math.Min(16, Math.Max(6, (int)Math.Round(groups * (0.40 + 0.30 * hard))));
+                int maxOpen = n <= 2 ? 1 : hard < 0.25 ? 2 : 3;
+                double spread = n <= 2 ? 0.15 : 0.25 + 0.6 * hard;
                 int tiles = groups * 3, cols = 3;
                 while (Cap(cols, layers) < tiles && cols < 7) cols++;
                 if (Cap(cols, layers) < tiles) { layers++; if (Cap(cols, layers) < tiles) continue; }
@@ -41,7 +45,7 @@ class P
                 if (err < bestErr) { bestErr = err; best = lv; bestW = w; bw = w[1]; bestInfo = $"{tiles} {kinds} {layers} {maxOpen}"; }
             }
             if (best == null) throw new Exception("uretilemedi: " + n);
-            best.number = n; best.band = bw >= 0.85 ? 0 : bw >= 0.65 ? 1 : bw >= 0.40 ? 2 : 3; bands[best.band]++;
+            best.number = n; best.band = bw >= 0.60 ? 0 : bw >= 0.40 ? 1 : bw >= 0.22 ? 2 : 3; bands[best.band]++;
             rep.Append($"{n,3} {bestInfo} {want:0.00} | {bestW[0]:0.00} {bestW[1]:0.00} {bestW[2]:0.00} | {best.band}\n");
             if (n > 1) sb.Append(',');
             sb.Append("{\"n\":").Append(n).Append(",\"c\":").Append(best.capacity).Append(",\"b\":").Append(best.band).Append(",\"t\":[")
