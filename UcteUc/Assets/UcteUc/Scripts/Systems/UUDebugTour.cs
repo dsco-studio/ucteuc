@@ -119,6 +119,7 @@ namespace UcteUc
                 Step("raf_doldu", () => UUOutOfMoves.Show()),
                 Step("onay", () => UUConfirm.Show(UULoc2.T("b.bomb.t"), UULoc2.T("b.bomb.b"), "shuffle", 200, () => { }, () => { })),
                 Step("ogretici", () => { UUSave.tutorialDone &= ~(1 << 21); app.PlayLevel(1); }),
+                Step("ana_on_guc", () => { Clean(); UUSave.level = 30; UUSave.bStartWater = 2; app.ShowHome(); }),
             };
             int oldTut = UUSave.tutorialDone, oldM3 = UUSave.bStartWater, oldSG = UUSave.bStartWide;
             count = 0; seen.Clear();

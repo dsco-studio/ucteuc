@@ -316,6 +316,10 @@ namespace UcteUc
             Board.LoadLevel(UUSave.level);       // hali dusme animasyonuyla gelir
             Board.InputLocked = false;
             OnLevelStarted();
+            // bolum oncesi guclendiriciler (ana ekranda secildiyse): Bereket = 8 yuva, Cirak = ilk 2 uclu
+            if (UUHome.SelSlot && UUSave.bStartWide > 0) { UUSave.bStartWide--; Board.UseExtraSlot(); }
+            if (UUHome.SelApprentice && UUSave.bStartWater > 0) { UUSave.bStartWater--; Board.UseApprentice(2); }
+            if (UUHome.SelSlot || UUHome.SelApprentice) { UUHome.SelSlot = UUHome.SelApprentice = false; UUSave.Save(); }
         }
 
         // gunun cayi: ilerlemeyi (UUSave.level) degistirmez

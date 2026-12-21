@@ -190,6 +190,70 @@ namespace UcteUc
             s1.effectColor = new Color(0, 0, 0, 0.3f); s1.effectDistance = new Vector2(0, -3);
             levelText = UUUI.Txt(face, "", 32, UUColors.A(UUColors.Cream, 0.95f), true, TextAnchor.MiddleLeft);
             UUUI.Place(levelText.rectTransform, new Vector2(0, 0.5f), new Vector2(184, -36), new Vector2(420, 44), new Vector2(0, 0.5f));
+            // bolum oncesi guclendiriciler: Oyna dugmesinin iki yaninda, simetrik (20. bolumden sonra gorunur)
+            preA = PreChip("Cirak", "apprentice", -430, 0);
+            preS = PreChip("Bereket", "slot", 430, 1);
+        }
+
+        // ---- bolum oncesi guclendiriciler (Cirak: basta 2 ucluyu toplar; Bereket: raf 8 yuva) ----
+        public const int ApprenticeLevel = 20, SlotLevel = 25, ApprenticePrice = 150, SlotPrice = 200;
+        public static bool SelApprentice, SelSlot;
+        class Pre { public RectTransform rt; public Image ring, badge; public Text badgeText, label; public Image icon; }
+        Pre preA, preS;
+
+        Pre PreChip(string name, string icon, float x, int kind)
+        {
+            var p = new Pre();
+            var b = UUUI.RoundButton(inner, name, icon, 140, UUColors.Cream, UUColors.Ink, () => TogglePre(kind));
+            p.rt = (RectTransform)b.transform;
+            UUUI.Place(p.rt, new Vector2(0.5f, 0), new Vector2(x, 392), new Vector2(140, 140));
+            p.ring = UUUI.Img(p.rt, "Secili", UUArt.Ring, UUColors.Green);
+            p.ring.raycastTarget = false;
+            UUUI.Stretch(p.ring.rectTransform, -12, -12, -12, -12);
+            p.badgeText = UUUI.Badge(b.transform.Find("Yuz"), UUColors.Tea, UUColors.Cream, out p.badge);
+            p.label = UUUI.Txt(p.rt, "", 26, UUColors.Cream, true);
+            UUUI.Place(p.label.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -26), new Vector2(190, 40));
+            p.label.resizeTextForBestFit = true; p.label.resizeTextMinSize = 16; p.label.resizeTextMaxSize = 26;
+            var sh = p.label.gameObject.AddComponent<Shadow>(); sh.effectColor = new Color(0, 0, 0, 0.6f); sh.effectDistance = new Vector2(0, -2);
+            return p;
+        }
+
+        void TogglePre(int kind)
+        {
+            if (UUApp.I.ModalCount() > 0) return;
+            int need = kind == 0 ? ApprenticeLevel : SlotLevel;
+            if (UUSave.level < need) { UUToast.Show(UULoc.F("pre.locked", need), 2f); return; }
+            bool sel = kind == 0 ? SelApprentice : SelSlot;
+            int stock = kind == 0 ? UUSave.bStartWater : UUSave.bStartWide;
+            if (!sel && stock <= 0)
+            {
+                int price = kind == 0 ? ApprenticePrice : SlotPrice;
+                if (UUSave.coins < price) { UUShop.Show(); return; }
+                if (!UUApp.I.Spend(price)) return;
+                if (kind == 0) UUSave.bStartWater++; else UUSave.bStartWide++;
+                UUSave.Save();
+                UUAudio.Play("sfx_buy", 0.8f);
+            }
+            sel = !sel;
+            if (kind == 0) SelApprentice = sel; else SelSlot = sel;
+            if (sel) UUToast.Show(UULoc.T(kind == 0 ? "pre.apprentice.d" : "pre.slot.d"), 2.4f); else UUAudio.Tap();
+            Refresh();
+        }
+
+        void RefreshPre(Pre p, int kind)
+        {
+            bool show = UUSave.level >= ApprenticeLevel;
+            p.rt.gameObject.SetActive(show);
+            if (!show) return;
+            bool locked = UUSave.level < (kind == 0 ? ApprenticeLevel : SlotLevel);
+            int stock = kind == 0 ? UUSave.bStartWater : UUSave.bStartWide;
+            bool sel = !locked && (kind == 0 ? SelApprentice : SelSlot);
+            p.ring.gameObject.SetActive(sel);
+            p.badge.gameObject.SetActive(!locked);
+            p.badge.color = stock > 0 ? UUColors.Tea : UUColors.GoldDark;
+            p.badgeText.text = stock > 0 ? stock.ToString() : "+";
+            p.label.text = locked ? UULoc.F("pre.lockedShort", kind == 0 ? ApprenticeLevel : SlotLevel) : UULoc.T(kind == 0 ? "pre.apprentice" : "pre.slot");
+            UUUI.Group(p.rt.gameObject).alpha = locked ? 0.55f : 1f;
         }
 
         // ustte %22 ve altta %24 hafif koyu, orta acik (avlu acik renkli: daha hafif)
@@ -238,6 +302,7 @@ namespace UcteUc
         {
             ((Image)titleRt.GetComponent<Image>()).sprite = UUArt.Get(UULoc.Idx == 0 ? "logo_tr" : "logo_en");
             RefreshOrder();
+            RefreshPre(preA, 0); RefreshPre(preS, 1);
             ordLabel.text = UULoc.T("ord.btn");
             int no = UUOrders.ReadyCount();
             ordBadge.gameObject.SetActive(no > 0);
