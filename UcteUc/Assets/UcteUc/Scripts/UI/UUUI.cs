@@ -298,28 +298,30 @@ namespace UcteUc
             return d;
         }
 
+        // Ucte Uc pencere gecisi: kart asagidan kayarak gelir (kepenk gibi), kapanirken asagi iner
         public static IEnumerator ShowModal(RectTransform card, CanvasGroup g)
         {
             g.alpha = 0f;
-            // hareketi azalt: sicramasiz, yalnizca yumusak belirme
             bool calm = UUSave.reduceMotion;
-            float s0 = calm ? 0.98f : 0.85f;
-            card.localScale = Vector3.one * s0;
-            yield return UUAnim.Run(calm ? 0.22f : 0.3f, t =>
+            Vector2 rest = card.anchoredPosition; float drop = calm ? 30f : 260f;
+            yield return UUAnim.Run(calm ? 0.2f : 0.32f, t =>
             {
-                g.alpha = UUAnim.OutCubic(t * 1.6f);
-                card.localScale = Vector3.one * Mathf.LerpUnclamped(s0, 1f, calm ? UUAnim.OutCubic(t) : UUAnim.OutBack(t, 1.8f));
+                g.alpha = UUAnim.OutCubic(t * 1.8f);
+                float e = calm ? UUAnim.OutCubic(t) : UUAnim.OutBack(t, 1.1f);
+                card.anchoredPosition = rest + new Vector2(0, -drop * (1f - e));
             });
+            card.anchoredPosition = rest;
         }
 
         public static IEnumerator HideModal(RectTransform card, CanvasGroup g, Action done)
         {
             g.interactable = false;
             g.blocksRaycasts = false;
+            Vector2 rest = card.anchoredPosition;
             yield return UUAnim.Run(0.18f, t =>
             {
                 g.alpha = 1f - t;
-                card.localScale = Vector3.one * Mathf.Lerp(1f, 0.92f, t);
+                card.anchoredPosition = rest + new Vector2(0, -140f * UUAnim.InCubic(t));
             });
             done?.Invoke();
         }

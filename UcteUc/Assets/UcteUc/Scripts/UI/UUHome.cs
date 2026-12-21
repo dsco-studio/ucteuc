@@ -82,24 +82,25 @@ namespace UcteUc
             var dline = UUUI.Img(dock.transform, "Cizgi", UUArt.CardBorder, UUColors.A(UUColors.Gold, 0.9f));
             dline.pixelsPerUnitMultiplier = 1.4f;
             UUUI.Stretch(dline.rectTransform, 6, 6, 6, 6);
-            float step = 166, x0 = -step * 2.5f, d = 112;
+            float step = 200, x0 = -step * 2f, d = 116;
             RailButton(dock.transform, "Carsi", "shop", x0, d, () => { if (UUApp.I.ModalCount() == 0) UUShop.Show(); }, out shopLabel);
             var book = RailButton(dock.transform, "Album", "book", x0 + step, d, () => UUApp.I.OpenBook(), out bookLabel);
             bookBadgeText = UUUI.Badge(book.transform.Find("Yuz"), UUColors.Tea, UUColors.Cream, out bookBadge);
             var col = RailButton(dock.transform, "Dukkanim", "collection", x0 + step * 2, d, () => UUApp.I.OpenCollection(), out colLabel);
             colBadgeText = UUUI.Badge(col.transform.Find("Yuz"), UUColors.Tea, UUColors.Cream, out colBadge);
+            col.gameObject.SetActive(false);   // Dukkanim ekrani yeniden tasarlanana kadar gizli (icerigi eski oyuna aitti)
             dailyGlow = UUUI.Img(dock.transform, "GunlukIsik", UUArt.Get("fx_glow"), new Color(1f, 0.85f, 0.4f, 0f));
-            UUUI.Place(dailyGlow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(x0 + step * 3, 14), new Vector2(240, 240));
-            var daily = RailButton(dock.transform, "Gunluk", "daily", x0 + step * 3, d, () => UUDailyCard.Show(), out dailyLabel);
+            UUUI.Place(dailyGlow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(x0 + step * 2, 14), new Vector2(240, 240));
+            var daily = RailButton(dock.transform, "Gunluk", "daily", x0 + step * 2, d, () => UUDailyCard.Show(), out dailyLabel);
             dailyBadge = UUUI.Img(daily.transform.Find("Yuz"), "Durum", UUArt.Pill, UUColors.Gold);
             UUUI.Place(dailyBadge.rectTransform, new Vector2(0.5f, 1f), new Vector2(0, 8), new Vector2(110, 40));
             dailyBadgeText = UUUI.Txt(dailyBadge.transform, "", 22, UUColors.Ink, true);
             UUUI.Stretch(dailyBadgeText.rectTransform, 0, 2, 0, 0);
             dailyCheck = UUUI.Icon(dailyBadge.transform, "check", new Vector2(30, 30), UUColors.Cream);
-            var gift = RailButton(dock.transform, "Hediye", "gift", x0 + step * 4, d, () => { if (UUApp.I.ModalCount() == 0) UUGift.Show(); }, out giftLabel);
+            var gift = RailButton(dock.transform, "Hediye", "gift", x0 + step * 3, d, () => { if (UUApp.I.ModalCount() == 0) UUGift.Show(); }, out giftLabel);
             giftDot = UUUI.Img(gift.transform.Find("Yuz"), "Nokta", UUArt.Circle, UUColors.Tea);
             UUUI.Place(giftDot.rectTransform, new Vector2(1, 1), new Vector2(-8, -8), new Vector2(34, 34));
-            RailButton(dock.transform, "Rozetler", "trophy", x0 + step * 5, d, () => UUApp.I.OpenAchievements(), out troLabel);
+            RailButton(dock.transform, "Rozetler", "trophy", x0 + step * 4, d, () => UUApp.I.OpenAchievements(), out troLabel);
             Refresh();
         }
 

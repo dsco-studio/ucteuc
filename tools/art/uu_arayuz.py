@@ -122,3 +122,5 @@ if __name__ == "__main__":
     node("node_cream", (255, 248, 230), (232, 212, 170)); node("node_gold", (255, 214, 92), (226, 150, 30)); node("node_green", (92, 204, 140), GREEN2)
     node("node_red", (236, 96, 96), RED2); node("node_vhard", (150, 100, 214), (86, 50, 150)); node("node_locked", (176, 178, 194), (120, 122, 142), True)
     fx(); print("arayuz takimi yazildi")
+
+# NOT: ui_kemer.png (pencere taci) 21 Ara 2026'da ayri bir betikle cizildi; yeniden uretmek gerekirse PROJE_DURUMU 14:40 kaydina bak.

@@ -25,6 +25,15 @@ namespace UcteUc
             cardBg = UUUI.Panel(rt, "Kart", size);
             card = (RectTransform)cardBg.transform.parent;
             UUUI.Place(card, new Vector2(0.5f, 0.5f), new Vector2(0, 20), size);
+            // Ucte Uc pencere taci: kartin ustunde sogan kemer + nazar boncugu; kapatilabilir pencerelerde sag ustte kirmizi carpi
+            var kemer = UUUI.Img(card, "Kemer", UUArt.Get("ui_kemer"), Color.white);
+            UUUI.Place(kemer.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 62), new Vector2(420, 150));
+            kemer.transform.SetAsFirstSibling();
+            if (dimClose)
+            {
+                var x = UUUI.RoundButton(card, "Kapat", "close", 84, UUColors.Cream, UUColors.Ink, () => Close());
+                UUUI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(-18, -18), new Vector2(84, 84));
+            }
             group = UUUI.Group(gameObject);
             UUApp.I.Board.InputLocked = true;
             UUApp.Wake();
@@ -907,16 +916,9 @@ namespace UcteUc
         }
     }
 
-    // Ayarlar -> "Nasil oynanir": temel + su + acilmis mekanikler sayfa sayfa
+    // Nasil oynanir: uc adim (esya, ortulu karo, raf). Ucte Uc'e ozgu; eski alet tanitim kartlari kullanilmaz.
     public class UUHowTo : UUModal
     {
-        int[] pages;
-        int page;
-        Text title, body;
-        RectTransform stage;
-        Image[] dots;
-        CanvasGroup content;
-
         public static void Show()
         {
             var m = Spawn<UUHowTo>("NasilOynanir");
@@ -925,72 +927,27 @@ namespace UcteUc
 
         void Build()
         {
-            var l = new System.Collections.Generic.List<int> { UUIntroCard.Basic, UUIntroCard.Water };
-            int unlocked = Mech.UnlockedCount(Mathf.Max(1, UUSave.level));
-            for (int k = 1; k < unlocked; k++) l.Add(k);
-            pages = l.ToArray();
-            BuildBase(new Vector2(880, 1000), true);
-            var close = UUUI.RoundButton(cardBg.transform, "Kapat", "close", 92, UUColors.CreamDark, UUColors.Ink, () => Close());
-            UUUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-70, -70), new Vector2(92, 92));
-            var head = Body(UULoc.T("howto.title"), -56, 44, 30);
-            head.alignment = TextAnchor.MiddleCenter;
-            var holder = UUUI.Rect(cardBg.transform, "Icerik");
-            UUUI.Stretch(holder);
-            content = UUUI.Group(holder.gameObject);
-            title = UUUI.Txt(holder, "", 56, UUColors.Ink, true);
-            UUUI.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -140), new Vector2(760, 80));
-            UUUI.Fit(title, 34);
-            stage = UUUI.Rect(holder, "Gorsel");
-            UUUI.Place(stage, new Vector2(0.5f, 1), new Vector2(0, -330), new Vector2(720, 230));
-            body = UUUI.Txt(holder, "", 34, UUColors.InkSoft);
-            UUUI.Place(body.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -470), new Vector2(760, 240), new Vector2(0.5f, 1));
-            body.alignment = TextAnchor.UpperCenter;
-
-            var prev = UUUI.RoundButton(cardBg.transform, "Onceki", "play", 104, UUColors.Cream, UUColors.TeaDark, () => Go(-1));
-            UUUI.Place((RectTransform)prev.transform, new Vector2(0.5f, 0), new Vector2(-330, 110), new Vector2(104, 104));
-            prev.transform.Find("Yuz/Ikon").localScale = new Vector3(-1, 1, 1);
-            var next = UUUI.RoundButton(cardBg.transform, "Sonraki", "play", 104, UUColors.Green, UUColors.Cream, () => Go(1));
-            UUUI.Place((RectTransform)next.transform, new Vector2(0.5f, 0), new Vector2(330, 110), new Vector2(104, 104));
-            dots = new Image[pages.Length];
-            float gap = Mathf.Min(44, 480f / Mathf.Max(1, pages.Length));
-            for (int i = 0; i < pages.Length; i++)
-            {
-                dots[i] = UUUI.Img(cardBg.transform, "Nokta", UUArt.Circle, UUColors.CreamDark);
-                UUUI.Place(dots[i].rectTransform, new Vector2(0.5f, 0), new Vector2((i - (pages.Length - 1) * 0.5f) * gap, 110), new Vector2(22, 22));
-            }
-            Fill();
+            BuildBase(new Vector2(900, 1240), true);
+            Title(UULoc.T("set.howto"), -120, 56);
+            Step(-250, "es_cay_00", "howto.1");
+            Step(-520, "karo", "howto.2");
+            Step(-790, "ic_magnet", "howto.3");
+            MainButton(UULoc.T("intro.ok"), UUColors.Green, UUColors.Cream, 80, 520, () => Close());
         }
 
-        void Go(int d)
+        void Step(float y, string art, string key)
         {
-            page = (page + d + pages.Length) % pages.Length;
-            StopAllCoroutines();
-            StartCoroutine(Swap(d));
-        }
-
-        IEnumerator Swap(int d)
-        {
-            yield return UUAnim.Run(0.12f, t => { content.alpha = 1f - t; ((RectTransform)content.transform).anchoredPosition = new Vector2(-60f * d * t, 0); });
-            Fill();
-            yield return UUAnim.Run(0.18f, t => { content.alpha = t; ((RectTransform)content.transform).anchoredPosition = new Vector2(60f * d * (1f - UUAnim.OutCubic(t)), 0); });
-        }
-
-        void Fill()
-        {
-            int kind = pages[page];
-            title.text = UULoc2.T(UUIntroCard.Key(kind) + ".t");
-            body.text = UULoc2.T(UUIntroCard.Key(kind) + ".b");
-            foreach (Transform c in stage) Destroy(c.gameObject);
-            UUIntroCard.BuildStage(stage, kind);
-            for (int i = 0; i < dots.Length; i++)
-            {
-                dots[i].color = i == page ? UUColors.Tea : UUColors.CreamDark;
-                dots[i].rectTransform.sizeDelta = i == page ? new Vector2(28, 28) : new Vector2(20, 20);
-            }
+            var disc = UUUI.Img(cardBg.transform, "Daire", UUArt.Circle, UUColors.CreamDark);
+            UUUI.Place(disc.rectTransform, new Vector2(0, 1), new Vector2(150, y - 110), new Vector2(190, 190));
+            var ic = UUUI.Img(disc.transform, "Gorsel", UUArt.Get(art), Color.white);
+            ic.preserveAspect = true;
+            UUUI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(140, 140));
+            var t = UUUI.Txt(cardBg.transform, UULoc2.T(key), 34, UUColors.Ink, false, TextAnchor.MiddleLeft);
+            UUUI.Place(t.rectTransform, new Vector2(0, 1), new Vector2(270, y - 110), new Vector2(570, 220), new Vector2(0, 0.5f));
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 24; t.resizeTextMaxSize = 34;
         }
     }
 
-    // hafif yukari asagi sallanma
     public class UUBob : MonoBehaviour
     {
         public float Amp = 10f, Speed = 2.2f;

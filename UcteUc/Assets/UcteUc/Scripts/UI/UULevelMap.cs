@@ -26,7 +26,7 @@ namespace UcteUc
 
         void Build()
         {
-            BuildFull(new Color(0.55f, 0.80f, 0.95f, 1f));
+            BuildFull(new Color(0.96f, 0.90f, 0.78f, 1f));
             var v = UUUI.Img(cardBg.transform, "Gorunum", UUArt.Px, new Color(0, 0, 0, 0), true);
             view = v.rectTransform;
             UUUI.Stretch(view);
