@@ -8,8 +8,8 @@ namespace UcteUc
     // jetonla +su (400 -> 600 -> 800), tekrar dene, ana sayfa. Arka plana dokunarak kapanmaz.
     public class UUOutOfMoves : UUModal
     {
-                public const int MaxAdsPerTry = 2;
-        public static readonly int[] Prices = { 400, 600, 800 };
+                public const int MaxAdsPerTry = 1;
+        public static readonly int[] Prices = { 90, 180, 300 };
 
         public static int PriceFor(int bought) => Prices[Mathf.Clamp(bought, 0, Prices.Length - 1)];
 
@@ -47,7 +47,7 @@ namespace UcteUc
                 });
             });
             // gorsel: [reklam klaketi]  [su] +N
-            UUUI.IconRow(ad.transform.Find("Yuz"), 78, UUColors.Ink, "@adfilm", " ", "@waterplus", "+" + pack);
+            UUUI.IconRow(ad.transform.Find("Yuz"), 78, UUColors.Ink, "@adfilm", " ", "@chest", "+" + pack);
             if (!adLeft || !UUAds.RewardedReady) UUUI.Group(ad.gameObject).alpha = 0.55f;
 
             // 2) sekerle al: yetmiyorsa ayni dugme Carsi'ya goturur
@@ -61,7 +61,7 @@ namespace UcteUc
             var face = buy.transform.Find("Yuz");
             buyFace = face.GetComponent<Image>();
             // gorsel: [su] +N   [jeton] 400
-            var row = UUUI.IconRow(face, 72, UUColors.Cream, "@waterplus", "+" + pack, " ", " ", "@coin", price.ToString());
+            var row = UUUI.IconRow(face, 72, UUColors.Cream, "@chest", "+" + pack, " ", " ", "@coin", price.ToString());
             buyLbl = row.GetChild(1).GetComponent<Text>();
             buyPrice = row.GetChild(3).GetComponent<Text>();
 

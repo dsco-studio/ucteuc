@@ -8,7 +8,7 @@ namespace UcteUc
     public static class UUJourney
     {
         public const int StopBonus = 600, PurseEvery = 10, PurseCoins = 60;
-        public static int[] StopEnd => UURules.StopEnd;
+        public static int[] StopEnd => UULevels.StopEnd;
         public static int Count => StopEnd.Length;
 
         // musteri adi

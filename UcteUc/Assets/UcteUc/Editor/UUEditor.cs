@@ -122,7 +122,9 @@ namespace UcteUc.EditorTools
             void Check(string name, UcteUc.LevelDef d)
             {
                 total++;
-                if (UcteUc.UUBot.Solve(d, false) > 5000f) { bad++; Debug.LogWarning("Çözülemedi: " + name); }
+                bool ok = false;
+                for (int t = 0; t < 30 && !ok; t++) ok = UcteUc.UUOyuncuBot.Play(d.level, new System.Random(t + 1), 0);
+                if (!ok) { bad++; Debug.LogWarning("Çözülemedi (30 denemede): " + name); }
             }
             int n = UcteUc.UULevels.Count;
             for (int i = 1; i <= n; i++) Check("Bölüm " + i, UcteUc.UULevels.Get(i));

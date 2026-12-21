@@ -161,20 +161,5 @@ namespace UcteUc
 
         // surtme sesi: alet hareket ettikce kisa ornegi tekrar tetikler (hiz/kaldirilan kire gore ses)
         float nextScrub;
-        public static void Scrub(Tool t, float intensity)
-        {
-            if (I == null || intensity <= 0.02f || UUTime.T < I.nextScrub) return;
-            string c; float gap;
-            switch (t)
-            {
-                case Tool.Hose: c = "sfx_spray"; gap = 0.5f; break;
-                case Tool.Spray: c = "sfx_bubble"; gap = 0.42f; break;
-                case Tool.Steam: c = "sfx_steam"; gap = 0.55f; break;
-                case Tool.Comb: case Tool.Needle: c = "sfx_brush"; gap = 0.5f; break;
-                default: c = "sfx_brush"; gap = 0.32f; break;
-            }
-            I.nextScrub = UUTime.T + gap;
-            Play(c, Mathf.Lerp(0.25f, 0.75f, Mathf.Clamp01(intensity)), 0.1f, t == Tool.Roller ? 0.8f : 1f);
-        }
     }
 }

@@ -64,8 +64,6 @@ namespace UcteUc
             var ring = UUUI.Img(ghost, "Halka", UUArt.Circle, UUColors.A(UUColors.Gold, 0.35f));
             ring.rectTransform.sizeDelta = new Vector2(220, 220);
             ring.gameObject.AddComponent<UUPulse>();
-            var br = UUUI.Icon(ghost, "brush", new Vector2(190, 190), Color.white);
-            br.rectTransform.anchoredPosition = new Vector2(0, 40);
             ghostGroup = UUUI.Group(ghost.gameObject);
             ghostGroup.blocksRaycasts = false;
             ghostGroup.alpha = 0;
@@ -103,17 +101,12 @@ namespace UcteUc
 
         IEnumerator Ghost()
         {
-            var cr = board.CarpetRect;
-            Vector3 a = cam.WorldToScreenPoint(new Vector3(cr.xMin + cr.width * 0.2f, cr.center.y, 0));
-            Vector3 b = cam.WorldToScreenPoint(new Vector3(cr.xMin + cr.width * 0.8f, cr.center.y, 0));
             float t = 0;
-            while (step == 0)
+            while (step < 2 && !board.Won)
             {
                 t += UUTime.Dt;
                 ghostGroup.alpha = Mathf.Min(1f, ghostGroup.alpha + UUTime.Dt * 3f);
-                float k = 0.5f - 0.5f * Mathf.Cos(t * 2.4f);
-                ghost.position = Vector3.Lerp(a, b, k);
-                ghost.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(t * 2.4f) * 12f);
+                ghost.position = cam.WorldToScreenPoint(board.HintPos());   // alinmasi en mantikli karoyu isaret eder
                 yield return null;
             }
             yield return UUAnim.Run(0.25f, x => ghostGroup.alpha = 1f - x);
@@ -129,7 +122,7 @@ namespace UcteUc
         void OnChanged()
         {
             if (board.C == null) return;
-            if (step == 1 && board.C.CleanFrac > 0.55f) { step = 2; Say("tut.3"); }
+            if (step == 1 && board.G.aliveCount * 2 < board.G.tiles.Length) { step = 2; Say("tut.3"); }
             if (board.Won && step < 3)
             {
                 step = 3;

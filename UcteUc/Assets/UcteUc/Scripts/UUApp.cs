@@ -398,7 +398,6 @@ namespace UcteUc
             UUSave.SetStars(n, stars);
             UUSave.levelsPlayed++;
             UUSave.stCarpets++;
-            UUSave.stStubborn += Board.C.StubTotal;
             if (n == 1) UUSave.tutorialDone |= 1 << 21;
             if (stars >= 3) UUSave.stPerfect++;
             int albumNew = UUAlbum.Collect(Board.Def.carpet);

@@ -3,37 +3,92 @@ using UnityEngine;
 
 namespace UcteUc
 {
-    // v2.0 Ucte Uc: bolumler koddan uretilir (UURules.Generate, deterministik). 480 bolum (8 durak x 60),
-    // sonrasi Usta modu (ayni ureteci daha zor karisimlarla). Su siniri bot ile hesaplanir ve onbellege alinir.
+    // Bolum tanimi (arayuz tarafinin kullandigi ince sarmal). tier: 0 kolay, 1 orta, 2 zor, 3 cok zor.
+    public sealed class LevelDef
+    {
+        public int number, tier;
+        public int carpet;                 // dukkan sirasi (album)
+        public int intro = -1;             // tanitilacak yeni mekanik (yok: -1)
+        public string tag = "";
+        public UULevel level;
+    }
+
+    // Bolumler: ilk Count bolum Resources/Levels/levels.json (tools/levels uretir, cozum garantili, bot olcumlu).
+    // Sonrasi Usta modu ve gunun bulmacasi: ayni uretecle (UUGen) cihazda, tohumla deterministik uretilir.
     public static class UULevels
     {
-        public static int Count => UURules.TotalLevels;
-        public static bool IsMaster(int number) => number > Count;
+        public const int ShopSize = 20;           // dukkan basina bolum
+        public const int ItemsPerShop = 12;
+        public static readonly int[] StopEnd = { 20, 40, 60, 80, 100, 120, 140, 150 };   // dukkan (durak) son bolumleri
+        public static readonly string[] Shops = { "cay", "lokum", "nazar", "bakir", "baharat", "cini", "kahve", "hali" };
 
+        static UULevel[] all;
         static readonly Dictionary<int, LevelDef> cache = new Dictionary<int, LevelDef>();
 
-        public static int SeedOf(int n) => n * 7919 + 13;
+        static void EnsureLoaded()
+        {
+            if (all != null) return;
+            var list = new List<UULevel>();
+            var ta = Resources.Load<TextAsset>("Levels/levels");
+            if (ta != null)
+            {
+                foreach (var part in ta.text.Split('{'))
+                {
+                    var nums = new List<int>(); int cur = 0; bool has = false, neg = false;
+                    foreach (char ch in part)
+                    {
+                        if (ch >= '0' && ch <= '9') { cur = cur * 10 + (ch - '0'); has = true; }
+                        else { if (has) nums.Add(neg ? -cur : cur); cur = 0; has = false; neg = ch == '-'; }
+                    }
+                    if (has) nums.Add(neg ? -cur : cur);
+                    if (nums.Count < 7) continue;
+                    var lv = new UULevel { number = nums[0], capacity = nums[1], band = nums[2], tiles = new UUTile[(nums.Count - 3) / 4] };
+                    for (int i = 0; i < lv.tiles.Length; i++) lv.tiles[i] = new UUTile(nums[3 + i * 4], nums[4 + i * 4], nums[5 + i * 4], nums[6 + i * 4]);
+                    list.Add(lv);
+                }
+            }
+            all = list.ToArray();
+        }
+
+        public static int Count { get { EnsureLoaded(); return Mathf.Max(1, all.Length); } }
+        public static bool IsMaster(int number) => number > Count;
 
         public static LevelDef Get(int number)
         {
             number = Mathf.Max(1, number);
             if (cache.TryGetValue(number, out var d)) return d;
-            d = UURules.Generate(number, SeedOf(number));
-            d.water = UURules.WaterFor(d);
+            EnsureLoaded();
+            UULevel lv = number <= all.Length ? Clone(all[number - 1]) : Generate(number * 7919 + 13, 0.55f + 0.1f * (number % 4));
+            lv.number = number;
+            d = new LevelDef { number = number, tier = lv.band, level = lv, carpet = ShopOf(number) };
             if (cache.Count > 64) cache.Clear();
             cache[number] = d;
             return d;
         }
 
-        // harita icin hafif bilgi (su hesaplanmaz)
-        public static LevelDef Meta(int n) => UURules.Generate(Mathf.Max(1, n), SeedOf(Mathf.Max(1, n)));
+        public static LevelDef Meta(int n) => Get(n);
 
-        // gunun halisi: tarihe gore (herkes ayni gun ayni haliyi temizler)
+        // gunun bulmacasi: tarihe gore (herkes ayni gun ayni tahtayi oynar)
         public static LevelDef GetDaily(int dateKey)
         {
-            var d = UURules.Generate(0, dateKey * 31 + 977, true);
-            d.water = UURules.WaterFor(d);
-            return d;
+            var lv = Generate(dateKey * 31 + 977, 0.5f);
+            return new LevelDef { number = 0, tier = 1, tag = "daily", level = lv };
+        }
+
+        static UULevel Clone(UULevel s) => new UULevel { number = s.number, capacity = s.capacity, band = s.band, tiles = (UUTile[])s.tiles.Clone() };
+
+        static UULevel Generate(int seed, float hard)
+        {
+            for (int attempt = 0; attempt < 40; attempt++)
+            {
+                var rng = new System.Random(seed + attempt * 101);
+                int groups = 16 + rng.Next(8), layers = 4, cols = 5;
+                var lay = UUGen.Layout(groups * 3, layers, cols, rng);
+                if (lay == null) continue;
+                var lv = UUGen.Assign(lay, Mathf.Clamp(Mathf.RoundToInt(groups * (0.45f + 0.35f * hard)), 6, 16), 3, 0.25 + 0.6 * hard, rng);
+                if (lv != null) { lv.band = hard > 0.6f ? 2 : 1; return lv; }
+            }
+            return Clone(all[all.Length - 1]);
         }
 
         public static bool IsDaily(LevelDef d) => d != null && d.tag == "daily";
@@ -46,13 +101,57 @@ namespace UcteUc
 
         public static bool IsHard(LevelDef d) => d != null && !IsDaily(d) && d.tier >= 2;
         public static bool IsVeryHard(LevelDef d) => d != null && !IsDaily(d) && d.tier >= 3;
-        // odul sinifi: 0 normal, 1 zor, 2 cok zor
         public static int TierOf(LevelDef d) => d == null || IsDaily(d) ? 0 : d.tier >= 3 ? 2 : d.tier >= 2 ? 1 : 0;
 
-        public static int StarsFor(float waterLeftFrac, bool assisted)
+        // (eski imza) frac: UUBoard.WaterFrac = yildiz/3
+        public static int StarsFor(float frac, bool assisted)
         {
-            int s = UURules.Stars(waterLeftFrac);
+            int s = Mathf.Clamp(Mathf.RoundToInt(frac * 3f), 1, 3);
             return assisted ? Mathf.Min(s, 2) : s;
         }
+
+        // ---- dukkan ve esya gorselleri ----
+        public static int ShopOf(int number) => Mathf.Clamp((Mathf.Max(1, number) - 1) / ShopSize, 0, Shops.Length - 1);
+        public static string ItemName(int shop, int index) => "es_" + Shops[shop] + "_" + index.ToString("00");
+
+        // baska dukkanlarin esyalariyla karisinca benzesenler (ikinci kara kedi, mavi-beyaz cini kaplar): yalniz kendi dukkaninda cikar
+        static readonly HashSet<string> NoMix = new HashSet<string> { "cini10", "baharat11", "kahve11", "bakir8", "lokum8", "cay11" };
+
+        // Bolumdeki tur numaralarini esya gorsellerine esler: once o dukkanin 12 esyasi, sonra onceki dukkanlardan.
+        public static string[] ItemsFor(int number, int kinds)
+        {
+            int shop = number <= 0 ? Shops.Length - 1 : ShopOf(number);
+            var rng = new System.Random(number * 131 + 7);
+            var pool = new List<string>();
+            var own = new List<string>();
+            for (int i = 0; i < ItemsPerShop; i++) own.Add(ItemName(shop, i));
+            Shuffle(own, rng); pool.AddRange(own);
+            var older = new List<string>();
+            for (int s = 0; s < Shops.Length; s++) if (s != shop && (s < shop || number <= 0 || IsMaster(number))) for (int i = 0; i < ItemsPerShop; i++) if (!NoMix.Contains(Shops[s] + i)) older.Add(ItemName(s, i));
+            if (older.Count == 0) for (int i = 0; i < ItemsPerShop; i++) older.Add(ItemName((shop + 1) % Shops.Length, i));   // ilk dukkanda 12'den fazla tur gerekirse
+            Shuffle(older, rng); pool.AddRange(older);
+            var res = new string[kinds];
+            for (int k = 0; k < kinds; k++) res[k] = pool[k % pool.Count];
+            return res;
+        }
+
+        static void Shuffle(List<string> l, System.Random rng)
+        {
+            for (int i = l.Count - 1; i > 0; i--) { int j = rng.Next(i + 1); var t = l[i]; l[i] = l[j]; l[j] = t; }
+        }
+    }
+    // (gecis donemi) eski panellerin bekledigi adlar; engeller eklenince gercek mekanik tanitimlarina donusecek
+    public static class Mech
+    {
+        public const int Dust = 1, Mud = 2, Coffee = 3, Hair = 4, Gum = 5, Stubborn = 6, Stone = 7, Item = 8, Mold = 9, Knot = 10, Paint = 11, Tear = 12;
+        public static int UnlockedCount(int level) => 1;
+    }
+
+    // album: dukkan basina bir kart (kapak gorseli = dukkanin ilk esyasi)
+    public static class UUCarpetArt
+    {
+        public static readonly string[] Names = UULevels.Shops;
+        public static int Count => Names.Length;
+        public static string Name(int i) => UULevels.ItemName(Mathf.Clamp(i, 0, Names.Length - 1), 0);
     }
 }
