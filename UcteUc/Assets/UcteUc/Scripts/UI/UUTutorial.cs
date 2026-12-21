@@ -15,6 +15,7 @@ namespace UcteUc
         CanvasGroup bubbleGroup, ghostGroup;
         string bubbleKey;
         int step;
+        bool saidMatch;
 
         public static UUTutorial Run(RectTransform parent, UUBoard board, Camera cam)
         {
@@ -115,13 +116,13 @@ namespace UcteUc
         void OnFirst()
         {
             if (step != 0) return;
-            step = 1;
-            Say("tut.2");
+            step = 1;   // "uclu kayboldu" yazisi ilk eslesmede cikar (OnChanged)
         }
 
         void OnChanged()
         {
             if (board.C == null) return;
+            if (step == 1 && !saidMatch && board.Combo >= 1) { saidMatch = true; Say("tut.2"); }
             if (step == 1 && board.G.aliveCount * 2 < board.G.tiles.Length) { step = 2; Say("tut.3"); }
             if (board.Won && step < 3)
             {

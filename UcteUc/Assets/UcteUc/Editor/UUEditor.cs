@@ -69,7 +69,7 @@ namespace UcteUc.EditorTools
         {
             PlayerSettings.companyName = "D&S Co.";
             PlayerSettings.productName = ProductName;
-            PlayerSettings.bundleVersion = "2.0.0";
+            PlayerSettings.bundleVersion = "1.0.0";
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, BundleId);
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, BundleId);
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone, BundleId);
