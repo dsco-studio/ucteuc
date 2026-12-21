@@ -60,6 +60,7 @@ namespace UcteUc
         {
             var t = UUUI.Txt(cardBg.transform, s, size, UUColors.Ink, true);
             UUUI.Place(t.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(card.sizeDelta.x - 80, 80));
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = Mathf.Min(30, size); t.resizeTextMaxSize = size;   // uzun dillerde tek satira sigar
             return t;
         }
 
@@ -466,7 +467,7 @@ namespace UcteUc
                 bool gold = i == Slots - 1;
                 var c = UUUI.Img(row, "Gun" + (i + 1), UUArt.Circle, on ? (gold ? UUColors.Gold : UUColors.Tea) : UUColors.CreamDark);
                 UUUI.Place(c.rectTransform, new Vector2(0.5f, 0.5f), new Vector2((i - (Slots - 1) * 0.5f) * 100, 0), new Vector2(84, 84));
-                var ic = UUUI.Icon(c.transform, "play", new Vector2(56, 56), on ? UUColors.Cream : UUColors.A(UUColors.InkSoft, 0.35f));
+                var ic = UUUI.Icon(c.transform, "flame", new Vector2(56, 56), on ? UUColors.Cream : UUColors.A(UUColors.InkSoft, 0.35f));
                 ic.rectTransform.anchoredPosition = new Vector2(0, 2);
                 if (on && gold) UUUI.Img(c.transform, "Halka", UUArt.Ring, UUColors.GoldDark).rectTransform.sizeDelta = new Vector2(84, 84);
                 if (on) last = c.rectTransform;

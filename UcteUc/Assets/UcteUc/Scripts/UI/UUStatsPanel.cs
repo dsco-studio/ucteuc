@@ -45,7 +45,6 @@ namespace UcteUc
                 ("daily",      UULoc.T("st.daily"),   UUSave.stDaily.ToString()),
                 ("daily",      UULoc.T("st.dbest"),   UULoc.F("share.days", UUSave.dailyBest)),
                 ("check",      UULoc.T("st.clean"),   UUSave.bestStreak.ToString()),
-                ("play",     UULoc2.T("st.carpets"), UUSave.stCarpets.ToString("N0")),
                 ("hint",       UULoc.T("st.hints"),   UUSave.stHints.ToString()),
                 ("music",      UULoc.T("st.time"),    Duration(UUSave.stSeconds)),
             };

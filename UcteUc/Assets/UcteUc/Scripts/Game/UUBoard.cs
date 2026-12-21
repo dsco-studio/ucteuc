@@ -134,7 +134,7 @@ namespace UcteUc
             int maxX = 0, maxY = 0, maxZ = 0;
             foreach (var t in G.tiles) { maxX = Mathf.Max(maxX, t.x + 2); maxY = Mathf.Max(maxY, t.y + 2); maxZ = Mathf.Max(maxZ, t.z); }
             float top = ViewHalf - vh * 0.125f, bottom = sideY + slotSize * 0.62f;
-            float areaW = vw * 0.95f, areaH = top - bottom;
+            float areaW = vw * 0.90f, areaH = top - bottom;
             tileSize = Mathf.Min(areaW / (maxX * 0.5f), areaH / (maxY * 0.5f + maxZ * 0.07f), 2.1f);
             origin = new Vector2(-maxX * 0.25f * tileSize, (top + bottom) * 0.5f - (maxY * 0.5f + maxZ * 0.07f) * 0.5f * tileSize);
             foreach (var v in views) Style(v);

@@ -436,7 +436,7 @@ namespace UcteUc
         }
 
         public static int MileBit(int n) => n == 100 ? 1 : n == 240 ? 2 : 4;
-        public static int MileReward(int n) => n == 100 ? 500 : n == 240 ? 1000 : 2500;
+        public static int MileReward(int n) => n == 100 ? 400 : 800;
 
         // magaza puan istegi: 20. ve 60. bolumden sonra birer kez (Apple kendi sinirlar; veri toplanmaz)
         void MaybeAskReview(int n, bool replay)

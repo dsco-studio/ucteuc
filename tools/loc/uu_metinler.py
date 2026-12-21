@@ -123,6 +123,8 @@ T = {
 "usta.dailyDone": ["Bugünün bulmacası tamam! Yarın yenisi gelecek.", "Today's puzzle is done! A new one comes tomorrow.", "Das Tagesrätsel ist geschafft! Morgen kommt ein neues.", "Bugünün tapmacası tamamdır! Sabah yenisi gələcək."],
 "mile.t150": ["Çarşının ustası oldun!", "You're a Bazaar Master!", "Du bist Basarmeister!", "Bazarın ustası oldun!"],
 "mile.b150": ["Sekiz dükkânın hepsini bitirdin! Usta modu açıldı: karışık tezgâhlar ve daha zor dizilişler seni bekliyor.", "You've finished all eight shops! Master mode is open: mixed counters and tougher layouts await.", "Du hast alle acht Läden geschafft! Der Meistermodus ist offen: gemischte Theken und schwierigere Aufbauten warten.", "Səkkiz dükanın hamısını bitirdin! Usta rejimi açıldı: qarışıq piştaxtalar və daha çətin düzülüşlər səni gözləyir."],
+"map.count": ["{0} / {1} bölüm", "{0} / {1} levels", "{0} / {1} Level", "{0} / {1} bölmə"],
+"map.hint": ["Bitirdiğin bölüme dokun, tekrar oyna ve yıldız topla", "Tap a finished level to replay it and collect stars", "Tippe auf ein geschafftes Level, spiele es erneut und sammle Sterne", "Bitirdiyin bölməyə toxun, yenidən oyna və ulduz topla"],
 "mile.take": ["Teşekkürler!", "Thanks!", "Danke!", "Təşəkkürlər!"],
 "mile.t100": ["100 bölüm!", "100 levels!", "100 Level!", "100 bölmə!"],
 "mile.b100": ["Yüz tezgâhı toparladın. Hayri Usta sana bir kese Akçe hazırladı!", "You've cleared a hundred counters. Master Hayri has a purse of coins for you!", "Du hast hundert Theken geräumt. Meister Hayri hat einen Beutel Münzen für dich!", "Yüz piştaxtanı yığışdırdın. Hayri Usta sənə bir kisə Axça hazırlayıb!"],

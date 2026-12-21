@@ -1,19 +1,14 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace UcteUc
 {
-    // Bolum haritasi (20 Ara 2026, Cay'in penceredeki dugum yolunun yerine): tam ekran, yana kayan avlu duvari ve
-    // uzun bir camasir ipi. Her bolum ipe mandalla asili kucuk bir hali: yikananlar renkli (yildizlariyla),
-    // siradaki kirli ve nabiz atar ("Yika!"), ilerisi soluk ve kilitli. Biten haliya dokununca tekrar oynanir.
+    // Dukkanin bolumleri (Ucte Uc'e ozgu): oyundaki karolardan 4x5 bir tezgah. Biten karoda yildizlar,
+    // siradaki yesil cerceveli, ilerisi kilitli. Biten ya da siradaki karoya dokununca o bolum oynanir.
     public class UULevelMap : UUModal
     {
         int from = 1, to;
         string head;
-        RectTransform view, content;
-
-        const float Step = 270, PadL = 330, PadR = 380, RugW = 206, RugH = 258, PoleEvery = 5, Sag = 46;
 
         public static void Show() => Show(1, 0, null);
 
@@ -26,227 +21,79 @@ namespace UcteUc
 
         void Build()
         {
-            BuildFull(new Color(0.96f, 0.90f, 0.78f, 1f));
-            var v = UUUI.Img(cardBg.transform, "Gorunum", UUArt.Px, new Color(0, 0, 0, 0), true);
-            view = v.rectTransform;
-            UUUI.Stretch(view);
-            v.gameObject.AddComponent<RectMask2D>();
-            content = UUUI.Rect(view, "Icerik");
-            content.anchorMin = new Vector2(0, 0); content.anchorMax = new Vector2(0, 1);
-            content.pivot = new Vector2(0, 0.5f);
-            var sr = v.gameObject.AddComponent<ScrollRect>();
-            sr.content = content; sr.viewport = view; sr.vertical = false; sr.horizontal = true;
-            sr.scrollSensitivity = 40; sr.movementType = ScrollRect.MovementType.Elastic; sr.decelerationRate = 0.14f;
-
-            // ust serit: geri, baslik, yildiz
-            var safe = UUUI.Rect(cardBg.transform, "Guvenli");
-            UUUI.Stretch(safe);
-            safe.gameObject.AddComponent<UUSafeArea>();
-            var bar = UUUI.Img(safe, "UstSerit", UUArt.Pill, UUColors.A(UUColors.Night, 0.84f));
-            UUUI.Place(bar.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -90), new Vector2(1010, 132));
-            var back = UUUI.RoundButton(bar.transform, "Geri", "home", 104, UUColors.Cream, UUColors.Ink, () => Close());
-            UUUI.Place((RectTransform)back.transform, new Vector2(0, 0.5f), new Vector2(76, 2), new Vector2(104, 104));
-            var t = UUUI.Txt(bar.transform, string.IsNullOrEmpty(head) ? UULoc.T("map.title") : head, 40, UUColors.Cream, true, TextAnchor.MiddleLeft);
-            UUUI.Place(t.rectTransform, new Vector2(0, 1), new Vector2(150, -18), new Vector2(560, 56), new Vector2(0, 1));
-            UUUI.Fit(t, 26);
-            var sub = UUUI.Txt(bar.transform, SubLine(), 28, UUColors.A(UUColors.Cream, 0.8f), true, TextAnchor.MiddleLeft);
-            UUUI.Place(sub.rectTransform, new Vector2(0, 0), new Vector2(150, 16), new Vector2(560, 44), new Vector2(0, 0));
-            UUUI.Fit(sub, 20);
-            var star = UUUI.Img(bar.transform, "Yildiz", UUArt.Pill, UUColors.A(UUColors.Cream, 0.95f));
-            UUUI.Place(star.rectTransform, new Vector2(1, 0.5f), new Vector2(-140, 2), new Vector2(230, 84));
-            var si = UUUI.Icon(star.transform, "star", new Vector2(58, 58), Color.white);
-            UUUI.Place(si.rectTransform, new Vector2(0, 0.5f), new Vector2(38, 2), new Vector2(58, 58));
-            var st = UUUI.Txt(star.transform, StarLine(), 30, UUColors.Ink, true);
-            UUUI.Stretch(st.rectTransform, 66, 2, 10, 0);
-            UUUI.Fit(st, 20);
-
-            // alt ipucu
-            var hint = UUUI.Img(safe, "Ipucu", UUArt.Pill, UUColors.A(UUColors.Night, 0.7f));
-            UUUI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(900, 74));
-            var ht = UUUI.Txt(hint.transform, UULoc.T("map.sub"), 28, UUColors.Cream, true);
-            UUUI.Stretch(ht.rectTransform, 24, 2, 24, 0);
-            UUUI.Fit(ht, 18);
-
-            StartCoroutine(Layout());
-        }
-
-        int First => from;
-        int Last => to > 0 ? Mathf.Min(to, UULevels.Count) : UULevels.Count;
-
-        string SubLine()
-        {
-            int done = Mathf.Clamp(UUSave.level - 1 - (First - 1), 0, Last - First + 1);
-            return UULoc2.F("order.rugs", done, Last - First + 1);
-        }
-
-        string StarLine()
-        {
-            int s = 0;
-            for (int i = First; i <= Last; i++) s += UUSave.StarsOf(i);
-            return s + "/" + (Last - First + 1) * 3;
-        }
-
-        // ekran boyu belli olunca kur (arka plan karolari ekran yuksekligine gore)
-        IEnumerator Layout()
-        {
-            yield return null;
-            float H = Mathf.Max(800f, view.rect.height), W = view.rect.width;
-            int n = Last, cnt = Mathf.Max(1, n - First + 1);
-            float width = Mathf.Max(W, PadL + (cnt - 1) * Step + PadR);
-            content.sizeDelta = new Vector2(width, 0);
-
-            // arka plan: avlu duvari; karolar sirayla aynalanir (kenarlar birbirine oturur)
-            var bgSpr = UUArt.Get("bg_ip");
-            float tw = H * 1.5f;
-            for (int k = 0; k * tw < width + tw; k++)
+            if (to < from)
             {
-                var raw = new GameObject("Duvar" + k, typeof(RectTransform)).AddComponent<RawImage>();
-                raw.transform.SetParent(content, false);
-                raw.raycastTarget = false;
-                if (bgSpr != null) raw.texture = bgSpr.texture;
-                raw.uvRect = k % 2 == 0 ? new Rect(0, 0, 1, 1) : new Rect(1, 0, -1, 1);
-                var rt = raw.rectTransform;
-                rt.anchorMin = new Vector2(0, 0); rt.anchorMax = new Vector2(0, 1); rt.pivot = new Vector2(0, 0.5f);
-                rt.sizeDelta = new Vector2(tw + 2, 0); rt.anchoredPosition = new Vector2(k * tw - 1, 0);
+                int stop = UULevels.ShopOf(UUSave.level);
+                from = UUJourney.StartOf(stop); to = UUJourney.EndOf(stop);
+                head = UUJourney.Name(stop);
             }
-
-            float ropeTop = H * 0.30f;   // ipin direk ucu (ustten)
-            int done = Mathf.Min(UUSave.level - 1, n);
-            // direkler ve ip
-            var ropeRoot = UUUI.Rect(content, "Ip");
-            UUUI.Stretch(ropeRoot);
-            int poles = Mathf.CeilToInt(cnt / PoleEvery) + 1;
-            for (int p = 0; p < poles; p++)
+            to = Mathf.Min(to, UULevels.Count);
+            int n = to - from + 1;
+            const int cols = 4; const float cell = 196, gap = 14;
+            int rows = (n + cols - 1) / cols;
+            float h = 250 + rows * (cell + gap) + 110;
+            BuildBase(new Vector2(900, h), true);
+            var t = Title(head ?? "", -86, 52);
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 28; t.resizeTextMaxSize = 52;
+            int done = Mathf.Clamp(UUSave.level - from, 0, n);
+            var sub = UUUI.Txt(cardBg.transform, UULoc.F("map.count", done, n), 30, UUColors.InkSoft);
+            UUUI.Place(sub.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(760, 44));
+            float w = cols * cell + (cols - 1) * gap;
+            for (int i = 0; i < n; i++)
             {
-                float x = PoleX(p);
-                var pole = UUUI.Img(ropeRoot, "Direk", UUArt.Round, new Color(0.47f, 0.33f, 0.22f, 1f));
-                pole.pixelsPerUnitMultiplier = 4f;
-                var prt = pole.rectTransform;
-                prt.anchorMin = prt.anchorMax = new Vector2(0, 1); prt.pivot = new Vector2(0.5f, 1);
-                prt.sizeDelta = new Vector2(30, H * 0.52f); prt.anchoredPosition = new Vector2(x, -ropeTop + 30);
-                var cap = UUUI.Img(ropeRoot, "Tepe", UUArt.Circle, UUColors.Tea);
-                UUUI.Place(cap.rectTransform, new Vector2(0, 1), new Vector2(x, -ropeTop + 34), new Vector2(46, 46));
-                if (p < poles - 1) Rope(ropeRoot, x, PoleX(p + 1), ropeTop);
+                int num = from + i, c = i % cols, r = i / cols;
+                Cell(num, new Vector2(-w * 0.5f + cell * 0.5f + c * (cell + gap), -210 - cell * 0.5f - r * (cell + gap)), cell);
             }
-            for (int i = First; i <= n; i++)
-                Rug(content, i, RugX(i - First), ropeTop, i <= done, i == done + 1);
-
-            // Pamuk siradaki halinin altinda bekler
-            int cur = Mathf.Clamp(done + 1 - First, 0, cnt - 1);
-            var pam = UUUI.Img(content, "Pamuk", UUArt.Get("pamuk_cheer"), Color.white);
-            pam.preserveAspect = true;
-            UUUI.Place(pam.rectTransform, new Vector2(0, 1), new Vector2(RugX(cur) + 40, -(H * 0.74f)), new Vector2(260, 260));
-            pam.gameObject.AddComponent<UUBob>().Amp = 8f;
-
-            // siradakine kaydir
-            float target = RugX(cur) - W * 0.5f;
-            content.anchoredPosition = new Vector2(-Mathf.Clamp(target, 0, Mathf.Max(0, width - W)), 0);
+            var hint = UUUI.Txt(cardBg.transform, UULoc.T("map.hint"), 26, UUColors.InkSoft);
+            UUUI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(780, 70));
+            hint.resizeTextForBestFit = true; hint.resizeTextMinSize = 18; hint.resizeTextMaxSize = 26;
         }
 
-        static float RugX(int k) => PadL + k * Step;
-        static float PoleX(int p) => PadL - Step * 0.5f + p * Step * PoleEvery;
-
-        // iki direk arasi sarkik ip (kucuk parcalarla), y ustten asagi pozitif
-        static float RopeY(float x, float x0, float x1, float top)
+        void Cell(int num, Vector2 pos, float size)
         {
-            float u = Mathf.Clamp01((x - x0) / (x1 - x0));
-            return top + 4f * Sag * u * (1 - u);
-        }
-
-        float RopeAt(float x, float top)
-        {
-            float p = Mathf.Floor((x - PoleX(0)) / (Step * PoleEvery));
-            float x0 = PoleX((int)p), x1 = PoleX((int)p + 1);
-            return RopeY(x, x0, x1, top);
-        }
-
-        static void Rope(RectTransform parent, float x0, float x1, float top)
-        {
-            const int seg = 24;
-            for (int i = 0; i < seg; i++)
+            bool isDone = num < UUSave.level, current = num == UUSave.level, locked = num > UUSave.level;
+            var b = UUUI.Btn(cardBg.transform, "Bolum" + num, new Vector2(size, size), Color.white, () => { if (!locked) Pick(num); }, UUArt.Get("karo"), false);
+            var rt = (RectTransform)b.transform;
+            UUUI.Place(rt, new Vector2(0.5f, 1), pos, new Vector2(size, size));
+            var img = b.GetComponent<Image>();
+            if (img != null) { img.type = Image.Type.Simple; img.preserveAspect = true; img.color = locked ? new Color(0.72f, 0.70f, 0.68f, 0.75f) : Color.white; }
+            b.interactable = !locked;
+            if (current)
             {
-                float a = Mathf.Lerp(x0, x1, i / (float)seg), b = Mathf.Lerp(x0, x1, (i + 1) / (float)seg);
-                float ya = RopeY(a, x0, x1, top), yb = RopeY(b, x0, x1, top);
-                var piece = UUUI.Img(parent, "P", UUArt.Px, new Color(0.96f, 0.93f, 0.86f, 1f));
-                var rt = piece.rectTransform;
-                rt.anchorMin = rt.anchorMax = new Vector2(0, 1); rt.pivot = new Vector2(0.5f, 0.5f);
-                float dx = b - a, dy = yb - ya;
-                rt.sizeDelta = new Vector2(Mathf.Sqrt(dx * dx + dy * dy) + 2, 7);
-                rt.anchoredPosition = new Vector2((a + b) * 0.5f, -(ya + yb) * 0.5f);
-                rt.localRotation = Quaternion.Euler(0, 0, -Mathf.Atan2(dy, dx) * Mathf.Rad2Deg);
-                var sh = UUUI.Img(parent, "G", UUArt.Px, new Color(0.25f, 0.18f, 0.12f, 0.35f));
-                var srt = sh.rectTransform;
-                srt.anchorMin = srt.anchorMax = new Vector2(0, 1);
-                srt.sizeDelta = rt.sizeDelta; srt.anchoredPosition = rt.anchoredPosition + new Vector2(0, -4);
-                srt.localRotation = rt.localRotation;
-                sh.transform.SetSiblingIndex(piece.transform.GetSiblingIndex());
-            }
-        }
-
-        void Rug(RectTransform content, int i, float x, float top, bool finished, bool isNext)
-        {
-            var d = UULevels.Meta(i);
-            bool hard = UULevels.IsHard(d), vhard = UULevels.IsVeryHard(d), locked = !finished && !isNext;
-            float y = RopeAt(x, top);
-            var holder = UUUI.Rect(content, "Hali" + i);
-            holder.anchorMin = holder.anchorMax = new Vector2(0, 1); holder.pivot = new Vector2(0.5f, 1);
-            holder.sizeDelta = new Vector2(RugW, RugH + 120); holder.anchoredPosition = new Vector2(x, -y + 6);
-            // hafif egiklik (ruzgar), her hali farkli
-            holder.localRotation = Quaternion.Euler(0, 0, ((i * 37) % 7 - 3) * 0.8f);
-            var spr = UUArt.Get(UUCarpetArt.Name(d.carpet));
-            Color tint = finished ? Color.white : isNext ? new Color(0.72f, 0.66f, 0.58f, 1f) : new Color(0.55f, 0.56f, 0.6f, 0.9f);
-            var shadow = UUUI.Img(holder, "Golge", UUArt.Shadow, new Color(0, 0, 0, 0.30f));
-            UUUI.Place(shadow.rectTransform, new Vector2(0.5f, 1), new Vector2(10, -14), new Vector2(RugW + 40, RugH + 40), new Vector2(0.5f, 1));
-            var b = UUUI.Btn(holder, "Dugme", new Vector2(RugW, RugH), tint, () => Pick(i, locked), spr, false);
-            var brt = (RectTransform)b.transform;
-            UUUI.Place(brt, new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(RugW, RugH), new Vector2(0.5f, 1));
-            b.transform.Find("Yuz").GetComponent<Image>().preserveAspect = false;
-            // mandallar
-            for (int k = -1; k <= 1; k += 2)
-            {
-                var pin = UUUI.Img(holder, "Mandal", UUArt.Round, isNext ? UUColors.Tea : UUColors.CreamDark);
-                pin.pixelsPerUnitMultiplier = 3.2f;
-                UUUI.Place(pin.rectTransform, new Vector2(0.5f, 1), new Vector2(k * RugW * 0.30f, 8), new Vector2(26, 46), new Vector2(0.5f, 1));
-            }
-            // numara etiketi
-            var tag = UUUI.Img(holder, "Etiket", UUArt.Pill, isNext ? UUColors.Green : hard ? (vhard ? UUColors.TeaDark : UUColors.Tea) : UUColors.A(UUColors.Cream, 0.96f));
-            UUUI.Place(tag.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -RugH - 6), new Vector2(132, 58), new Vector2(0.5f, 1));
-            bool darkTag = isNext || hard;
-            var tt = UUUI.Txt(tag.transform, i.ToString() + (hard ? (vhard ? " !!" : " !") : ""), 32, darkTag ? UUColors.Cream : UUColors.Ink, true);
-            UUUI.Stretch(tt.rectTransform, 0, 2, 0, 0);
-            if (finished)
-            {
-                int s = UUSave.StarsOf(i);
-                for (int k = 0; k < 3; k++)
-                {
-                    var si = UUUI.Icon(holder, "star", new Vector2(40, 40), k < s ? Color.white : UUColors.A(UUColors.Cream, 0.35f));
-                    UUUI.Place(si.rectTransform, new Vector2(0.5f, 1), new Vector2((k - 1) * 42, -RugH - 82), new Vector2(40, 40));
-                }
+                var ring = UUUI.Img(rt, "Sira", UUArt.CardBorder, UUColors.Green);
+                ring.pixelsPerUnitMultiplier = 1.2f; ring.raycastTarget = false;
+                UUUI.Stretch(ring.rectTransform, -4, -2, -4, -8);
             }
             if (locked)
             {
-                var lk = UUUI.Icon(holder, "lock", new Vector2(70, 70), Color.white);
-                UUUI.Place(lk.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -RugH * 0.5f + 10), new Vector2(70, 70));
+                var lk = UUUI.Icon(rt, "lock", new Vector2(66, 66), new Color(1, 1, 1, 0.8f));
+                UUUI.Place(lk.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 8), new Vector2(66, 66));
+                lk.raycastTarget = false;
+                return;
             }
-            if (isNext)
+            var tx = UUUI.Txt(rt, num.ToString(), 56, current ? UUColors.GreenDark : UUColors.Ink, true);
+            UUUI.Place(tx.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, isDone ? 28 : 12), new Vector2(size - 30, 70));
+            tx.raycastTarget = false;
+            if (isDone)
             {
-                // kirli: ortada kopuk kabarcigi ve "Yika!" yazisi
-                var wash = UUUI.Img(holder, "Yika", UUArt.Pill, UUColors.Green);
-                UUUI.Place(wash.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -RugH * 0.5f + 34), new Vector2(170, 70));
-                var wt = UUUI.Txt(wash.transform, UULoc.T("home.play") + "!", 34, UUColors.Cream, true);
-                UUUI.Stretch(wt.rectTransform, 0, 2, 0, 0);
-                holder.gameObject.AddComponent<UUMapPulse>();
+                int st = UUSave.StarsOf(num);
+                for (int s = 0; s < 3; s++)
+                {
+                    var star = UUUI.Icon(rt, "star", new Vector2(40, 40), s < st ? Color.white : new Color(0.3f, 0.3f, 0.35f, 0.25f));
+                    UUUI.Place(star.rectTransform, new Vector2(0.5f, 0.5f), new Vector2((s - 1) * 44, -34), new Vector2(40, 40));
+                    star.raycastTarget = false;
+                }
             }
         }
 
-        void Pick(int i, bool locked)
+        void Pick(int i)
         {
-            if (locked) { UUAudio.Error(); return; }
+            UUAudio.Play("sfx_tap", 0.6f);
             Close(() => UUApp.I.PlayLevel(i));
         }
     }
 
-    // siradaki bolum: yavas nabiz
+    // siradaki ogeyi hafifce buyutup kucultur (Carsi kartlari da kullanir)
     public class UUMapPulse : MonoBehaviour
     {
         void Update()
