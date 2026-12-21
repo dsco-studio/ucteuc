@@ -60,7 +60,8 @@ namespace UcteUc
         {
             var t = UUUI.Txt(cardBg.transform, s, size, UUColors.Ink, true);
             UUUI.Place(t.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(card.sizeDelta.x - 80, 80));
-            t.resizeTextForBestFit = true; t.resizeTextMinSize = Mathf.Min(30, size); t.resizeTextMaxSize = size;   // uzun dillerde tek satira sigar
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = Mathf.Min(30, size); t.resizeTextMaxSize = size;   // uzun dillerde kutuya sigar
+            t.verticalOverflow = VerticalWrapMode.Truncate;
             return t;
         }
 

@@ -34,7 +34,7 @@ namespace UcteUc
             float h = 250 + rows * (cell + gap) + 110;
             BuildBase(new Vector2(900, h), true);
             var t = Title(head ?? "", -86, 52);
-            t.resizeTextForBestFit = true; t.resizeTextMinSize = 28; t.resizeTextMaxSize = 52;
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 28; t.resizeTextMaxSize = 52; t.verticalOverflow = VerticalWrapMode.Truncate;
             int done = Mathf.Clamp(UUSave.level - from, 0, n);
             var sub = UUUI.Txt(cardBg.transform, UULoc.F("map.count", done, n), 30, UUColors.InkSoft);
             UUUI.Place(sub.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(760, 44));

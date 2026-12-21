@@ -131,7 +131,7 @@ namespace UcteUc
         {
             if (!UUJourney.Unlocked(stop)) { UUAudio.Error(); UUToast.Show(UULoc2.F("map.locked", UUJourney.StartOf(stop))); return; }
             UUAudio.Play("sfx_tap", 0.7f);
-            Close(() => UULevelMap.Show(UUJourney.StartOf(stop), UUJourney.EndOf(stop), UUJourney.Name(stop) + " · " + UUJourney.Order(stop)));
+            Close(() => UULevelMap.Show(UUJourney.StartOf(stop), UUJourney.EndOf(stop), UUJourney.Name(stop)));
         }
 
         IEnumerator ScrollTo(RectTransform content, RectTransform view, int index)

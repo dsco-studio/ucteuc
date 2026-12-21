@@ -82,6 +82,13 @@ namespace UcteUc
                 foreach (Transform c in app.ModalRoot) UnityEngine.Object.Destroy(c.gameObject);
                 yield return null;
             }
+            {   // siparis defteri denetimi: ilerleme yazildi mi, teslim Akce veriyor mu
+                var os = UUOrders.All; string line = "";
+                foreach (var o in os) line += o.item + " " + o.have + "/" + o.need + "; ";
+                int c0 = UUSave.coins, got = 0, d0 = UUOrders.Delivered;
+                for (int i = 0; i < os.Length; i++) got += UUOrders.Claim(i);
+                Debug.Log("BOT_SIPARIS|" + line + "|teslim odulu " + got + "|Akce farki " + (UUSave.coins - c0) + "|teslim sayisi " + d0 + "->" + UUOrders.Delivered);
+            }
             Debug.Log("BOT_BITTI|kazandi " + won + "|kaybetti " + lost + "|hata " + err);
         }
 
