@@ -1,0 +1,180 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace UcteUc
+{
+    // Ses efektleri (havuzlu) ve bahce ambiyansi.
+    public class UUAudio : MonoBehaviour
+    {
+        static UUAudio I;
+        readonly List<AudioSource> pool = new List<AudioSource>();
+        readonly Dictionary<string, AudioClip> clips = new Dictionary<string, AudioClip>();
+        AudioSource amb;
+        // muzik: parcalar sirayla (her biri Loops kez), aralarinda capraz gecis
+        readonly AudioSource[] mus = new AudioSource[2];
+        readonly float[] musW = { 1f, 0f };
+        static readonly string[] Tracks = { "mus_menu", "mus_game" };   // v2.0 Ucte Uc: menu / oyun
+        const int Loops = 2;
+        const float XFade = 1.6f;
+        int cur;
+        float curTime, musVol;
+        bool xfading;
+        float duck = 1f;          // kazanma muzigi calarken muzik kisilir
+        int next;
+
+        public static void Create(Transform parent)
+        {
+            var go = new GameObject("Ses");
+            go.transform.SetParent(parent, false);
+            I = go.AddComponent<UUAudio>();
+            for (int i = 0; i < 10; i++)
+            {
+                var s = go.AddComponent<AudioSource>();
+                s.playOnAwake = false;
+                I.pool.Add(s);
+            }
+            I.amb = go.AddComponent<AudioSource>();
+            I.amb.loop = true;
+            I.amb.playOnAwake = false;
+            I.amb.volume = 0f;
+            // v1.2: bahce ambiyansi kaldirildi (kullanici istegi) -> amb kaynagi bos kalir
+            for (int i = 0; i < 2; i++)
+            {
+                var m = go.AddComponent<AudioSource>();
+                m.loop = true;
+                m.playOnAwake = false;
+                m.volume = 0f;
+                m.clip = Resources.Load<AudioClip>("Audio/" + Tracks[i]);
+                I.mus[i] = m;
+            }
+            ApplyAmbience();
+        }
+
+        AudioClip Clip(string name)
+        {
+            if (!clips.TryGetValue(name, out var c))
+            {
+                c = Resources.Load<AudioClip>("Audio/" + name);
+                clips[name] = c;
+            }
+            return c;
+        }
+
+        public static void Play(string name, float volume = 1f, float pitchJitter = 0.04f, float pitch = 1f)
+        {
+            if (I == null || !UUSave.sfx) return;
+            var c = I.Clip(name);
+            if (c == null) return;
+            if (UUDebugTour.VideoMode) Debug.Log("VSES|" + name + "|" + volume.ToString(System.Globalization.CultureInfo.InvariantCulture) + "|" + pitch.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            var s = I.pool[I.next];
+            I.next = (I.next + 1) % I.pool.Count;
+            s.pitch = pitch * (1f + Random.Range(-pitchJitter, pitchJitter));
+            s.volume = volume;
+            s.clip = c;
+            s.Play();
+        }
+
+        public static void ApplyAmbience()
+        {
+            if (I == null) return;
+            if (I.amb.clip != null && UUSave.ambience && !I.amb.isPlaying) I.amb.Play();
+            var m = I.mus[I.cur];
+            if (m.clip != null && UUSave.music && !m.isPlaying) m.Play();
+        }
+
+        // gelistirme: siradaki parcaya gecisi hemen baslat
+        public static void DebugNextTrack()
+        {
+            if (I == null) return;
+            I.gameMode = !I.gameMode;
+        }
+
+        bool gameMode;
+        public static void SetGameMusic(bool game) { if (I != null) I.gameMode = game; }
+
+        public static string NowPlaying => I == null ? "" : Tracks[I.cur] + (I.xfading ? " -> " + Tracks[1 - I.cur] : "");
+
+        public static void Duck(float seconds)
+        {
+            if (I != null) I.duckTimer = seconds;
+        }
+        float duckTimer;
+
+        void Update()
+        {
+            if (amb == null) return;
+            // muzik: kazanma sesinde kisa sureligine kisilir
+            duckTimer -= UUTime.Dt;
+            duck = Mathf.MoveTowards(duck, duckTimer > 0 ? 0.25f : 1f, UUTime.Dt * 1.5f);
+            float dt = UUTime.Dt;
+            float mt = UUSave.music ? 0.30f * duck : 0f;
+            musVol = Mathf.MoveTowards(musVol, mt, dt * 0.4f);
+            var a = mus[cur];
+            int nx = 1 - cur;
+            if (UUSave.music && a.clip != null)
+            {
+                if (!a.isPlaying) a.Play();
+                if (xfading && !mus[nx].isPlaying) mus[nx].Play();
+                // v2.0: menude menu parcasi, oyunda oyun parcasi (yumusak gecis)
+                int want = gameMode ? 1 : 0;
+                if (!xfading && want != cur && mus[nx].clip != null)
+                {
+                    xfading = true;
+                    mus[nx].time = 0f;
+                    mus[nx].Play();
+                }
+                if (xfading)
+                {
+                    musW[cur] = Mathf.Max(0f, musW[cur] - dt / XFade);
+                    musW[nx] = Mathf.Min(1f, musW[nx] + dt / XFade);
+                    if (musW[cur] <= 0f)
+                    {
+                        a.Stop();
+                        cur = nx;
+                        xfading = false;
+                    }
+                }
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                mus[i].volume = musVol * musW[i];
+                if (musVol <= 0.001f && !UUSave.music && mus[i].isPlaying) mus[i].Pause();
+            }
+            float target = UUSave.ambience ? (UUSave.music ? 0.22f : 0.5f) : 0f;
+            amb.volume = Mathf.MoveTowards(amb.volume, target, UUTime.Dt * 0.5f);
+            if (amb.volume <= 0.001f && !UUSave.ambience && amb.isPlaying) amb.Pause();
+            if (UUSave.ambience && !amb.isPlaying && amb.clip != null) amb.Play();
+        }
+
+        // kisa yollar (v2.0 Ucte Uc sesleri)
+        public static void Tap() => Play("sfx_tap", 0.6f);
+        public static void Select() => Play("sfx_select", 0.55f);
+        public static void Error() => Play("sfx_error", 0.6f, 0f);
+        public static void Win() { Duck(3.5f); Play("sfx_win", 0.9f, 0f); }
+        public static void Fail() { Duck(2f); Play("sfx_fail", 0.85f, 0f); }
+        public static void Coin() => Play("sfx_coin", 0.6f, 0.08f);
+        public static void Found() => Play("sfx_found", 0.8f, 0.05f);
+        public static void Meow() => Play("sfx_meow", 0.7f, 0.08f);
+        public static void Gum() => Play("sfx_gum", 0.8f, 0.08f);
+        public static void Bubble() => Play("sfx_bubble", 0.6f, 0.1f);
+        public static void Magnet() => Play("sfx_magnet", 0.8f, 0f);
+
+        // surtme sesi: alet hareket ettikce kisa ornegi tekrar tetikler (hiz/kaldirilan kire gore ses)
+        float nextScrub;
+        public static void Scrub(Tool t, float intensity)
+        {
+            if (I == null || intensity <= 0.02f || UUTime.T < I.nextScrub) return;
+            string c; float gap;
+            switch (t)
+            {
+                case Tool.Hose: c = "sfx_spray"; gap = 0.5f; break;
+                case Tool.Spray: c = "sfx_bubble"; gap = 0.42f; break;
+                case Tool.Steam: c = "sfx_steam"; gap = 0.55f; break;
+                case Tool.Comb: case Tool.Needle: c = "sfx_brush"; gap = 0.5f; break;
+                default: c = "sfx_brush"; gap = 0.32f; break;
+            }
+            I.nextScrub = UUTime.T + gap;
+            Play(c, Mathf.Lerp(0.25f, 0.75f, Mathf.Clamp01(intensity)), 0.1f, t == Tool.Roller ? 0.8f : 1f);
+        }
+    }
+}

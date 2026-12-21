@@ -1,0 +1,314 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace UcteUc
+{
+    // v2.0 test: yazi tasmasi turu. Yalnizca WebGL adresinde "tasma=1" varsa (ya da editorde) calisir.
+    // 4 dilde her ekrani acar, her Text'in sigdigi satir sayisini olcer, tasanlari konsola yazar:
+    //   TASMA|dil|ekran|yol|satir/kapasite|punto|kutu|metin
+    // Sonunda "TASMA_BITTI|adet" yazar. Oyuncu bu modu hic gormez.
+    public static class UUDebugTour
+    {
+        // ekran turu (CI, Linux oyuncusu): -ekranTuru <klasor>  -> her dil/ekran icin PNG
+        public static string ShotDir
+        {
+            get
+            {
+                var a = Environment.GetCommandLineArgs();
+                for (int i = 0; i < a.Length - 1; i++) if (a[i] == "-ekranTuru") return a[i + 1];
+                return null;
+            }
+        }
+
+        public static bool Wanted
+        {
+            get
+            {
+#if UNITY_EDITOR
+                return false;
+#else
+                if (ShotDir != null) return true;
+                string u = Application.absoluteURL ?? "";
+                return u.Contains("tasma=1");
+#endif
+            }
+        }
+
+        // WebGL ekran turu: ?ekran=1 -> her ekranda konsola EKRAN_CEK yazar, disaridaki Chrome goruntuyu alir
+        static bool WebShots => (Application.absoluteURL ?? "").Contains("ekran=1");
+
+        static int count;
+        static readonly HashSet<string> seen = new HashSet<string>();
+
+        public static IEnumerator Heartbeat()
+        {
+            while (true)
+            {
+                Debug.Log("EKRAN_TURU: kalp " + Time.frameCount + " kare, " + Mathf.RoundToInt(Time.realtimeSinceStartup) + " sn");
+                yield return new WaitForSecondsRealtime(5f);
+            }
+        }
+
+        public static IEnumerator Run()
+        {
+            yield return new WaitForSecondsRealtime(3f);
+            var app = UUApp.I;
+            string oldLang = UUSave.lang;
+            var steps = new List<KeyValuePair<string, Action>>
+            {
+                Step("ana_sayfa", () => { }),
+                Step("yolculuk", () => UUJourneyMap.Show()),
+                Step("durak_karti", () => UUStopCard.Show(2, null)),
+                Step("bolum_haritasi", () => UULevelMap.Show(1, 60, UUJourney.Name(0) + " · " + UUJourney.Order(0))),
+                Step("carsi", () => UUShop.Show()),
+                Step("hediye", () => UUGift.Show()),
+                Step("ayarlar", () => UUSettings.Show(false)),
+                Step("istatistik", () => UUStatsPanel.Show()),
+                Step("rozetler", () => app.OpenAchievements()),
+                Step("dukkan", () => app.OpenCollection()),
+                Step("album", () => UUBookPanel.Show()),
+                Step("album_karti", () => UUBookCard.Show(0)),
+                Step("nasil_oynanir", () => UUHowTo.Show()),
+                Step("tanitim_temel", () => UUIntroCard.Show(UUIntroCard.Basic, null)),
+                Step("tanitim_su", () => UUIntroCard.Show(UUIntroCard.Water, null)),
+                Step("tanitim1", () => UUIntroCard.Show(1, null)),
+                Step("tanitim4", () => UUIntroCard.Show(4, null)),
+                Step("tanitim5", () => UUIntroCard.Show(5, null)),
+                Step("tanitim7", () => UUIntroCard.Show(7, null)),
+                Step("tanitim9", () => UUIntroCard.Show(9, null)),
+                Step("tanitim10", () => UUIntroCard.Show(10, null)),
+                Step("tanitim11", () => UUIntroCard.Show(11, null)),
+                Step("gunun_halisi", () => UUDailyCard.Show()),
+                Step("gunun_halisi_kazan", () => UUDailyWin.Show(40, 10, 3, null)),
+                Step("kazandin", () => UUWin.Show(12, true, 50, 14, 5, 3, null)),
+                Step("kutlama", () => UUMilestone.Show(480, null)),
+                Step("oyun", () => { Clean(); app.PlayLevel(5); }),
+                Step("oyun_camur", () => { Clean(); app.PlayLevel(12); }),
+                Step("oyun_sakiz", () => { Clean(); app.PlayLevel(45); }),
+                Step("oyun_esya", () => { Clean(); app.PlayLevel(110); }),
+                Step("oyun_dugum", () => { Clean(); app.PlayLevel(170); }),
+                Step("oyun_yirtik", () => { Clean(); app.PlayLevel(260); }),
+                Step("oyun_buyuk", () => { Clean(); app.PlayLevel(468); }),
+                Step("su_bitti", () => UUOutOfMoves.Show()),
+                Step("onay", () => UUConfirm.Show(UULoc2.T("b.bomb.t"), UULoc2.T("b.bomb.b"), "steambomb", 200, () => { }, () => { })),
+                Step("ogretici", () => { UUSave.tutorialDone &= ~(1 << 21); app.PlayLevel(1); }),
+                // magaza gorselleri icin temiz oyun ekranlari (tanitim kartsiz, baslangic guclendiricisiz)
+                Step("magaza_oyun1", () => { Clean(); app.PlayLevel(26); app.Board.DebugShowcase(0.55f); }),
+                Step("magaza_oyun2", () => { Clean(); app.PlayLevel(101); app.Board.DebugShowcase(0.5f); }),
+                Step("magaza_oyun3", () => { Clean(); app.PlayLevel(41); app.Board.DebugShowcase(0.45f); }),
+                Step("magaza_kazan", () => { Clean(); app.PlayLevel(26); app.Board.DebugShowcase(1.2f); UUWin.Show(26, false, 35, 14, 6, 3, null); }),
+                Step("magaza_dukkan", () => { Showcase(); app.OpenCollection(); }),
+                Step("avlu", () => { Showcase(); UUSave.level = 560; UUSave.coins = 4200; UUSave.decor = 0x00DFFFFF; app.OpenCollection(); }),
+                Step("nadir", () => { Showcase(); UUSave.level = 560; UUSave.coins = 4200; UUSave.decor = 0x0FFFFFFF; app.OpenCollection(); }),
+                Step("magaza_album", () => { Showcase(); UUBookPanel.Show(); }),
+                Step("magaza_yolculuk", () => { Showcase(); UUJourneyMap.Show(); }),
+                Step("magaza_ana", () => { Showcase(); app.ShowHome(); }),
+            };
+            int oldTut = UUSave.tutorialDone, oldM3 = UUSave.bStartWater, oldSG = UUSave.bStartWide;
+            count = 0; seen.Clear();
+            foreach (var lang in UULoc.Langs)
+            {
+                UUSave.lang = lang;
+                app.OnLanguageChanged();
+                app.ShowHome();
+                yield return new WaitForSecondsRealtime(1.2f);
+                foreach (var st in steps)
+                {
+                    var before = Children(app.ModalRoot);
+                    try { st.Value(); } catch (Exception e) { Debug.Log("TASMA_HATA|" + lang + "|" + st.Key + "|" + e.Message); }
+                    yield return new WaitForSecondsRealtime(1.3f);
+                    Audit(lang, st.Key);
+                    if (ShotDir != null) Debug.Log("EKRAN_TURU: " + lang + " " + st.Key);
+                    if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_" + st.Key); yield return new WaitForSecondsRealtime(2.5f); }
+                    if (ShotDir != null)
+                    {
+                        System.IO.Directory.CreateDirectory(ShotDir);
+                        ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(ShotDir, lang + "_" + st.Key + ".png"));
+                        yield return new WaitForEndOfFrame();
+                        yield return new WaitForSecondsRealtime(0.4f);
+                    }
+                    foreach (Transform c in app.ModalRoot) if (!before.Contains(c)) UnityEngine.Object.Destroy(c.gameObject);
+                    yield return new WaitForSecondsRealtime(0.25f);
+                }
+                app.ShowHome();
+                yield return new WaitForSecondsRealtime(0.8f);
+            }
+            UUSave.lang = oldLang;
+            UUSave.tutorialDone = oldTut; UUSave.bStartWater = oldM3; UUSave.bStartWide = oldSG;
+            UUSave.Save();
+            app.OnLanguageChanged();
+            Debug.Log("TASMA_BITTI|" + count);
+            if (ShotDir != null) { yield return new WaitForSecondsRealtime(1f); Application.Quit(); }
+        }
+
+        // ---------------- v2.0 tanitim videosu ----------------
+        // ?video=1&vlang=tr : oyun 30 kare/sn sabit zamanla ilerler (Time.captureFramerate), disaridaki Chrome her kareyi alir.
+        // Sahneler: camur -> sakiz/kahve -> kayip esya -> kisa bolum + kazandin -> yolculuk -> dukkan -> ana sayfa. Sonunda VIDEO_BITTI.
+        public static bool VideoMode
+        {
+            get
+            {
+#if UNITY_EDITOR
+                return false;
+#else
+                return (Application.absoluteURL ?? "").Contains("video=1");
+#endif
+            }
+        }
+
+        static string UrlParam(string key)
+        {
+            string u = Application.absoluteURL ?? "";
+            int i = u.IndexOf(key + "=");
+            if (i < 0) return null;
+            int j = u.IndexOfAny(new[] { '&', '#' }, i);
+            return j < 0 ? u.Substring(i + key.Length + 1) : u.Substring(i + key.Length + 1, j - i - key.Length - 1);
+        }
+
+        static void ClearModals()
+        {
+            foreach (Transform c in UUApp.I.ModalRoot) UnityEngine.Object.Destroy(c.gameObject);
+        }
+
+        public static IEnumerator VideoRun()
+        {
+            var app = UUApp.I;
+            string lang = UrlParam("vlang") ?? "en";
+            UUSave.lang = lang;
+            UUSave.sfx = true;
+            UUSave.level = 130;
+            UUSave.coins = 2300;
+            UUSave.decor = 0x3FF;
+            Clean();
+            app.OnLanguageChanged();
+            app.ShowHome();
+            UUAchievements.Check();                       // ilerlemeye gore rozet bildirimleri kayittan once gelip gecsin
+            yield return new WaitForSeconds(7f);          // acilis kapagi + rozet bildirimleri gecsin
+            ClearModals();
+            yield return null;
+
+            Debug.Log("VIDEO_BASLA");
+            // A: kisa bolum super firca ile bastan sona (en tatmin edici sahne) + kazandin karti
+            Clean(); app.PlayLevel(3);
+            yield return new WaitForSeconds(0.5f);
+            app.Board.AddSuperStrokes(30);
+            yield return app.Board.VideoPlay(8, 0.02f);
+            if (!app.Board.Won) app.Board.DebugWin();
+            yield return new WaitForSeconds(3.0f);
+            // B: sakiz kazima + rulo
+            ClearModals(); yield return null; Clean(); app.PlayLevel(45);
+            yield return new WaitForSeconds(0.5f);
+            yield return app.Board.VideoPlay(4, 0.05f);
+            // C: kayip esyalar: yari temiz hali + miknatis
+            ClearModals(); yield return null; Clean(); app.PlayLevel(101);
+            app.Board.DebugShowcase(0.45f);
+            yield return new WaitForSeconds(1.0f);
+            app.Board.UseMagnet();
+            yield return new WaitForSeconds(1.8f);
+            // E: yolculuk haritasi
+            ClearModals(); yield return null;
+            app.ShowHome();
+            yield return null;
+            ClearModals(); yield return null;
+            UUJourneyMap.Show();
+            yield return new WaitForSeconds(2.2f);
+            // F: dukkan
+            ClearModals(); yield return null;
+            app.OpenCollection();
+            yield return new WaitForSeconds(2.2f);
+            // G: ana sayfa
+            ClearModals(); yield return null;
+            yield return new WaitForSeconds(1.8f);
+            Debug.Log("VIDEO_BITTI");
+        }
+
+        // magaza gorselleri icin ilerlemis oyuncu gorunumu (yalniz CI turunda; kayit tarayicida kalir)
+        static void Showcase()
+        {
+            UUSave.level = Mathf.Max(UUSave.level, 196); UUSave.coins = 2450; UUSave.decor = 0x1FFF; UUSave.album = 0x2F7B;
+            if (UUSave.stars.Length < 195) { var sb = new System.Text.StringBuilder(); for (int i = 0; i < 195; i++) sb.Append(i % 5 == 3 ? '2' : '3'); UUSave.stars = sb.ToString(); }
+            UUSave.bookSeen = UUSave.album; UUSave.InvalidateStars(); UUSave.Save(); UUApp.I.RefreshHome();
+        }
+
+        static void Clean() { UUSave.tutorialDone = 0x7FFFFFFF; UUSave.bStartWater = 0; UUSave.bStartWide = 0; }
+
+        static KeyValuePair<string, Action> Step(string n, Action a) => new KeyValuePair<string, Action>(n, a);
+
+        static HashSet<Transform> Children(Transform t)
+        {
+            var h = new HashSet<Transform>();
+            foreach (Transform c in t) h.Add(c);
+            return h;
+        }
+
+        static void Audit(string lang, string screen)
+        {
+            foreach (var tx in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))
+            {
+                if (!tx.isActiveAndEnabled || string.IsNullOrEmpty(tx.text) || tx.color.a < 0.05f) continue;
+                if (tx.GetComponent<UUTapThrough>() != null) continue;
+                bool hidden = false;
+                foreach (var cg in tx.GetComponentsInParent<CanvasGroup>()) if (cg.alpha < 0.05f) { hidden = true; break; }
+                if (hidden) continue;
+                var r = tx.rectTransform.rect;
+                if (r.width < 4f) continue;
+                if (tx.resizeTextForBestFit)
+                {
+                    // kucultmeli yazi: yalnizca kesilmisse (tum harfler gorunmuyorsa) tasma say
+                    var cg2 = new TextGenerator();                      // cizilmemis (kaydirma disi) yazilar icin de olc
+                    cg2.Populate(tx.text, tx.GetGenerationSettings(new Vector2(r.width, r.height)));
+                    int need = tx.text.Replace("\n", "").Replace(" ", "").Length;
+                    int vis = 0;
+                    for (int ci = 0; ci < cg2.characterCountVisible && ci < tx.text.Length; ci++) if (tx.text[ci] != ' ' && tx.text[ci] != '\n') vis++;
+                    if (vis < need)
+                    {
+                        string k2 = lang + "|" + Path(tx.transform) + "|" + tx.text;
+                        if (seen.Add(k2)) { count++; Debug.Log("TASMA|" + lang + "|" + screen + "|" + Path(tx.transform) + "|kesik " + vis + "/" + need + "|" + tx.fontSize + "|" + Mathf.RoundToInt(r.width) + "x" + Mathf.RoundToInt(r.height) + "|" + tx.text.Replace("\n", "⏎")); }
+                    }
+                    continue;
+                }
+                var set = tx.GetGenerationSettings(new Vector2(r.width, r.height));
+                set.verticalOverflow = VerticalWrapMode.Overflow;
+                set.horizontalOverflow = HorizontalWrapMode.Wrap;
+                var gen = new TextGenerator();
+                gen.Populate(tx.text, set);
+                int lines = gen.lineCount;
+                float lh = tx.fontSize * tx.lineSpacing * 1.32f;
+                int cap = Mathf.Max(1, Mathf.FloorToInt((r.height + tx.fontSize * 0.45f) / lh));
+                string why = null;
+                if (lines > cap) why = lines + "/" + cap;
+                else
+                {
+                    // tek bir kelime kutudan genis mi
+                    var one = tx.GetGenerationSettings(new Vector2(r.width, r.height));
+                    one.horizontalOverflow = HorizontalWrapMode.Overflow;
+                    foreach (var w in tx.text.Split(' ', '\n'))
+                    {
+                        if (w.Length < 2) continue;
+                        float pw = gen.GetPreferredWidth(w, one) / Mathf.Max(0.0001f, tx.pixelsPerUnit);
+                        if (pw > r.width * 1.02f) { why = "kelime:" + w; break; }
+                    }
+                }
+                if (why == null) continue;
+                string key = lang + "|" + Path(tx.transform) + "|" + tx.text;
+                if (!seen.Add(key)) continue;
+                count++;
+                Debug.Log("TASMA|" + lang + "|" + screen + "|" + Path(tx.transform) + "|" + why + "|" + tx.fontSize + "|" +
+                          Mathf.RoundToInt(r.width) + "x" + Mathf.RoundToInt(r.height) + "|" + tx.text.Replace("\n", "⏎"));
+            }
+        }
+
+        static string Path(Transform t)
+        {
+            string p = t.name;
+            for (int i = 0; i < 4 && t.parent != null; i++) { t = t.parent; p = t.name + "/" + p; }
+            return p;
+        }
+    }
+
+    // isaretleyici: olcumden muaf tutulacak yazilar icin (su an kullanilmiyor)
+    public class UUTapThrough : MonoBehaviour { }
+}

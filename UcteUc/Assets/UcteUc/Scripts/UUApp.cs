@@ -1,0 +1,582 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+
+namespace UcteUc
+{
+    // Uygulamanin giris noktasi. Sahne kurulumu gerektirmez: her sey koddan olusturulur.
+    public class UUApp : MonoBehaviour
+    {
+        public const string PrivacyUrl = "https://dsco-studio.github.io/ucteuc/privacy.html";
+        // v2.0 Ucte Uc kazanma odulu: normal / zor / cok zor + kalan su bonusu (her %5 icin 2 jeton, en fazla 20)
+        public static readonly int[] TierReward = { 35, 50, 70 };
+        public const int PerWater5 = 2, WaterBonusCap = 20;
+        public static int WaterBonus(float frac) => Mathf.Min(WaterBonusCap, Mathf.FloorToInt(frac * 20f) * PerWater5);
+        public const int DailyBase = 25;
+        // seri bonusu: gun sayisi x 5, en fazla +50
+        public static int DailyBonus(int streak) => Mathf.Clamp(streak * 5, 0, 50);
+
+        public static UUApp I { get; private set; }
+
+        public UUBoard Board { get; private set; }
+        public UUHud Hud { get; private set; }
+        public RectTransform ModalRoot { get; private set; }
+        public bool HomeOpen => home != null && home.IsOpen;
+
+        Camera cam;
+        Canvas canvas;
+        CanvasScaler scaler;
+        RectTransform canvasRt, safe;
+        UUHome home;
+        UUTutorial tutorial;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void Boot()
+        {
+            if (I != null) return;
+            if (UUDebugTour.ShotDir != null) { QualitySettings.vSyncCount = 0; Debug.Log("EKRAN_TURU: basladi"); }   // sanal ekran 0 Hz: vsync beklemesin
+            var go = new GameObject("UcteUc");
+            DontDestroyOnLoad(go);
+            I = go.AddComponent<UUApp>();
+            I.Init();
+        }
+
+        void Init()
+        {
+            Application.targetFrameRate = UUDebugTour.ShotDir != null ? 20 : 60;
+            if (UUDebugTour.VideoMode) { Application.targetFrameRate = -1; Time.captureFramerate = 30; }   // v2.0 tanitim videosu: sabit 30 kare/sn, rAF ile
+            Screen.sleepTimeout = SleepTimeout.NeverSleep;
+            UUSave.Load();
+
+            if (UUDebugTour.ShotDir != null) Debug.Log("EKRAN_TURU: init kayit");
+            SetupCamera();
+            EnsureEventSystem();
+            UUAudio.Create(transform);
+            UUFx.Create(transform);
+
+            if (UUDebugTour.ShotDir != null) Debug.Log("EKRAN_TURU: init ses_fx");
+            Board = UUBoard.Create(transform, cam);
+            BuildCanvas();
+
+            if (UUDebugTour.ShotDir != null) Debug.Log("EKRAN_TURU: init tahta_arayuz");
+            Board.LevelWon += OnLevelWon;
+            Board.MovesRanOut += () => UUOutOfMoves.Show();          // v2.0: su bitti
+
+            Board.LoadLevel(UUSave.level);
+            Board.SetVisible(false);
+            Board.InputLocked = true;
+            if (UUDebugTour.ShotDir != null) Debug.Log("EKRAN_TURU: init bolum");
+            Hud.SetVisible(false, false);
+            home.Show(true);
+            UUAudio.ApplyAmbience();
+            StartCoroutine(UUAnim.Delay(1.5f, () => UUAchievements.Check()));   // onceki ilerlemeye gore kazanilmis rozetler
+            if (UUDebugTour.ShotDir != null) Debug.Log("EKRAN_TURU: init ana_sayfa");
+            UUStore.Init();                                                       // v1.3: "Reklamlari kaldir" satin almasi
+            StartCoroutine(UUAnim.Delay(2.5f, () => UUAds.Init()));              // v1.3: onay penceresi acilis animasyonundan sonra
+            Wake();
+            StartCoroutine(BootCover());                                          // v2.0: logolu acilistan yumusak gecis
+            if (UUDebugTour.ShotDir != null) { Debug.Log("EKRAN_TURU: init bitti"); StartCoroutine(UUDebugTour.Heartbeat()); }
+            if (UUDebugTour.Wanted) StartCoroutine(UUDebugTour.Run());
+            if (UUDebugTour.VideoMode) StartCoroutine(UUDebugTour.VideoRun());       // v2.0: ?video=1 tanitim videosu            // v2.0 test: ?tasma=1 yazi tasmasi turu
+        }
+
+        // Acilis ekraninin (Unity splash) aynisi: logolu cini zemin. Oyun ilk karede bununla baslar, sonra ana sayfaya
+        // yumusakca gecer; boylece splash bitince siyah kare ya da logosuz zemin gorunmez. (Lokum Ustasi ile ayni.)
+        System.Collections.IEnumerator BootCover()
+        {
+            var tex = Resources.Load<Sprite>("Art/Acilis/acilis_tam");
+            if (tex == null) yield break;
+            var rt = UUUI.Rect(canvasRt, "AcilisKapak");
+            UUUI.Stretch(rt);
+            var img = rt.gameObject.AddComponent<RawImage>();
+            img.texture = tex.texture;
+            img.raycastTarget = true;                                                // gecis bitene kadar dokunma yok
+            var grp = rt.gameObject.AddComponent<CanvasGroup>();
+            rt.SetAsLastSibling();
+            yield return null;
+            float a = canvasRt.rect.width / Mathf.Max(1f, canvasRt.rect.height), ta = (float)tex.texture.width / tex.texture.height;
+            img.uvRect = a < ta ? new Rect(0.5f - a / ta * 0.5f, 0, a / ta, 1) : new Rect(0, 0.5f - ta / a * 0.5f, 1, ta / a);
+            yield return UUTime.Wait(0.45f);
+            for (float t = 0; t < 0.6f; t += UUTime.Dt)
+            {
+                grp.alpha = 1f - Mathf.SmoothStep(0f, 1f, t / 0.6f);
+                yield return null;
+            }
+            Destroy(rt.gameObject);
+        }
+
+        void SetupCamera()
+        {
+            cam = Camera.main;
+            if (cam == null)
+            {
+                var go = new GameObject("Main Camera");
+                go.tag = "MainCamera";
+                cam = go.AddComponent<Camera>();
+            }
+            cam.orthographic = true;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0.22f, 0.18f, 0.14f);
+        }
+
+        static void EnsureEventSystem()
+        {
+            if (FindAnyObjectByType<EventSystem>() != null) return;
+            var go = new GameObject("EventSystem");
+            go.AddComponent<EventSystem>();
+            go.AddComponent<InputSystemUIInputModule>();
+            DontDestroyOnLoad(go);
+        }
+
+        void BuildCanvas()
+        {
+            var go = new GameObject("Arayuz", typeof(RectTransform));
+            go.transform.SetParent(transform, false);
+            canvas = go.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 10;
+            scaler = go.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080, 1920);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            UpdateScalerMatch();
+            go.AddComponent<GraphicRaycaster>();
+            canvasRt = (RectTransform)go.transform;
+
+            // (v2.0: tahta parmagi kendisi okur; arayuz ustundeyse surtme baslamaz)
+            safe = UUUI.Rect(canvasRt, "GuvenliAlan");
+            UUUI.Stretch(safe);
+            safe.gameObject.AddComponent<UUSafeArea>();
+
+            Hud = UUHud.Create(safe, Board);
+            home = UUHome.Create(canvasRt, safe);
+
+            ModalRoot = UUUI.Rect(canvasRt, "Pencereler");
+            UUUI.Stretch(ModalRoot);
+            UUToast.Create(canvasRt);
+            UUAchBanner.Create(canvasRt);
+        }
+
+        void UpdateScalerMatch()
+        {
+            // uzun telefonlarda genislige, tablet gibi genis ekranlarda yukseklige uy
+            float aspect = (float)Screen.width / Mathf.Max(1, Screen.height);
+            scaler.matchWidthOrHeight = aspect > 0.6f ? 1f : 0f;
+        }
+
+        int lastW, lastH;
+
+        // ---------------- v1.2: pil / kare hizi ----------------
+        // Oyunda dokunmadan 20 sn (menude 4 sn) gecince 30 fps'e iner, dokununca hemen 60'a doner.
+        // 90 sn hic dokunulmazsa ekranin kendiliginden kararmasina izin verilir.
+        static float lastActive;
+        static bool VideoRec => UUDebugTour.VideoMode;
+        int curFps = -1, curSleep = -99;
+        float playAcc;
+        public static void Wake() => lastActive = UUTime.T;
+
+        void PowerTick()
+        {
+            var ptr = UnityEngine.InputSystem.Pointer.current;
+            if (ptr != null && ptr.press.isPressed) lastActive = UUTime.T;
+            float idle = UUTime.T - lastActive;
+            bool menu = HomeOpen || ModalCount() > 0;
+            int fps = idle < (menu ? 4f : 20f) ? 60 : 30;
+            // video kaydinda kare hizina dokunma: targetFrameRate>0 olunca WebGL dongusu setTimeout'a gecip rAF disinda da kare uretir
+            // (video 2 kat hizli gorunuyordu)
+            if (fps != curFps && !VideoRec) { curFps = fps; Application.targetFrameRate = fps; }
+            int sleep = idle > 90f ? SleepTimeout.SystemSetting : SleepTimeout.NeverSleep;
+            if (sleep != curSleep) { curSleep = sleep; Screen.sleepTimeout = sleep; }
+            // istatistik: oyunda gecen sure (ana sayfa haric, bosta 60 sn'den fazlasi sayilmaz)
+            if (!HomeOpen && idle < 60f)
+            {
+                playAcc += UUTime.Dt;
+                if (playAcc >= 1f) { int s = (int)playAcc; UUSave.stSeconds += s; playAcc -= s; }
+            }
+        }
+
+        void Update()
+        {
+            PowerTick();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            // Android geri tusu: acik pencere varsa kapat, oyundaysan ana sayfa, ana sayfadaysan uygulamayi arka plana al
+            var kbA = UnityEngine.InputSystem.Keyboard.current;
+            if (kbA != null && kbA.escapeKey.wasPressedThisFrame) OnBack();
+#endif
+            if (Screen.width != lastW || Screen.height != lastH)
+            {
+                lastW = Screen.width; lastH = Screen.height;
+                UpdateScalerMatch();
+            }
+#if UNITY_EDITOR
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (kb != null && kb.f8Key.wasPressedThisFrame) DumpScene();
+            if (kb != null && kb.f2Key.wasPressedThisFrame && !HomeOpen) Board.DebugWin();
+            if (kb != null && kb.homeKey.wasPressedThisFrame) { UUAudio.DebugNextTrack(); Debug.Log("Ucte Uc muzik: " + UUAudio.NowPlaying); }
+            // End: bolumu kendisi oynar (ipucu yolunu izler)
+            if (kb != null && kb.endKey.wasPressedThisFrame && !HomeOpen) Board.DebugAutoSolve();
+            // F9: suyu bitir (su bitti penceresi)
+            if (kb != null && kb.f9Key.wasPressedThisFrame && !HomeOpen) Board.DebugEmptyWater();
+            if (kb != null && kb.f1Key.wasPressedThisFrame)
+            {
+                UUSave.coins += 100; UUSave.Save();
+                Hud.AnimateCoinsTo(UUSave.coins);
+                home.Refresh();
+                UUToast.Show("+100 jeton (test)", 1f);
+            }
+            if (kb != null && kb.nKey.wasPressedThisFrame) { UUSave.noAds = !UUSave.noAds; UUSave.Save(); UUToast.Show("noAds = " + UUSave.noAds, 1.5f); }
+            if (kb != null && kb.f10Key.wasPressedThisFrame)
+            {
+                if (UUSave.dailyLast == UUSave.Today) { UUSave.dailyLast = UUSave.Yesterday; UUSave.dailyStreak = Mathf.Max(0, UUSave.dailyStreak - 1); }
+                UUSave.Save(); home.Refresh(); UUToast.Show("Günün halısı sıfırlandı (test)", 1f);
+            }
+            // F5 sonraki bolum, F3-F7/PageUp/PageDown: mekanik tanitim bolumleri
+            int jump = 0;
+            if (kb != null && kb.f5Key.wasPressedThisFrame) jump = Board.LevelNumber + 1;
+            if (kb != null && kb.f3Key.wasPressedThisFrame) jump = 6;
+            if (kb != null && kb.f4Key.wasPressedThisFrame) jump = 41;
+            if (kb != null && kb.f6Key.wasPressedThisFrame) jump = 101;
+            if (kb != null && kb.f7Key.wasPressedThisFrame) jump = 161;
+            if (kb != null && kb.pageUpKey.wasPressedThisFrame) jump = 201;
+            if (kb != null && kb.pageDownKey.wasPressedThisFrame) jump = 251;
+            if (jump > 0)
+            {
+                UUSave.level = Mathf.Max(UUSave.level, jump); UUSave.Save();
+                if (tutorial != null) { Board.TutorialMode = false; Destroy(tutorial.gameObject); }
+                foreach (var m in ModalRoot.GetComponentsInChildren<UUModal>()) Destroy(m.gameObject);
+                if (HomeOpen) home.Hide();
+                Hud.SetVisible(true);
+                Board.LoadLevel(jump);
+                Board.InputLocked = false;
+                OnLevelStarted();
+            }
+#endif
+        }
+
+#if UNITY_EDITOR
+        // gelistirme: sahnedeki sprite'larin durumunu dosyaya yazar
+        void DumpScene()
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (var sr in Board.GetComponentsInChildren<SpriteRenderer>(true))
+            {
+                var t = sr.transform;
+                string path = t.name;
+                for (var p = t.parent; p != null && p != Board.transform; p = p.parent) path = p.name + "/" + path;
+                var sg = sr.GetComponentInParent<UnityEngine.Rendering.SortingGroup>();
+                sb.AppendLine(path + " en=" + sr.enabled + "/" + sr.gameObject.activeInHierarchy + " spr=" + (sr.sprite ? sr.sprite.name : "-") +
+                              " col=" + sr.color + " ord=" + sr.sortingOrder + " grp=" + (sg ? sg.sortingOrder.ToString() : "-") +
+                              " mask=" + sr.maskInteraction + " pos=" + t.position + " lscale=" + t.lossyScale + " mat=" + (sr.sharedMaterial ? sr.sharedMaterial.name : "-"));
+            }
+            System.IO.Directory.CreateDirectory("Screenshots");
+            System.IO.File.WriteAllText("Screenshots/dump.txt", sb.ToString());
+            Debug.Log("Ucte Uc: dump yazildi");
+        }
+#endif
+
+        void OnBack()
+        {
+            if (tutorial != null) return;
+            var modals = ModalRoot.GetComponentsInChildren<UUModal>();
+            if (modals.Length > 0)
+            {
+                var top = modals[modals.Length - 1];
+                if (top.BackClosable) top.Close();
+                return;
+            }
+            if (!HomeOpen) { ShowHome(); return; }
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                using (var up = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                using (var act = up.GetStatic<AndroidJavaObject>("currentActivity"))
+                    act.Call<bool>("moveTaskToBack", true);
+            }
+            catch (System.Exception) { }
+#endif
+        }
+
+        public int ModalCount() => ModalRoot == null ? 0 : ModalRoot.GetComponentsInChildren<UUModal>().Length;
+
+        // ---------------- akis ----------------
+
+        public void Play()
+        {
+            UUAudio.SetGameMusic(true);
+            home.Hide();
+            Hud.SetVisible(true);
+            Board.LoadLevel(UUSave.level);       // hali dusme animasyonuyla gelir
+            Board.InputLocked = false;
+            OnLevelStarted();
+        }
+
+        // gunun cayi: ilerlemeyi (UUSave.level) degistirmez
+        public void PlayDaily()
+        {
+            UUAudio.SetGameMusic(true);
+            home.Hide();
+            Hud.SetVisible(true);
+            Board.LoadDaily(UULevels.GetDaily(UUSave.Today));
+            Board.InputLocked = false;
+            OnLevelStarted();
+        }
+
+        public void ShowHome()
+        {
+            if (tutorial != null) Destroy(tutorial.gameObject);
+            Board.TutorialMode = false;
+            UUAudio.SetGameMusic(false);
+            Board.InputLocked = true;
+            Hud.SetVisible(false);
+            Board.LoadLevel(UUSave.level);
+            Board.SetVisible(false);
+            Board.InputLocked = true;
+            home.Show(true);
+            Wake();
+        }
+
+        public void RestartLevel()
+        {
+            if (tutorial != null) Destroy(tutorial.gameObject);
+            Board.Restart();
+            Board.InputLocked = false;
+            OnLevelStarted();
+        }
+
+        void OnLevelStarted()
+        {
+            // ogretici yalniz 1. bolumde
+            if (tutorial != null && (Board.LevelNumber != 1 || Board.IsDaily)) { Board.TutorialMode = false; Destroy(tutorial.gameObject); tutorial = null; }
+            var d = Board.Def;
+            if (Board.LevelNumber == 1 && !Board.IsDaily && (UUSave.tutorialDone & (1 << 21)) == 0)
+            {
+                tutorial = UUTutorial.Run(safe, Board, cam);
+                return;
+            }
+            // yeni mekanik: Pamuk anlatir, sonra hali uzerinde gosterir
+            if (d.intro >= 1 && (UUSave.tutorialDone & (1 << d.intro)) == 0)
+            {
+                int m = d.intro;
+                Board.InputLocked = true;
+                UUIntroCard.Show(m, () => { UUSave.tutorialDone |= 1 << m; UUSave.Save(); Board.InputLocked = false; Board.Coach(m); });
+                return;
+            }
+            // su deposu: ilk kez 2. bolumde kisa aciklama
+            if (Board.LevelNumber >= 2 && (UUSave.tutorialDone & (1 << 20)) == 0)
+            {
+                Board.InputLocked = true;
+                UUIntroCard.Show(UUIntroCard.Water, () => { UUSave.tutorialDone |= 1 << 20; UUSave.Save(); Board.InputLocked = false; });
+            }
+        }
+
+        void OnLevelWon()
+        {
+            if (Board.IsDaily) { OnDailyWon(); return; }
+            int n = Board.LevelNumber;
+            bool replay = n < UUSave.level && n <= UULevels.Count;
+            bool hard = UULevels.IsHard(Board.Def);
+            int stars = UULevels.StarsFor(Board.WaterFrac, false);
+            int reward, bonus;
+            if (replay)
+            {
+                int gained = Mathf.Max(0, stars - UUSave.StarsOf(n));
+                reward = gained * 5;
+                bonus = 0;
+            }
+            else
+            {
+                reward = TierReward[UULevels.TierOf(Board.Def)];
+                bonus = WaterBonus(Board.WaterFrac);
+                if (!Board.UsedBoosters) { UUSave.streak++; UUSave.bestStreak = Mathf.Max(UUSave.bestStreak, UUSave.streak); }
+                else UUSave.streak = 0;
+                UUSave.level = Mathf.Max(UUSave.level, n + 1);
+            }
+            UUSave.coins += reward + bonus;
+            int purse = !replay && n % UUJourney.PurseEvery == 0 ? UUJourney.PurseCoins : 0;
+            UUSave.coins += purse;
+            UUSave.SetStars(n, stars);
+            UUSave.levelsPlayed++;
+            UUSave.stCarpets++;
+            UUSave.stStubborn += Board.C.StubTotal;
+            if (n == 1) UUSave.tutorialDone |= 1 << 21;
+            if (stars >= 3) UUSave.stPerfect++;
+            int albumNew = UUAlbum.Collect(Board.Def.carpet);
+            UUSave.Save();
+            Wake();
+            if (tutorial != null) { Board.TutorialMode = false; Destroy(tutorial.gameObject); }
+            var unlocked = replay ? null : UUCollection.UnlockedAt(n);
+            int mile = !replay && (n == 100 || n == 240 || n == UULevels.Count) && (UUSave.milestones & MileBit(n)) == 0 ? n : 0;
+            int next = replay && n + 1 < UUSave.level ? n + 1 : UUSave.level;
+            UUWin.Show(n, hard, reward, bonus, UUSave.streak, stars, () =>
+            {
+                System.Action go0 = () => Board.NextLevel(next, () =>
+                {
+                    Board.InputLocked = false;
+                    Hud.Refresh();
+                    OnLevelStarted();
+                    if (unlocked != null) UUToast.Show(UULoc2.F("shopd.unlocked", unlocked.DisplayName), 2.4f);
+                    UUAchievements.Check();
+                    MaybeAskReview(n, replay);
+                });
+                System.Action go = () => UUAds.AfterLevel(n, go0);
+                System.Action withBook0 = albumNew >= 0 ? () => UUBookCard.Show(albumNew, go) : go;
+                int stop = replay ? -1 : UUJourney.ClaimReached();
+                System.Action withBook = stop >= 0 ? () => UUStopCard.Show(stop, () => { Hud.AnimateCoinsTo(UUSave.coins); withBook0(); }) : withBook0;
+                if (purse > 0) UUToast.Show(UULoc2.F("purse", purse), 1.8f);
+                if (mile > 0) UUMilestone.Show(mile, withBook);
+                else withBook();
+            });
+        }
+
+        public static int MileBit(int n) => n == 100 ? 1 : n == 240 ? 2 : 4;
+        public static int MileReward(int n) => n == 100 ? 500 : n == 240 ? 1000 : 2500;
+
+        // magaza puan istegi: 20. ve 60. bolumden sonra birer kez (Apple kendi sinirlar; veri toplanmaz)
+        void MaybeAskReview(int n, bool replay)
+        {
+            if (replay) return;
+            int bit = n == 20 ? 1 : n == 60 ? 2 : 0;
+            if (bit == 0 || (UUSave.rated & bit) != 0) return;
+            UUSave.rated |= bit;
+            UUSave.Save();
+            StartCoroutine(UUAnim.Delay(1.2f, () =>
+            {
+#if UNITY_IOS && !UNITY_EDITOR
+                UnityEngine.iOS.Device.RequestStoreReview();
+#else
+                Debug.Log("Ucte Uc: magaza puan istegi (editorde gosterilmez)");
+#endif
+            }));
+        }
+
+        // bolum haritasindan secilen bolum (bitmis bolum = tekrar oynama)
+        public void PlayLevel(int n)
+        {
+            UUAudio.SetGameMusic(true);
+            home.Hide();
+            Hud.SetVisible(true);
+            Board.LoadLevel(n);
+            Board.InputLocked = false;
+            OnLevelStarted();
+        }
+
+        public void OpenMap()
+        {
+            if (ModalCount() > 0) return;
+            UUJourneyMap.Show();            // v2.0: cay yolculugu (duraga dokununca bolumleri acilir)
+        }
+
+        public void OpenBook()
+        {
+            if (ModalCount() > 0) return;
+            UUBookPanel.Show();
+        }
+
+        public void OpenAchievements()
+        {
+            if (ModalCount() > 0) return;
+            UUAchPanel.Show();
+        }
+
+        void OnDailyWon()
+        {
+            int reward = 0, bonus = 0;
+            int today = UUSave.Today;
+            if (UUSave.dailyLast != today)          // gunde bir kez odul
+            {
+                UUSave.dailyStreak = UUSave.dailyLast == UUSave.Yesterday ? UUSave.dailyStreak + 1 : 1;
+                UUSave.dailyLast = today;
+                UUSave.dailyBest = Mathf.Max(UUSave.dailyBest, UUSave.dailyStreak);
+                reward = DailyBase;
+                bonus = DailyBonus(UUSave.dailyStreak);
+                UUSave.coins += reward + bonus;
+                UUSave.stDaily++;
+            }
+            UUSave.levelsPlayed++;
+            UUSave.stCarpets++;
+            UUSave.Save();
+            Wake();
+            UUPush.Reschedule();
+            UUDailyWin.Show(reward, bonus, UUSave.dailyStreak, () => { ShowHome(); UUAchievements.Check(); UUPush.AskOnce(); });
+        }
+
+        public bool Spend(int price)
+        {
+            if (UUSave.coins < price)
+            {
+                UUToast.Show(UULoc.T("buy.short"));
+                UUAudio.Error();
+                if (FindAnyObjectByType<UUShop>() == null) UUShop.Show();   // v2.0: seker yetmezse Carsi acilir (Lokum gibi)
+                return false;
+            }
+            UUSave.coins -= price;
+            UUSave.Save();
+            Hud.AnimateCoinsTo(UUSave.coins);
+            home.Refresh();
+            return true;
+        }
+
+        public void OpenCollection()
+        {
+            if (ModalCount() > 0) return;
+            UUCollectionPanel.Show();
+        }
+
+        public void RefreshHome() => home.Refresh();
+
+        // "Reklamlari kaldir" teklifi (her 4. gecis reklamindan sonra ve Ayarlar'dan)
+        // acik pencere kapanirken cagrilabilir (ayarlar, kazanma karti): once kapanmasini bekle
+        public void OfferNoAds() => StartCoroutine(OfferNoAdsCo());
+
+        System.Collections.IEnumerator OfferNoAdsCo()
+        {
+            float t = 0;
+            while (ModalCount() > 0 && t < 2f) { t += UUTime.Dt; yield return null; }
+            if (UUSave.noAds || ModalCount() > 0) yield break;
+            string price = UUStore.NoAdsPrice;
+            string body = UULoc.T("iap.noadsB") + (string.IsNullOrEmpty(price) ? "" : "\n" + price);
+            UUAsk.Show(UULoc.T("iap.noads"), body, UULoc.T("iap.buy"), () => UUStore.BuyNoAds(ok => { Hud.Refresh(); home.Refresh(); }));
+        }
+
+        public void OpenSettings(bool fromGame)
+        {
+            if (ModalCount() > 0) return;
+            UUSettings.Show(fromGame);
+        }
+
+        public void OnLanguageChanged()
+        {
+            var tut = FindAnyObjectByType<UUTutorial>();
+            if (tut != null) tut.RefreshLanguage();
+            Hud.RefreshTexts();
+            home.Refresh();
+        }
+
+        public void ResetProgress()
+        {
+            UUSave.ResetProgress();
+            UUSave.Load(false);
+            ShowHome();
+            Hud.Refresh();
+            home.Refresh();
+            UUAudio.ApplyAmbience();
+        }
+
+        void OnApplicationPause(bool paused)
+        {
+            AudioListener.pause = paused;              // arka planda ses tamamen durur
+            if (!paused) { Wake(); return; }
+            UUSave.Save();
+            UUSave.PushCloud();
+            UUPush.Reschedule();
+        }
+
+        void OnApplicationQuit()
+        {
+            UUSave.Save();
+            UUSave.PushCloud();
+            UUPush.Reschedule();
+        }
+    }
+}

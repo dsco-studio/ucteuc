@@ -1,0 +1,36 @@
+# Üçte Üç — Claude için çalışma talimatı
+
+> Her oturumun başında oku. Güncel durum ve değişiklik günlüğü: `PROJE_DURUMU.md`. Tasarım: `TASARIM.md`
+> (canlı plan belgesi: https://claude.ai/artifact/19PaGU5xo1r9SqX9xnVLvR).
+
+## Zorunlu kurallar
+1. Kullanıcıyla her zaman Türkçe konuş (Serkan Karahan, D&S Co.). Kullanıcının yapacağı işler tek adımlık, basit anlatılır.
+2. Her değişiklikten sonra `PROJE_DURUMU.md` güncellenir (günlüğün en üstüne tarih-saat + ne yapıldı + hangi dosyalar).
+3. Kredi harcayan hiçbir görsel/ses onay almadan üretilmez: önce maliyet söylenir, onay beklenir.
+4. Ücret, mağaza gönderimi, silme, büyük karar: önce sor. Şifre, API anahtarı, imza anahtarı, beyan seçimleri ve
+   "Submit for Review" kullanıcıda. `gizli/` asla git'e girmez.
+5. Mağaza dili: "Candy", "Crush", "Saga" yok; "yüzlerce bölüm" denir.
+6. Bilgisayarın sesi asla açılmaz.
+
+## Oyun
+Üçte Üç: Çarşı Eşleştirme (EN: Triple Bazaar: Tile Match). 2D katmanlı karo, 7 yuvalı raf, üçlü eşleştirme; sayaç ve can yok.
+Paket kimliği `com.dsco.ucteuc`, ön ek `UU`, ad alanı `UcteUc`, kayıt öneki `uu1_`. Oyun parası: Akçe. Karakter: Hayri Usta.
+
+## Klasörler
+- `UcteUc/` — Unity 6000.6.12f1 (Universal 2D/URP, yeni Input System). Oyun: `UcteUc/Assets/UcteUc/`.
+- `tools/` — `levels` (üretici, çözücü, bot; Unity'siz `dotnet`), `loc/uu_metinler.py` (4 dil → `Core/UULoc.cs`, ÜRETİLMİŞ dosya),
+  `art`, `reklam` (oynanabilir reklam şablonu), `ci`, `sim` (ekonomi).
+- `.github/workflows/derle.yml` — hedefler: webgl / android / ios / ekran / video. Unity işleri tek tek koşar.
+
+## Durum notu (önemli)
+Bu depo 21 Ara 2026'da Pırıl Halı'dan çatallandı. `Core/UUCarpet.cs`, `Game/UUBoard.cs`, `UI/UUHud.cs` ve halıya özgü
+paneller hâlâ ESKİ OYUNUN kodudur; yeni çekirdek `Core/UURules.cs` ile değiştirilecek (bkz. PROJE_DURUMU "Yapılacaklar").
+Reklam kimlikleri Google TEST kimlikleri; Firebase/Meta yapılandırması yok (kayıtlar açılınca eklenecek).
+
+## Tuzaklar (önceki oyunlardan)
+- Bulutta tip denetimi: `/home/claude/unityref/derle_kontrol.sh <Assets> <ios|android|webgl|editor>`.
+- `UUUI` fabrika adları `Img/Txt/Btn`. SpriteMask içindeki yarı saydam sprite opak çizilir. `Sprite.Create` 1 px dokuda `FullRect`.
+- Doğrusal renk uzayında üst üste yarı saydam UI soluk görünür: katmanları Python'da önceden birleştir.
+- Play açıkken dosya yazma/derleme yapma. Android Resolver elle çağrılmaz. WebGL'de reklam SDK'sı kapalı.
+- iOS: izleme beyanı varsa ATT oyun içinden açıkça istenir; Meta SDK çerçeveleri `Unity-iPhone` hedefine de gömülür.
+- Toplu ad değişiminde `find`/`mv` komutlarını HER ZAMAN mutlak yol ve `set -e` ile çalıştır (yanlış klasörde çalışırsa başka depoyu bozar).
