@@ -369,7 +369,7 @@ namespace UcteUc
                 return;
             }
             // su deposu: ilk kez 2. bolumde kisa aciklama
-            if (Board.LevelNumber >= 2 && (UUSave.tutorialDone & (1 << 20)) == 0)
+            if (false)   // (eski su deposu karti kaldirildi)
             {
                 Board.InputLocked = true;
                 UUIntroCard.Show(UUIntroCard.Water, () => { UUSave.tutorialDone |= 1 << 20; UUSave.Save(); Board.InputLocked = false; });

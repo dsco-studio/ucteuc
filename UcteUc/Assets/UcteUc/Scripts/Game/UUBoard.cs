@@ -120,7 +120,7 @@ namespace UcteUc
             float vw = ViewW, vh = ViewH;
             int cap = G != null ? G.capacity : 7;
             slotSize = Mathf.Min(vw * 0.94f / (cap + 0.35f), 1.5f);
-            shelfY = -ViewHalf + vh * 0.235f;
+            shelfY = -ViewHalf + vh * 0.205f;
             sideY = shelfY + slotSize * 1.12f;
             float sw = slotSize * cap + slotSize * 0.3f;
             shelfBg.size = new Vector2(sw, slotSize * 1.28f); shelfBg.transform.position = new Vector3(0, shelfY, 0);
@@ -133,7 +133,7 @@ namespace UcteUc
             if (G == null) return;
             int maxX = 0, maxY = 0, maxZ = 0;
             foreach (var t in G.tiles) { maxX = Mathf.Max(maxX, t.x + 2); maxY = Mathf.Max(maxY, t.y + 2); maxZ = Mathf.Max(maxZ, t.z); }
-            float top = ViewHalf - vh * 0.175f, bottom = sideY + slotSize * 0.62f;
+            float top = ViewHalf - vh * 0.125f, bottom = sideY + slotSize * 0.62f;
             float areaW = vw * 0.95f, areaH = top - bottom;
             tileSize = Mathf.Min(areaW / (maxX * 0.5f), areaH / (maxY * 0.5f + maxZ * 0.07f), 2.1f);
             origin = new Vector2(-maxX * 0.25f * tileSize, (top + bottom) * 0.5f - (maxY * 0.5f + maxZ * 0.07f) * 0.5f * tileSize);

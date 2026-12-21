@@ -160,46 +160,18 @@ namespace UcteUc
 
         void Build(int level, bool hard, int baseReward, int bonus, int streak, int stars, Action onNext)
         {
-            // Ucte Uc (20 Ara 2026): ustte ipe asili yikanmis halinin "fotografi" + murekkep damgasi; serit/rozet yok
-            BuildBase(new Vector2(860, 1560), false);
-            var rays = UUUI.Img(cardBg.transform, "Isinlar", UUArt.Get("fx_rays"), new Color(0.75f, 0.95f, 1f, 0.55f));
-            UUUI.Place(rays.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -300), new Vector2(760, 760));
-            if (!UUSave.reduceMotion) rays.gameObject.AddComponent<UUSpin>();
-            var photo = UUUI.Rect(cardBg.transform, "Fotograf");
-            UUUI.Place(photo, new Vector2(0.5f, 1), new Vector2(-40, -36), new Vector2(430, 530), new Vector2(0.5f, 1));
-            photo.localRotation = Quaternion.Euler(0, 0, -3f);
-            var psh = UUUI.Img(photo, "Golge", UUArt.Shadow, new Color(0, 0, 0, 0.35f));
-            UUUI.Stretch(psh.rectTransform, -30, -46, -30, -16);
-            var frame = UUUI.Img(photo, "Cerceve", UUArt.CardBg, Color.white);
-            UUUI.Stretch(frame.rectTransform);
-            Sprite rugSpr = null;
-            try { rugSpr = UUArt.Get(UUCarpetArt.Name(UULevels.Meta(level).carpet)); } catch { }
-            var rug = UUUI.Img(photo, "Hali", rugSpr ?? UUArt.Px, Color.white);
-            UUUI.Stretch(rug.rectTransform, 20, 20, 20, 20);
-            for (int k = -1; k <= 1; k += 2)
-            {
-                var pin = UUUI.Img(photo, "Mandal", UUArt.Round, UUColors.Tea);
-                pin.pixelsPerUnitMultiplier = 3f;
-                UUUI.Place(pin.rectTransform, new Vector2(0.5f, 1), new Vector2(k * 130, 22), new Vector2(34, 64), new Vector2(0.5f, 1));
-            }
-            StartCoroutine(UUAnim.Pop(photo, 0.45f, 0.1f));
-            // damga: halinin sag altina "basilir"
-            var stamp = UUUI.Img(cardBg.transform, "Damga", UUArt.Ring, UUColors.A(hard ? UUColors.TeaDark : UUColors.Tea, 0.92f));
-            UUUI.Place(stamp.rectTransform, new Vector2(0.5f, 1), new Vector2(220, -450), new Vector2(250, 250));
-            stamp.rectTransform.localRotation = Quaternion.Euler(0, 0, 14f);
-            var inner = UUUI.Img(stamp.transform, "Ic", UUArt.Ring, UUColors.A(hard ? UUColors.TeaDark : UUColors.Tea, 0.6f));
-            UUUI.Stretch(inner.rectTransform, 22, 22, 22, 22);
-            var stt = UUUI.Txt(stamp.transform, UULoc2.T("win.stamp"), 38, hard ? UUColors.TeaDark : UUColors.Tea, true);
-            UUUI.Stretch(stt.rectTransform, 30, 0, 30, 0); UUUI.Fit(stt, 20);
-            StartCoroutine(StampIn(stamp.rectTransform));
-
-            var title = Title(UULoc.T(hard ? "win.hard" : "win.title"), -620, 70);
-            title.color = hard ? UUColors.TeaDark : UUColors.GreenDark;
-            var sub = Body(UULevels.Title(null, level), -692, 50, 34);
+            // Ucte Uc'e ozgu kazanma karti (21 Ara 2026): ustte serit, altinda isinli yildizlar, Hayri Usta'nin sozu, odul, dugme
+            BuildBase(new Vector2(860, 1320), false);
+            var title = Title(UULoc.T(hard ? "win.hard" : "win.title"), -96, 64);
+            UUUI.Ribbon(cardBg.transform, title, !hard);
+            var sub = Body(UULevels.Title(null, level), -206, 50, 36);
             sub.alignment = TextAnchor.MiddleCenter;
-
-            StarRow(-812, stars);
-            RewardRow(-912, -1024);
+            var rays = UUUI.Img(cardBg.transform, "Isinlar", UUArt.Get("fx_rays"), new Color(1f, 0.82f, 0.35f, 0.6f));
+            UUUI.Place(rays.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -360), new Vector2(620, 620));
+            rays.transform.SetAsFirstSibling();
+            if (!UUSave.reduceMotion) rays.gameObject.AddComponent<UUSpin>();
+            StarRow(-360, stars);
+            RewardRow(-760, -872);
 
             UUUsta.Mood mood; string say;
             if (hard) { mood = UUUsta.Mood.Proud; say = "usta.hard"; }
@@ -210,9 +182,9 @@ namespace UcteUc
                 mood = r == 1 ? UUUsta.Mood.Wink : UUUsta.Mood.Smile;
                 say = r == 0 ? "usta.win1" : r == 1 ? "usta.win3" : "usta.win4";
             }
-            UstaSays(-1170, mood, UULoc.T(say));
+            UstaSays(-590, mood, UULoc.T(say));
 
-            float y = -1262;
+            float y = -1010;
             if (bonus > 0)
             {
                 var b = Body(UULoc2.F("win.water", bonus), y, 44, 30);
@@ -233,7 +205,7 @@ namespace UcteUc
                 StartCoroutine(FlyCoins(() => Close(onNext)));
             });
             StartCoroutine(CountUp(baseReward + bonus));
-            AdDouble(-1024, baseReward + bonus);
+            AdDouble(-872, baseReward + bonus);
         }
 
         // damga: buyukten kucuge carparak oturur

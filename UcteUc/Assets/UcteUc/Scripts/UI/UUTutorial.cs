@@ -35,7 +35,7 @@ namespace UcteUc
         {
             // konusma balonu (alt cubugun ustunde), solda Pamuk
             bubble = UUUI.Rect(root, "Balon");
-            UUUI.Place(bubble, new Vector2(0.5f, 0), new Vector2(0, 360), new Vector2(960, 200));
+            UUUI.Place(bubble, new Vector2(0.5f, 0), new Vector2(0, 118), new Vector2(960, 200));
             var bsh = UUUI.Img(bubble, "Golge", UUArt.Shadow, new Color(0.08f, 0.03f, 0.01f, 0.45f));
             UUUI.Place(bsh.rectTransform, new Vector2(1, 0.5f), new Vector2(-350, -10), new Vector2(760, 230));
             var bg = UUUI.Img(bubble, "Zemin", UUArt.Panel, Color.white);

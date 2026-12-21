@@ -36,40 +36,46 @@ namespace UcteUc
         void Build()
         {
             group = UUUI.Group(gameObject);
-            var set = UUUI.RoundButton(root, "Ayarlar", "settings", 100, UUColors.Cream, UUColors.Ink, () => UUApp.I.OpenSettings(true));
-            UUUI.Place((RectTransform)set.transform, new Vector2(1, 1), new Vector2(-440, -86), new Vector2(100, 100));
-            var rs = UUUI.RoundButton(root, "Bastan", "restart", 92, UUColors.Cream, UUColors.TeaDark, () => { if (!board.Won) UUApp.I.RestartLevel(); });
-            UUUI.Place((RectTransform)rs.transform, new Vector2(1, 1), new Vector2(-328, -86), new Vector2(92, 92));
+            // ust: solda ayarlar, ortada bolum plakasi (altinda zor rozeti), sagda Akce
+            var set = UUUI.RoundButton(root, "Ayarlar", "settings", 96, UUColors.Cream, UUColors.Ink, () => UUApp.I.OpenSettings(true));
+            UUUI.Place((RectTransform)set.transform, new Vector2(0, 1), new Vector2(84, -84), new Vector2(96, 96));
 
-            var plate = UUUI.Img(root, "BolumPlakasi", UUArt.Pill, UUColors.A(UUColors.Night, 0.86f));
-            UUUI.Place(plate.rectTransform, new Vector2(0, 1), new Vector2(206, -86), new Vector2(340, 96));
-            UUUI.Stretch(UUUI.Img(plate.transform, "Cerceve", UUArt.PillBorder, UUColors.A(UUColors.Cream, 0.55f)).rectTransform);
+            var plate = UUUI.Img(root, "BolumPlakasi", UUArt.Get("ui_plaque", 70f), Color.white);
+            UUUI.Place(plate.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -88), new Vector2(380, 116));
             levelText = UUUI.Txt(plate.transform, "", 42, UUColors.Cream, true);
-            UUUI.Stretch(levelText.rectTransform, 10, 2, 10, 0);
+            UUUI.Stretch(levelText.rectTransform, 44, 10, 44, 4);
             UUUI.Fit(levelText, 24);
 
             hardBadge = UUUI.Img(root, "ZorRozeti", UUArt.Pill, UUColors.Tea);
-            UUUI.Place(hardBadge.rectTransform, new Vector2(0, 1), new Vector2(206, -24), new Vector2(150, 44));
+            UUUI.Place(hardBadge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -166), new Vector2(150, 44));
             hardText = UUUI.Txt(hardBadge.transform, "", 26, UUColors.Cream, true);
             UUUI.Stretch(hardText.rectTransform, 0, 1, 0, 0);
             hardText.horizontalOverflow = HorizontalWrapMode.Overflow;
 
-            var coin = UUUI.Img(root, "Akce", UUArt.Pill, UUColors.A(UUColors.Night, 0.86f));
+            var coin = UUUI.Img(root, "Akce", UUArt.Pill, UUColors.A(UUColors.Night, 0.9f));
             coinPill = coin.rectTransform;
-            UUUI.Place(coinPill, new Vector2(1, 1), new Vector2(-140, -86), new Vector2(220, 92));
-            UUUI.Stretch(UUUI.Img(coin.transform, "Cerceve", UUArt.PillBorder, UUColors.A(UUColors.Cream, 0.55f)).rectTransform);
-            var ci = UUUI.Icon(coin.transform, "coin", new Vector2(74, 74), Color.white);
-            UUUI.Place(ci.rectTransform, new Vector2(0, 0.5f), new Vector2(44, 2), new Vector2(74, 74));
-            coinText = UUUI.Txt(coin.transform, "0", 42, UUColors.Cream, true);
-            UUUI.Stretch(coinText.rectTransform, 78, 2, 12, 0);
+            UUUI.Place(coinPill, new Vector2(1, 1), new Vector2(-136, -84), new Vector2(224, 84));
+            UUUI.Stretch(UUUI.Img(coin.transform, "Cerceve", UUArt.PillBorder, UUColors.A(UUColors.Gold, 0.9f)).rectTransform);
+            var ci = UUUI.Icon(coin.transform, "coin", new Vector2(70, 70), Color.white);
+            UUUI.Place(ci.rectTransform, new Vector2(0, 0.5f), new Vector2(40, 0), new Vector2(70, 70));
+            coinText = UUUI.Txt(coin.transform, "0", 40, UUColors.Cream, true);
+            UUUI.Stretch(coinText.rectTransform, 76, 2, 14, 0);
 
-            boostRow = UUUI.Rect(root, "Guclendiriciler");
-            UUUI.Place(boostRow, new Vector2(0.5f, 0), new Vector2(0, 150), new Vector2(1000, 170));
-            float gap = 220, d = 136;
-            Boost("undo", "undo", -1.5f * gap, d, () => Use("undo", UndoPrice, () => UUSave.bUndo, v => UUSave.bUndo = v, () => board.UseUndo()));
-            Boost("shuffle", "shuffle", -0.5f * gap, d, () => Use("shuffle", ShufflePrice, () => UUSave.bStrainer, v => UUSave.bStrainer = v, () => board.UseShuffle()));
-            Boost("magnet", "magnet", 0.5f * gap, d, () => Use("magnet", MagnetPrice, () => UUSave.bMagnet, v => UUSave.bMagnet = v, () => board.UseMagnet() > 0));
-            Boost("side", "side", 1.5f * gap, d, () => Use("side", SidePrice, () => UUSave.bGlass, v => UUSave.bGlass = v, () => board.CanSide && board.UseSide()));
+            // alt rihtim: solda bastan, sonra 4 guclendirici
+            var dock = UUUI.Img(root, "Rihtim", UUArt.Round, UUColors.A(UUColors.Night, 0.92f));
+            dock.pixelsPerUnitMultiplier = 1.4f;
+            UUUI.Place(dock.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 110), new Vector2(1040, 200));
+            var dline = UUUI.Img(dock.transform, "Cizgi", UUArt.CardBorder, UUColors.A(UUColors.Gold, 0.9f));
+            dline.pixelsPerUnitMultiplier = 1.4f;
+            UUUI.Stretch(dline.rectTransform, 6, 6, 6, 6);
+            boostRow = dock.rectTransform;
+            var rs = UUUI.RoundButton(boostRow, "Bastan", "restart", 96, UUColors.CreamDark, UUColors.TeaDark, () => { if (!board.Won) UUApp.I.RestartLevel(); });
+            UUUI.Place((RectTransform)rs.transform, new Vector2(0, 0.5f), new Vector2(96, 0), new Vector2(96, 96));
+            float gap = 196, d = 120, x0 = -180;
+            Boost("undo", "undo", x0, d, () => Use("undo", UndoPrice, () => UUSave.bUndo, v => UUSave.bUndo = v, () => board.UseUndo()));
+            Boost("shuffle", "shuffle", x0 + gap, d, () => Use("shuffle", ShufflePrice, () => UUSave.bStrainer, v => UUSave.bStrainer = v, () => board.UseShuffle()));
+            Boost("magnet", "magnet", x0 + gap * 2, d, () => Use("magnet", MagnetPrice, () => UUSave.bMagnet, v => UUSave.bMagnet = v, () => board.UseMagnet() > 0));
+            Boost("side", "side", x0 + gap * 3, d, () => Use("side", SidePrice, () => UUSave.bGlass, v => UUSave.bGlass = v, () => board.CanSide && board.UseSide()));
 
             board.Changed += Refresh;
             Refresh();
@@ -78,11 +84,11 @@ namespace UcteUc
         void Boost(string key, string icon, float x, float d, System.Action a)
         {
             var b = UUUI.RoundButton(boostRow, key, icon, d, UUColors.Cream, UUColors.TeaDark, a);
-            UUUI.Place((RectTransform)b.transform, new Vector2(0.5f, 0.5f), new Vector2(x, 10), new Vector2(d, d));
+            UUUI.Place((RectTransform)b.transform, new Vector2(0.5f, 0.5f), new Vector2(x, 20), new Vector2(d, d));
             var t = UUUI.Badge(b.transform.Find("Yuz"), UUColors.Gold, UUColors.Ink, out var badge);
             badges[key] = (badge, t); btns[key] = b;
-            var lab = UUUI.Txt(b.transform, UULoc2.T("b." + key), 26, UUColors.Ink, true);
-            UUUI.Place(lab.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -26), new Vector2(210, 40));
+            var lab = UUUI.Txt(b.transform, UULoc2.T("b." + key), 22, UUColors.Cream, true);
+            UUUI.Place(lab.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -22), new Vector2(190, 34));
             UUUI.Fit(lab, 16); lab.name = "Yazi";
         }
 

@@ -4,9 +4,8 @@ using UnityEngine.UI;
 
 namespace UcteUc
 {
-    // Ana sayfa (20 Ara 2026, Cay Ocagi duzeninden ayrildi): tam ekran yikama avlusu, ortada Pamuk.
-    // Sol ustte logo, sag ustte jeton/yildiz; solda dikey raf (ayarlar, rozetler, album, dukkanim),
-    // sagda dikey raf (gunun halisi, hediye, carsi). Sol altta musterinin siparis karti, sag altta buyuk yuvarlak "Yika".
+    // Ana sayfa (Ucte Uc'e ozgu duzen, 21 Ara 2026): tam ekran carsi sokagi; ustte ortada logo, altinda Hayri Usta,
+    // dukkan levhasi (lacivert plaka), genis "Oyna" dugmesi ve en altta 6 dugmeli rihtim. Ust seritte ayarlar, yildiz, Akce.
     public class UUHome : MonoBehaviour
     {
         RectTransform root, inner, heroRt, titleRt, playRt, coinPill, orderRt;
@@ -36,8 +35,8 @@ namespace UcteUc
         {
             group = UUUI.Group(gameObject);
 
-            // avlu (ekrani kaplar) + ust/alt okunurluk gecisi
-            yard = new GameObject("Avlu", typeof(RectTransform)).AddComponent<RawImage>();
+            // carsi sokagi (ekrani kaplar) + ust/alt okunurluk gecisi
+            yard = new GameObject("Carsi", typeof(RectTransform)).AddComponent<RawImage>();
             yard.transform.SetParent(root, false);
             UUUI.Stretch(yard.rectTransform);
             yard.raycastTarget = false;
@@ -53,148 +52,138 @@ namespace UcteUc
             UUUI.Stretch(inner);
             inner.gameObject.AddComponent<UUSafeArea>();
 
-            // Pamuk: avlunun ortasinda, havuzun kenarinda
-            var pam = UUUI.Img(inner, "Pamuk", UUArt.Get("pamuk_cheer"), Color.white);
-            pam.preserveAspect = true;
-            heroRt = pam.rectTransform;
-            UUUI.Place(heroRt, new Vector2(0.5f, 0), new Vector2(-20, 640), new Vector2(380, 380), new Vector2(0.5f, 0));
-            heroRt.gameObject.AddComponent<UUBob>().Amp = 10f;
-            var pamSh = UUUI.Img(inner, "PamukGolge", UUArt.Circle, new Color(0.02f, 0.12f, 0.16f, 0.28f));
-            UUUI.Place(pamSh.rectTransform, new Vector2(0.5f, 0), new Vector2(-20, 640), new Vector2(240, 46));
-            pamSh.transform.SetSiblingIndex(heroRt.GetSiblingIndex());
+            // ust serit: solda ayarlar, sagda yildiz ve Akce yan yana
+            var set = UUUI.RoundButton(inner, "Ayarlar", "settings", 96, UUColors.Cream, UUColors.Ink, () => UUApp.I.OpenSettings(false));
+            UUUI.Place((RectTransform)set.transform, new Vector2(0, 1), new Vector2(84, -84), new Vector2(96, 96));
+            setLabel = UUUI.Txt(set.transform, "", 1, new Color(0, 0, 0, 0));
+            coinPill = Chip("Akce", "coin", new Vector2(-136, -84), out coinText);
+            Chip("Yildiz", "star", new Vector2(-376, -84), out starText);
 
-            // logo: sol ust, hafif egik (asili tabela gibi)
+            // logo: ustte ortada, duz
             var title = UUUI.Img(inner, "Baslik", UUArt.Get("logo_tr"), Color.white);
             title.preserveAspect = true;
             titleRt = title.rectTransform;
-            UUUI.Place(titleRt, new Vector2(0, 1), new Vector2(300, -210), new Vector2(540, 330));
-            titleRt.localRotation = Quaternion.Euler(0, 0, 4f);
+            UUUI.Place(titleRt, new Vector2(0.5f, 1), new Vector2(0, -400), new Vector2(620, 470));
 
-            // sag ust: jeton ve yildiz alt alta
-            coinPill = Chip("Jeton", "coin", new Vector2(-150, -84), out coinText);
-            Chip("Yildiz", "star", new Vector2(-150, -190), out starText);
-
-            // sol raf
-            float rx = 104, ry = -470, gap = 178, d = 124;
-            var set = RailButton("Ayarlar", "settings", new Vector2(0, 1), new Vector2(rx, ry), d, () => UUApp.I.OpenSettings(false), out setLabel);
-            var tro = RailButton("Rozetler", "trophy", new Vector2(0, 1), new Vector2(rx, ry - gap), d, () => UUApp.I.OpenAchievements(), out troLabel);
-            var book = RailButton("HaliAlbumu", "book", new Vector2(0, 1), new Vector2(rx, ry - gap * 2), d, () => UUApp.I.OpenBook(), out bookLabel);
-            bookBadgeText = UUUI.Badge(book.transform.Find("Yuz"), UUColors.Tea, UUColors.Cream, out bookBadge);
-            var col = RailButton("Koleksiyon", "collection", new Vector2(0, 1), new Vector2(rx, ry - gap * 3), d, () => UUApp.I.OpenCollection(), out colLabel);
-            colBadgeText = UUUI.Badge(col.transform.Find("Yuz"), UUColors.Tea, UUColors.Cream, out colBadge);
-
-            // sag raf
-            dailyGlow = UUUI.Img(inner, "GunlukIsik", UUArt.Get("fx_glow"), new Color(0.6f, 0.95f, 1f, 0f));
-            UUUI.Place(dailyGlow.rectTransform, new Vector2(1, 1), new Vector2(-rx, ry), new Vector2(280, 280));
-            var daily = RailButton("GunlukHali", "daily", new Vector2(1, 1), new Vector2(-rx, ry), d, () => UUDailyCard.Show(), out dailyLabel);
-            dailyBadge = UUUI.Img(daily.transform.Find("Yuz"), "Durum", UUArt.Pill, UUColors.Gold);
-            UUUI.Place(dailyBadge.rectTransform, new Vector2(0.5f, 1f), new Vector2(0, 6), new Vector2(110, 44));
-            dailyBadgeText = UUUI.Txt(dailyBadge.transform, "", 24, UUColors.Ink, true);
-            UUUI.Stretch(dailyBadgeText.rectTransform, 0, 2, 0, 0);
-            dailyCheck = UUUI.Icon(dailyBadge.transform, "check", new Vector2(32, 32), UUColors.Cream);
-            var gift = RailButton("Hediye", "gift", new Vector2(1, 1), new Vector2(-rx, ry - gap), d, () => { if (UUApp.I.ModalCount() == 0) UUGift.Show(); }, out giftLabel);
-            giftDot = UUUI.Img(gift.transform.Find("Yuz"), "Nokta", UUArt.Circle, UUColors.Tea);
-            UUUI.Place(giftDot.rectTransform, new Vector2(1, 1), new Vector2(-10, -10), new Vector2(38, 38));
-            RailButton("Carsi", "shop", new Vector2(1, 1), new Vector2(-rx, ry - gap * 2), d, () => { if (UUApp.I.ModalCount() == 0) UUShop.Show(); }, out shopLabel);
+            // Hayri Usta: logonun altinda, ortada
+            var pam = UUUI.Img(inner, "Usta", UUArt.Get("pamuk_cheer"), Color.white);
+            pam.preserveAspect = true;
+            heroRt = pam.rectTransform;
+            UUUI.Place(heroRt, new Vector2(0.5f, 0), new Vector2(0, 760), new Vector2(470, 470), new Vector2(0.5f, 0));
+            heroRt.gameObject.AddComponent<UUBob>().Amp = 8f;
 
             BuildOrderCard();
             BuildWash();
+
+            // alt rihtim: 6 dugme yan yana (carsi, album, dukkanim, gunun bulmacasi, hediye, rozetler)
+            var dock = UUUI.Img(inner, "Rihtim", UUArt.Round, UUColors.A(UUColors.Night, 0.92f));
+            dock.pixelsPerUnitMultiplier = 1.4f;
+            UUUI.Place(dock.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 104), new Vector2(1040, 196));
+            var dline = UUUI.Img(dock.transform, "Cizgi", UUArt.CardBorder, UUColors.A(UUColors.Gold, 0.9f));
+            dline.pixelsPerUnitMultiplier = 1.4f;
+            UUUI.Stretch(dline.rectTransform, 6, 6, 6, 6);
+            float step = 166, x0 = -step * 2.5f, d = 112;
+            RailButton(dock.transform, "Carsi", "shop", x0, d, () => { if (UUApp.I.ModalCount() == 0) UUShop.Show(); }, out shopLabel);
+            var book = RailButton(dock.transform, "Album", "book", x0 + step, d, () => UUApp.I.OpenBook(), out bookLabel);
+            bookBadgeText = UUUI.Badge(book.transform.Find("Yuz"), UUColors.Tea, UUColors.Cream, out bookBadge);
+            var col = RailButton(dock.transform, "Dukkanim", "collection", x0 + step * 2, d, () => UUApp.I.OpenCollection(), out colLabel);
+            colBadgeText = UUUI.Badge(col.transform.Find("Yuz"), UUColors.Tea, UUColors.Cream, out colBadge);
+            dailyGlow = UUUI.Img(dock.transform, "GunlukIsik", UUArt.Get("fx_glow"), new Color(1f, 0.85f, 0.4f, 0f));
+            UUUI.Place(dailyGlow.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(x0 + step * 3, 14), new Vector2(240, 240));
+            var daily = RailButton(dock.transform, "Gunluk", "daily", x0 + step * 3, d, () => UUDailyCard.Show(), out dailyLabel);
+            dailyBadge = UUUI.Img(daily.transform.Find("Yuz"), "Durum", UUArt.Pill, UUColors.Gold);
+            UUUI.Place(dailyBadge.rectTransform, new Vector2(0.5f, 1f), new Vector2(0, 8), new Vector2(110, 40));
+            dailyBadgeText = UUUI.Txt(dailyBadge.transform, "", 22, UUColors.Ink, true);
+            UUUI.Stretch(dailyBadgeText.rectTransform, 0, 2, 0, 0);
+            dailyCheck = UUUI.Icon(dailyBadge.transform, "check", new Vector2(30, 30), UUColors.Cream);
+            var gift = RailButton(dock.transform, "Hediye", "gift", x0 + step * 4, d, () => { if (UUApp.I.ModalCount() == 0) UUGift.Show(); }, out giftLabel);
+            giftDot = UUUI.Img(gift.transform.Find("Yuz"), "Nokta", UUArt.Circle, UUColors.Tea);
+            UUUI.Place(giftDot.rectTransform, new Vector2(1, 1), new Vector2(-8, -8), new Vector2(34, 34));
+            RailButton(dock.transform, "Rozetler", "trophy", x0 + step * 5, d, () => UUApp.I.OpenAchievements(), out troLabel);
             Refresh();
         }
 
-        // sag ust bilgi cipi (jeton / yildiz)
+        // ust bilgi cipi (Akce / yildiz)
         RectTransform Chip(string name, string icon, Vector2 pos, out Text label)
         {
-            var c = UUUI.Img(inner, name, UUArt.Pill, UUColors.A(UUColors.Night, 0.82f));
-            UUUI.Place(c.rectTransform, new Vector2(1, 1), pos, new Vector2(240, 88));
-            var b = UUUI.Img(c.transform, "Cerceve", UUArt.PillBorder, UUColors.A(UUColors.Cream, 0.55f));
+            var c = UUUI.Img(inner, name, UUArt.Pill, UUColors.A(UUColors.Night, 0.88f));
+            UUUI.Place(c.rectTransform, new Vector2(1, 1), pos, new Vector2(224, 84));
+            var b = UUUI.Img(c.transform, "Cerceve", UUArt.PillBorder, UUColors.A(UUColors.Gold, 0.9f));
             UUUI.Stretch(b.rectTransform);
-            var i = UUUI.Icon(c.transform, icon, new Vector2(74, 74), Color.white);
-            UUUI.Place(i.rectTransform, new Vector2(0, 0.5f), new Vector2(42, 2), new Vector2(74, 74));
-            label = UUUI.Txt(c.transform, "0", 42, UUColors.Cream, true);
-            UUUI.Stretch(label.rectTransform, 80, 2, 16, 0);
+            var i = UUUI.Icon(c.transform, icon, new Vector2(70, 70), Color.white);
+            UUUI.Place(i.rectTransform, new Vector2(0, 0.5f), new Vector2(40, 0), new Vector2(70, 70));
+            label = UUUI.Txt(c.transform, "0", 40, UUColors.Cream, true);
+            UUUI.Stretch(label.rectTransform, 76, 2, 14, 0);
             return c.rectTransform;
         }
 
-        Button RailButton(string name, string icon, Vector2 anchor, Vector2 pos, float d, System.Action a, out Text label)
+        // rihtim dugmesi: ikon ustte, adi altinda (rihtimin icinde)
+        Button RailButton(Transform dock, string name, string icon, float x, float d, System.Action a, out Text label)
         {
-            var b = UUUI.RoundButton(inner, name, icon, d, UUColors.Cream, UUColors.TeaDark, a);
-            UUUI.Place((RectTransform)b.transform, anchor, pos, new Vector2(d, d));
-            label = UUUI.Txt(b.transform, "", 27, UUColors.Cream, true);
-            UUUI.Place(label.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -26), new Vector2(200, 40));
-            UUUI.Fit(label, 18);
-            var o = label.gameObject.AddComponent<Outline>();
-            o.effectColor = new Color(0.03f, 0.13f, 0.18f, 0.85f);
-            o.effectDistance = new Vector2(2, -2);
+            var b = UUUI.RoundButton(dock, name, icon, d, UUColors.Cream, UUColors.Ink, a);
+            UUUI.Place((RectTransform)b.transform, new Vector2(0.5f, 0.5f), new Vector2(x, 22), new Vector2(d, d));
+            label = UUUI.Txt(b.transform, "", 22, UUColors.Cream, true);
+            UUUI.Place(label.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -22), new Vector2(170, 34));
+            UUUI.Fit(label, 14);
             return b;
         }
 
-        // sol alt: siradaki musterinin siparisi (dokununca siparis defteri)
+        // dukkan levhasi: Usta'nin altinda ortada, lacivert plaka (dokununca carsi yolu)
         void BuildOrderCard()
         {
-            orderRt = UUUI.Rect(inner, "SiparisKarti");
-            UUUI.Place(orderRt, new Vector2(0, 0), new Vector2(330, 250), new Vector2(620, 300));
-            var sh = UUUI.Img(orderRt, "Golge", UUArt.Shadow, new Color(0, 0, 0, 0.4f));
-            UUUI.Stretch(sh.rectTransform, -26, -40, -26, -14);
-            var bg = UUUI.Img(orderRt, "Kagit", UUArt.CardBg, UUColors.Cream, true);
+            orderRt = UUUI.Rect(inner, "DukkanLevhasi");
+            UUUI.Place(orderRt, new Vector2(0.5f, 0), new Vector2(0, 640), new Vector2(880, 210));
+            var bg = UUUI.Img(orderRt, "Plaka", UUArt.Get("ui_plaque", 70f), Color.white, true);
             UUUI.Stretch(bg.rectTransform);
-            var br = UUUI.Img(bg.transform, "Dikis", UUArt.CardBorder, UUColors.A(UUColors.Wood, 0.85f));
-            UUUI.Stretch(br.rectTransform);
-            orderRt.localRotation = Quaternion.Euler(0, 0, -2f);
             var btn = orderRt.gameObject.AddComponent<Button>();
             btn.targetGraphic = bg;
             btn.transition = Selectable.Transition.None;
-            btn.onClick.AddListener(() => { UUAudio.Tap(); StartCoroutine(UUAnim.Punch(orderRt, 0.06f)); UUApp.I.OpenMap(); });
-            // ustte mandal: kagit ipe asili
-            var pin = UUUI.Img(orderRt, "Mandal", UUArt.Round, UUColors.Tea);
-            UUUI.Place(pin.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 6), new Vector2(46, 70));
-            pin.pixelsPerUnitMultiplier = 3f;
-            // musteri portresi (yuvarlak)
-            var face = UUUI.Img(bg.transform, "Portre", UUArt.Circle, UUColors.CreamDark);
-            UUUI.Place(face.rectTransform, new Vector2(0, 0.5f), new Vector2(118, 8), new Vector2(184, 184));
-            face.gameObject.AddComponent<Mask>().showMaskGraphic = true;
-            custImg = UUUI.Img(face.transform, "Musteri", UUArt.Px, Color.white);
+            btn.onClick.AddListener(() => { UUAudio.Tap(); StartCoroutine(UUAnim.Punch(orderRt, 0.05f)); UUApp.I.OpenMap(); });
+            // dukkanin simge esyasi (krem madalyon icinde)
+            var face = UUUI.Img(bg.transform, "Madalyon", UUArt.Circle, UUColors.Cream);
+            UUUI.Place(face.rectTransform, new Vector2(0, 0.5f), new Vector2(112, 6), new Vector2(150, 150));
+            var ring = UUUI.Img(bg.transform, "Halka", UUArt.Ring, UUColors.Gold);
+            UUUI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(112, 6), new Vector2(162, 162));
+            custImg = UUUI.Img(face.transform, "Esya", UUArt.Px, Color.white);
             custImg.preserveAspect = true;
-            UUUI.Place(custImg.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -4), new Vector2(196, 196), new Vector2(0.5f, 0));
-            var ring = UUUI.Img(bg.transform, "Halka", UUArt.Ring, UUColors.Tea);
-            UUUI.Place(ring.rectTransform, new Vector2(0, 0.5f), new Vector2(118, 8), new Vector2(196, 196));
-            orderStep = UUUI.Txt(bg.transform, "", 24, UUColors.TeaDark, true, TextAnchor.MiddleLeft);
-            UUUI.Place(orderStep.rectTransform, new Vector2(0, 1), new Vector2(232, -28), new Vector2(370, 34), new Vector2(0, 1));
-            custName = UUUI.Txt(bg.transform, "", 40, UUColors.Ink, true, TextAnchor.MiddleLeft);
-            UUUI.Place(custName.rectTransform, new Vector2(0, 1), new Vector2(232, -62), new Vector2(370, 52), new Vector2(0, 1));
+            UUUI.Place(custImg.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(118, 118));
+            orderStep = UUUI.Txt(bg.transform, "", 24, UUColors.Gold, true, TextAnchor.MiddleLeft);
+            UUUI.Place(orderStep.rectTransform, new Vector2(0, 1), new Vector2(214, -30), new Vector2(360, 32), new Vector2(0, 1));
+            custName = UUUI.Txt(bg.transform, "", 44, UUColors.Cream, true, TextAnchor.MiddleLeft);
+            UUUI.Place(custName.rectTransform, new Vector2(0, 1), new Vector2(214, -60), new Vector2(380, 56), new Vector2(0, 1));
             UUUI.Fit(custName, 26);
-            orderTitle = UUUI.Txt(bg.transform, "", 28, UUColors.InkSoft, true, TextAnchor.MiddleLeft);
-            UUUI.Place(orderTitle.rectTransform, new Vector2(0, 1), new Vector2(232, -116), new Vector2(370, 40), new Vector2(0, 1));
-            UUUI.Fit(orderTitle, 20);
-            var bar = UUUI.Img(bg.transform, "Cubuk", UUArt.Pill, UUColors.CreamDark);
-            UUUI.Place(bar.rectTransform, new Vector2(0, 0), new Vector2(232, 40), new Vector2(360, 50), new Vector2(0, 0));
-            var fill = UUUI.Img(bar.transform, "Dolu", UUArt.Pill, UUColors.Green);
+            orderTitle = UUUI.Txt(bg.transform, "", 26, UUColors.CreamDark, false, TextAnchor.MiddleLeft);
+            UUUI.Place(orderTitle.rectTransform, new Vector2(0, 1), new Vector2(214, -118), new Vector2(380, 38), new Vector2(0, 1));
+            UUUI.Fit(orderTitle, 18);
+            var bar = UUUI.Img(bg.transform, "Cubuk", UUArt.Pill, UUColors.A(UUColors.Night, 0.9f));
+            UUUI.Place(bar.rectTransform, new Vector2(1, 0.5f), new Vector2(-150, 6), new Vector2(230, 54));
+            var fill = UUUI.Img(bar.transform, "Dolu", UUArt.Pill, UUColors.Gold);
             orderFill = fill.rectTransform;
             orderFill.anchorMin = Vector2.zero; orderFill.anchorMax = new Vector2(0.1f, 1);
             orderFill.offsetMin = new Vector2(4, 4); orderFill.offsetMax = new Vector2(-4, -4);
-            orderCount = UUUI.Txt(bar.transform, "", 28, UUColors.Ink, true);
+            orderCount = UUUI.Txt(bar.transform, "", 26, UUColors.Cream, true);
             UUUI.Stretch(orderCount.rectTransform, 0, 2, 0, 0);
+            var oo = orderCount.gameObject.AddComponent<Outline>(); oo.effectColor = new Color(0.1f, 0.1f, 0.3f, 0.9f); oo.effectDistance = new Vector2(2, -2);
         }
 
-        // sag alt: buyuk yuvarlak "Yika"
+        // ortada genis "Oyna" dugmesi (levha ile rihtim arasinda)
         void BuildWash()
         {
-            washGlow = UUUI.Img(inner, "YikaIsik", UUArt.Get("fx_glow"), new Color(0.6f, 0.95f, 1f, 0.5f));
-            UUUI.Place(washGlow.rectTransform, new Vector2(1, 0), new Vector2(-196, 400), new Vector2(520, 520));
-            var play = UUUI.Btn(inner, "Yika", new Vector2(330, 330), UUColors.Green, () => UUApp.I.Play(), UUArt.BtnCircle);
+            washGlow = UUUI.Img(inner, "OynaIsik", UUArt.Get("fx_glow"), new Color(1f, 0.85f, 0.4f, 0.5f));
+            UUUI.Place(washGlow.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 372), new Vector2(900, 420));
+            var play = UUUI.Btn(inner, "Oyna", new Vector2(640, 190), UUColors.Green, () => UUApp.I.Play());
             playRt = (RectTransform)play.transform;
-            UUUI.Place(playRt, new Vector2(1, 0), new Vector2(-196, 400), new Vector2(330, 330));
+            UUUI.Place(playRt, new Vector2(0.5f, 0), new Vector2(0, 372), new Vector2(640, 190));
             var face = play.transform.Find("Yuz");
-            var ring = UUUI.Img(face, "Halka", UUArt.Ring, UUColors.A(UUColors.Cream, 0.9f));
-            UUUI.Stretch(ring.rectTransform, 10, 18, 10, 6);
-            var ic = UUUI.Icon(face, "play", new Vector2(120, 120), Color.white);
-            UUUI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 70), new Vector2(120, 120));
-            playText = UUUI.Txt(face, "", 66, UUColors.Cream, true);
-            UUUI.Place(playText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -24), new Vector2(290, 80));
+            var ic = UUUI.Icon(face, "play", new Vector2(96, 96), Color.white);
+            UUUI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(104, 8), new Vector2(96, 96));
+            playText = UUUI.Txt(face, "", 72, UUColors.Cream, true, TextAnchor.MiddleLeft);
+            UUUI.Place(playText.rectTransform, new Vector2(0, 0.5f), new Vector2(180, 30), new Vector2(420, 84), new Vector2(0, 0.5f));
+            UUUI.Fit(playText, 40);
             var s1 = playText.gameObject.AddComponent<Shadow>();
             s1.effectColor = new Color(0, 0, 0, 0.3f); s1.effectDistance = new Vector2(0, -3);
-            levelText = UUUI.Txt(face, "", 30, UUColors.A(UUColors.Cream, 0.92f), true);
-            UUUI.Place(levelText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -84), new Vector2(280, 44));
+            levelText = UUUI.Txt(face, "", 32, UUColors.A(UUColors.Cream, 0.95f), true, TextAnchor.MiddleLeft);
+            UUUI.Place(levelText.rectTransform, new Vector2(0, 0.5f), new Vector2(184, -36), new Vector2(420, 44), new Vector2(0, 0.5f));
         }
 
         // ustte %22 ve altta %24 hafif koyu, orta acik (avlu acik renkli: daha hafif)
@@ -208,7 +197,7 @@ namespace UcteUc
             {
                 float v = y / (H - 1f);
                 float a = Mathf.Max(Mathf.Clamp01((0.24f - v) / 0.24f) * 0.45f, Mathf.Clamp01((v - 0.78f) / 0.22f) * 0.40f);
-                shadeTex.SetPixel(0, y, new Color(0.02f, 0.10f, 0.14f, a));
+                shadeTex.SetPixel(0, y, new Color(0.08f, 0.07f, 0.22f, a));
             }
             shadeTex.Apply();
             return shadeTex;
@@ -275,11 +264,11 @@ namespace UcteUc
             if (root.rect.size != lastRootSize) FitYard();
             // Yika butonunun arkasinda su isigi nabzi
             float k = 0.35f + 0.18f * Mathf.Sin(UUTime.T * 2.0f);
-            washGlow.color = new Color(0.6f, 0.95f, 1f, k);
+            washGlow.color = new Color(1f, 0.85f, 0.4f, k);
             float s = 1f + 0.025f * Mathf.Sin(UUTime.T * 2.0f);
             if (!UUSave.reduceMotion) playRt.localScale = new Vector3(s, s, 1);
             float dk = UUSave.DailyDoneToday ? 0f : 0.25f + 0.2f * Mathf.Sin(UUTime.T * 2.4f);
-            dailyGlow.color = new Color(0.6f, 0.95f, 1f, dk);
+            dailyGlow.color = new Color(1f, 0.85f, 0.4f, dk);
         }
 
         public bool IsOpen => gameObject.activeSelf && group.alpha > 0.01f;
@@ -304,7 +293,7 @@ namespace UcteUc
             {
                 float e = UUAnim.OutCubic(t);
                 group.alpha = Mathf.Clamp01(t * 2.2f);
-                titleRt.anchoredPosition = tp + new Vector2(-60f * (1 - e), 0);
+                titleRt.anchoredPosition = tp + new Vector2(0, 80f * (1 - e));
                 orderRt.anchoredPosition = op + new Vector2(0, -60f * (1 - UUAnim.OutBack(t)));
                 playRt.localScale = Vector3.one * Mathf.LerpUnclamped(0.6f, 1f, UUAnim.OutBack(t));
             });
