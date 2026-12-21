@@ -11,6 +11,7 @@
    "Submit for Review" kullanıcıda. `gizli/` asla git'e girmez.
 5. Mağaza dili: "Candy", "Crush", "Saga" yok; "yüzlerce bölüm" denir.
 6. Bilgisayarın sesi asla açılmaz.
+7. Görünen her şey bu oyuna özgüdür: başka oyunlardan (Pırıl Halı, Çay Ocağı, Lokum Ustası) görsel, palet ya da ekran düzeni alınmaz.
 
 ## Oyun
 Üçte Üç: Çarşı Eşleştirme (EN: Triple Bazaar: Tile Match). 2D katmanlı karo, 7 yuvalı raf, üçlü eşleştirme; sayaç ve can yok.

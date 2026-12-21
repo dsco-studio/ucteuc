@@ -20,6 +20,17 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-21 14:10 — Bulut oturumu: oyun ekranda çalışıyor; görünen her şey oyuna özgü olacak (kullanıcı kuralı)
+- KURAL (kullanıcı, 12:49 ve 13:04): Pırıl Halı'dan ya da başka oyundan görünen HİÇBİR ŞEY kalmayacak; görseller, palet ve ekran düzenleri (iskelet) bu oyuna özgü olacak.
+- WebGL derlemesi çalışıyor (derle.yml, hedef webgl → `webgl` dalı). Bulutta bakmak için: `webgl` dalını klonla, `python3 -m http.server`, Playwright + mobil kullanıcı aracısı (masaüstünde tuval 960x600 açılıyor). Adrese `?bolum=N` eklenince o bölümden başlar.
+- Doğrulandı (başsız Chrome): ana sayfa, 1. bölümün baştan sona oynanması (dokun → raf → üçlü → kazanma kartı), 37. bölümde katmanlı tahta ve örtülü karoların kararması.
+- Yeni arayüz takımı: `tools/art/uu_arayuz.py` (kodla; lacivert/altın/krem, çift çizgi, dikiş/halat yok) → ui_*, node_*, portrait_ring, divider, fx_*; `karo.png` + `karo_golge.png`. Palet `UUColors` değişti.
+- 48 yeni ikon (4 sayfa, ~950 kredi): `tools/art/ikon_kes.py` eski ic_* dosyalarının tamamını siler, yenilerini yazar. Alet ikonları (brush, hose…) artık YOK.
+- Yeni düzenler: `UI/UUHome.cs` (üstte ortada logo, Hayri Usta, lacivert dükkân levhası, geniş Oyna düğmesi, altta 6 düğmeli rıhtım), `UI/UUHud.cs` (ortada bölüm plakası, altta rıhtım: baştan + 4 güçlendirici), kazanma kartı (şerit + ışınlı yıldızlar; ipe asılı fotoğraf ve damga kaldırıldı).
+- Duraklar dükkânlara çevrildi (`Core/UUJourney.cs` adlar/tanıtımlar 4 dil). Eski "su deposu" tanıtım kartı kapatıldı.
+- HÂLÂ ESKİ DÜZENDE / BOZUK (sıradaki iş): Ayarlar, Çarşı, Harita (çarşı yolu), Albüm, Dükkânım (süs eşyaları halıya ait, görselleri yok), Günün Bulmacası kartı, Hediye takvimi, Rozetler, İstatistik, "Raf doldu" penceresi, Nasıl oynanır / tanıtım kartları (ic_brush arıyor). Kazanma kartının yeni hali ekranda henüz görülmedi. Sesler ve müzik hâlâ Pırıl Halı'dan. `logo_en` TR logonun kopyası. Yazı tipi Nunito.
+- Harcanan kredi bugün toplam ~4.020 (17 görsel).
+
 ### 2026-12-21 12:30 — Bulut oturumu: tahta, raf, HUD ve ilk görseller
 - Kullanıcı tüm adımlara ve kredi harcamasına toplu onay verdi (kahvaltıdayken çalışıldı).
 - Silindi: `Core/UUCarpet.cs`, eski `Game/UUBoard.cs`, eski `UI/UUHud.cs`. Yeniden yazıldı: `Game/UUBoard.cs` (dünya uzayı karolar, örtülü karo kararması, rafa uçuş, üçlü patlama, yan tezgâh, Geri Al / Karıştır / Mıknatıs / Yan Tezgâh / Bereket / Çırak, ipucu), `UI/UUHud.cs` (4 güçlendirici; stok yoksa Akçe ile alır: 60/90/120/100), `Core/UULevels.cs` (levels.json okur, Usta modu ve günün bulmacası cihazda üretilir, bölüm → eşya görseli eşlemesi, `NoMix` benzeşen eşyalar).
