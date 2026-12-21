@@ -21,7 +21,7 @@
 ## Değişiklik günlüğü
 
 ### 2026-12-21 23:55 — Bulut oturumu: iPhone test kurulumu, site önizlemesi, mağaza görselleri ve metinleri
-- **Site:** https://dsco-studio.github.io/ucteuc/ (önizleme sayfası, noindex) → `oyna/` (WebGL, 80 MB) ve `indir/` (iPhone ad-hoc kurulum). Kaynak site deposunda `ucteuc/`. WebGL yeni derlemede elle kopyalanır (`uu_webgl` → `ucteuc/oyna`).
+- **Site:** https://dsco-studio.github.io/ucteuc/ = oyunun kendisi (bu deponun `webgl` dalı, GitHub Pages; kullanıcı açtı), `indir/` = iPhone ad-hoc kurulum sayfası (kaynak `tools/ci/indir/`, her WebGL derlemesinde yayınlanır). Site deposuna konan kopya gereksizdi, silindi.
 - **iOS ad-hoc IPA:** `derle.yml hedef=ios` → `ios-xcode` dalı → `dsco-studio/dedemindeposu-ios` deposunun **`ucteuc` dalı** (iş akışı `.github/workflows/ucteuc.yml`, Pırıl Halı'nın ASC anahtarlarını kullanır; main dalına dokunmaz) → sürüm etiketi `adhoc-ucteuc`, `UcteUc.ipa` (55 MB, 1.0.0 derleme 2). Paket kimliği `com.dsco.ucteuc` + bildirim yeteneği iş akışında ASC API ile Apple'a kaydedildi. TestFlight YOK (ASC'de uygulama kaydı yok). Ayrı `ucteuc-ios` deposu açılmadı.
 - "Sipariş Defteri" adı **Müşteri Sepetleri** oldu (Pırıl Halı'da aynı adlı bölüm vardı; mekanik zaten farklıydı).
 - **Mağaza:** `magaza/metinler.md` (4 dil; ad, alt başlık, kısa açıklama, tanıtım, anahtar kelime, açıklama; sınırlar betikle denetlendi). `tools/magaza/uu_magaza.py` → `magaza/out/`: iOS 1206×2622 ve Play 1080×1920, 6 görsel × 4 dil + Play öne çıkan görsel (TR/EN). Ekran görüntüleri yüksek çözünürlükte `?tasma=1&ekran=1&yavas=1` turundan (402×874 @3x).
