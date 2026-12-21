@@ -27,7 +27,7 @@ namespace UcteUc
 
         void Build()
         {
-            BuildBase(new Vector2(900, 1180), true);
+            BuildBase(new Vector2(900, 990), true);
             var badge = UUUI.Img(cardBg.transform, "Rozet", UUArt.Circle, UUColors.Night);
             UUUI.Place(badge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 10), new Vector2(220, 220));
             UUUI.GoldRing(badge.transform);

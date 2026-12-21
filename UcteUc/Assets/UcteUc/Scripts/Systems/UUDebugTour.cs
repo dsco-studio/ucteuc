@@ -134,6 +134,7 @@ namespace UcteUc
                     try { st.Value(); } catch (Exception e) { Debug.Log("TASMA_HATA|" + lang + "|" + st.Key + "|" + e.Message); }
                     yield return new WaitForSecondsRealtime(1.3f);
                     Audit(lang, st.Key);
+                    AuditOverlap(lang, st.Key);
                     if (ShotDir != null) Debug.Log("EKRAN_TURU: " + lang + " " + st.Key);
                     if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_" + st.Key); yield return new WaitForSecondsRealtime(2.5f); }
                     if (ShotDir != null)
@@ -256,6 +257,50 @@ namespace UcteUc
             var h = new HashSet<Transform>();
             foreach (Transform c in t) h.Add(c);
             return h;
+        }
+
+        // Ust uste binen yazilar: cizilen harflerin kutulari (dunya koordinati) kesisiyorsa BINME satiri yazar.
+        static void AuditOverlap(string lang, string screen)
+        {
+            var list = new List<KeyValuePair<Text, Rect>>();
+            foreach (var tx in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))
+            {
+                if (!tx.isActiveAndEnabled || string.IsNullOrEmpty(tx.text) || tx.color.a < 0.05f) continue;
+                bool hidden = false;
+                foreach (var cg in tx.GetComponentsInParent<CanvasGroup>()) if (cg.alpha < 0.05f) { hidden = true; break; }
+                if (hidden) continue;
+                var verts = tx.cachedTextGenerator.verts;
+                if (verts == null || verts.Count < 4) continue;
+                float ppu = tx.pixelsPerUnit <= 0 ? 1f : tx.pixelsPerUnit;
+                float x0 = 1e9f, y0 = 1e9f, x1 = -1e9f, y1 = -1e9f;
+                for (int i = 0; i < verts.Count; i++)
+                {
+                    var w = tx.transform.TransformPoint(verts[i].position / ppu);
+                    x0 = Mathf.Min(x0, w.x); x1 = Mathf.Max(x1, w.x); y0 = Mathf.Min(y0, w.y); y1 = Mathf.Max(y1, w.y);
+                }
+                if (x1 - x0 < 0.5f || y1 - y0 < 0.5f) continue;
+                list.Add(new KeyValuePair<Text, Rect>(tx, Rect.MinMaxRect(x0, y0, x1, y1)));
+            }
+            for (int a = 0; a < list.Count; a++)
+                for (int b = a + 1; b < list.Count; b++)
+                {
+                    Rect A = list[a].Value, B = list[b].Value;
+                    float ix = Mathf.Min(A.xMax, B.xMax) - Mathf.Max(A.xMin, B.xMin), iy = Mathf.Min(A.yMax, B.yMax) - Mathf.Max(A.yMin, B.yMin);
+                    if (ix <= 0 || iy <= 0) continue;
+                    float small = Mathf.Min(A.width * A.height, B.width * B.height);
+                    if (ix * iy < small * 0.12f) continue;
+                    // ayri pencerelerdeki (ust uste acilan) yazilar sayilmaz: ayni pencere kokunde olmali
+                    if (RootOf(list[a].Key.transform) != RootOf(list[b].Key.transform)) continue;
+                    string k = "B|" + lang + "|" + Path(list[a].Key.transform) + "|" + Path(list[b].Key.transform);
+                    if (seen.Add(k)) { count++; Debug.Log("BINME|" + lang + "|" + screen + "|" + list[a].Key.text.Replace("\n", " ") + " <> " + list[b].Key.text.Replace("\n", " ") + "|" + Path(list[a].Key.transform)); }
+                }
+        }
+
+        static Transform RootOf(Transform t)
+        {
+            var mr = UUApp.I.ModalRoot;
+            while (t.parent != null && t.parent != mr && t.parent.parent != null) t = t.parent;
+            return t;
         }
 
         static void Audit(string lang, string screen)

@@ -154,7 +154,7 @@ namespace UcteUc
 
         void Build(int stop, Action onDone)
         {
-            BuildBase(new Vector2(900, 1380), false);
+            BuildBase(new Vector2(900, 1270), false);
             var rays = UUUI.Img(cardBg.transform, "Isinlar", UUArt.Get("fx_rays"), new Color(0.75f, 0.95f, 1f, 0.6f));
             UUUI.Place(rays.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -250), new Vector2(760, 760));
             if (!UUSave.reduceMotion) rays.gameObject.AddComponent<UUSpin>();
@@ -170,7 +170,7 @@ namespace UcteUc
             StartCoroutine(UUAnim.Pop(face.transform, 0.5f, 0.2f));
             // damga
             var st = UUUI.Img(cardBg.transform, "Damga", UUArt.Ring, UUColors.Green);
-            UUUI.Place(st.rectTransform, new Vector2(0.5f, 1), new Vector2(250, -360), new Vector2(210, 210));
+            UUUI.Place(st.rectTransform, new Vector2(0.5f, 1), new Vector2(318, -120), new Vector2(170, 170));   // portre halkasina binmez
             st.rectTransform.localRotation = Quaternion.Euler(0, 0, -16f);
             var stt = UUUI.Txt(st.transform, UUJourneyMap.Upper(UULoc2.T("order.done")), 30, UUColors.Green, true);
             UUUI.Stretch(stt.rectTransform, 22, 0, 22, 0); UUUI.Fit(stt, 16);

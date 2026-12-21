@@ -29,8 +29,6 @@ namespace UcteUc
         void Build()
         {
             BuildBase(new Vector2(960, 1760), true);
-            var badge = UUUI.Icon(cardBg.transform, "shop", new Vector2(150, 150), Color.white);
-            UUUI.Place(badge.rectTransform, new Vector2(0, 1), new Vector2(132, -108), new Vector2(140, 140));
             Title(UULoc2.T("shop.title"), -70, 64);
             // seker bakiyesi
             var pill = UUUI.Img(cardBg.transform, "Seker", UUArt.Pill, UUColors.CreamDark);
@@ -64,7 +62,9 @@ namespace UcteUc
                 var mt = UUUI.Txt(mc.transform, UULoc2.T("shop.master"), 44, UUColors.Gold, true, TextAnchor.MiddleLeft);
                 UUUI.Place(mt.rectTransform, new Vector2(0, 1), new Vector2(270, -30), new Vector2(580, 60), new Vector2(0, 1));
                 var mb = UUUI.Txt(mc.transform, UULoc2.F("shop.masterB", UUStore.MasterCoins, UUStore.MasterBoosters), 28, UUColors.Cream, false, TextAnchor.UpperLeft);
-                UUUI.Place(mb.rectTransform, new Vector2(0, 1), new Vector2(270, -92), new Vector2(580, 100), new Vector2(0, 1));
+                UUUI.Place(mb.rectTransform, new Vector2(0, 1), new Vector2(270, -92), new Vector2(580, 92), new Vector2(0, 1));
+                mb.resizeTextForBestFit = true; mb.resizeTextMinSize = 18; mb.resizeTextMaxSize = 28; mb.verticalOverflow = VerticalWrapMode.Truncate;
+                mt.resizeTextForBestFit = true; mt.resizeTextMinSize = 26; mt.resizeTextMaxSize = 44;
                 PriceButton(mc.transform, UUStore.Price(UUStore.MasterId), new Vector2(1, 0), new Vector2(-170, 60), () => Buy(UUStore.MasterId));
                 y -= 330;
             }
@@ -84,7 +84,8 @@ namespace UcteUc
                 var ic = UUUI.Icon(c.transform, it.icon, new Vector2(110, 110), Color.white);
                 UUUI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -70), new Vector2(110, 110));
                 var tt = UUUI.Txt(c.transform, it.title, 30, UUColors.Ink, true);
-                UUUI.Place(tt.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(400, 50));
+                UUUI.Place(tt.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(390, 50));
+                tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 20; tt.resizeTextMaxSize = 30;
                 string id = it.id;
                 PriceButton(c.transform, UUStore.Price(id), new Vector2(0.5f, 0), new Vector2(0, 58), () => Buy(id));
             }
@@ -97,10 +98,10 @@ namespace UcteUc
             for (int i = 0; i < packs.Length; i++)
             {
                 var pk = packs[i];
-                float x = (i % 3 - 1) * 290;
-                var c = UUUI.Card(content, "Guclendirici", new Vector2(270, 320), UUColors.A(UUColors.CreamDark, 0.9f), 0.15f);
+                float x = (i - (packs.Length - 1) * 0.5f) * 220;   // dort kart tek sirada, ortali
+                var c = UUUI.Card(content, "Guclendirici", new Vector2(208, 320), UUColors.A(UUColors.CreamDark, 0.9f), 0.15f);
                 var crt = (RectTransform)c.transform.parent;
-                UUUI.Place(crt, new Vector2(0.5f, 1), new Vector2(x, y - (i / 3) * 340), new Vector2(270, 320), new Vector2(0.5f, 1));
+                UUUI.Place(crt, new Vector2(0.5f, 1), new Vector2(x, y), new Vector2(208, 320), new Vector2(0.5f, 1));
                 var ic = UUUI.Icon(c.transform, pk.icon, new Vector2(100, 100), Color.white);
                 UUUI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -98), new Vector2(104, 104));
                 // adet rozeti: ikonun sag altinda koyu kirmizi hap + krem "×3"
@@ -110,13 +111,13 @@ namespace UcteUc
                 var x3 = UUUI.Txt(xb.transform, "×3", 32, UUColors.Cream, true);
                 UUUI.Stretch(x3.rectTransform, 0, 2, 0, 0);
                 var tt = UUUI.Txt(c.transform, UULoc2.T(pk.key), 28, UUColors.Ink, true);
-                UUUI.Place(tt.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -184), new Vector2(250, 56));
+                UUUI.Place(tt.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -184), new Vector2(190, 56));
                 tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 18; tt.resizeTextMaxSize = 28;
                 // "?" : ne ise yaradigini kisaca gosterir (+1 bardak / baslangic bardagi farki gibi)
                 string dk = pk.key + ".d";
                 var qb = UUUI.RoundButton(c.transform, "Bilgi", "question", 56, UUColors.Cream, UUColors.TeaDark, () => UUToast.Show(UULoc2.T(dk), 2.6f));
                 UUUI.Place((RectTransform)qb.transform, new Vector2(1, 1), new Vector2(-34, -34), new Vector2(56, 56));
-                var b = UUUI.Btn(c.transform, "Al", new Vector2(220, 92), UUColors.Green, () =>
+                var b = UUUI.Btn(c.transform, "Al", new Vector2(180, 88), UUColors.Green, () =>
                 {
                     if (!UUApp.I.Spend(pk.price)) return;
                     pk.give(); UUSave.Save();
@@ -125,14 +126,14 @@ namespace UcteUc
                     coinText.text = UUSave.coins.ToString();
                     UUApp.I.Hud.Refresh();
                 });
-                UUUI.Place((RectTransform)b.transform, new Vector2(0.5f, 0), new Vector2(0, 50), new Vector2(220, 92));
+                UUUI.Place((RectTransform)b.transform, new Vector2(0.5f, 0), new Vector2(0, 50), new Vector2(180, 88));
                 var face = b.transform.Find("Yuz");
                 var sg = UUUI.Icon(face, "coin", new Vector2(50, 50), Color.white);
-                UUUI.Place(sg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-56, 4), new Vector2(50, 50));
+                UUUI.Place(sg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-48, 4), new Vector2(44, 44));
                 var pt = UUUI.Txt(face, pk.price.ToString(), 34, UUColors.Cream, true, TextAnchor.MiddleLeft);
-                UUUI.Place(pt.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(40, 4), new Vector2(120, 60));
+                UUUI.Place(pt.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(34, 4), new Vector2(100, 60));
             }
-            y -= 2 * 340 + 20;
+            y -= 340 + 20;
 
             var restore = UUUI.Btn(content, "GeriYukle", new Vector2(520, 90), new Color(0, 0, 0, 0), () => UUStore.Restore(ok => { }), null, false);
             UUUI.Place((RectTransform)restore.transform, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(520, 90), new Vector2(0.5f, 1));

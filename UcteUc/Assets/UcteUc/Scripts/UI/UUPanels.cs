@@ -658,7 +658,7 @@ namespace UcteUc
             float h = fromGame ? 1500 : 1350;
             // uzun ekranli telefonlarda tum satirlar kaydirmadan sigsin
             float refH = Screen.width > 0 && (float)Screen.width / Screen.height <= 0.6f ? 1080f * Screen.height / Screen.width : 1920f;
-            h += Mathf.Clamp(refH - 300 - h, 0, 260);
+            h += Mathf.Clamp(refH - 300 - h, 0, 90);
             BuildBase(new Vector2(880, h), true);
             Title(UULoc.T("set.title"), -80, 60);
 
