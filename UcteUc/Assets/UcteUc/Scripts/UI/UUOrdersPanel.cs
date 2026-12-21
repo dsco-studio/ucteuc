@@ -20,9 +20,12 @@ namespace UcteUc
             BuildBase(new Vector2(900, 1300), true);
             Title(UULoc.T("ord.title"), -90, 60);
             var usta = UUUsta.Portrait(cardBg.transform, UUOrders.ReadyCount() > 0 ? UUUsta.Mood.Cheer : UUUsta.Mood.Talk, 150);
-            UUUI.Place((RectTransform)usta.transform, new Vector2(0, 1), new Vector2(125, -255), new Vector2(150, 150));
+            UUUI.Place((RectTransform)usta.transform, new Vector2(0, 1), new Vector2(130, -255), new Vector2(150, 150));
+            var bubble = UUUI.Img(cardBg.transform, "Balon", UUArt.Round, UUColors.A(UUColors.CreamDark, 0.6f));
+            UUUI.Place(bubble.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -255), new Vector2(820, 150));
+            bubble.transform.SetSiblingIndex(usta.GetSiblingIndex());
             var say = UUUI.Txt(cardBg.transform, UULoc.T(UUOrders.ReadyCount() > 0 ? "ord.ready" : "ord.wait"), 32, UUColors.Ink, false, TextAnchor.MiddleLeft);
-            UUUI.Place(say.rectTransform, new Vector2(0, 1), new Vector2(250, -255), new Vector2(590, 130), new Vector2(0, 0.5f));
+            UUUI.Place(say.rectTransform, new Vector2(0, 1), new Vector2(240, -255), new Vector2(600, 120), new Vector2(0, 0.5f));
             say.resizeTextForBestFit = true; say.resizeTextMinSize = 22; say.resizeTextMaxSize = 32;
             doneText = UUUI.Txt(cardBg.transform, "", 28, UUColors.InkSoft);
             UUUI.Place(doneText.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(760, 44));

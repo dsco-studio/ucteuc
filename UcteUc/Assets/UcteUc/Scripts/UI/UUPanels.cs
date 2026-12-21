@@ -935,13 +935,15 @@ namespace UcteUc
 
         void Step(float y, string art, string key)
         {
+            var rowBg = UUUI.Img(cardBg.transform, "Satir", UUArt.Round, UUColors.A(UUColors.CreamDark, 0.45f));   // ortali satir zemini
+            UUUI.Place(rowBg.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y - 110), new Vector2(820, 240));
             var disc = UUUI.Img(cardBg.transform, "Daire", UUArt.Circle, UUColors.CreamDark);
             UUUI.Place(disc.rectTransform, new Vector2(0, 1), new Vector2(150, y - 110), new Vector2(190, 190));
             var ic = UUUI.Img(disc.transform, "Gorsel", UUArt.Get(art), Color.white);
             ic.preserveAspect = true;
             UUUI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(140, 140));
             var t = UUUI.Txt(cardBg.transform, UULoc2.T(key), 34, UUColors.Ink, false, TextAnchor.MiddleLeft);
-            UUUI.Place(t.rectTransform, new Vector2(0, 1), new Vector2(270, y - 110), new Vector2(570, 220), new Vector2(0, 0.5f));
+            UUUI.Place(t.rectTransform, new Vector2(0, 1), new Vector2(270, y - 110), new Vector2(560, 210), new Vector2(0, 0.5f));
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 24; t.resizeTextMaxSize = 34;
         }
     }
