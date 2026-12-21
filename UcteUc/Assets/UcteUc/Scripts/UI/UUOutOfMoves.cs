@@ -9,7 +9,7 @@ namespace UcteUc
     public class UUOutOfMoves : UUModal
     {
                 public const int MaxAdsPerTry = 1;
-        public static readonly int[] Prices = { 90, 180, 300 };
+        public static readonly int[] Prices = { 150, 300, 500 };
 
         public static int PriceFor(int bought) => Prices[Mathf.Clamp(bought, 0, Prices.Length - 1)];
 

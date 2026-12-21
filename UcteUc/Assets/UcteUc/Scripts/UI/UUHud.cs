@@ -8,7 +8,7 @@ namespace UcteUc
     // Oyun ici arayuz: ustte ayarlar / bastan / bolum plakasi / Akce; altta 4 guclendirici (Geri Al, Karistir, Miknatis, Yan Tezgah).
     public class UUHud : MonoBehaviour
     {
-        public const int UndoPrice = 60, ShufflePrice = 90, MagnetPrice = 120, SidePrice = 100;
+        public const int UndoPrice = 120, ShufflePrice = 160, MagnetPrice = 200, SidePrice = 180;
         public const int WidePrice = UndoPrice, BombPrice = ShufflePrice, WaterPrice = SidePrice;      // (eski adlar: Carsi paneli kullaniyor)
         public const int HintCooldown = 12;
 

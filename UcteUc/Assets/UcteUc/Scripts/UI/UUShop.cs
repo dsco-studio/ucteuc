@@ -12,12 +12,10 @@ namespace UcteUc
         static readonly (string icon, string key, int price, Action give)[] packs =
         {
             // v2.0 Ucte Uc: 3'lu paketler (tek tek fiyatin ~%80'i). tools/sim/ekonomi.py
-            ("undo", "b.wide", 360, () => UUSave.bWide += 3),
-            ("shuffle", "b.bomb", 480, () => UUSave.bBomb += 3),
+            ("undo", "b.wide", 290, () => UUSave.bWide += 3),
+            ("shuffle", "b.bomb", 380, () => UUSave.bBomb += 3),
             ("side", "b.water", 430, () => UUSave.bWater += 3),
-            ("magnet", "b.magnet", 380, () => UUSave.bMagnet += 3),
-            ("side", "b.startWater", 400, () => UUSave.bStartWater += 3),
-            ("undo", "b.startWide", 450, () => UUSave.bStartWide += 3),
+            ("magnet", "b.magnet", 480, () => UUSave.bMagnet += 3),
         };
 
         Text coinText;

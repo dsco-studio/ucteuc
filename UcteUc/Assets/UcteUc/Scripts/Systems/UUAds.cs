@@ -196,8 +196,8 @@ namespace UcteUc
         public const string SugarS = "com.dsco.ucteuc.akce_small";      // tuketilen: 2000 seker
         public const string SugarM = "com.dsco.ucteuc.akce_medium";     // 6500
         public const string SugarL = "com.dsco.ucteuc.akce_large";      // 20000
-        public const int MasterCoins = 6000, MasterBoosters = 3;
-        public static int CoinsOf(string id) => id == SugarS ? 2000 : id == SugarM ? 6500 : id == SugarL ? 20000 : 0;
+        public const int MasterCoins = 4000, MasterBoosters = 3;
+        public static int CoinsOf(string id) => id == SugarS ? 1500 : id == SugarM ? 5000 : id == SugarL ? 15000 : 0;
         // magaza fiyati yuklenemezse gosterilecek (ABD dolari; TL fiyatlari magazada elle girilir)
         public static string FallbackPrice(string id) => id == NoAdsId ? "$2.99" : id == MasterId ? "$4.99" : id == SugarS ? "$0.99" : id == SugarM ? "$2.99" : id == SugarL ? "$6.99" : "";
         static StoreController sc;

@@ -95,7 +95,6 @@ namespace UcteUc
             coins = StartCoins;
             bWide += 2; bBomb += 1; bWater += 2; bMagnet += 1; bStartWater += 1; bStartWide += 1;
             if (PlayerPrefs.GetInt("dd3_noAds", 0) == 1) noAds = true;
-            if (PlayerPrefs.GetInt("dd3_carpets", 0) > 0) coins += OldPlayerGift;
             v2 = 1;
         }
         public static bool OldPlayer => PlayerPrefs.GetInt("dd3_carpets", 0) > 0;
