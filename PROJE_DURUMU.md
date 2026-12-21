@@ -20,6 +20,12 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-22 00:40 — Zorluk onaylandı; ödüller yeni zorluğa göre ayarlandı
+- Kullanıcı telefonda denedi: "zorluk iyi." Bölüm üretim hedefleri (00:55 kaydı) kalıcı.
+- Ödüller (`tools/sim/uu_ekonomi.py` ile): bölüm 30/48/80 (kolay/orta/zor+), yıldız 5/10/20, sepet takım×14, dükkân 300, kese 50, kutlama 400/800. Harcama fiyatları aynı.
+  Simülasyon: biriktiren ~18.000 Akçe (150. bölüm); dikkatli harcayan ~3 kez, orta ~16 kez, dikkatsiz ~44 kez parasız kalıyor.
+- iPhone paketi derleme 3 (zor bölümler) yayında; bu ödül ayarı henüz telefonda DEĞİL (sıradaki derlemede).
+
 ### 2026-12-22 00:55 — Bulut oturumu: zorluk büyük ölçüde artırıldı (kullanıcı geri bildirimi)
 - KULLANICI (telefonda denedi): "oyun çok kolay, 5-10 kat daha zor olmalı; ilk 10 bölümü toplam 2 dakikada bitirdim."
 - `tools/levels/Program.cs` hedefleri değişti, 150 bölüm yeniden üretildi (`Resources/Levels/levels.json`, `tools/levels/rapor.txt`; üretim ~8 dk):

@@ -7,8 +7,8 @@ L = []
 for ln in open(R):
     m = re.match(r'\s*(\d+)\s+\d+\s+\d+\s+\d+\s+\d+\s+[\d.]+\s*\|\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\|\s*(\d+)', ln)
     if m: L.append((int(m[1]), float(m[2]), float(m[3]), float(m[4]), int(m[5])))
-P = dict(start=300, tier=[18, 26, 38, 38], star=[2, 5, 10], order_per_level=9, shop=150, purse=30,
-         mile={100: 200, 150: 400}, cont=[150, 300, 500], booster=165, ad_continue=1)
+P = dict(start=300, tier=[30, 48, 70, 95], star=[5, 10, 20], order_per_level=16, shop=300, purse=50,
+         mile={100: 400, 150: 800}, cont=[150, 300, 500], booster=165, ad_continue=1)
 def run(kind, seed, buys):
     rng = random.Random(seed); coins = P['start']; attempts = 0; ads = 0; spent = 0; broke = 0; track = {}
     for n, pc, pm, pl, band in L:

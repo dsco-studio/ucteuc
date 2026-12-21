@@ -9,7 +9,7 @@ namespace UcteUc
         public const int Slots = 3;
         const string P = "uu1_ord";
 
-        public struct Order { public string item; public int need, have; public int Reward => need * 8; public bool Ready => have >= need; }
+        public struct Order { public string item; public int need, have; public int Reward => need * 14; public bool Ready => have >= need; }
 
         static Order[] list;
         public static int Delivered { get => PlayerPrefs.GetInt(P + "N", 0); private set => PlayerPrefs.SetInt(P + "N", value); }
