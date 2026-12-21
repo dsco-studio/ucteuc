@@ -20,6 +20,14 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-21 23:55 — Bulut oturumu: iPhone test kurulumu, site önizlemesi, mağaza görselleri ve metinleri
+- **Site:** https://dsco-studio.github.io/ucteuc/ (önizleme sayfası, noindex) → `oyna/` (WebGL, 80 MB) ve `indir/` (iPhone ad-hoc kurulum). Kaynak site deposunda `ucteuc/`. WebGL yeni derlemede elle kopyalanır (`uu_webgl` → `ucteuc/oyna`).
+- **iOS ad-hoc IPA:** `derle.yml hedef=ios` → `ios-xcode` dalı → `dsco-studio/dedemindeposu-ios` deposunun **`ucteuc` dalı** (iş akışı `.github/workflows/ucteuc.yml`, Pırıl Halı'nın ASC anahtarlarını kullanır; main dalına dokunmaz) → sürüm etiketi `adhoc-ucteuc`, `UcteUc.ipa` (55 MB, 1.0.0 derleme 2). Paket kimliği `com.dsco.ucteuc` + bildirim yeteneği iş akışında ASC API ile Apple'a kaydedildi. TestFlight YOK (ASC'de uygulama kaydı yok). Ayrı `ucteuc-ios` deposu açılmadı.
+- "Sipariş Defteri" adı **Müşteri Sepetleri** oldu (Pırıl Halı'da aynı adlı bölüm vardı; mekanik zaten farklıydı).
+- **Mağaza:** `magaza/metinler.md` (4 dil; ad, alt başlık, kısa açıklama, tanıtım, anahtar kelime, açıklama; sınırlar betikle denetlendi). `tools/magaza/uu_magaza.py` → `magaza/out/`: iOS 1206×2622 ve Play 1080×1920, 6 görsel × 4 dil + Play öne çıkan görsel (TR/EN). Ekran görüntüleri yüksek çözünürlükte `?tasma=1&ekran=1&yavas=1` turundan (402×874 @3x).
+- KİMSE DENEMEDİ: IPA'nın telefonda açılması; sesler; WebGL'in telefonda hızı.
+- YAPILMADI: kullanılmayan eski panel kodlarının silinmesi; Android derlemesi (imza anahtarı yok); mağaza kayıtları, AdMob/Firebase (kullanıcı).
+
 ### 2026-12-21 20:40 — Bulut oturumu: ekonomi simülasyonu, çuvallı karolar (engel), Çırak/Bereket doğrulandı
 - `tools/sim/uu_ekonomi.py` (yeni): `tools/levels/rapor.txt` kazanma oranlarıyla 3 oyuncu tipi × biriktiren/harcayan, 400'er koşu. İlk ayarda (bölüm başı ~105 Akçe) hiçbir oyuncu parasız kalmıyordu → ödüller düşürüldü: bölüm 18/26/38, yıldız 2/5/10, sipariş takım×8, dükkân 150, kese 30, kutlama 200/400. Yeni sonuç: biriktiren 150. bölümde ~8.300; orta harcayan ~2.300; dikkatsiz harcayan ~8 kez parasız kalıyor (reklam/satın alma baskısı). Harcama fiyatları değişmedi. Model varsayımlıdır (devam başarı oranı vb. tahmin).
 - ENGEL: çuvallı karolar (`UUBoard`, `SackLevel=30`). Üstü kapalı karoların bir kısmı çuvalda başlar (lacivert karo + "?"), üstü açılınca eşya görünür. Oran 30. bölümde %10 → 150. bölümde %40; günün bulmacasında %20. Kural değişmediği için bölümler çözülebilir kalır; üretici/çözücü değişmedi. Seçim bölüm numarası + karo sırasından sabit. 30. bölümde tanıtım yazısı (`sack.intro`).
