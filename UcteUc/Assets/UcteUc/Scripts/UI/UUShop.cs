@@ -29,8 +29,6 @@ namespace UcteUc
         void Build()
         {
             BuildBase(new Vector2(960, 1760), true);
-            var close = UUUI.RoundButton(cardBg.transform, "Kapat", "close", 96, UUColors.CreamDark, UUColors.Ink, () => Close());
-            UUUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-72, -72), new Vector2(96, 96));
             var badge = UUUI.Icon(cardBg.transform, "shop", new Vector2(150, 150), Color.white);
             UUUI.Place(badge.rectTransform, new Vector2(0, 1), new Vector2(132, -108), new Vector2(140, 140));
             Title(UULoc2.T("shop.title"), -70, 64);
@@ -194,8 +192,6 @@ namespace UcteUc
         void Build()
         {
             BuildBase(new Vector2(940, 1520), true);
-            var close = UUUI.RoundButton(cardBg.transform, "Kapat", "close", 92, UUColors.CreamDark, UUColors.Ink, () => Close());
-            UUUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-70, -70), new Vector2(92, 92));
             var gi = UUUI.Icon(cardBg.transform, "gift", new Vector2(150, 150), Color.white);
             UUUI.Place(gi.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -100), new Vector2(150, 150));
             Title(UULoc2.T("gift.title"), -200, 60);

@@ -21,8 +21,6 @@ namespace UcteUc
         void Build()
         {
             BuildBase(new Vector2(980, 1740), true);
-            var close = UUUI.RoundButton(cardBg.transform, "Kapat", "close", 92, UUColors.Cream, UUColors.Ink, () => Close());
-            UUUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-72, -72), new Vector2(92, 92));
             var book = UUUI.Icon(cardBg.transform, "book", new Vector2(110, 110), Color.white);
             UUUI.Place(book.rectTransform, new Vector2(0, 1), new Vector2(110, -88), new Vector2(110, 110));
             var t = UUUI.Txt(cardBg.transform, UULoc2.T("map.journey"), 56, UUColors.Ink, true, TextAnchor.MiddleLeft);

@@ -39,8 +39,6 @@ namespace UcteUc
             var br = UUUI.Img(cardBg.transform, "Cerceve", UUArt.CardBorder, UUColors.A(UUColors.Wood, 0.8f));
             UUUI.Place(br.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -40), new Vector2(866, 1426));
 
-            var close = UUUI.RoundButton(cardBg.transform, "Kapat", "close", 92, UUColors.CreamDark, UUColors.Ink, () => Close());
-            UUUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-60, -60), new Vector2(92, 92));
             var t = Title(UULoc2.T("shopd.title"), -54, 56);
             UUUI.Ribbon(cardBg.transform, t, false);
 

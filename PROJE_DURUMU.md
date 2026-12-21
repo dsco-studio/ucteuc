@@ -20,6 +20,15 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-21 15:05 — Bulut oturumu: pencere iskeleti, kazanma kartı, rozetler, ilk ekonomi ayarı
+- Ortak pencere iskeleti: kemer tacı (`ui_kemer`) + sağ üstte tek çarpı, alttan kayarak açılma (`UUModal.BuildBase`, `UUUI.ShowModal/HideModal`). Panellerin eski ikinci çarpıları kaldırıldı (Ayarlar'da çift çarpı görünüyordu).
+- `UUHowTo` 3 adımlı yeniden yazıldı; "Dükkânım" düğmesi gizli (içeriği hâlâ eski oyundan).
+- Rozetler 11 rozete indirildi (`Core/UUAchievements.cs`), dükkân tanıtım metinleri 4 dilde yeniden yazıldı (`Core/UUJourney.cs`), `tools/loc/uu_metinler.py` → 291 anahtar.
+- İlk ekonomi ayarı (simülasyon HENÜZ yok, tahmini): oyun içi güçlendirici 120/160/200/180 Akçe; 3'lü paket 290/380/430/480; devam 150→300→500; Akçe paketleri 1500/5000/15000; Usta paketi 4000; dükkân bitirme 300. Eski oyuncu hediyesi satırı silindi.
+- Ekranda doğrulandı (WebGL, çalışma 50782764594): Bölüm 1 oynandı → kazanma kartı; "Raf doldu" penceresi; Ayarlar. Çift çarpı düzeltmesi bu derlemeden SONRA yapıldı, ekranda henüz görülmedi.
+- Bilinen: eğitim balonu eşleşme olmadan "üçlü kayboldu" adımına geçiyor; sürüm yazısı 2.0.0 görünüyor (ProjectSettings 1.0.0, derleme betiği kontrol edilecek).
+- Dosyalar: `UI/UUPanels.cs, UUShop.cs, UUHud.cs, UUOutOfMoves.cs, UUAlbum.cs, UUJourneyMap.cs, UUStatsPanel.cs, UUCollectionPanel.cs, UUUI.cs`, `Core/UUAchievements.cs, UUJourney.cs, UUSave.cs, UULoc.cs`, `Systems/UUAds.cs`.
+
 ### 2026-12-21 14:10 — Bulut oturumu: oyun ekranda çalışıyor; görünen her şey oyuna özgü olacak (kullanıcı kuralı)
 - KURAL (kullanıcı, 12:49 ve 13:04): Pırıl Halı'dan ya da başka oyundan görünen HİÇBİR ŞEY kalmayacak; görseller, palet ve ekran düzenleri (iskelet) bu oyuna özgü olacak.
 - WebGL derlemesi çalışıyor (derle.yml, hedef webgl → `webgl` dalı). Bulutta bakmak için: `webgl` dalını klonla, `python3 -m http.server`, Playwright + mobil kullanıcı aracısı (masaüstünde tuval 960x600 açılıyor). Adrese `?bolum=N` eklenince o bölümden başlar.

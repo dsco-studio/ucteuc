@@ -515,8 +515,6 @@ namespace UcteUc
             UUUI.Place(usta, new Vector2(0.5f, 1), new Vector2(0, 10), new Vector2(240, 240));
             StartCoroutine(UUAnim.Pop(usta, 0.5f, 0.3f));
 
-            var close = UUUI.RoundButton(cardBg.transform, "Kapat", "close", 92, UUColors.CreamDark, UUColors.Ink, () => Close());
-            UUUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-70, -70), new Vector2(92, 92));
 
             Title(UULoc.T("daily.title"), -170, 62);
             Body(UULoc.Date(DateTime.Now), -222, 50, 34).alignment = TextAnchor.MiddleCenter;
@@ -661,8 +659,6 @@ namespace UcteUc
             h += Mathf.Clamp(refH - 300 - h, 0, 260);
             BuildBase(new Vector2(880, h), true);
             Title(UULoc.T("set.title"), -80, 60);
-            var close = UUUI.RoundButton(cardBg.transform, "Kapat", "close", 92, UUColors.CreamDark, UUColors.Ink, () => Close());
-            UUUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-70, -70), new Vector2(92, 92));
 
             // alt sabit alan: (oyundaysa) ana sayfa, sifirla, surum
             float bottom = fromGame ? 330 : 180;

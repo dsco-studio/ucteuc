@@ -185,8 +185,6 @@ namespace UcteUc
             BuildBase(new Vector2(900, 1560), true);
             var pam = UUUsta.Portrait(cardBg.transform, UUUsta.Mood.Smile, 220);
             UUUI.Place(pam, new Vector2(0.5f, 1), new Vector2(0, 26), new Vector2(220, 220));
-            var close = UUUI.RoundButton(cardBg.transform, "Kapat", "close", 92, UUColors.CreamDark, UUColors.Ink, () => Close());
-            UUUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-70, -70), new Vector2(92, 92));
             Title(UULoc2.T("album.title"), -216, 60);
             Body(UULoc2.F("album.sub", UUAlbum.UnlockedCount(), UUAlbum.Count), -264, 46, 30).alignment = TextAnchor.MiddleCenter;
 

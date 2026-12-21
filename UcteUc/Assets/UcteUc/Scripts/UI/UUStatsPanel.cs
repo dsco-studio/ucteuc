@@ -34,8 +34,6 @@ namespace UcteUc
             var bi = UUUI.Icon(badge.transform, "stats", new Vector2(110, 110), UUColors.Gold);
             bi.rectTransform.anchoredPosition = new Vector2(0, 2);
             StartCoroutine(UUAnim.Pop(badge.transform, 0.5f, 0.3f));
-            var close = UUUI.RoundButton(cardBg.transform, "Kapat", "close", 92, UUColors.CreamDark, UUColors.Ink, () => Close());
-            UUUI.Place((RectTransform)close.transform, new Vector2(1, 1), new Vector2(-70, -70), new Vector2(92, 92));
             Title(UULoc.T("st.title"), -160, 60);
 
             int done = Mathf.Min(UUSave.level - 1, UULevels.Count);
