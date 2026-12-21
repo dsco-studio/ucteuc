@@ -39,6 +39,8 @@ namespace UcteUc
 
         // WebGL ekran turu: ?ekran=1 -> her ekranda konsola EKRAN_CEK yazar, disaridaki Chrome goruntuyu alir
         static bool WebShots => (Application.absoluteURL ?? "").Contains("ekran=1");
+        // ?yavas=1 : yuksek cozunurluklu magaza goruntuleri icin (yazilim WebGL yavas cizer) bekleme surelerini uzatir
+        static bool Slow => (Application.absoluteURL ?? "").Contains("yavas=1");
 
         static int count;
         static readonly HashSet<string> seen = new HashSet<string>();
@@ -153,12 +155,12 @@ namespace UcteUc
                 {
                     var before = Children(app.ModalRoot);
                     try { st.Value(); } catch (Exception e) { Debug.Log("TASMA_HATA|" + lang + "|" + st.Key + "|" + e.Message); }
-                    yield return new WaitForSecondsRealtime(1.3f);
+                    yield return new WaitForSecondsRealtime(Slow ? 6f : 1.3f);
                     Audit(lang, st.Key);
                     AuditOverlap(lang, st.Key);
                     AuditCenter(lang, st.Key);
                     if (ShotDir != null) Debug.Log("EKRAN_TURU: " + lang + " " + st.Key);
-                    if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_" + st.Key); yield return new WaitForSecondsRealtime(2.5f); }
+                    if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_" + st.Key); yield return new WaitForSecondsRealtime(Slow ? 9f : 2.5f); }
                     if (ShotDir != null)
                     {
                         System.IO.Directory.CreateDirectory(ShotDir);
