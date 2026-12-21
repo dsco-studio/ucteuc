@@ -406,11 +406,11 @@ namespace UcteUc
             UUSave.stCarpets++;
             if (n == 1) UUSave.tutorialDone |= 1 << 21;
             if (stars >= 3) UUSave.stPerfect++;
-            int albumNew = UUAlbum.Collect(Board.Def.carpet);
+            int albumNew = -1;   // album bu oyunda yok
             UUSave.Save();
             Wake();
             if (tutorial != null) { Board.TutorialMode = false; Destroy(tutorial.gameObject); }
-            var unlocked = replay ? null : UUCollection.UnlockedAt(n);
+            var unlocked = replay ? null : UUCollection.UnlockedAt(-1);
             int mile = !replay && (n == 100 || n == 240 || n == UULevels.Count) && (UUSave.milestones & MileBit(n)) == 0 ? n : 0;
             int next = replay && n + 1 < UUSave.level ? n + 1 : UUSave.level;
             UUWin.Show(n, hard, reward, bonus, UUSave.streak, stars, () =>

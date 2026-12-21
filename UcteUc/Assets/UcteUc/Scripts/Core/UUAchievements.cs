@@ -62,8 +62,10 @@ namespace UcteUc
         }
 
         // olaylardan sonra cagrilir: yeni kazanilanlari isaretler, odulu verir, bildirir
+        public const bool Enabled = false;   // rozetler bu oyunda kapali (her oyunda ayni sey olmasin)
         public static void Check()
         {
+            if (!Enabled) return;
             bool any = false;
             foreach (var a in All)
             {

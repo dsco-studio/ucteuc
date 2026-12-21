@@ -346,6 +346,7 @@ namespace UcteUc
             var start = new Vector3[m.Length]; for (int a = 0; a < m.Length; a++) start[a] = views[m[a]].tr.position;
             float s0 = slotSize * 0.97f / tileSize;
             yield return UUAnim.Run(0.16f, t => { for (int a = 0; a < m.Length; a++) { var v = views[m[a]]; v.tr.position = Vector3.Lerp(start[a], v.target, UUAnim.OutCubic(t)); v.tr.localScale = Vector3.one * Mathf.Lerp(v.scale, s0, t); } });
+            { int k0 = G.tiles[m[0]].kind; if (k0 < itemNames.Length) UUOrders.OnMatch(itemNames[k0]); }
             UUAudio.Play("sfx_found", 0.75f, 0.03f, 1f + Mathf.Min(Combo, 8) * 0.04f);
             UUHaptics.Play(UUHaptics.Kind.Medium);
             if (UUFx.I != null) UUFx.I.Sparkles(mid, new Color(1f, 0.9f, 0.5f), 12, slotSize * 0.9f);

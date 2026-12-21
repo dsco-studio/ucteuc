@@ -224,6 +224,7 @@ namespace UcteUc
                                       "sCarp", "sGum", "sItem", "sStone", "sKnot", "sTear", "sStub", "sHint", "sDaily", "sSec", "sPerf",
                                       "book", "album", "decor", "items", "v2", "jrny", "bWide", "bBomb", "bWater", "bMag", "bSWat", "bSWid", "gDay", "gLast" })
                 PlayerPrefs.DeleteKey(P + k);
+            UUOrders.Reset();
             Load(false);
             totalStarsCache = -1;
             lang = keepLang; sfx = s; haptics = h; music = m; reduceMotion = rm; noAds = na;

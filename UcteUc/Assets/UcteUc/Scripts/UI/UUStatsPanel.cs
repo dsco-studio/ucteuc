@@ -27,7 +27,7 @@ namespace UcteUc
 
         void Build()
         {
-            BuildBase(new Vector2(900, 1480), true);
+            BuildBase(new Vector2(900, 1180), true);
             var badge = UUUI.Img(cardBg.transform, "Rozet", UUArt.Circle, UUColors.Night);
             UUUI.Place(badge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 10), new Vector2(220, 220));
             UUUI.GoldRing(badge.transform);
@@ -39,19 +39,14 @@ namespace UcteUc
             int done = Mathf.Min(UUSave.level - 1, UULevels.Count);
             var items = new (string icon, string label, string value)[]
             {
-                ("brush",      UULoc.T("st.levels"),  done + " / " + UULevels.Count),
+                ("flag",      UULoc.T("st.levels"),  done + " / " + UULevels.Count),
                 ("star",       UULoc.T("st.stars"),   UUSave.TotalStars().ToString()),
                 ("star",       UULoc.T("st.perfect"), Perfect().ToString()),
                 ("daily",      UULoc.T("st.daily"),   UUSave.stDaily.ToString()),
                 ("daily",      UULoc.T("st.dbest"),   UULoc.F("share.days", UUSave.dailyBest)),
                 ("check",      UULoc.T("st.clean"),   UUSave.bestStreak.ToString()),
                 ("play",     UULoc2.T("st.carpets"), UUSave.stCarpets.ToString("N0")),
-                ("scraper",    UULoc2.T("st.gum"),     UUSave.stGum.ToString("N0")),
-                ("magnet",     UULoc2.T("st.items"),   UUSave.stItems.ToString("N0")),
-                ("needle",     UULoc2.T("st.tears"),   UUSave.stTears.ToString("N0")),
                 ("hint",       UULoc.T("st.hints"),   UUSave.stHints.ToString()),
-                ("book",       UULoc2.T("st.album"),   UUAlbum.UnlockedCount() + " / " + UUAlbum.Count),
-                ("trophy",     UULoc.T("st.badges"),  UUAchievements.EarnedCount() + " / " + UUAchievements.All.Length),
                 ("music",      UULoc.T("st.time"),    Duration(UUSave.stSeconds)),
             };
 
