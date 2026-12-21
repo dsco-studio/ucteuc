@@ -20,6 +20,13 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-21 17:10 — Bulut oturumu: tam kontrol turu (taşma + bot), bölüm haritası yenilendi
+- Test turu oyuna göre yeniden yazıldı (`Systems/UUDebugTour.cs`): `?tasma=1&ekran=1` = 20 ekran × 4 dil, taşan yazıları `TASMA|` satırıyla konsola yazar; `?bot=A-B` = bölümleri oyunun kendi tahtasında bot oynar (`BOT|` satırları) ve sonunda Sipariş Defteri'ni dener (`BOT_SIPARIS|`).
+- SONUÇLAR (çalışma 50793332842 / 50797717537): taşma 0 (ilk turda 3 başlık taşıyordu, `UUModal.Title` kutuya sığdırıyor); bot 150 bölümün 150'sini hatasız yükledi ve oynadı: 133 kazandı, 17'sinde raf doldu (20 22 23 34 40 41 44 59 70 71 90 95 100 110 112 120 143; bot dikkatsiz oynar, bölümler çözülebilir üretilir), istisna 0, her bölüm sonunda tek pencere. Sipariş: 3 sipariş doldu, teslim +255 Akçe, sayaç 0→3.
+- Bölüm haritası (`UI/UULevelMap.cs`) baştan yazıldı: 4×5 karo tezgâhı, yıldızlar, kilitler (eski çamaşır ipi kaldırıldı). Tahta kenar payı %90. İstatistikte çift satır silindi. Kutlama: 100. bölüm 400, son bölüm 800 Akçe; `mile.*150` metinleri. Günlük seri simgesi alev.
+- EKRANDA GÖRÜLMEDİ: bölüm haritasının son başlık düzeltmesi (yalnız derlendi).
+- HÂLÂ EKSİK: sesler/müzik eski oyundan; EN logo; uygulama simgesi; bölüm öncesi güçlendiriciler (Çırak, Bereket) arayüzde yok; engeller yok; ekonomi simülasyonu yok (fiyatlar tahmini); Android/iOS derlemesi alınmadı (imza anahtarı ve mağaza kayıtları yok); kullanılmayan eski paneller kodda duruyor (Albüm, Rozet, Hediye, Dükkânım, tanıtım kartları).
+
 ### 2026-12-21 15:40 — Bulut oturumu: Sipariş Defteri; her oyunda tekrarlanan bölümler kaldırıldı (kullanıcı kuralı)
 - KULLANICI KURALI: "her oyunda aynı şeyleri koyma (albüm vs.)". Albüm, Hediye takvimi, Rozetler ve Dükkânım ana ekrandan kaldırıldı (kod duruyor, düğmeler `SetActive(false)`, `UUAchievements.Enabled=false`, kazanınca albüm kartı yok). Kodları ileride silinecek.
 - YENİ, oyuna özgü: **Sipariş Defteri** (`Core/UUOrders.cs`, `UI/UUOrdersPanel.cs`). 3 müşteri siparişi; bulunulan dükkânın eşyasından 4–7 takım; bölümlerde o eşyanın her üçlüsü 1 takım (`UUBoard.MatchCo` → `UUOrders.OnMatch`); teslimde takım×15 Akçe, yerine yenisi gelir. Kayıt `uu1_ord0..2`, `uu1_ordN`. Ödül rakamı tahmini.
