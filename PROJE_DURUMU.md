@@ -20,6 +20,12 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-22 13:25 — GOOGLE PLAY İNCELEMESİNE GÖNDERİLDİ (kapalı test; Serkan onayladı 12:15)
+- Mağaza girişi tr/en/de/az (metin, simge, öne çıkan, 6'şar görsel, video), YZ etiketi hepsinde. AAB 1 (1.0.0), hedef SDK 36, imza Pırıl Halı anahtarı (`imzali-ucteuc` dalı, `dedemindeposu`). Kapalı test – Alpha: 178 ülke, `testers-community@googlegroups.com`, geri bildirim dsco.studio@icloud.com. 19 değişiklik incelemede.
+- 5 ürün etkin (`satin-al`; 2,99 / 4,99 / 0,99 / 2,99 / 6,99 USD; TR 184,99 / 309,99 / 60,99 / 184,99 / ...). AdMob AB rıza mesajı artık 10 uygulamada (iki yeni oyun × iOS/Android eklendi).
+- KALAN: Google onaylayınca Testers Community kredisi (Serkan) → 14 gün/12 kişi → üretim başvurusu (AEA + Birleşik Krallık hariç).
+- Tarayıcı betikleri: `tools/play/` (bkz. OKU.md).
+
 ### 2026-12-22 12:50 — Nargile kaldırıldı, gönderim geri çekildi, Play kaydı
 - `es_kahve_05` nargileydi; Apple/Google "tütün yok" beyanıyla çeliştiği için mavi emaye kahve mangalıyla değiştirildi (ElevenLabs 190 kredi; kaynak /home/claude/uu_art/mangal*.png). Apple gönderimi (derleme 7) geri çekildi, yeni derlemeyle tekrar gönderilecek.
 - Play Console kaydı açıldı: uygulama kimliği 4972670831659269405. Beyanlar Çay Ocağı ile aynı (Serkan onayladı 12:15). Android imzası: `dedemindeposu` deposu → Actions "AAB imzala" (Pırıl Halı anahtarı, Serkan onayladı).
