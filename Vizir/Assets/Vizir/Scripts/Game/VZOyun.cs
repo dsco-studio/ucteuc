@@ -89,9 +89,9 @@ namespace Vizir
                 var q = goz[i]; if (q == null) continue; float gx = (i % w) + (i / w & 1) * 0.5f, gy = i / w; q.yer = new Vector2((gx - (x0 + x1) / 4f) * hucre, -(gy - (y0 + y1) / 2f) * hucre * 0.866f);
                 float s = hucre / 200f; q.karoRt.anchoredPosition = q.yer + new Vector2(0, -4 * s); q.karoRt.sizeDelta = new Vector2(224, 256) * s; q.ustRt.anchoredPosition = q.yer; q.ustRt.sizeDelta = Vector2.one * hucre; Ciz(i);
             }
-            ari.sizeDelta = Vector2.one * hucre * 0.8f; ari.anchoredPosition = AriYer(S.ari); CizgiCiz();
+            ari.sizeDelta = Vector2.one * hucre * 0.64f; ari.anchoredPosition = AriYer(S.ari); CizgiCiz();
         }
-        Vector2 AriYer(int i) => goz[i].yer + new Vector2(hucre * 0.27f, hucre * 0.33f);
+        Vector2 AriYer(int i) => goz[i].yer + new Vector2(hucre * 0.2f, hucre * 0.24f);
 
         void Ciz(int i)
         {
@@ -103,6 +103,7 @@ namespace Vizir
             q.sus.gameObject.SetActive(sus != null); if (sus != null) q.sus.sprite = VZArt.Get(sus);
             bool alt = sus != null && !joker; q.sus.rectTransform.sizeDelta = Vector2.one * hucre * (joker ? 0.72f : 0.5f); q.sus.rectTransform.anchoredPosition = new Vector2(0, joker ? 0 : S.kapali[i] ? 0 : -hucre * 0.25f);
             q.harf.text = joker || S.kapali[i] ? "" : S.harf[i].ToString(); q.harf.fontSize = Mathf.RoundToInt(hucre * (alt ? 0.46f : 0.56f)); q.harf.rectTransform.sizeDelta = Vector2.one * hucre; q.harf.rectTransform.anchoredPosition = new Vector2(0, alt ? hucre * 0.19f : hucre * 0.02f);
+            if (aribu) { q.harf.fontSize = Mathf.RoundToInt(hucre * 0.46f); q.harf.rectTransform.anchoredPosition = new Vector2(-hucre * 0.17f, -hucre * 0.15f); if (alt) q.sus.gameObject.SetActive(false); }
             q.harf.color = sec ? VZRenk.H("1F4A06") : aribu ? VZRenk.H("0E4766") : S.dolu[i] ? VZRenk.H("7A430A", 0.42f) : VZRenk.Kahve; if (secMod >= 0 && !ac) q.harf.color = VZRenk.A(q.harf.color, 0.4f);
         }
         void HepsiniCiz() { for (int i = 0; i < goz.Length; i++) Ciz(i); }

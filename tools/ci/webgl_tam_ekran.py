@@ -8,6 +8,7 @@ html,body{margin:0;height:100%;background:#bfe3f5;overflow:hidden}
 @supports (height:100dvh){#unity-container{width:min(100vw,calc(100dvh * 0.4615))!important;height:100dvh!important}}
 #unity-logo{display:none!important}
 #unity-loading-bar{top:auto!important;bottom:12%!important}
+#unity-fullscreen-container{width:100%!important;height:100%!important}
 #unity-canvas{width:100%!important;height:100%!important;background:#bfe3f5}
 #unity-footer{display:none!important}
 </style>
@@ -17,6 +18,7 @@ if len(sys.argv) > 2 and sys.argv[2] == "--tur":
     CSS = """<style id="co-tam-ekran">
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#bfe3f5}
 #unity-container{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;transform:none!important}
+#unity-fullscreen-container{width:100%!important;height:100%!important}
 #unity-canvas{width:100vw!important;height:100vh!important}
 #unity-footer{display:none!important}
 </style>

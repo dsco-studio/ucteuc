@@ -256,8 +256,12 @@ namespace Vizir
 
         public static string Price(string id)
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return FallbackPrice(id);   // tarayici onizlemesi: sahte magaza
+#else
             var p = sc != null ? sc.GetProductById(id) : null;
             return p != null && p.availableToPurchase ? p.metadata.localizedPriceString : FallbackPrice(id);
+#endif
         }
 
         public static bool MasterOwned => PlayerPrefs.GetInt("vz1_master", 0) == 1;
