@@ -21,7 +21,7 @@ def acilis():
         ekle(D.iskele(3.2,1.2),yer=(sx*2.7,2.6,0),do=0 if sx>0 else 180,ol=1.3); 
         for i in range(4): ekle(kd(),RENK[(i*2+(sx>0)*3)%9],(sx*(3.25+i*.62),2.6+(.3 if i%2 else -.25),.40),-sx*20,1.1,ham=True)
         for i in range(3): ekle(D.yali(['F6A6A0','FFD98A','8FC6E8','B9E0B4','D9B8F0','FFE9C9'][i+(sx>0)*3],1.6,1.2,[2,3,1][i]),yer=(sx*(3.1+i*.05),6.2+i*2.2,.3),ol=1.35)
-    ekle([P.kutu((sx*5.2,8.5,.1),(6.4,9.8,.5),.08,'A6D467',0,.05) for sx in (-1,1)]+[P.kutu((sx*5.2,8.4,.05),(6.7,10.1,.5),.08,'F0E2C6',0,.05) for sx in (-1,1)]); ekle(D.kiz_kulesi(),yer=(0,7.0,0),ol=1.7); V,F,N,C,G=D.bayrak()[0]; ekle([(V,F[::2],N,C,G)],yer=(0,7.08,3.4),ol=1.7)
+    ekle([P.kutu((sx*5.2,8.5,.1),(6.4,9.8,.5),.08,'A6D467',0,.05) for sx in (-1,1)]+[P.kutu((sx*5.2,8.4,.05),(6.7,10.1,.5),.08,'F0E2C6',0,.05) for sx in (-1,1)]); ekle(D.kiz_kulesi(),yer=(0,7.0,0),ol=1.7); V,F,N,C,G=D.bayrak()[0]; ekle([(V,F[[i for i in range(len(F)) if i%4<2]],N,C,G)],yer=(0,7.08,3.4),ol=1.7)
     r=random.Random(3)
     for i in range(7): ekle(D.agac(['cinar','erguvan','selvi'][i%3],i),yer=(r.choice((-1,1))*r.uniform(4.2,5.2),5+i*1.6,.32),ol=1.5)
     ekle([kopuk(sx*(1.75+k*.35),-4.9+k*1.2,.18+.1*k) for sx in (-1,1) for k in range(3)]); ekle(D.samandira(),yer=(-3.9,-4.2,0),ol=1.4); ekle(D.samandira('FFC933'),yer=(4.0,-6.3,0),ol=1.2); ciz(s,CIK+'/_acilis.png')

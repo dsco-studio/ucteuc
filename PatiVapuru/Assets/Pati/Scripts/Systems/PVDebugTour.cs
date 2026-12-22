@@ -65,7 +65,7 @@ namespace PatiVapuru
         // bolumleri cozucuyle gercek oyunda oynar; goruntu ile kurallarin ayni sonuca vardigini denetler
         public static IEnumerator BotRun()
         {
-            var ab = (Param("bot") ?? "1-5").Split('-'); int a = int.Parse(ab[0]), b = int.Parse(ab[1]), step = ab.Length > 2 ? int.Parse(ab[2]) : 1; int ok = 0, kotu = 0; Vitrin(500, 10); PVSave.reduceMotion = true; float hizli = 1; if (Param("hiz") != null) hizli = float.Parse(Param("hiz"), System.Globalization.CultureInfo.InvariantCulture); PVTime.Kat = hizli; var hepsi = Url.Contains("yard=1");
+            var ab = (Param("bot") ?? "1-5").Split('-'); int a = int.Parse(ab[0]), b = int.Parse(ab[1]), step = ab.Length > 2 ? int.Parse(ab[2]) : 1; int ok = 0, kotu = 0; Vitrin(500, 10); PVSave.reduceMotion = true; float hizli = 1; if (Param("hiz") != null) hizli = float.Parse(Param("hiz"), System.Globalization.CultureInfo.InvariantCulture); PVTime.Kat = hizli; if (!Url.Contains("goster=1")) PVDunya.I.Kam.enabled = false; var hepsi = Url.Contains("yard=1");
             for (int n = a; n <= b; n += step)
             {
                 PVApp.I.Oyna(n); yield return null; yield return null; float t0 = Time.realtimeSinceStartup; string not = ""; List<int> c = null;

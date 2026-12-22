@@ -50,12 +50,16 @@ namespace PatiVapuru
             public Vector3 Al(float u) { float f = Mathf.Clamp(u / A, 0, n.Count - 1.001f); int i = (int)f; return Vector3.Lerp(n[i], n[i + 1], f - i); } }
         public Yol yol; public float u, hiz, dur; public PVVapurG on; public const float EnHiz = 7.6f, Ivme = 26f;
         public void YolaKoy(Yol y, PVVapurG onde) { yol = y; u = 0; hiz = 2; on = onde; yolda = true; dur = y.boy; }
+        void Ilerle(float dt)   // kucuk adimlar: dusuk kare hizinda da ayni hareket
+        {
+            float h = dur; if (on != null && on.yolda) h = Mathf.Min(h, on.u - (on.Boy + Boy) / 2 - .22f); float kal = h - u; float vmax = kal <= 0 ? 0 : Mathf.Min(EnHiz * (V.Tam ? 1.35f : 1), Mathf.Sqrt(2 * Ivme * kal)); hiz = Mathf.MoveTowards(hiz, vmax, (vmax < hiz ? Ivme * 1.6f : Ivme * .7f) * dt); if (kal > 0) u = Mathf.Min(h, u + hiz * dt); else hiz = 0;
+        }
         void Update()
         {
-            float dt = Mathf.Min(PVTime.Dt, .04f), T = PVTime.T * 1.6f + faz; bool sakin = PVSave.reduceMotion;
+            float dt = PVTime.Dt, T = PVTime.T * 1.6f + faz; bool sakin = PVSave.reduceMotion;
             if (yolda)
             {
-                float h = dur; if (on != null && on.yolda) h = Mathf.Min(h, on.u - (on.Boy + Boy) / 2 - .22f); float kal = h - u; float vmax = kal <= 0 ? 0 : Mathf.Min(EnHiz * (V.Tam ? 1.35f : 1), Mathf.Sqrt(2 * Ivme * kal)); hiz = Mathf.MoveTowards(hiz, vmax, (vmax < hiz ? Ivme * 1.6f : Ivme * .7f) * dt); if (kal > 0) u = Mathf.Min(h, u + hiz * dt); else hiz = 0;
+                for (int ad = 0; ad < 12 && dt > 0; ad++, dt -= .04f) Ilerle(Mathf.Min(dt, .04f)); dt = PVTime.Dt;
                 var p = yol.Al(u); var ile = yol.Al(u + .34f) - yol.Al(Mathf.Max(0, u - .34f)); transform.position = p; if (ile.sqrMagnitude > .001f) { var q = Quaternion.LookRotation(ile); float don = Mathf.DeltaAngle(transform.eulerAngles.y, q.eulerAngles.y); transform.rotation = q; yat = Mathf.Lerp(yat, Mathf.Clamp(-don * 5, -11, 11), .2f); }
                 iz -= hiz * dt; if (iz < 0 && hiz > .6f) { iz = .30f; var ar = transform.position - transform.forward * (Boy / 2 - .2f); PVEfekt.Yer(ar + transform.right * UnityEngine.Random.Range(-.25f, .25f), PVEfekt.Goz.Nokta, .55f, 1.25f, 1.0f, new Color(1, 1, 1, .42f)); if (!sakin) { var bo = transform.position + transform.forward * (Boy / 2 - .55f); PVEfekt.Yer(bo + transform.right * .62f, PVEfekt.Goz.Nokta, .22f, .75f, .55f, new Color(1, 1, 1, .5f)); PVEfekt.Yer(bo - transform.right * .62f, PVEfekt.Goz.Nokta, .22f, .75f, .55f, new Color(1, 1, 1, .5f)); } }
                 duman -= dt; if (duman < 0 && !sakin) { duman = V.Tam ? .09f : .26f; PVEfekt.Duman(Ic.TransformPoint(new Vector3(0, 1.25f, Boy / 2 - .98f)), V.Tam ? 1.25f : .8f); }
