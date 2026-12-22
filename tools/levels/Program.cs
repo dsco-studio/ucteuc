@@ -1,0 +1,248 @@
+// Vizir bolum ureticisi (Unity'siz). Kullanim: dotnet out/levels.dll <dil> <kac> <cikti> <rapor> [ilk] [son]
+// Her bolum: kelime zinciri (son harf = ilk harf) altigen alana dosenir -> cozum kesin var; cicekler zincirin uzerine konur.
+// Ucus siniri, "insan botu"nun kazanma oranina gore secilir (hedef oran bolumle birlikte duser).
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Vizir;
+
+static class Program
+{
+    static VZSozluk kabul, yaygin, bilinen;
+    static List<string> secme; static Dictionary<char, List<string>> bas;
+    static char[] torba;
+
+    class Ayar { public int w, h, kelime, kisa, uzun, cicek, gonca, mum, bosluk, joker; public bool kovan; public double hedef; }
+
+    static Ayar AyarOf(int n)
+    {
+        var a = new Ayar();
+        double t = Math.Min(1, (n - 1) / 220.0);
+        // alan
+        if (n <= 3) { a.w = 4; a.h = 5; } else if (n <= 12) { a.w = 5; a.h = 6; } else if (n <= 40) { a.w = 6; a.h = 7; }
+        else if (n <= 110) { a.w = 6; a.h = 8; } else { a.w = 7; a.h = 9; }
+        a.kelime = n == 1 ? 2 : n <= 3 ? 3 : n <= 10 ? 4 : n <= 25 ? 5 : n <= 60 ? 6 : n <= 130 ? 7 : 8;
+        a.kisa = n <= 3 ? 3 : 4; a.uzun = n <= 10 ? 5 : n <= 60 ? 6 : 7;
+        a.cicek = n == 1 ? 2 : n == 2 ? 3 : n <= 5 ? 4 : n <= 12 ? 5 : n <= 30 ? 6 : n <= 60 ? 7 : n <= 120 ? 8 : 9;
+        bool zor = n % 10 == 0 && n > 5, mola = n % 10 == 1 && n > 10;
+        if (zor) a.cicek += 1; if (mola) a.cicek -= 1;
+        // yeni ogeler: mum 9, gonca 21, joker 36, kovan 56 (tanitim bolumunde tek basina)
+        if (n >= 9) a.mum = n == 9 ? 3 : (n % 3 == 0 || n > 70) ? 3 + (int)(4 * t) : (n % 3 == 1 ? 2 : 0);
+        if (n >= 21) a.gonca = n == 21 ? 2 : n % 2 == 1 ? 1 + (int)(2.4 * t) : (n > 90 ? 1 : 0);
+        if (n >= 36) a.joker = n == 36 ? 2 : n % 4 == 0 ? 1 : 0;
+        if (n >= 56) a.kovan = n == 56 || n % 3 == 2 || (n > 140 && n % 3 == 0);
+        a.bosluk = n <= 3 ? 0 : n <= 12 ? 2 : n <= 40 ? 4 : n <= 110 ? 5 : 8;
+        a.hedef = n == 1 ? 1 : n <= 3 ? 0.95 : n <= 6 ? 0.8 : n <= 12 ? 0.62 : n <= 25 ? 0.5 : n <= 60 ? 0.4 : n <= 120 ? 0.32 : 0.26;
+        if (zor) a.hedef *= 0.5; if (mola) a.hedef = Math.Min(0.7, a.hedef * 1.5);
+        return a;
+    }
+
+    static VZLevel Uret(int n, Random r, Dictionary<string, int> yakin)
+    {
+        var a = AyarOf(n); int N = a.w * a.h;
+        for (int deneme = 0; deneme < 4000; deneme++)
+        {
+            // alan sekli: kenarlardan bosluk (baglantili kalmali)
+            var cell = new VZCell[N]; for (int i = 0; i < N; i++) cell[i] = VZCell.Normal;
+            var kenar = Enumerable.Range(0, N).Where(i => i % a.w == 0 || i % a.w == a.w - 1 || i / a.w == 0 || i / a.w == a.h - 1).OrderBy(_ => r.Next()).ToList();
+            bool simetrik = n > 12 && r.Next(3) > 0; int k = 0;
+            foreach (int i in kenar)
+            {
+                if (k >= a.bosluk) break; if (cell[i] == VZCell.Yok) continue;
+                cell[i] = VZCell.Yok; k++;
+                if (simetrik) { int y = a.h - 1 - i / a.w; int j = y * a.w + i % a.w; if (cell[j] != VZCell.Yok) { cell[j] = VZCell.Yok; k++; } }
+            }
+            if (n > 40 && r.Next(3) == 0) { int c = a.w / 2 + (a.h / 2) * a.w; cell[c] = VZCell.Yok; }
+            if (!Bagli(cell, a.w, a.h)) continue;
+            // zincir
+            var harf = new char[N]; var yol = new List<int[]>(); var kul = new HashSet<string>();
+            var dolu = new bool[N]; int start = -1;
+            for (int d = 0; d < 40 && start < 0; d++) { int s = r.Next(N); if (cell[s] != VZCell.Yok) start = s; }
+            string ilk = secme[r.Next(secme.Count)]; if (ilk.Length < a.kisa || ilk.Length > a.uzun) continue;
+            harf[start] = ilk[0]; dolu[start] = true; int son = start; bool ok = true;
+            for (int q = 0; q < a.kelime && ok; q++)
+            {
+                char b = VZHarf.Bas(harf[son]); ok = false;
+                if (!bas.TryGetValue(b, out var liste)) break;
+                for (int d = 0; d < 60; d++)
+                {
+                    string w = q == 0 ? ilk : liste[r.Next(liste.Count)];
+                    if (w.Length < a.kisa || w.Length > a.uzun || kul.Contains(w)) { if (q == 0) break; continue; }
+                    if (yakin.TryGetValue(w, out int en) && n - en < 45 && d < 56) continue;
+                    char sh = VZHarf.Bas(w[w.Length - 1]); if (q < a.kelime - 1 && (!bas.ContainsKey(sh) || bas[sh].Count < 25)) continue;
+                    var p = Dose(w, son, harf, dolu, cell, a.w, a.h, r); if (p == null) continue;
+                    kul.Add(w); yol.Add(p); son = p[p.Length - 1]; ok = true; break;
+                }
+            }
+            if (!ok) continue;
+            // cicekler: her kelimede en az bir hedef; sonuncusu son kelimede
+            var ozel = new VZOzel[N]; var adaylar = new List<int>(); int kalan = a.cicek, kg = a.gonca;
+            if (a.kovan) ozel[son] = VZOzel.Kovan;
+            foreach (var p in yol.OrderBy(_ => r.Next()))
+            {
+                if (kg > 0 && p.Length >= 5) { int c = p[1 + r.Next(p.Length - 1)]; if (ozel[c] == VZOzel.Yok) { ozel[c] = VZOzel.Gonca; kg--; kalan--; } }
+                if (kalan <= 0) break;
+            }
+            if (kg > 0) continue;
+            foreach (var p in Enumerable.Reverse(yol)) { if (kalan <= 0) break; if (p.Skip(1).Any(c => ozel[c] == VZOzel.Cicek || ozel[c] == VZOzel.Gonca)) continue; var s = p.Skip(1).Where(c => ozel[c] == VZOzel.Yok).ToList(); if (s.Count == 0) continue; int c2 = s[r.Next(s.Count)]; ozel[c2] = VZOzel.Cicek; kalan--; }
+            // kalanlar: birbirinden uzak goz sec
+            var hepsi = yol.SelectMany(p => p.Skip(1)).Where(c => ozel[c] == VZOzel.Yok).ToList();
+            while (kalan > 0 && hepsi.Count > 0)
+            {
+                int en = -1; double ep = -1;
+                foreach (int c in hepsi) { double m = 99; for (int i = 0; i < N; i++) if (ozel[i] == VZOzel.Cicek || ozel[i] == VZOzel.Gonca) m = Math.Min(m, Uzak(i, c, a.w)); m += r.NextDouble() * 1.5; if (m > ep) { ep = m; en = c; } }
+                ozel[en] = VZOzel.Cicek; hepsi.Remove(en); kalan--;
+            }
+            if (kalan > 0) continue;
+            // son kelimede cicek yoksa par anlamsiz olur
+            if (!a.kovan && !yol[yol.Count - 1].Skip(1).Any(c => ozel[c] != VZOzel.Yok)) continue;
+            for (int i = 0; i < N; i++) if (cell[i] != VZCell.Yok && harf[i] == 0) harf[i] = torba[r.Next(torba.Length)];
+            // joker: zincirde olmayan goze (kolaylik) — cozumu bozmaz
+            var bosta = Enumerable.Range(0, N).Where(i => cell[i] != VZCell.Yok && !dolu[i]).OrderBy(_ => r.Next()).ToList();
+            foreach (int i in bosta.Take(a.joker)) harf[i] = '*';
+            var L = new VZLevel { id = n, w = a.w, h = a.h, start = start, harf = harf, cell = cell, ozel = ozel, limit = a.kelime + 3, par = a.kelime, cozum = yol };
+            // mum: zincirin daha onceki kelimesine komsu gozler (cozumde zamani gelince acilmis olur)
+            if (a.mum > 0)
+            {
+                var sira = new int[N]; for (int i = 0; i < N; i++) sira[i] = 99; sira[start] = -1; for (int q = 0; q < yol.Count; q++) foreach (int c in yol[q].Skip(1)) sira[c] = q;
+                int m = a.mum;
+                foreach (int c in Enumerable.Range(0, N).OrderBy(_ => r.Next()))
+                {
+                    if (m == 0) break; if (cell[c] != VZCell.Normal || c == start || harf[c] == '*' || ozel[c] == VZOzel.Gonca || ozel[c] == VZOzel.Kovan) continue;
+                    bool acilir = false, dogar = false;
+                    for (int kk = 0; kk < 6; kk++) { int b = VZState.Komsu(a.w, a.h, c, kk); if (b < 0) continue; if (sira[b] < sira[c] && sira[b] >= 0) acilir = true; if (b == start) dogar = true; }
+                    if (!acilir || dogar && n < 15) continue; cell[c] = VZCell.Mum; m--;
+                }
+            }
+            // cozumu kurallarla oynat
+            var st = new VZState(L); bool iyi = true;
+            foreach (var p in yol) { if (p.Skip(1).Any(c => !st.Gecilir(c)) || st.Denetle(p, kabul, out string w) != VZHata.Yok) { iyi = false; break; } st.Uc(p, w); }
+            if (!iyi || !st.Kazandi) continue;
+            // uygunsuz kelime taramasi: baslangictan degil, tum alanda
+            if (Kotu(L)) continue;
+            // isin aramasi: yaygin kelimelerle daha kisa cozum
+            var best = new VZState(L).Coz(yaygin, n < 40 ? 24 : 34, a.kelime);
+            if (best != null && best.Count < yol.Count) L.cozum = best;
+            L.par = L.cozum.Count;
+            if (n > 5 && L.par < Math.Max(3, a.kelime - 3)) continue;
+            // insan botu: hangi sinirda hedef oran?
+            int D = n <= 6 ? 60 : 90; var ucuslar = new int[D];
+            for (int i = 0; i < D; i++) ucuslar[i] = Bot(L, new Random(n * 1000 + i), L.par + 7);
+            int lim = -1; double fark = 9;
+            for (int e = (n <= 60 ? 1 : (n % 10 == 0 ? 0 : 1)); e <= 6; e++)
+            {
+                double o = ucuslar.Count(u => u <= L.par + e) / (double)D;
+                if (Math.Abs(o - a.hedef) < fark) { fark = Math.Abs(o - a.hedef); lim = L.par + e; }
+            }
+            double oran = ucuslar.Count(u => u <= lim) / (double)D;
+            if (n > 3 && oran < 0.035) continue;
+            if (n > 3 && fark > 0.13 + deneme * 0.004) continue;
+            if (n <= 3) { lim = L.par + 3; while (lim < L.par + 7 && ucuslar.Count(u => u <= lim) < D * 0.9) lim++; if (ucuslar.Count(u => u <= lim) < D * 0.85) continue; oran = ucuslar.Count(u => u <= lim) / (double)D; }
+            L.limit = lim;
+            foreach (var p in L.cozum) yakin[new string(p.Select((c, i) => harf[c]).ToArray())] = n;
+            L.oran = oran; return L;
+        }
+        return null;
+    }
+    static bool Bagli(VZCell[] c, int w, int h)
+    {
+        int s = Array.FindIndex(c, x => x != VZCell.Yok), say = 0; var g = new bool[c.Length]; var q = new Queue<int>(); q.Enqueue(s); g[s] = true;
+        while (q.Count > 0) { int i = q.Dequeue(); say++; for (int k = 0; k < 6; k++) { int n = VZState.Komsu(w, h, i, k); if (n >= 0 && !g[n] && c[n] != VZCell.Yok) { g[n] = true; q.Enqueue(n); } } }
+        return say == c.Count(x => x != VZCell.Yok);
+    }
+    static int Uzak(int a, int b, int w)
+    {
+        int ra = a / w, qa = a % w - (ra - (ra & 1)) / 2, rb = b / w, qb = b % w - (rb - (rb & 1)) / 2; int dx = qa - qb, dy = ra - rb;
+        return (Math.Abs(dx) + Math.Abs(dy) + Math.Abs(dx + dy)) / 2;
+    }
+    static int[] Dose(string w, int bas, char[] harf, bool[] dolu, VZCell[] cell, int W, int H, Random r)
+    {
+        var p = new int[w.Length]; p[0] = bas;
+        if (!Adim(1)) return null;
+        for (int i = 1; i < p.Length; i++) { harf[p[i]] = w[i]; dolu[p[i]] = true; }
+        return p;
+        bool Adim(int k)
+        {
+            if (k == w.Length)
+            {
+                // kelimenin sonunda en az iki bos komsu kalsin
+                int bos = 0; for (int j = 0; j < 6; j++) { int n = VZState.Komsu(W, H, p[k - 1], j); if (n >= 0 && cell[n] != VZCell.Yok && !dolu[n] && Array.IndexOf(p, n, 0, k) < 0) bos++; }
+                return bos >= 1;
+            }
+            int s = r.Next(6), yon = r.Next(2) == 0 ? 1 : 5;
+            for (int j = 0; j < 6; j++)
+            {
+                int n = VZState.Komsu(W, H, p[k - 1], (s + j * yon) % 6);
+                if (n < 0 || cell[n] == VZCell.Yok || dolu[n] || Array.IndexOf(p, n, 0, k) >= 0) continue;
+                p[k] = n; if (Adim(k + 1)) return true;
+            }
+            return false;
+        }
+    }
+    static List<string> kotu;
+    static bool Kotu(VZLevel L)
+    {
+        foreach (var w in kotu)
+            for (int i = 0; i < L.N; i++) if (L.cell[i] != VZCell.Yok && L.harf[i] == w[0] && Iz(L, w, 1, i, 1L << i)) return true;
+        return false;
+    }
+    static bool Iz(VZLevel L, string w, int k, int i, long g)
+    {
+        if (k == w.Length) return true;
+        for (int j = 0; j < 6; j++) { int n = VZState.Komsu(L.w, L.h, i, j); if (n >= 0 && L.cell[n] != VZCell.Yok && (g >> n & 1) == 0 && L.harf[n] == w[k] && Iz(L, w, k + 1, n, g | 1L << n)) return true; }
+        return false;
+    }
+    // siradan oyuncu: bildigi kelimelerden, cogu zaman kisa olanlari gorur; cicek alani ve cicege yaklasani tercih eder; tikaninca 1 kez geri alir
+    static int Bot(VZLevel L, Random r, int azami)
+    {
+        var s = new VZState(L); int geri = 3;
+        while (!s.Kazandi && s.ucus < azami)
+        {
+            var ks = s.Kelimeler(bilinen, 3000, 7);
+            if (ks.Count == 0) { if (geri-- > 0 && s.gecmis.Count > 0) { s.Geri(); continue; } return 99; }
+            int[] en = null; double ep = -1e9;
+            foreach (var y in ks)
+            {
+                if (r.NextDouble() > (y.Length <= 4 ? 0.55 : y.Length == 5 ? 0.42 : 0.28)) continue;   // gozden kacan kelimeler
+                int c = 0; foreach (int i in y) if (s.ozel[i] == VZOzel.Cicek || s.ozel[i] == VZOzel.Gonca) c++;
+                int son = y[y.Length - 1]; double yakinlik = 99; for (int i = 0; i < L.N; i++) if ((s.ozel[i] == VZOzel.Cicek || s.ozel[i] == VZOzel.Gonca) && Array.IndexOf(y, i) < 0) yakinlik = Math.Min(yakinlik, Uzak(son, i, L.w));
+                if (yakinlik == 99) yakinlik = 0;
+                int cikis = 0; for (int k = 0; k < 6; k++) { int n = VZState.Komsu(L.w, L.h, son, k); if (s.Gecilir(n) && Array.IndexOf(y, n) < 0) cikis++; }
+                double p = c * 10 - yakinlik * 2.2 + Math.Min(2, cikis) * 1.5 + r.NextDouble() * 5; if (p > ep) { ep = p; en = y; }
+            }
+            if (en == null) en = ks[r.Next(ks.Count)];
+            s.Uc(en, s.Kelime(en, bilinen));
+        }
+        return s.Kazandi ? s.ucus : 99;
+    }
+
+    static void Main(string[] a)
+    {
+        string dil = a[0]; int kac = int.Parse(a[1]); VZDil.Kod = dil;
+        string kok = Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "/../../../";
+        kabul = new VZSozluk(File.ReadAllLines(kok + "Vizir/Assets/Vizir/Resources/Words/" + dil + ".txt"));
+        var y = File.ReadAllLines(kok + "tools/kelime/" + dil + "_yaygin.txt").Select(s => s.Split(' ')).ToList();
+        yaygin = new VZSozluk(y.Select(s => s[0]));
+        bilinen = new VZSozluk(y.Where((s, i) => i < 3200 || s[2] == "1").Select(s => s[0]));
+        secme = y.Where(s => s[2] == "1").Select(s => s[0]).Where(w => w.Length >= 3 && w.Length <= 8).ToList();
+        if (dil == "en") secme = secme.Union(y.Where(s => double.Parse(s[1], System.Globalization.CultureInfo.InvariantCulture) >= 4.45 && s[0].Length >= 4 && s[0].Length <= 7).Select(s => s[0])).ToList();
+        bas = secme.GroupBy(w => w[0]).ToDictionary(g => g.Key, g => g.ToList());
+        kotu = File.ReadAllLines(kok + "tools/kelime/" + dil + "_kotu.txt").Where(w => w.Length >= 3).ToList();
+        // dolgu harfleri: secme kelimelerin harf sikligi
+        torba = string.Concat(secme).ToCharArray();
+        int ilk = a.Length > 4 ? int.Parse(a[4]) : 1, son = a.Length > 5 ? int.Parse(a[5]) : kac;
+        var sonuc = new List<VZLevel>(); var rapor = new StringBuilder(); var yakin = new Dictionary<string, int>();
+        var saat = System.Diagnostics.Stopwatch.StartNew();
+        for (int n = ilk; n <= son; n++)
+        {
+            VZLevel L = null; for (int t = 0; t < 5 && L == null; t++) L = Uret(n, new Random(n * 7919 + t * 13 + (dil == "tr" ? 0 : 5)), yakin);
+            if (L == null) { Console.WriteLine("URETILEMEDI " + n); continue; }
+            sonuc.Add(L); var s = n + "\tpar " + L.par + "\tsinir " + L.limit + "\toran " + L.oran.ToString("0.00") + "\t" + string.Join(" ", L.cozum.Select(p => new string(p.Select(c => L.harf[c]).ToArray())));
+            rapor.AppendLine(s); if (n % 10 == 0 || son - ilk < 25) Console.WriteLine(saat.Elapsed.TotalSeconds.ToString("0") + "s " + s);
+        }
+        File.WriteAllLines(a[2], sonuc.Select(l => l.Yaz())); File.WriteAllText(a[3], rapor.ToString());
+    }
+}

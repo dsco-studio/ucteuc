@@ -1,0 +1,260 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Vizir
+{
+    // Test turlari (yalniz WebGL adresinde istenirse): ?tasma=1[&ekran=1][&yavas=1] ekran + yazi denetimi, ?bot=A-B[-adim] bolumleri oynar,
+    // ?video=1&vlang=tr tanitim videosu. Satirlar: TASMA (kesik yazi), BINME (ust uste yazi), ORTA (ortalanmamis satir).
+    public static class VZDebugTour
+    {
+        static string Url => Application.absoluteURL ?? "";
+#if UNITY_EDITOR
+        public static bool Wanted => false; public static bool VideoMode => false; public static bool BotWanted => false;
+#else
+        public static bool Wanted => Url.Contains("tasma=1"); public static bool VideoMode => Url.Contains("video=1"); public static bool BotWanted => Url.Contains("bot=");
+#endif
+        static bool WebShots => Url.Contains("ekran=1"); static bool Slow => Url.Contains("yavas=1");
+        static int count; static readonly HashSet<string> seen = new HashSet<string>();
+        static string Param(string k) { var m = System.Text.RegularExpressions.Regex.Match(Url, k + "=([^&#]+)"); return m.Success ? m.Groups[1].Value : null; }
+        static KeyValuePair<string, Action> Step(string n, Action a) => new KeyValuePair<string, Action>(n, a);
+
+        static void Vitrin(int bolum)
+        {
+            VZSave.level = bolum; VZSave.bal = 1240; VZSave.ogretici = 0x7FFFFFFF; VZSave.sonsuzRekor = 1385; VZSave.kavanoz = 74; VZSave.kavanozSira = 3; var r = new System.Random(5); for (int i = 1; i < bolum; i++) VZSave.YildizYaz(i, r.Next(10) < 6 ? 3 : r.Next(10) < 7 ? 2 : 1);
+            var d = VZLevels.Yaygin; var k = VZSave.Kelimeler(); for (int i = 0; i < d.Count; i += 9) k.Add(d[i]); foreach (char c in "ABKSTMECDR") VZSave.HarfOdulYaz(c, 1 + r.Next(2));
+        }
+        static VZOyun O => VZApp.I.Oyun;
+        static IEnumerator Bekle(float s) { yield return new WaitForSecondsRealtime(s); }
+
+        public static IEnumerator Run()
+        {
+            yield return new WaitForSecondsRealtime(1.5f); var app = VZApp.I;
+            var adimlar = new List<KeyValuePair<string, Action>>
+            {
+                Step("ana", () => app.EvGoster()), Step("harita", () => VZHarita.Ac()), Step("bolge", () => VZHarita.Bolge(2)), Step("petek", () => VZHarfPetegi.Ac()), Step("balci", () => VZDukkan.Ac()), Step("ayarlar", () => VZPaneller.Ayarlar()), Step("nasil", () => VZPaneller.Nasil()), Step("sonsuzkart", () => VZPaneller.SonsuzKart()), Step("odul", () => VZPaneller.Odul(VZLoc.T("ev.kavanozAc"), 80, 1)), Step("bilgi", () => VZPaneller.Bilgi("ev.kavanoz", "ic_kavanoz", VZLoc.T("ev.kavanozBilgi"))), Step("reklamsiz", () => VZPaneller.ReklamsizOner()),
+                Step("oyun1", () => app.Oyna(1)), Step("oyun12", () => app.Oyna(12)), Step("oyun45", () => app.Oyna(45)), Step("oyun56", () => app.Oyna(56)), Step("oyun97", () => app.Oyna(97)), Step("oyun150", () => app.Oyna(150)), Step("mola", () => VZPaneller.Duraklat(O)), Step("kaybettin", () => VZPaneller.Kaybettin(O)), Step("oyun320", () => app.Oyna(320)), Step("sonsuz", () => app.SonsuzOyna()), Step("sonsuzson", () => VZPaneller.SonsuzSon(1385, 41, "KARABİBER", true, 69, true, null)),
+                Step("ogretici", () => VZPaneller.Ogretici("ic_gonca", VZLoc.T("og.1"), null)), Step("ogretici56", () => VZPaneller.Ogretici("ic_kovan", VZLoc.T("og.56"), null)),
+            };
+            foreach (var lang in new[] { "tr", "en" })
+            {
+                VZSave.lang = VZDil.Kod = lang; Vitrin(148); app.EvGoster(); yield return Bekle(1f);
+                foreach (var st in adimlar)
+                {
+                    try { st.Value(); } catch (Exception e) { Debug.Log("TASMA_HATA|" + lang + "|" + st.Key + "|" + e.Message + " " + e.StackTrace.Split('\n')[0]); }
+                    yield return Bekle(Slow ? 5f : 1.2f); if (st.Key == "oyun45" || st.Key == "oyun97") { O.OrnekSec(); yield return Bekle(0.6f); }
+                    Audit(lang, st.Key); AuditOverlap(lang, st.Key); AuditCenter(lang, st.Key);
+                    if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_" + st.Key); yield return Bekle(Slow ? 9f : 2.5f); }
+                    VZUI.Sil(app.ModalRoot); yield return Bekle(0.2f);
+                }
+                // yarim oynanmis + kazandin
+                foreach (int b in new[] { 34, 74, 131, 140 })
+                {
+                    app.Oyna(b); yield return Bekle(1f); var c = O.S.L.cozum; int m = b == 34 || b == 140 ? c.Count : c.Count / 2 + 1; for (int i = 0; i < m; i++) yield return O.BotUc(c[i], 0); yield return Bekle(Slow ? 6f : 3f);
+                    Audit(lang, "yarim" + b); AuditOverlap(lang, "yarim" + b); AuditCenter(lang, "yarim" + b); if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_yarim" + b); yield return Bekle(Slow ? 9f : 2.5f); } VZUI.Sil(app.ModalRoot);
+                }
+            }
+            Debug.Log("TASMA_BITTI|" + count);
+        }
+
+        // bolumleri kayitli cozumle, gercek oyun tahtasinda oynar; her bolumde ipucu ve geri almayi da sinar
+        public static IEnumerator BotRun()
+        {
+            var ab = (Param("bot") ?? "1-5").Split('-'); int a = int.Parse(ab[0]), b = int.Parse(ab[1]), step = ab.Length > 2 ? int.Parse(ab[2]) : 1; int ok = 0, kotu = 0; VZSave.ogretici = 0x7FFFFFFF; VZSave.reduceMotion = true; if (Param("bdil") != null) VZSave.lang = VZDil.Kod = Param("bdil"); VZSave.Guc(0, 9999);
+            for (int n = a; n <= b; n += step)
+            {
+                VZApp.I.Oyna(n); yield return null; yield return null; string not = ""; var c = O.S.L.cozum; float t0 = Time.realtimeSinceStartup;
+                for (int i = 0; i < c.Count; i++)
+                {
+                    var ip = O.IpucuBul(out int g); if (ip == null) not += " ipucuYok@" + i; yield return O.BotUc(c[i], 0);
+                    if (i == 1 && c.Count > 2) { while (!O.Hazir) yield return null; O.GeriAl(); yield return null; while (!O.Hazir) yield return null; if (O.IpucuBul(out _) == null) not += " geriSonrasiIpucuYok"; yield return O.BotUc(c[i], 0); }
+                }
+                float t = Time.realtimeSinceStartup; while (VZApp.I.ModalRoot.childCount == 0 && Time.realtimeSinceStartup - t < 6) yield return null; bool kaz = VZApp.I.ModalRoot.Find("Kazandin") != null; if (kaz) ok++; else kotu++; Debug.Log("BOT|" + n + "|" + (kaz ? "kazandi" : "KAZANAMADI") + "|" + O.S.ucus + "/" + O.S.sinir + not + "|" + (Time.realtimeSinceStartup - t0).ToString("0.0") + "sn");
+            }
+            // Uzun Ucus: ipucuyla bitene kadar
+            VZApp.I.SonsuzOyna(); yield return null; yield return null; int k = 0; while (!O.Bitti && k < 60) { while (!O.Hazir) yield return null; var y = O.BotSonsuzYol(); if (y == null) { Debug.Log("BOT|sonsuz|kelime yok"); break; } yield return O.BotUc(y, 0); k++; } Debug.Log("BOT|sonsuz|" + k + " ucus|puan " + O.puan + "|nektar " + O.nektar);
+            Debug.Log("BOT_BITTI|" + ok + "|kotu " + kotu);
+        }
+
+        // Tanitim videosu: 30 kare/sn sabit zaman (Time.captureFramerate); disaridaki Chrome her kareyi alir.
+        public static IEnumerator VideoRun()
+        {
+            var app = VZApp.I; string l = Param("vlang") ?? "tr"; VZSave.lang = VZDil.Kod = l; VZSave.sfx = true; VZSave.reduceMotion = false; Vitrin(34); app.EvGoster(); yield return new WaitForSeconds(2.5f);
+            Debug.Log("VIDEO_BASLA"); yield return new WaitForSeconds(1.6f);
+            // 1: kisa bolum bastan sona
+            app.Oyna(5); yield return new WaitForSeconds(1.3f); foreach (var y in O.S.L.cozum.ToArray()) { yield return O.BotUc(y, 0.13f); yield return new WaitForSeconds(0.25f); } yield return new WaitForSeconds(3.0f);
+            // 2: mum + gonca
+            VZUI.Sil(app.ModalRoot); app.Oyna(47); yield return new WaitForSeconds(1.2f); { var c = O.S.L.cozum; for (int i = 0; i < 3 && i < c.Count; i++) { yield return O.BotUc(c[i], 0.1f); yield return new WaitForSeconds(0.2f); } } yield return new WaitForSeconds(0.6f);
+            // 3: kovan ve ipucu
+            app.Oyna(95); yield return new WaitForSeconds(1.2f); yield return O.BotIpucu(); yield return new WaitForSeconds(1.1f); { var c = O.S.L.cozum; for (int i = 0; i < 2; i++) { yield return O.BotUc(c[i], 0.1f); yield return new WaitForSeconds(0.2f); } } yield return new WaitForSeconds(0.5f);
+            // 4: Uzun Ucus
+            app.SonsuzOyna(); yield return new WaitForSeconds(1.2f); for (int i = 0; i < 3; i++) { while (!O.Hazir) yield return null; yield return O.BotUc(O.BotSonsuzYol(), 0.09f); yield return new WaitForSeconds(0.25f); } yield return new WaitForSeconds(0.4f);
+            // 5: cayirlar + harf petegi + ana ekran
+            VZSave.level = 148; app.EvGoster(); VZHarita.Ac(); yield return new WaitForSeconds(1.8f); VZUI.Sil(app.ModalRoot); VZHarfPetegi.Ac(); yield return new WaitForSeconds(1.8f); VZUI.Sil(app.ModalRoot); yield return new WaitForSeconds(1.6f);
+            Debug.Log("VIDEO_BITTI");
+        }
+
+        // Ust uste binen yazilar: cizilen harflerin kutulari (dunya koordinati) kesisiyorsa BINME satiri yazar.
+        static void AuditOverlap(string lang, string screen)
+        {
+            var list = new List<KeyValuePair<Text, Rect>>();
+            foreach (var tx in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))
+            {
+                if (!tx.isActiveAndEnabled || string.IsNullOrEmpty(tx.text) || tx.color.a < 0.05f) continue;
+                bool hidden = false;
+                foreach (var cg in tx.GetComponentsInParent<CanvasGroup>()) if (cg.alpha < 0.05f) { hidden = true; break; }
+                if (hidden) continue;
+                var verts = tx.cachedTextGenerator.verts;
+                if (verts == null || verts.Count < 4) continue;
+                float ppu = tx.pixelsPerUnit <= 0 ? 1f : tx.pixelsPerUnit;
+                float x0 = 1e9f, y0 = 1e9f, x1 = -1e9f, y1 = -1e9f;
+                for (int i = 0; i < verts.Count; i++)
+                {
+                    var w = tx.transform.TransformPoint(verts[i].position / ppu);
+                    x0 = Mathf.Min(x0, w.x); x1 = Mathf.Max(x1, w.x); y0 = Mathf.Min(y0, w.y); y1 = Mathf.Max(y1, w.y);
+                }
+                if (x1 - x0 < 0.5f || y1 - y0 < 0.5f) continue;
+                list.Add(new KeyValuePair<Text, Rect>(tx, Rect.MinMaxRect(x0, y0, x1, y1)));
+            }
+            for (int a = 0; a < list.Count; a++)
+                for (int b = a + 1; b < list.Count; b++)
+                {
+                    Rect A = list[a].Value, B = list[b].Value;
+                    float ix = Mathf.Min(A.xMax, B.xMax) - Mathf.Max(A.xMin, B.xMin), iy = Mathf.Min(A.yMax, B.yMax) - Mathf.Max(A.yMin, B.yMin);
+                    if (ix <= 0 || iy <= 0) continue;
+                    float small = Mathf.Min(A.width * A.height, B.width * B.height);
+                    if (ix * iy < small * 0.12f) continue;
+                    // ayri pencerelerdeki (ust uste acilan) yazilar sayilmaz: ayni pencere kokunde olmali
+                    if (RootOf(list[a].Key.transform) != RootOf(list[b].Key.transform)) continue;
+                    string k = "B|" + lang + "|" + Path(list[a].Key.transform) + "|" + Path(list[b].Key.transform);
+                    if (seen.Add(k)) { count++; Debug.Log("BINME|" + lang + "|" + screen + "|" + list[a].Key.text.Replace("\n", " ") + " <> " + list[b].Key.text.Replace("\n", " ") + "|" + Path(list[a].Key.transform)); }
+                }
+        }
+
+        // Ortalama denetimi: pencere kartinin dogrudan cocuklari satir satir gruplanir; her satirin toplam
+        // genisliginin ortasi kartin ortasindan 10 birimden fazla kaciksa ORTA satiri yazar.
+        static readonly Vector3[] corners = new Vector3[4];
+        static Rect WorldRect(RectTransform rt) { rt.GetWorldCorners(corners); return Rect.MinMaxRect(corners[0].x, corners[0].y, corners[2].x, corners[2].y); }
+        static void AuditCenter(string lang, string screen)
+        {
+            foreach (Transform modal in VZApp.I.ModalRoot)
+            {
+                var zemin = modal.Find("Kart/Zemin") as RectTransform;
+                if (zemin == null || !modal.gameObject.activeInHierarchy) continue;
+                Rect card = WorldRect(zemin);
+                float unit = card.width / Mathf.Max(1f, zemin.rect.width);   // 1 tasarim birimi kac dunya birimi
+                var items = new List<KeyValuePair<string, Rect>>();
+                foreach (Transform ch in zemin)
+                {
+                    if (!ch.gameObject.activeInHierarchy) continue;
+                    string n = ch.name;
+                    if (n == "Kapat" || n == "Kemer" || n == "Isinlar" || n == "Serit" || n == "Gorunum" || n == "Cerceve" || n == "Golge") continue;
+                    var rt = ch as RectTransform; if (rt == null) continue;
+                    Rect r = WorldRect(rt);
+                    var tx = ch.GetComponent<Text>();
+                    if (tx != null)
+                    {   // yazi: kutusu degil, cizilen harflerin genisligi
+                        var verts = tx.cachedTextGenerator.verts; if (verts == null || verts.Count < 4) continue;
+                        float ppu = tx.pixelsPerUnit <= 0 ? 1f : tx.pixelsPerUnit, x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f;
+                        for (int i = 0; i < verts.Count; i++) { var w = ch.TransformPoint(verts[i].position / ppu); x0 = Mathf.Min(x0, w.x); x1 = Mathf.Max(x1, w.x); y0 = Mathf.Min(y0, w.y); y1 = Mathf.Max(y1, w.y); }
+                        r = Rect.MinMaxRect(x0, y0, x1, y1);
+                    }
+                    if (r.width < 2 * unit || r.width > card.width * 0.97f) continue;
+                    items.Add(new KeyValuePair<string, Rect>(n + (tx != null ? ":" + tx.text.Replace("\n", " ") : ""), r));
+                }
+                var used = new bool[items.Count];
+                for (int a = 0; a < items.Count; a++)
+                {
+                    if (used[a]) continue;
+                    Rect u = items[a].Value; string names = items[a].Key; used[a] = true;
+                    for (int b = a + 1; b < items.Count; b++)
+                    {
+                        if (used[b]) continue;
+                        Rect B = items[b].Value;
+                        float oy = Mathf.Min(u.yMax, B.yMax) - Mathf.Max(u.yMin, B.yMin);
+                        if (oy > Mathf.Min(u.height, B.height) * 0.5f) { u = Rect.MinMaxRect(Mathf.Min(u.xMin, B.xMin), Mathf.Min(u.yMin, B.yMin), Mathf.Max(u.xMax, B.xMax), Mathf.Max(u.yMax, B.yMax)); names += " + " + items[b].Key; used[b] = true; }
+                    }
+                    float off = (u.center.x - card.center.x) / unit;
+                    if (Mathf.Abs(off) > 10f)
+                    {
+                        string k = "O|" + lang + "|" + modal.name + "|" + names;
+                        if (seen.Add(k)) { count++; Debug.Log("ORTA|" + lang + "|" + screen + "|" + Mathf.RoundToInt(off) + "|" + names); }
+                    }
+                }
+            }
+        }
+
+        static Transform RootOf(Transform t)
+        {
+            var mr = VZApp.I.ModalRoot;
+            while (t.parent != null && t.parent != mr && t.parent.parent != null) t = t.parent;
+            return t;
+        }
+
+        static void Audit(string lang, string screen)
+        {
+            foreach (var tx in UnityEngine.Object.FindObjectsByType<Text>(FindObjectsSortMode.None))
+            {
+                if (!tx.isActiveAndEnabled || string.IsNullOrEmpty(tx.text) || tx.color.a < 0.05f) continue;
+                
+                bool hidden = false;
+                foreach (var cg in tx.GetComponentsInParent<CanvasGroup>()) if (cg.alpha < 0.05f) { hidden = true; break; }
+                if (hidden) continue;
+                var r = tx.rectTransform.rect;
+                if (r.width < 4f) continue;
+                if (tx.resizeTextForBestFit)
+                {
+                    // kucultmeli yazi: yalnizca kesilmisse (tum harfler gorunmuyorsa) tasma say
+                    var cg2 = new TextGenerator();                      // cizilmemis (kaydirma disi) yazilar icin de olc
+                    cg2.Populate(tx.text, tx.GetGenerationSettings(new Vector2(r.width, r.height)));
+                    int need = tx.text.Replace("\n", "").Replace(" ", "").Length;
+                    int vis = 0;
+                    for (int ci = 0; ci < cg2.characterCountVisible && ci < tx.text.Length; ci++) if (tx.text[ci] != ' ' && tx.text[ci] != '\n') vis++;
+                    if (vis < need)
+                    {
+                        string k2 = lang + "|" + Path(tx.transform) + "|" + tx.text;
+                        if (seen.Add(k2)) { count++; Debug.Log("TASMA|" + lang + "|" + screen + "|" + Path(tx.transform) + "|kesik " + vis + "/" + need + "|" + tx.fontSize + "|" + Mathf.RoundToInt(r.width) + "x" + Mathf.RoundToInt(r.height) + "|" + tx.text.Replace("\n", "⏎")); }
+                    }
+                    continue;
+                }
+                var set = tx.GetGenerationSettings(new Vector2(r.width, r.height));
+                set.verticalOverflow = VerticalWrapMode.Overflow;
+                set.horizontalOverflow = HorizontalWrapMode.Wrap;
+                var gen = new TextGenerator();
+                gen.Populate(tx.text, set);
+                int lines = gen.lineCount;
+                float lh = tx.fontSize * tx.lineSpacing * 1.6f;
+                int cap = Mathf.Max(1, Mathf.FloorToInt((r.height + tx.fontSize * 0.45f) / lh));
+                string why = null;
+                if (lines > cap) why = lines + "/" + cap;
+                else
+                {
+                    // tek bir kelime kutudan genis mi
+                    var one = tx.GetGenerationSettings(new Vector2(r.width, r.height));
+                    one.horizontalOverflow = HorizontalWrapMode.Overflow;
+                    foreach (var w in tx.text.Split(' ', '\n'))
+                    {
+                        if (w.Length < 2) continue;
+                        float pw = gen.GetPreferredWidth(w, one) / Mathf.Max(0.0001f, tx.pixelsPerUnit);
+                        if (pw > r.width * 1.02f) { why = "kelime:" + w; break; }
+                    }
+                }
+                if (why == null) continue;
+                string key = lang + "|" + Path(tx.transform) + "|" + tx.text;
+                if (!seen.Add(key)) continue;
+                count++;
+                Debug.Log("TASMA|" + lang + "|" + screen + "|" + Path(tx.transform) + "|" + why + "|" + tx.fontSize + "|" +
+                          Mathf.RoundToInt(r.width) + "x" + Mathf.RoundToInt(r.height) + "|" + tx.text.Replace("\n", "⏎"));
+            }
+        }
+
+        static string Path(Transform t)
+        {
+            string p = t.name;
+            for (int i = 0; i < 4 && t.parent != null; i++) { t = t.parent; p = t.name + "/" + p; }
+            return p;
+        }
+    }
+}

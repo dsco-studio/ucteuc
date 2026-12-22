@@ -1,0 +1,74 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Vizir
+{
+    // Ana ekran: ari bahcesi. Masada Bal Kavanozu, yaninda Vizir, altta oyna dugmesi ve dort yer.
+    public class VZEv : MonoBehaviour
+    {
+        Transform g; Text balT, kavT; Image dolgu; RectTransform kavanoz; GameObject kavIsik, harfNokta;
+        const float BarBoy = 330;
+
+        public static VZEv Kur(Transform ust)
+        {
+            var rt = VZUI.Doldur(VZUI.Kutu(ust, "Ev", Vector2.zero, Vector2.zero)); var e = rt.gameObject.AddComponent<VZEv>(); VZUI.Zemin(rt, "bg_ev");
+            var s = VZUI.Doldur(VZUI.Kutu(rt, "Guvenli", Vector2.zero, Vector2.zero)); s.gameObject.AddComponent<VZGuvenliAlan>(); e.g = s; e.Ciz(); return e;
+        }
+        void Ciz()
+        {
+            var bal = VZBalHap.Kur(g, new Vector2(180, -90), new Vector2(0, 1)); balT = bal;
+            VZUI.Hex(g, "krem", "ic_ayar", 130, new Vector2(-90, -90), () => VZPaneller.Ayarlar(), Vector2.one);
+            var logo = VZUI.Img(g, "logo_" + VZSave.lang, new Vector2(0, -330), new Vector2(760, 400), null, VZUI.Ust); logo.name = "Logo";
+            // masa ustu: kavanoz
+            var kv = VZUI.Img(g, "ic_kavanoz", new Vector2(150, 690), new Vector2(300, 300), null, VZUI.Alt, true); kavanoz = kv.rectTransform; VZUI.Tikla(kv.gameObject, KavanozTik);
+            var isik = VZUI.Img(g, "fx_isin", new Vector2(150, 700), new Vector2(560, 560), VZRenk.H("FFF3A8", 0.9f), VZUI.Alt); isik.transform.SetSiblingIndex(kv.transform.GetSiblingIndex()); isik.gameObject.AddComponent<VZSpin>(); kavIsik = isik.gameObject;
+            var bar = VZUI.Img(g, "ui_bar", new Vector2(150, 505), new Vector2(BarBoy + 14, 58), null, VZUI.Alt);
+            dolgu = VZUI.Img(bar.transform, "ui_dolgu", Vector2.zero, new Vector2(44, 44), null, new Vector2(0, 0.5f)); dolgu.rectTransform.pivot = new Vector2(0, 0.5f); dolgu.rectTransform.anchoredPosition = new Vector2(7, 0);
+            kavT = VZUI.Txt(bar.transform, "", 32, VZRenk.Kahve, new Vector2(0, 1), new Vector2(BarBoy, 50));
+            var ari = VZUI.Img(g, "ari_selam", new Vector2(-235, 790), new Vector2(430, 430), null, VZUI.Alt, true); ari.name = "Vizir"; var sz = ari.gameObject.AddComponent<VZSuzul>(); sz.gen = 18; sz.Baslat();
+            VZUI.Tikla(ari.gameObject, () => { VZAudio.Play("sfx_ucus", 0.8f); StartCoroutine(VZAnim.Punch(ari.transform, 0.12f)); }, false);
+            // oyna
+            int n = VZSave.level; bool zor = n % 10 == 0 && n > 5;
+            var o = VZUI.Btn(g, "amber", VZLoc.F("bolumB", n), 74, new Vector2(0, 345), new Vector2(640, 176), () => VZApp.I.Oyna(n), null, VZUI.Alt); o.name = "Oyna";
+            var cic = VZUI.Img(o, VZLevels.CicekOf(n), new Vector2(18, -10), new Vector2(120, 120), null, new Vector2(0, 1)); cic.name = "Cicek";
+            if (zor) { var z = VZUI.Img(o, "ui_btn_yesil", new Vector2(-40, 0), new Vector2(150, 70), null, Vector2.one); z.sprite = VZArt.Get("ui_btn_mavi"); VZUI.Kontur(VZUI.Txt(z.transform, VZLoc.T("zor"), 36, Color.white, new Vector2(0, 5), new Vector2(120, 56)), VZRenk.Kahve, 2); }
+            // dort yer
+            Yer(-390, "bg", VZLevels.CicekOf(n), "ev.harita", () => VZHarita.Ac());
+            Yer(-130, "bg", "ic_kanat", "ev.sonsuz", () => { if (VZSave.level > VZPaneller.SonsuzBolum) VZPaneller.SonsuzKart(); else VZToast.Show(VZLoc.F("ss.acilir", VZPaneller.SonsuzBolum)); }, VZSave.level <= VZPaneller.SonsuzBolum);
+            var hp = Yer(130, "bg", "ic_defter", "ev.harf", () => VZHarfPetegi.Ac());
+            harfNokta = VZUI.Img(hp, "ui_duz", new Vector2(-14, -22), new Vector2(40, 40), VZRenk.Kirmizi, Vector2.one).gameObject;
+            Yer(390, "bg", "ic_dukkan", "ev.dukkan", () => VZDukkan.Ac());
+            Yenile();
+        }
+        RectTransform Yer(float x, string _, string ikon, string ad, System.Action a, bool kilit = false)
+        {
+            var h = VZUI.Hex(g, kilit ? "gri" : "krem", ikon, 158, new Vector2(x, 168), a, VZUI.Alt, kilit ? new Color(1, 1, 1, 0.55f) : (Color?)null, 0.62f);
+            if (kilit) VZUI.Ikon(h, "ic_kilit", 62, new Vector2(38, -34));
+            var et = VZUI.Img(g, "ui_hap", new Vector2(x, 62), new Vector2(236, 60), null, VZUI.Alt); VZUI.Sigdir(VZUI.Txt(et.transform, VZLoc.T(ad), 32, VZRenk.Kahve, new Vector2(0, 2), new Vector2(208, 50)), 22); return h;
+        }
+        public void Yenile()
+        {
+            balT.text = VZSave.bal.ToString(); int h = VZSave.KavanozHedef; float o = Mathf.Clamp01(VZSave.kavanoz / (float)h);
+            dolgu.rectTransform.sizeDelta = new Vector2(Mathf.Max(44, BarBoy * o), 44); dolgu.enabled = VZSave.kavanoz > 0; bool dolu = VZSave.kavanoz >= h;
+            kavT.text = dolu ? VZLoc.T("al") : VZSave.kavanoz + "/" + h; kavIsik.SetActive(dolu); harfNokta.SetActive(VZHarfPetegi.OdulVar());
+        }
+        void KavanozTik()
+        {
+            if (VZSave.kavanoz < VZSave.KavanozHedef) { VZPaneller.Bilgi("ev.kavanoz", "ic_kavanoz", VZLoc.T("ev.kavanozBilgi")); return; }
+            int od = VZSave.KavanozOdul; VZSave.kavanoz -= VZSave.KavanozHedef; VZSave.kavanozSira++; VZSave.bal += od; int gc = VZSave.kavanozSira % 3; VZSave.Guc(gc, 1); VZSave.Save(); VZAudio.Odul();
+            VZPaneller.Odul(VZLoc.T("ev.kavanozAc"), od, gc); Yenile();
+        }
+        float son; void Update() { if (!kavIsik.activeSelf || VZSave.reduceMotion) return; kavanoz.localScale = Vector3.one * (1 + 0.04f * Mathf.Sin(VZTime.T * 5)); }
+    }
+
+    // sol ustteki bal sayaci (dokununca dukkan)
+    public static class VZBalHap
+    {
+        public static Text Kur(Transform ust, Vector2 yer, Vector2 capa)
+        {
+            var h = VZUI.Img(ust, "ui_hap", yer, new Vector2(280, 92), null, capa, true); h.name = "BalHap"; VZUI.Tikla(h.gameObject, () => VZDukkan.Ac());
+            VZUI.Ikon(h.transform, "ic_bal", 104, new Vector2(-112, 6)); var t = VZUI.Sigdir(VZUI.Txt(h.transform, VZSave.bal.ToString(), 46, VZRenk.Kahve, new Vector2(12, 2), new Vector2(130, 72)), 24);
+            var a = VZUI.Img(h.transform, "ui_duz", new Vector2(104, 0), new Vector2(56, 56), VZRenk.Yesil); VZUI.Ikon(a.transform, "s_arti", 40, Vector2.zero, Color.white); return t;
+        }
+    }
+}
