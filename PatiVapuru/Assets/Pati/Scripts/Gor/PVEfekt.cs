@@ -41,7 +41,7 @@ namespace PatiVapuru
         {
             int n = PVSave.reduceMotion ? 6 : (int)(16 * guc);
             for (int i = 0; i < n; i++) { float a = i * Mathf.PI * 2 / n + R(-.2f, .2f), s = R(1.2f, 2.6f) * guc; Hava(p + new Vector3(Mathf.Cos(a) * .6f, .1f, Mathf.Sin(a) * .9f), new Vector3(Mathf.Cos(a) * s, R(2.6f, 4.8f) * guc, Mathf.Sin(a) * s), Goz.Damla, R(.14f, .26f), .06f, R(.45f, .75f), new Color(.92f, .98f, 1, .95f), 1); }
-            Yer(p, Goz.Halka, 1.2f, 3.6f * guc, .7f, new Color(1, 1, 1, .75f)); Yer(p, Goz.Halka, .6f, 2.4f * guc, .5f, new Color(1, 1, 1, .6f)); for (int i = 0; i < 5; i++) Yer(p + new Vector3(R(-.7f, .7f), 0, R(-1.1f, 1.1f)), Goz.Nokta, .5f, 1.3f, R(.5f, .9f), new Color(1, 1, 1, .5f));
+            Yer(p, Goz.Halka, 1.2f, 3.6f * guc, .7f, new Color(.86f, .98f, 1, .75f)); Yer(p, Goz.Halka, .6f, 2.4f * guc, .5f, new Color(.86f, .98f, 1, .6f)); for (int i = 0; i < 5; i++) Yer(p + new Vector3(R(-.7f, .7f), 0, R(-1.1f, 1.1f)), Goz.Nokta, .5f, 1.3f, R(.5f, .9f), new Color(.70f, .96f, 1, .5f));
         }
         public static void Konfeti(Vector3 p, int n, float guc = 1)
         {
@@ -63,7 +63,7 @@ namespace PatiVapuru
                 float k = p.t / p.omur; if (p.havada) { if (p.yer > 0) { p.v += new Vector3(0, -13, 0) * dt * p.yer; if (p.goz == (byte)Goz.Konfeti || p.goz == (byte)Goz.Pati) p.v *= 1 - 1.9f * dt; } p.p += p.v * dt; if (p.yer > 0 && p.p.y < 0 && p.v.y < 0 && p.goz == (byte)Goz.Damla) { p.t = p.omur; } p.aci += p.don * dt; }
                 l[i] = p; float b = Mathf.Lerp(p.boy, p.boy2, p.havada ? k : 1 - (1 - k) * (1 - k)); var c = p.c; c.a *= p.havada ? Mathf.Clamp01((1 - k) * 3) * Mathf.Clamp01(k * 12) : (1 - k); float a = p.aci * Mathf.Deg2Rad, cs = Mathf.Cos(a), sn = Mathf.Sin(a);
                 if (p.havada) { float ince = p.goz == (byte)Goz.Konfeti ? Mathf.Abs(Mathf.Cos(p.t * 9 + i)) * .8f + .2f : 1; Dort(v2, c2, u2, i2, p.p + one, (sag * cs + yuk * sn) * b / 2, (yuk * cs - sag * sn) * b / 2 * ince, c, p.goz); }
-                else Dort(v1, c1, u1, i1, p.p, new Vector3(cs, 0, -sn) * b / 2, new Vector3(sn, 0, cs) * b / 2, c, p.goz);
+                else Dort(v1, c1, u1, i1, p.p + Vector3.up * .02f, new Vector3(cs, 0, -sn) * b / 2, new Vector3(sn, 0, cs) * b / 2, c, p.goz);
             }
             foreach (var z in ustu) { Dort(v2, c2, u2, i2, z.p + one, sag * z.bx * .62f, yuk * z.bx * .62f, new Color(1, 1, 1, .95f), (byte)Goz.Daire); Dort(v2, c2, u2, i2, z.p + one * 1.02f, sag * z.bx * .42f, yuk * z.bx * .42f, z.c, z.goz); } ustu.Clear();
             Yaz(yerM, v1, c1, u1, i1); Yaz(havaM, v2, c2, u2, i2);

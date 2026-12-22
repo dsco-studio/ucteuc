@@ -16,8 +16,8 @@ namespace PatiVapuru
             return k;
         }
         // Kaptan Tekir: ince model + sapka
-        public void KaptanYap() { Destroy(g.gameObject); g = PVModel.Koy(transform, "kedi_hd", Vector3.zero, 0, 1, PVModel.Malzeme(PVPalet.Tekir, null, .022f)); PVModel.Koy(transform, "sapka", new Vector3(0, .93f, -.03f), 0, 1.25f).transform.localRotation = Quaternion.Euler(-6, 0, 7); }
-        Material Mal() => PVModel.Malzeme(gizli ? PVPalet.Gizli : PVPalet.Renk[renk], null, uyuyor ? .02f : .022f);
+        public void KaptanYap() { Destroy(g.gameObject); g = PVModel.Koy(transform, "kedi_hd", Vector3.zero, 0, 1, PVModel.Malzeme(PVPalet.Tekir, null, .022f, 0, 0, true)); PVModel.Koy(transform, "sapka", new Vector3(0, .93f, -.03f), 0, 1.25f).transform.localRotation = Quaternion.Euler(-6, 0, 7); }
+        Material Mal() => PVModel.Malzeme(gizli ? PVPalet.Gizli : PVPalet.Renk[renk], null, uyuyor ? .02f : .022f, 0, 0, !uyuyor);
         public void Gorun(bool v) { if (gorunur == v) return; gorunur = v; g.enabled = v; if (sems != null) sems.GetComponent<Renderer>().enabled = v; }
         void Update()
         {

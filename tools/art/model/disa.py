@@ -31,7 +31,7 @@ def yaz(ad,M,zemin=True,goz=None,uzak=0.8,aoyok=False):
 def govdeli(f,alt,ust,adim,boya,hedef):
     V,F=orgu(f,alt,ust,adim); V,F=azalt(V,F,hedef); N=egim(f,V,0.008); C=boya(V,N); return (V,F,N,C,np.zeros(len(V)))
 def kedi_yaz(ad,adim,hedef,dus):
-    g=govdeli(tum,(-0.5,-0.55,-0.03),(0.5,0.5,1.22),adim,lambda V,N:renk(V),hedef); K.DUS=dus; y=yuz(); M=birles([g]+y); goz=np.zeros(len(M[0]),int); o=len(g[0])
+    g=govdeli(tum,(-0.5,-0.55,-0.03),(0.5,0.5,1.22),adim,lambda V,N:duz(V),hedef); K.DUS=dus; y=yuz(); M=birles([g]+y); goz=np.zeros(len(M[0]),int); o=len(g[0])
     for i,p in enumerate(y):
         if i<6: goz[o:o+len(p[0])]=255
         o+=len(p[0])
@@ -39,7 +39,7 @@ def kedi_yaz(ad,adim,hedef,dus):
     yaz(ad,M,True,goz)
 if __name__=='__main__':
     t=time.time()
-    kedi_yaz('kedi',0.03,1500,1); kedi_yaz('kedi_hd',0.018,9000,0)
+    kedi_yaz('kedi',0.026,2200,1); kedi_yaz('kedi_hd',0.018,9000,0)
     u=D.uyku_kedi(); f=None
     for r in (2,3,4): yaz(f'vapur{r*2}',birles(vapur(r)),False); 
     for r in (2,3,4):
@@ -47,7 +47,7 @@ if __name__=='__main__':
         g=lambda q: np.maximum(bir(super_(q,(0,-0.10,0.30),(W/2+0.02,L/2-0.22,0.62),4)+0.012*np.sin(q[...,1]*17)*np.clip(1-q[...,2]*1.2,0,1),super_(q,(0,L/2-0.95,0.62),(0.50,0.36,0.42),3),0.12),-(q[...,2]-0.10)); N=egim(g,V)
         s=(np.abs(((V[:,1]+5)%0.42)-0.21)<0.105)[:,None]; C=np.concatenate([np.where(s,R('8FA3C4'),R('A9BBD8')),np.zeros((len(V),1))],1); yaz(f'ortu{r*2}',(V,F,N,C,np.full(len(V),0.12)),False)
     V,F,N,C,G=u[0]
-    V2,F2=azalt(V,F,1500); from scipy.spatial import cKDTree; kd=cKDTree(V); _,ix=kd.query(V2); yaz('kedi_uyku',birles([(V2,F2,N[ix],C[ix],G[ix])]+u[1:]))
+    V2,F2=azalt(V,F,3200); from scipy.spatial import cKDTree; kd=cKDTree(V); _,ix=kd.query(V2); yaz('kedi_uyku',birles([(V2,F2,N[ix],C[ix],G[ix])]+u[1:]))
     yaz('iskele',birles(D.iskele())); yaz('turnike',birles(D.turnike())); yaz('kiz_kulesi',birles(D.kiz_kulesi())); yaz('bayrak',birles(D.bayrak()),aoyok=True)
     yaz('yali1',birles(D.yali())); yaz('yali2',birles(D.yali('8FC6E8',1.2,1.1,3,'C9583F'))); yaz('yali3',birles(D.yali('FFD98A',1.7,1.1,1,'D9694F',False))); yaz('yali4',birles(D.yali('B9E0B4',1.4,1.2,2,'D9694F'))); yaz('yali5',birles(D.yali('D9B8F0',1.25,1.15,3,'C9583F')))
     yaz('cinar',birles(D.agac('cinar'))); yaz('cinar2',birles(D.agac('cinar',7))); yaz('erguvan',birles(D.agac('erguvan',2))); yaz('selvi',birles(D.agac('selvi'))); yaz('cali1',birles(D.cali(cicek='FFFFFF'))); yaz('cali2',birles(D.cali(cicek='FF9EC4',t=3))); yaz('cali3',birles(D.cali(t=5))); yaz('kaya1',birles(D.kaya())); yaz('kaya2',birles(D.kaya(4)))

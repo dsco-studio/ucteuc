@@ -54,6 +54,7 @@ def renk(V):
     al=(1-yum(np.sqrt(((ax-0.262)/0.072)**2+((z-0.60)/0.042)**2),0.35,1.0))*(y<-0.15)*0.75       # allik
     C[:,:3]=C[:,:3]*(1-al[:,None])+R('FF8FA0')*al[:,None]; C[:,3]*=(1-al*0.8)
     return C
+def duz(V): return np.ones((len(V),4))   # oyundaki kedi: desen piksel basina shader'da (PVOyuncak _Desen)
 def kure(c,r,renk_,parlak,nu=14,nv=9,mask=0,don=None):
     u=np.linspace(0,2*np.pi,nu,endpoint=False); v=np.linspace(0,np.pi,nv); V=[]; F=[]
     for j in v:

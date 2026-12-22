@@ -7,7 +7,7 @@ Shader "PV/Efekt"
         Tags { "RenderPipeline"="UniversalPipeline" "RenderType"="Transparent" "Queue"="Transparent" }
         Pass
         {
-            Tags { "LightMode"="UniversalForward" } Blend One OneMinusSrcAlpha ZWrite Off Cull Off
+            Tags { "LightMode"="UniversalForward" } Blend One OneMinusSrcAlpha ZWrite Off Cull Off Offset -1, -1
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag

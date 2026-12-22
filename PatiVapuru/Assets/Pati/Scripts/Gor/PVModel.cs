@@ -29,11 +29,11 @@ namespace PatiVapuru
         // malzemeler: ayni gorunum = ayni malzeme (SRP toplu cizim)
         static readonly Dictionary<string, Material> mal = new Dictionary<string, Material>(); static Shader oy;
         static readonly int iTon = Shader.PropertyToID("_Ton"), iTon2 = Shader.PropertyToID("_Ton2"), iIki = Shader.PropertyToID("_Iki"), iNefes = Shader.PropertyToID("_Nefes"), iSalla = Shader.PropertyToID("_Salla"), iVurgu = Shader.PropertyToID("_Vurgu");
-        public static Material Malzeme(Color ton, Color? ton2 = null, float nefes = 0, float salla = 0, float vurgu = 0)
+        public static Material Malzeme(Color ton, Color? ton2 = null, float nefes = 0, float salla = 0, float vurgu = 0, bool desen = false)
         {
-            string k = ColorUtility.ToHtmlStringRGB(ton) + (ton2.HasValue ? "+" + ColorUtility.ToHtmlStringRGB(ton2.Value) : "") + "|" + nefes.ToString("0.000") + "|" + salla.ToString("0.000") + "|" + vurgu.ToString("0.00");
+            string k = ColorUtility.ToHtmlStringRGB(ton) + (ton2.HasValue ? "+" + ColorUtility.ToHtmlStringRGB(ton2.Value) : "") + "|" + nefes.ToString("0.000") + "|" + salla.ToString("0.000") + "|" + vurgu.ToString("0.00") + (desen ? "|d" : "");
             if (mal.TryGetValue(k, out var m) && m != null) return m; if (oy == null) oy = Resources.Load<Shader>("Shader/PVOyuncak");
-            m = new Material(oy) { name = k, enableInstancing = true }; m.SetColor(iTon, ton); m.SetColor(iTon2, ton2 ?? ton); m.SetFloat(iIki, ton2.HasValue ? 1 : 0); m.SetFloat(iNefes, nefes); m.SetFloat(iSalla, salla); m.SetFloat(iVurgu, vurgu); return mal[k] = m;
+            m = new Material(oy) { name = k, enableInstancing = true }; m.SetColor(iTon, ton); m.SetColor(iTon2, ton2 ?? ton); m.SetFloat(iIki, ton2.HasValue ? 1 : 0); m.SetFloat(iNefes, nefes); m.SetFloat(iSalla, salla); m.SetFloat(iVurgu, vurgu); m.SetFloat("_Desen", desen ? 1 : 0); return mal[k] = m;
         }
         public static MeshRenderer Koy(Transform ust, string model, Vector3 yer, float aci = 0, float olcek = 1, Material m = null, bool golge = true)
         {
