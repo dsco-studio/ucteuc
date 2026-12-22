@@ -20,6 +20,11 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-22 10:20 — Mağaza paketi tamam
+- `magaza/out/`: ekran görüntüleri ZOR bölümlerle yeniden üretildi (iOS 1206×2622 ve Play 1080×1920, 6 sahne × 4 dil). Yazı/ortalama denetimi 4 dilde 0 sorun.
+- `magaza/video/`: `ucteuc_<tr|en>_appstore.mp4` (886×1920, 29,6 sn), `_dikey.mp4` (1080×1920) ve `_yatay.mp4` (1920×1080), reklam sürümlerinde bitiş kartı var. Üretim: `tools/ci/video_yap.py` + `video_ayar.json`.
+- Oynanabilir reklam: `tools/reklam/cikti/`. App Store kimliği belli olunca `yap.py` içindeki `IOS` satırı değiştirilip yeniden üretilecek.
+
 ### 2026-12-22 09:10 — Oynanabilir reklam ve video hattı
 - Oynanabilir reklam bu oyuna özgü baştan yazıldı (`tools/reklam/`: 9 karoluk ısınma + dolu tezgâh + Hayri Usta'lı bitiş; TR/EN, genel/mraid/google/meta, ~0,8 MB). Eski halı şablonu kaldırıldı.
 - `UUDebugTour.VideoRun` sahneleri yeniden yazıldı; `.github/workflows/video.yml` Unity'siz, hazır web derlemesinden kayıt alır (dal: `video-ucteuc-tr|en`).
