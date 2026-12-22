@@ -115,7 +115,7 @@ namespace PatiVapuru
             if (ppu <= 0) return; float altPx = Hud.AltPx + 30 * Hud.Olcek; for (int s = 0; s < serit.Length; s++)
             {
                 int gizli = 0; float x = (s - (serit.Length - 1) / 2f) * SiraPay; for (int j = 0; j < serit[s].Count; j++) { var p = PVDunya.I.Kam.WorldToScreenPoint(SiraYer(s, j)); if (p.y < altPx) gizli++; }
-                var e = seritY[s]; e.gameObject.SetActive(gizli > 0); e.Yaz("+" + gizli); e.Bagla(null, PVDunya.I.Zemin(new Vector2(Screen.width / 2f + x * ppu, altPx), 0));
+                var e = seritY[s]; e.gameObject.SetActive(gizli > 0 && secim != 1); e.Yaz("+" + gizli); e.Bagla(null, PVDunya.I.Zemin(new Vector2(Screen.width / 2f + x * ppu, altPx), 0));
             }
         }
         void HalatKur(PVVapurG a, PVVapurG b) { var h = new Halat { a = a, b = b, t = new Transform[13] }; for (int i = 0; i < 13; i++) h.t[i] = PVModel.Koy(kok, i % 2 == 0 ? "topcuk2" : "topcuk", Vector3.zero, 0, 1.15f, null, false).transform; halat.Add(h); }
