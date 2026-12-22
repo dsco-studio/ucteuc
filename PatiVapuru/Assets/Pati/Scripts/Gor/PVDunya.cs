@@ -33,7 +33,7 @@ namespace PatiVapuru
         // gunduz / gun batimi isigi
         public void Isik(bool aksam)
         {
-            Shader.SetGlobalColor(gGun, aksam ? new Color(1.02f, .62f, .40f) : new Color(1.0f, .93f, .80f)); Shader.SetGlobalColor(gGok, aksam ? new Color(.46f, .42f, .66f) : new Color(.62f, .70f, .84f)); Shader.SetGlobalColor(gYer, aksam ? new Color(.34f, .24f, .36f) : new Color(.42f, .45f, .47f));
+            Shader.SetGlobalColor(gGun, aksam ? new Color(.80f, .49f, .34f) : new Color(.75f, .70f, .61f)); Shader.SetGlobalColor(gGok, aksam ? new Color(.36f, .34f, .54f) : new Color(.40f, .45f, .54f)); Shader.SetGlobalColor(gYer, aksam ? new Color(.27f, .20f, .30f) : new Color(.27f, .29f, .31f));
         }
         void Update() { Shader.SetGlobalFloat(gZaman, PVTime.T % 3600f); }
         public Transform Temizle() { PVEfekt.Temizle(); if (Kok != null) { Kok.gameObject.SetActive(false); Destroy(Kok.gameObject); } var kk = new GameObject("Sahne"); kk.transform.SetParent(transform, false); return Kok = kk.transform; }

@@ -54,7 +54,7 @@ namespace PatiVapuru
 
         void LateUpdate()
         {
-            float dt = Mathf.Min(PVTime.Dt, .05f); v1.Clear(); v2.Clear(); c1.Clear(); c2.Clear(); u1.Clear(); u2.Clear(); i1.Clear(); i2.Clear(); if (cam == null) return; Vector3 sag = cam.transform.right, yuk = cam.transform.up;
+            float dt = Mathf.Min(PVTime.Dt, .05f); v1.Clear(); v2.Clear(); c1.Clear(); c2.Clear(); u1.Clear(); u2.Clear(); i1.Clear(); i2.Clear(); if (cam == null) return; Vector3 sag = cam.transform.right, yuk = cam.transform.up, one = -cam.transform.forward * 1.6f;   // hava parcaciklari kameraya dogru kaydirilir (cisimlere batmasin)
             foreach (var z in iz) { float a = z.aci * Mathf.Deg2Rad; var x = new Vector3(Mathf.Cos(a), 0, -Mathf.Sin(a)) * z.bx / 2; var y = new Vector3(Mathf.Sin(a), 0, Mathf.Cos(a)) * z.bz / 2; Dort(v1, c1, u1, i1, z.p, x, y, z.c, z.goz); }
             iz.Clear();
             for (int i = l.Count - 1; i >= 0; i--)
@@ -62,10 +62,10 @@ namespace PatiVapuru
                 var p = l[i]; p.t += dt; if (p.t >= p.omur) { l[i] = l[l.Count - 1]; l.RemoveAt(l.Count - 1); continue; }
                 float k = p.t / p.omur; if (p.havada) { if (p.yer > 0) { p.v += new Vector3(0, -13, 0) * dt * p.yer; if (p.goz == (byte)Goz.Konfeti || p.goz == (byte)Goz.Pati) p.v *= 1 - 1.9f * dt; } p.p += p.v * dt; if (p.yer > 0 && p.p.y < 0 && p.v.y < 0 && p.goz == (byte)Goz.Damla) { p.t = p.omur; } p.aci += p.don * dt; }
                 l[i] = p; float b = Mathf.Lerp(p.boy, p.boy2, p.havada ? k : 1 - (1 - k) * (1 - k)); var c = p.c; c.a *= p.havada ? Mathf.Clamp01((1 - k) * 3) * Mathf.Clamp01(k * 12) : (1 - k); float a = p.aci * Mathf.Deg2Rad, cs = Mathf.Cos(a), sn = Mathf.Sin(a);
-                if (p.havada) { float ince = p.goz == (byte)Goz.Konfeti ? Mathf.Abs(Mathf.Cos(p.t * 9 + i)) * .8f + .2f : 1; Dort(v2, c2, u2, i2, p.p, (sag * cs + yuk * sn) * b / 2, (yuk * cs - sag * sn) * b / 2 * ince, c, p.goz); }
+                if (p.havada) { float ince = p.goz == (byte)Goz.Konfeti ? Mathf.Abs(Mathf.Cos(p.t * 9 + i)) * .8f + .2f : 1; Dort(v2, c2, u2, i2, p.p + one, (sag * cs + yuk * sn) * b / 2, (yuk * cs - sag * sn) * b / 2 * ince, c, p.goz); }
                 else Dort(v1, c1, u1, i1, p.p, new Vector3(cs, 0, -sn) * b / 2, new Vector3(sn, 0, cs) * b / 2, c, p.goz);
             }
-            foreach (var z in ustu) { Dort(v2, c2, u2, i2, z.p, sag * z.bx * .62f, yuk * z.bx * .62f, new Color(1, 1, 1, .95f), (byte)Goz.Daire); Dort(v2, c2, u2, i2, z.p - cam.transform.forward * .02f, sag * z.bx * .42f, yuk * z.bx * .42f, z.c, z.goz); } ustu.Clear();
+            foreach (var z in ustu) { Dort(v2, c2, u2, i2, z.p + one, sag * z.bx * .62f, yuk * z.bx * .62f, new Color(1, 1, 1, .95f), (byte)Goz.Daire); Dort(v2, c2, u2, i2, z.p + one * 1.02f, sag * z.bx * .42f, yuk * z.bx * .42f, z.c, z.goz); } ustu.Clear();
             Yaz(yerM, v1, c1, u1, i1); Yaz(havaM, v2, c2, u2, i2);
         }
         static void Dort(List<Vector3> v, List<Color32> c, List<Vector2> u, List<int> t, Vector3 p, Vector3 x, Vector3 y, Color k, byte g)

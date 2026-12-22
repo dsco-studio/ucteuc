@@ -177,10 +177,10 @@ namespace PatiVapuru
         IEnumerator SeferC(PVVapurG g, Sefer r, int b)
         {
             int say() { int t = 0; foreach (var x in yolda) if (x != null && x.yolda) t++; return t; }
-            while (siraBilet != b || say() >= 5 || (sonKalkan != null && (sonKalkan.ziplayan || (sonKalkan.yolda && sonKalkan.u < (sonKalkan.Boy + g.Boy) / 2 + .35f)))) yield return null;
-            var on = sonKalkan; sonKalkan = g; g.ziplayan = true; siraBilet++; if (r.yuvaNo >= 0 && yuva[r.yuvaNo] == g) yuva[r.yuvaNo] = null;
-            PVVapurG.Yol y = halka; if (r.doldu) { var son = r.ugrak.Count > 0 ? isk[r.ugrak[r.ugrak.Count - 1].iskele] : null; y = son == null || son.yan > 0 ? PVVapurG.Yol.Yap(1.12f, new Vector3(SER, 0, 0), new Vector3(SER, 0, UstZ + 1), new Vector3(SER, 0, UstZ + 13)) : PVVapurG.Yol.Yap(1.12f, new Vector3(SER, 0, 0), new Vector3(SER, 0, UstZ), new Vector3(-SER, 0, UstZ), new Vector3(-SER, 0, 0), new Vector3(-12.5f, 0, 0)); }
-            yield return g.Zipla(new Vector3(SER, 0, 0), 0); g.YolaKoy(y, on); yolda.Add(g);
+            while (siraBilet != b || say() >= 5 || (sonKalkan != null && (sonKalkan.kalkista || (sonKalkan.yolda && sonKalkan.u < (sonKalkan.Boy + g.Boy) / 2 + .35f)))) yield return null;
+            var on = sonKalkan; sonKalkan = g; g.kalkista = g.ziplayan = true; siraBilet++; if (r.yuvaNo >= 0 && yuva[r.yuvaNo] == g) yuva[r.yuvaNo] = null;
+            PVVapurG.Yol y = halka; g.ayrik = 1e9f; if (r.doldu) { var son = r.ugrak.Count > 0 ? isk[r.ugrak[r.ugrak.Count - 1].iskele] : null; if (son == null || son.yan > 0) g.ayrik = UstZ + .7f; y = son == null || son.yan > 0 ? PVVapurG.Yol.Yap(1.12f, new Vector3(SER, 0, 0), new Vector3(SER, 0, UstZ + 1), new Vector3(SER, 0, UstZ + 13)) : PVVapurG.Yol.Yap(1.12f, new Vector3(SER, 0, 0), new Vector3(SER, 0, UstZ), new Vector3(-SER, 0, UstZ), new Vector3(-SER, 0, 0), new Vector3(-12.5f, 0, 0)); }
+            yield return g.Zipla(new Vector3(SER, 0, 0), 0); g.YolaKoy(y, on); g.kalkista = false; yolda.Add(g);
             foreach (var u in r.ugrak)
             {
                 var q = isk[u.iskele]; g.dur = UYeri(y, q); while (g.u < g.dur - .12f) yield return null; while (!(q.olay.Count > 0 && q.olay[0].s == r && !q.olay[0].korna)) yield return null;

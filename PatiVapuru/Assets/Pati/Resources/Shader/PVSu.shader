@@ -31,8 +31,8 @@ Shader "PV/Su"
                 half kopuk = 1 - smoothstep(0.05h, 0.13h, k + (a - 0.5h) * 0.10h);
                 half faz = k * 3.4h - (half)frac(t * 0.36) * 3.4h; half hal = frac(faz); half cz = smoothstep(0.0h, 0.05h, hal) * (1 - smoothstep(0.07h, 0.17h, hal)) * saturate(1 - k * 0.95h) * step(0.35h, b + 0.25h) * step(0.02h, k);
                 Light g = GetMainLight(TransformWorldToShadowCoord(i.w)); half gol = lerp(0.70h, 1.0h, g.shadowAttenuation);
-                c *= (_PVGok.rgb * 0.62h + _PVGun.rgb * 0.50h) * lerp(half3(0.62h, 0.74h, 0.92h), half3(1, 1, 1), g.shadowAttenuation);
-                c = lerp(c, half3(1, 1, 1) * (_PVGok.rgb * 0.55h + _PVGun.rgb * 0.5h) * gol, saturate(kopuk * 0.92h + cz * 0.55h));
+                c *= (_PVGok.rgb * 0.84h + _PVGun.rgb * 0.68h) * lerp(half3(0.62h, 0.74h, 0.92h), half3(1, 1, 1), g.shadowAttenuation);
+                c = lerp(c, half3(1, 1, 1) * (_PVGok.rgb * 0.78h + _PVGun.rgb * 0.70h) * gol, saturate(kopuk * 0.92h + cz * 0.55h));
                 return half4(c, 1);
             }
             ENDHLSL

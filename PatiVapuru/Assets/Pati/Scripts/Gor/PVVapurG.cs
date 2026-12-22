@@ -8,7 +8,7 @@ namespace PatiVapuru
     // Vapur gorseli: govde + yolcular; halka uzerindeki hareketi u (yol boyu uzaklik) ile surer.
     public class PVVapurG : MonoBehaviour
     {
-        public const float SIRA = .50f, YAN = .275f, GZ = .68f, KediOlcek = .57f; public Vapur V; public Transform Ic; MeshRenderer govde; public float Boy; public bool ortulu, yolda, ziplayan, bekliyor, gorundu; public PVEtiket etiket; public float sallan; float faz, duman; int yolcu;
+        public const float SIRA = .50f, YAN = .275f, GZ = .68f, KediOlcek = .57f; public Vapur V; public Transform Ic; MeshRenderer govde; public float Boy; public bool ortulu, yolda, ziplayan, bekliyor, gorundu, kalkista; public PVEtiket etiket; public float sallan; float faz, duman; int yolcu;
         public static float BoyOf(int kap) => kap / 2 * SIRA + 1.62f;
         public static PVVapurG Koy(Transform ust, Vapur v, Vector3 yer, bool ortulu)
         {
@@ -37,7 +37,7 @@ namespace PatiVapuru
         public void HazirDoldur(Vapur v) { for (int i = 0; i < v.dolu; i++) YolcuKoy(v.renk); for (int i = 0; i < v.dolu2; i++) YolcuKoy(v.renk2); }
         void YolcuKoy(int r) { var k = PVKediG.Koy(Ic, YeniKoltuk(r), r, 0, UnityEngine.Random.Range(-14f, 14f), KediOlcek); k.bindi = true; }
 
-        public void EtiketYaz() { if (etiket == null) return; etiket.Yaz(ortulu ? "?" : GorunenBos.ToString()); etiket.Bagla(Ic, new Vector3(0, .62f, Boy / 2 - .42f)); }
+        public void EtiketYaz() { if (etiket == null) return; etiket.Yaz(ortulu ? "?" : GorunenBos.ToString()); etiket.Bagla(Ic, new Vector3(0, .50f, Boy / 2 - .17f)); }
         void OnDestroy() { if (etiket != null) Destroy(etiket.gameObject); }
 
         // ---- yol ----
@@ -49,10 +49,16 @@ namespace PatiVapuru
             }
             public Vector3 Al(float u) { float f = Mathf.Clamp(u / A, 0, n.Count - 1.001f); int i = (int)f; return Vector3.Lerp(n[i], n[i + 1], f - i); } }
         public Yol yol; public float u, hiz, dur; public PVVapurG on; public const float EnHiz = 7.6f, Ivme = 26f;
-        public void YolaKoy(Yol y, PVVapurG onde) { yol = y; u = 0; hiz = 2; on = onde; yolda = true; dur = y.boy; }
+        int sefer, onSefer;   // ondeki vapur yeniden kalkarsa artik ondeki sayilmaz
+        public void YolaKoy(Yol y, PVVapurG onde) { yol = y; u = 0; hiz = 2; on = onde == this ? null : onde; onSefer = on != null ? on.sefer : 0; sefer++; yolda = true; dur = y.boy; }
+        public float ayrik = 1e9f;   // dolu vapur bu noktadan sonra halkadan ayrilir
+        float Onum()
+        {   // halkada onumde kalan ilk vapur (ayrilan ya da baglanan atlanir)
+            var x = on; int xs = onSefer; for (int i = 0; i < 12 && !(x is null); i++) { if (x.sefer != xs) break; if (x != null && x.yolda && x.u < x.ayrik) return x.u - (x.Boy + Boy) / 2 - .22f; xs = x.onSefer; x = x.on; } return 1e9f;
+        }
         void Ilerle(float dt)   // kucuk adimlar: dusuk kare hizinda da ayni hareket
         {
-            float h = dur; if (on != null && on.yolda) h = Mathf.Min(h, on.u - (on.Boy + Boy) / 2 - .22f); float kal = h - u; float vmax = kal <= 0 ? 0 : Mathf.Min(EnHiz * (V.Tam ? 1.35f : 1), Mathf.Sqrt(2 * Ivme * kal)); hiz = Mathf.MoveTowards(hiz, vmax, (vmax < hiz ? Ivme * 1.6f : Ivme * .7f) * dt); if (kal > 0) u = Mathf.Min(h, u + hiz * dt); else hiz = 0;
+            float h = Mathf.Min(dur, Onum()); float kal = h - u; float vmax = kal <= 0 ? 0 : Mathf.Min(EnHiz * (V.Tam ? 1.35f : 1), Mathf.Sqrt(2 * Ivme * kal)); hiz = Mathf.MoveTowards(hiz, vmax, (vmax < hiz ? Ivme * 1.6f : Ivme * .7f) * dt); if (kal > 0) u = Mathf.Min(h, u + hiz * dt); else hiz = 0;
         }
         void Update()
         {
