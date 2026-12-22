@@ -7,7 +7,7 @@ const urunAc7 = async function (id, u) {
   const bek = async (f, n = 40) => { for (let i = 0; i < n; i++) { const r = f(); if (r) return r; await sl(400); } throw 'bekleme ' + f; };
   const T = () => [...document.querySelectorAll('input[type=text],textarea')].filter(vis);
   const sec = re => [...document.querySelectorAll('material-select-item,[role=option],[role=menuitem]')].filter(e => vis(e) && re.test(e.innerText.trim())).pop();
-  const dilB = () => [...document.querySelectorAll('button,[role=button],[role=listbox]')].filter(b => vis(b) && /– [a-z]{2}-[A-Z]{2}/.test(b.innerText)).pop();
+  const dilB = () => [...document.querySelectorAll('button,[role=button],[role=listbox]')].filter(b => vis(b) && (b.innerText.match(/– [a-z]{2}-[A-Z]{2}/g) || []).length === 1 && /arrow_drop_down/.test(b.innerText)).pop();
   await bek(() => document.querySelector('input[aria-label="Ürün Kimliği"]')); await sl(500);
   if (!dilB()) {
     B('Çevirileri yönet').click(); await sl(2000);
@@ -30,7 +30,9 @@ const urunAc7 = async function (id, u) {
   S('fiyat'); await sl(500); B('İleri').click();
   const p = await bek(() => document.querySelector('input[aria-label="Satın alma seçeneği kimliği"]')); await sl(1500); await y(p, 'satin-al');
   B('Fiyatları ayarla').click(); await sl(1000); (await bek(() => sec(/toplu/))).click(); await sl(2000);
-  [...document.querySelectorAll('[role=checkbox],input[type=checkbox]')].filter(e => vis(e) && /Tüm satır/.test(e.getAttribute('aria-label') || ''))[0].click(); await sl(1000);
+  const hep = () => [...document.querySelectorAll('[role=checkbox]')].filter(e => vis(e) && /Tüm satır/.test(e.getAttribute('aria-label') || '')).pop();
+  (await bek(hep)).scrollIntoView({ block: 'center' }); S('SEC'); // burada kutuya ekrandan gerçek tıklama gerekir
+  for (let k = 0; k < 400 && hep().getAttribute('aria-checked') !== 'true'; k++) await sl(400);
   B('Devam Et').click(); await sl(2000);
   (await bek(() => B('TRY'))).click(); await sl(1000); (await bek(() => sec(/^USD$/))).click(); await sl(1200);
   await y(await bek(() => [...document.querySelectorAll('input')].filter(i => vis(i) && /USD için/.test(i.getAttribute('aria-label') || '')).pop()), u.usd); await sl(700);
