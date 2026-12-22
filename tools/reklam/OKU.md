@@ -1,7 +1,4 @@
-# Üçte Üç oynanabilir reklam (21 Ara 2026)
-- `sablon.html` + `varlik/` → `python3 yap.py` → `cikti/<tr|en>/<genel|mraid|google|meta>/index.html` (+ `cikti/pirilhali_oynanabilir_<dil>_google.zip`).
-- Oynanış: 1. halı (Uşak) — Pamuk "Parmağınla halıyı fırçala", el kısa bir gösterim yapar (%22'ye kadar), sonra oyuncu; 2. halı (kilim) — toz + çamur lekeleri + kirin altında yüzük ("Kayıp hazine!"), su deposu (biterse "Su bitti" → bitiş kartı). Hedef %93 → TERTEMİZ damgası, konfeti. Bitiş kartı: logo, ikon, HEMEN İNDİR, tekrar oyna.
-- Mağaza: App Store idXXXXXXXXXX; Android bağlantısı boş (Play herkese açık olunca `yap.py` → `__ANDROID_URL__`).
-- Mağaza açma sırası: FbPlayableAd → ExitApi (Google) → playableSDK (TikTok) → dapi (ironSource) → mraid.open → window.open.
-- Boyut ~1,05 MB (Meta sınırı 2 MB, Google 5 MB). Varlıklar oyundan (webp/jpg, Nunito alt kümesi woff2, mp3).
-- Test: `node /tmp/pl_test.js <index.html>` tarzı playwright betiği (ekran görüntüsü + fare zikzak).
+# Üçte Üç oynanabilir reklam (22 Ara 2026, bu oyuna özgü yeni şablon)
+- `sablon.html` + oyunun kendi görselleri/sesleri → `python3 yap.py` → `cikti/<tr|en>/<genel|mraid|google|meta>/index.html` + `cikti/ucteuc_oynanabilir_<dil>_google.zip`.
+- Oynanış: 9 karoluk ısınma (el gösterir) → dolu tezgâh → bitiş kartı (logo, Hayri Usta, HEMEN OYNA).
+- App Store kimliği belli olunca `yap.py` → `IOS` içindeki `idXXXXXXXXXX` değiştirilip yeniden üretilir.

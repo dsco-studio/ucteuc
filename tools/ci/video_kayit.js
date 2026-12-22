@@ -35,7 +35,7 @@ const fs = require('fs'), path = require('path');
   }
   console.log('basladi', started, Math.round((Date.now() - t0) / 1000), 'sn');
   // kayit: her adimda bir kare
-  while (!done && frame < 60 * 30) {
+  while (!done && frame < 100 * 30) {
     await page.evaluate(() => window.__step());
     // toDataURL bazi projelerde (preserveDrawingBuffer yok) siyah donuyordu: birlesik sayfa goruntusu al
     await page.screenshot({ path: path.join(dir, String(frame).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 92 });

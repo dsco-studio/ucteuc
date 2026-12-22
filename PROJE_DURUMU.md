@@ -20,6 +20,11 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-22 09:10 — Oynanabilir reklam ve video hattı
+- Oynanabilir reklam bu oyuna özgü baştan yazıldı (`tools/reklam/`: 9 karoluk ısınma + dolu tezgâh + Hayri Usta'lı bitiş; TR/EN, genel/mraid/google/meta, ~0,8 MB). Eski halı şablonu kaldırıldı.
+- `UUDebugTour.VideoRun` sahneleri yeniden yazıldı; `.github/workflows/video.yml` Unity'siz, hazır web derlemesinden kayıt alır (dal: `video-ucteuc-tr|en`).
+- Web sürümü bilgisayar tarayıcısında taşıyordu, düzeltildi (`tools/ci/webgl_tam_ekran.py`).
+
 ### 2026-12-22 00:40 — Zorluk onaylandı; ödüller yeni zorluğa göre ayarlandı
 - Kullanıcı telefonda denedi: "zorluk iyi." Bölüm üretim hedefleri (00:55 kaydı) kalıcı.
 - Ödüller (`tools/sim/uu_ekonomi.py` ile): bölüm 30/48/80 (kolay/orta/zor+), yıldız 5/10/20, sepet takım×14, dükkân 300, kese 50, kutlama 400/800. Harcama fiyatları aynı.
