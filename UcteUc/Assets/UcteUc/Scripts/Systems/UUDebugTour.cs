@@ -186,7 +186,7 @@ namespace UcteUc
 
         // ---------------- v2.0 tanitim videosu ----------------
         // ?video=1&vlang=tr : oyun 30 kare/sn sabit zamanla ilerler (Time.captureFramerate), disaridaki Chrome her kareyi alir.
-        // Sahneler: camur -> sakiz/kahve -> kayip esya -> kisa bolum + kazandin -> yolculuk -> dukkan -> ana sayfa. Sonunda VIDEO_BITTI.
+        // Sahneler: kisa bolum + kazandin -> dolu tezgah + miknatis -> cuvallar -> dukkanlar -> sepetler -> ana sayfa. Sonunda VIDEO_BITTI.
         public static bool VideoMode
         {
             get
@@ -231,35 +231,33 @@ namespace UcteUc
             yield return null;
 
             Debug.Log("VIDEO_BASLA");
-            // A: kisa bolum super firca ile bastan sona (en tatmin edici sahne) + kazandin karti
-            Clean(); app.PlayLevel(3);
-            yield return new WaitForSeconds(0.5f);
-            app.Board.AddSuperStrokes(30);
-            yield return app.Board.VideoPlay(8, 0.02f);
+            yield return new WaitForSeconds(1.4f);
+            // A: ilk dukkandan rahat bir bolum, bastan sona + kazandin karti
+            Clean(); app.PlayLevel(4);
+            yield return new WaitForSeconds(1.0f);
+            yield return app.Board.VideoPlay(12, 0.34f);
+            yield return app.Board.VideoPlay(999, 0.15f);
             if (!app.Board.Won) app.Board.DebugWin();
             yield return new WaitForSeconds(3.0f);
-            // B: sakiz kazima + rulo
-            ClearModals(); yield return null; Clean(); app.PlayLevel(45);
-            yield return new WaitForSeconds(0.5f);
-            yield return app.Board.VideoPlay(4, 0.05f);
-            // C: kayip esyalar: yari temiz hali + miknatis
-            ClearModals(); yield return null; Clean(); app.PlayLevel(101);
-            app.Board.DebugShowcase(0.45f);
-            yield return new WaitForSeconds(1.0f);
+            // B: cok katli, dolu bir tezgah
+            ClearModals(); yield return null; Clean(); app.PlayLevel(75);
+            yield return new WaitForSeconds(1.2f);
+            yield return app.Board.VideoPlay(12, 0.30f);
             app.Board.UseMagnet();
-            yield return new WaitForSeconds(1.8f);
-            // E: yolculuk haritasi
-            ClearModals(); yield return null;
-            app.ShowHome();
-            yield return null;
-            ClearModals(); yield return null;
+            yield return new WaitForSeconds(1.4f);
+            // C: cuvalli karolar
+            ClearModals(); yield return null; Clean(); app.PlayLevel(46);
+            yield return new WaitForSeconds(1.0f);
+            yield return app.Board.VideoPlay(12, 0.28f);
+            yield return new WaitForSeconds(0.5f);
+            // D: dukkanlar
+            ClearModals(); yield return null; app.ShowHome(); yield return null; ClearModals(); yield return null;
             UUJourneyMap.Show();
-            yield return new WaitForSeconds(2.2f);
-            // F: dukkan
-            ClearModals(); yield return null;
-            app.OpenCollection();
-            yield return new WaitForSeconds(2.2f);
-            // G: ana sayfa
+            yield return new WaitForSeconds(2.0f);
+            // E: musteri sepetleri
+            ClearModals(); yield return null; UUOrdersPanel.Show();
+            yield return new WaitForSeconds(2.0f);
+            // F: ana sayfa
             ClearModals(); yield return null;
             yield return new WaitForSeconds(1.8f);
             Debug.Log("VIDEO_BITTI");

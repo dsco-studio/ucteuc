@@ -38,6 +38,7 @@
 - DİKKAT: ekonomi yeni zorlukla yeniden ayarlanmadı. Simülasyonda harcayan oyuncu 18–66 kez parasız kalıyor; bölümler 3-4 kat uzadığı halde bölüm ödülü aynı. Kullanıcı yeni zorluğu onaylayınca ödüller yeniden ayarlanmalı.
 
 ### 2026-12-21 23:55 — Bulut oturumu: iPhone test kurulumu, site önizlemesi, mağaza görselleri ve metinleri
+- **22 Ara 2026 08:40 (bulut)** — Tanıtım videosu sahneleri bu oyuna göre yazıldı (`UUDebugTour.VideoRun`: kısa bölüm + kazandın, dolu tezgâh + mıknatıs, çuvallar, dükkânlar, sepetler, ana sayfa). Web sürümü bilgisayar tarayıcısında ekrana sığmıyordu, düzeltildi (`tools/ci/webgl_tam_ekran.py`).
 - **Site:** https://dsco-studio.github.io/ucteuc/ = oyunun kendisi (bu deponun `webgl` dalı, GitHub Pages; kullanıcı açtı), `indir/` = iPhone ad-hoc kurulum sayfası (kaynak `tools/ci/indir/`, her WebGL derlemesinde yayınlanır). Site deposuna konan kopya gereksizdi, silindi.
 - **iOS ad-hoc IPA:** `derle.yml hedef=ios` → `ios-xcode` dalı → `dsco-studio/dedemindeposu-ios` deposunun **`ucteuc` dalı** (iş akışı `.github/workflows/ucteuc.yml`, Pırıl Halı'nın ASC anahtarlarını kullanır; main dalına dokunmaz) → sürüm etiketi `adhoc-ucteuc`, `UcteUc.ipa` (55 MB, 1.0.0 derleme 2). Paket kimliği `com.dsco.ucteuc` + bildirim yeteneği iş akışında ASC API ile Apple'a kaydedildi. TestFlight YOK (ASC'de uygulama kaydı yok). Ayrı `ucteuc-ios` deposu açılmadı.
 - "Sipariş Defteri" adı **Müşteri Sepetleri** oldu (Pırıl Halı'da aynı adlı bölüm vardı; mekanik zaten farklıydı).
