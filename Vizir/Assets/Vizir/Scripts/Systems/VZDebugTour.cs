@@ -81,7 +81,7 @@ namespace Vizir
                 Debug.Log("BOT|akis|geri " + g1 + "|arti2 " + g2 + "|sonraki " + (O != null && O.n == 21)); int kb = VZSave.bal; VZSave.kavanoz = VZSave.KavanozHedef + 5; VZApp.I.EvGoster(); yield return null; VZApp.I.Ev.KavanozTik(); Debug.Log("BOT|kavanoz|odul " + (VZSave.bal - kb) + "|kalan " + VZSave.kavanoz);
             }
             // Uzun Ucus: ipucuyla bitene kadar
-            VZApp.I.SonsuzOyna(); yield return null; yield return null; int k = 0; while (!O.Bitti && k < 60) { while (!O.Hazir) yield return null; var y = O.BotSonsuzYol(); if (y == null) { Debug.Log("BOT|sonsuz|kelime yok"); break; } yield return O.BotUc(y, 0); k++; } Debug.Log("BOT|sonsuz|" + k + " ucus|puan " + O.puan + "|nektar " + O.nektar);
+            for (int sn = 0; sn < 4; sn++) { VZApp.I.SonsuzOyna(); yield return null; yield return null; int k = 0; while (!O.Bitti && k < 60) { while (!O.Hazir) yield return null; var y = O.BotSonsuzYol(); if (y == null) { Debug.Log("BOT|sonsuz|kelime yok"); break; } yield return O.BotUc(y, 0); k++; } Debug.Log("BOT|sonsuz|" + k + " ucus|puan " + O.puan + "|nektar " + O.nektar); }
             Debug.Log("BOT_BITTI|" + ok + "|kotu " + kotu);
         }
 

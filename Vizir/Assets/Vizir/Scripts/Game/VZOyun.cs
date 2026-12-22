@@ -341,9 +341,24 @@ namespace Vizir
         {
             foreach (int i in gozler) if (i != S.ari) { S.dolu[i] = false; S.harf[i] = RastHarf(); }
             for (int d = 0; d < 40 && S.Kelimeler(VZLevels.Yaygin, 12).Count < 6; d++) foreach (int i in gozler) if (i != S.ari) S.harf[i] = RastHarf();
-            // hala dar ise arinin cevresini de yenile
-            for (int d = 0; d < 40 && S.Kelimeler(VZLevels.Yaygin, 12).Count < 3; d++) for (int i = 0; i < S.L.N; i++) if (!S.dolu[i] && S.KomsuMu(S.ari, i)) S.harf[i] = RastHarf();
+            if (S.Kelimeler(VZLevels.Yaygin, 6).Count < 3) KelimeEk();   // hala dar ise arinin onune yaygin bir kelime ek
             int say = S.ozel.Count(o => o == VZOzel.Cicek); for (int d = 0; d < 80 && say < 4; d++) { int i = rs.Next(S.L.N); if (S.dolu[i] || S.ozel[i] != VZOzel.Yok || S.KomsuMu(S.ari, i)) continue; S.ozel[i] = S.L.ozel[i] = VZOzel.Cicek; S.kalanCicek++; say++; }
+        }
+        // arinin harfiyle baslayan yaygin bir kelimeyi bos gozlere doser; o harfle yaygin kelime yoksa arinin harfini degistirir
+        void KelimeEk()
+        {
+            for (int tur = 0; tur < 4; tur++)
+            {
+                var d = VZLevels.Yaygin; var sb = new System.Text.StringBuilder(); sb.Append(S.BasHarf); int p = d.Prefix(sb); var aday = new List<string>();
+                if (p >= 0) for (int i = p; i < d.Count && d[i][0] == sb[0]; i++) if (d[i].Length <= 6 && !S.kullanilan.Contains(d[i])) aday.Add(d[i]);
+                for (int t = 0; t < 60 && aday.Count > 0; t++)
+                {
+                    string w = aday[rs.Next(aday.Count)]; var y = new List<int> { S.ari };
+                    while (y.Count < w.Length) { var k = Enumerable.Range(0, 6).Select(j => VZState.Komsu(S.L.w, S.L.h, y[y.Count - 1], j)).Where(j => S.Gecilir(j) && !y.Contains(j)).ToList(); if (k.Count == 0) break; y.Add(k[rs.Next(k.Count)]); }
+                    if (y.Count < w.Length) continue; for (int i = 1; i < y.Count; i++) S.harf[y[i]] = w[i]; return;
+                }
+                S.harf[S.ari] = RastHarf();
+            }
         }
         int Bedel => 1 + ucusSay / 18;
         IEnumerator SonsuzUcus(VZHamle h, string w)
@@ -352,7 +367,7 @@ namespace Vizir
             var pt = VZUI.Kontur(VZUI.Txt(efektK, "+" + p, 64, VZRenk.H("FFE27A"), goz[S.ari].yer + new Vector2(0, hucre), new Vector2(300, 90)), VZRenk.Kahve, 3); StartCoroutine(VZAnim.Run(0.9f, t => { if (pt == null) return; pt.rectTransform.anchoredPosition += new Vector2(0, 2); pt.color = VZRenk.A(pt.color, 1 - t * t); if (t >= 1) Destroy(pt.gameObject); }));
             Yenile(); yield return VZTime.Wait(0.12f); var ol = h.yol.Where(i => i != S.ari).ToArray(); YenidenEk(ol);
             yield return VZAnim.Run(0.14f, t => { foreach (int i in ol) goz[i].karoRt.localScale = goz[i].ustRt.localScale = new Vector3(1 - t, 1, 1); }); HepsiniCiz(); yield return VZAnim.Run(0.2f, t => { foreach (int i in ol) goz[i].karoRt.localScale = goz[i].ustRt.localScale = new Vector3(VZAnim.OutBack(t), 1, 1); });
-            if (Bedel > b0) VZToast.Show(VZLoc.F("ss.zor", Bedel), 1.8f); if (nektar > 0 && !S.KelimeVar(kabul)) YenidenEk(Enumerable.Range(0, S.L.N).Where(i => !S.dolu[i]).ToArray()); HepsiniCiz();
+            if (Bedel > b0) VZToast.Show(VZLoc.F("ss.zor", Bedel), 1.8f); HepsiniCiz();
         }
         int[] SonsuzIpucu() { int[] en = null; float ep = -1; foreach (var y in S.Kelimeler(VZLevels.Yaygin, 4000)) { float p = y.Length * y.Length + 22 * y.Count(i => S.ozel[i] == VZOzel.Cicek); if (p > ep) { ep = p; en = y; } } return en; }
         void SonsuzBitti()
