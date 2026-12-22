@@ -20,7 +20,7 @@ namespace Vizir
         class GucD { public RectTransform rt; public Text rozet; public Image rozetZ, damla; public bool kilit; public int bolum; public string ad; }
         readonly GucD[] guc = new GucD[4];
         // sonsuz
-        public int puan, nektar = 10, ucusSay; const int NektarAzami = 14; string enUzun = ""; bool canVideo; System.Random rs = new System.Random();
+        public int puan, nektar = 12, ucusSay; const int NektarAzami = 16; string enUzun = ""; bool canVideo; System.Random rs = new System.Random();
         static readonly int[] GucFiyat = { 40, 60, 80 }; const int GeriFiyat = 15;
         public static int Fiyat(int i) => GucFiyat[i];
 
@@ -345,7 +345,7 @@ namespace Vizir
             for (int d = 0; d < 40 && S.Kelimeler(VZLevels.Yaygin, 12).Count < 3; d++) for (int i = 0; i < S.L.N; i++) if (!S.dolu[i] && S.KomsuMu(S.ari, i)) S.harf[i] = RastHarf();
             int say = S.ozel.Count(o => o == VZOzel.Cicek); for (int d = 0; d < 80 && say < 4; d++) { int i = rs.Next(S.L.N); if (S.dolu[i] || S.ozel[i] != VZOzel.Yok || S.KomsuMu(S.ari, i)) continue; S.ozel[i] = S.L.ozel[i] = VZOzel.Cicek; S.kalanCicek++; say++; }
         }
-        int Bedel => 1 + ucusSay / 14;
+        int Bedel => 1 + ucusSay / 18;
         IEnumerator SonsuzUcus(VZHamle h, string w)
         {
             int b0 = Bedel; ucusSay++; int kaz = (w.Length >= 7 ? 3 : w.Length == 6 ? 2 : w.Length == 5 ? 1 : 0) + h.cicek.Count; nektar = Mathf.Min(NektarAzami, nektar - b0 + kaz); int p = w.Length * w.Length + 15 * h.cicek.Count; puan += p; if (w.Length > enUzun.Length) enUzun = w;
