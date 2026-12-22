@@ -36,7 +36,7 @@ namespace PatiVapuru
         // yardimcilar: 0 dudük (siradan istedigin vapur), 1 ek iskele, 2 lodos (karistir), 3 balik kovasi (vapuru doldur)
         public static readonly int[] YardimciBolum = { 6, 8, 12, 15 }, YardimciFiyat = { 90, 120, 80, 160 };
         public static int Odul(int zorluk) => zorluk == 0 ? 20 : zorluk == 1 ? 35 : 60;
-        public static int YapiFiyat(int m, int i) => 40 + m * 50 + i * (15 + m * 8);
+        public static int YapiFiyat(int m, int i) => 40 + m * 80 + i * (15 + m * 14);
         public const int DevamFiyat = 90;
     }
 }

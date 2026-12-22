@@ -47,7 +47,7 @@ namespace PatiVapuru
                 PVSave.lang = lang; Vitrin(149); app.EvGoster(); yield return Bekle(1f);
                 foreach (var st in adimlar)
                 {
-                    if (kisa && lang != diller[0] && !st.Key.StartsWith("o") == false && st.Key.StartsWith("oyun")) continue;
+                    if (kisa && lang != diller[0] && st.Key.StartsWith("oyun") && st.Key != "oyun40" && st.Key != "oyun149") continue;
                     try { st.Value(); } catch (Exception e) { Debug.Log("TASMA_HATA|" + lang + "|" + st.Key + "|" + e.Message + " " + e.StackTrace.Split('\n')[0]); }
                     yield return Bekle(st.Key.StartsWith("oyun") || st.Key == "ev" ? 2.2f : 1.2f); if (Slow) yield return Bekle(3f);
                     Audit(lang, st.Key); AuditOverlap(lang, st.Key); AuditCenter(lang, st.Key);
@@ -56,6 +56,11 @@ namespace PatiVapuru
                 }
                 if (lang != diller[0]) continue;
                 for (int m = 0; m < 5; m++) { Vitrin(30 + m * 40, m * 5 + (m == 4 ? 5 : 3)); app.EvGoster(); yield return Bekle(2f); if (WebShots) yield return Resim(lang + "_sahil" + m); }
+                foreach (int bl in new[] { 1, 2 })
+                {   // ilk acilis: ogretici
+                    PVSave.level = bl; app.Oyna(bl); yield return Bekle(2f); yield return Resim(lang + "_ilk" + bl); O.Kaldir(0, 0, false); yield return Bekle(5f); while (!O.Bos) yield return null; yield return Bekle(1.6f); yield return Resim(lang + "_ilk" + bl + "b");
+                }
+                Vitrin(200); PVSave.renkKoru = true; app.Oyna(99); for (int i = 0; i < 2; i++) { O.Yardimci(1); yield return Bekle(.8f); } yield return Bekle(1.5f); yield return Resim(lang + "_renkkoru"); PVSave.renkKoru = false;
                 foreach (int bl in new[] { 9, 58, 77 })
                 {   // yarim oynanmis tahta
                     app.Oyna(bl); yield return Bekle(1f); var c = Cozucu.Coz(new Durum(O.B), 60000); int m = c == null ? 0 : c.Count / 2; for (int i = 0; i < m; i++) yield return O.BotHamle(c[i]); yield return Bekle(.9f); if (WebShots) yield return Resim(lang + "_yarim" + bl); PVUI.Sil(app.ModalRoot);

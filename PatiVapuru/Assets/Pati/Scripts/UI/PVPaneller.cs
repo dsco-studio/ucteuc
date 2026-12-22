@@ -31,8 +31,8 @@ namespace PatiVapuru
             else dy = 90;
             bool ikiKat = false; RectTransform b2 = null; b2 = PVUI.Btn(ic, "sari", L("kz.iki"), 46, new Vector2(0, -170 + dy), new Vector2(620, 142), () => PVAds.ShowRewarded(ok => { if (!ok || ikiKat || p == null) return; ikiKat = true; PVSave.balik += odul; PVSave.Save(); y.text = "+" + Sayi(odul * 2); p.StartCoroutine(PVAnim.Punch(y.transform, .4f, .5f)); PVAudio.Coin(); PVParca.Sac(ic, new Vector2(0, 200), "ic_balik", 12, 760, 62); b2.gameObject.SetActive(false); }), "s_video");
             bool gitti = false; void Git(Action a) { if (gitti) return; gitti = true; p.Kapat(() => PVAds.AfterLevel(n, a)); }
-            bool yapVar = hazir && PVSave.balik >= PVSave.YapiFiyat(m, k); var bd = PVUI.Btn(ic, "kirmizi", L(yapVar ? "kz.insa" : "kz.sonraki"), 54, new Vector2(yapVar ? 0 : 0, -340 + dy), new Vector2(620, 156), () => Git(() => { if (yapVar) PVApp.I.EvGoster(); else PVApp.I.Oyna(PVSave.level); }));
-            PVUI.Yuv(p.kart, "krem", yapVar ? "s_ok" : "s_ev", 118, new Vector2(390, -345 + dy), () => Git(() => { if (yapVar) PVApp.I.Oyna(PVSave.level); else PVApp.I.EvGoster(); })).name = "Kemer";
+            bool yapVar = hazir && PVSave.balik >= PVSave.YapiFiyat(m, k); var bd = PVUI.Btn(ic, "kirmizi", L(yapVar ? "kz.insa" : "kz.sonraki"), 54, new Vector2(-72, -340 + dy), new Vector2(476, 156), () => Git(() => { if (yapVar) PVApp.I.EvGoster(); else PVApp.I.Oyna(PVSave.level); }));
+            PVUI.Yuv(ic, "krem", yapVar ? "s_ok" : "s_ev", 134, new Vector2(243, -338 + dy), () => Git(() => { if (yapVar) PVApp.I.Oyna(PVSave.level); else PVApp.I.EvGoster(); }));
             p.StartCoroutine(Say(y, odul)); PVParca.Sac(ic, new Vector2(0, 200), "ic_balik", 8, 640, 54);
         }
         static IEnumerator Say(Text t, int n) { yield return PVTime.Wait(.25f); int son = 0; yield return PVAnim.Run(.6f, k => { int v = Mathf.RoundToInt(n * k); if (v != son && t != null) { son = v; t.text = "+" + Sayi(v); } }); PVAudio.Coin(); }
@@ -89,7 +89,7 @@ namespace PatiVapuru
         static PVPencere duk; static Text dukBalik;
         public static void Dukkan(bool eksik = false)
         {
-            if (duk != null) return; bool rekVar = !PVSave.noAds, paket = !PVStore.MasterOwned; float h = 1010 + (paket ? 300 : 0) + (rekVar ? 170 : 0); var p = duk = PVPencere.Ac("Dukkan", new Vector2(940, h), L("dukkan"), true); var ic = p.ic; float y = h / 2 - 150;
+            if (duk != null) return; bool rekVar = !PVSave.noAds, paket = !PVStore.MasterOwned; float h = 900 + (paket ? 300 : 0) + (rekVar ? 170 : 0); var p = duk = PVPencere.Ac("Dukkan", new Vector2(940, h), L("dukkan"), true); var ic = p.ic; float y = h / 2 - 150;
             var ust = PVUI.Img(ic, "ui_cukur", new Vector2(0, y), new Vector2(420, 96)); dukBalik = Fiyat(ust.transform, PVSave.balik, 50, new Vector2(0, 2), La, 390); y -= 80;
             if (paket)
             {

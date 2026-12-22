@@ -91,7 +91,7 @@ namespace PatiVapuru
         public static PVTakip Fiyat(Transform ust, string gorsel, int n, Action a)
         {
             var im = PVUI.Img(ust, "ui_fiyat", Vector2.zero, new Vector2(176, 190), null, Vector2.zero, true); im.name = "FiyatEtiketi"; var t = im.gameObject.AddComponent<PVTakip>(); t.rt = im.rectTransform; t.zemin = im; t.fiyat = n; PVUI.Tikla(im.gameObject, a, false); PVUI.Ikon(im.transform, gorsel, 122, new Vector2(0, 32)); t.f = UnityEngine.Random.value * 6;
-            var k = PVUI.Kutu(im.transform, "Fiyat", new Vector2(0, -52), new Vector2(160, 50)); t.yazi = PVUI.Txt(k, PVPaneller.Sayi(n), 32, PVRenk.Lacivert, Vector2.zero, new Vector2(100, 50)); PVUI.Sira(k, 4, 0, 150, PVUI.Ikon(k, "ic_balik", 48), t.yazi); return t;
+            var k = PVUI.Kutu(im.transform, "Fiyat", new Vector2(0, -38), new Vector2(160, 50)); t.yazi = PVUI.Txt(k, PVPaneller.Sayi(n), 32, PVRenk.Lacivert, Vector2.zero, new Vector2(100, 50)); PVUI.Sira(k, 4, 0, 150, PVUI.Ikon(k, "ic_balik", 48), t.yazi); return t;
         }
         public void Yeter(int balik) { bool v = balik >= fiyat; zemin.sprite = PVArt.Get(v ? "ui_fiyat_yesil" : "ui_fiyat"); yazi.color = v ? Color.white : PVRenk.Lacivert; var a = yazi; yeter = v; } bool yeter;
         public void Bagla(Vector3 p) { nokta = p; Koy(); }

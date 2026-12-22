@@ -335,18 +335,22 @@ def duvar_(X,y0,z,ren,n):   # istinat duvari + kapak tasi
         for i in range(n+1): x=-X+2*X*i/n; V+=[(x,a,b),(x,c,d)]; N+=[nn,nn]
         for i in range(n): k=o+2*i; F+=[(k,k+2,k+3),(k,k+3,k+1)]
     return (np.array(V,float),np.array(F),np.array(N,float),np.tile(np.append(R(ren),0),(len(V),1)),np.full(len(V),.04))
+def bir_(L):   # parcalari tek orguye toplar (koy bukulmesinde ev butun kalsin)
+    V=[];F=[];N=[];C=[];G=[];o=0
+    for v,f,n,c,g in L: V.append(v);F.append(np.asarray(f)+o);N.append(n);C.append(c);G.append(g);o+=len(v)
+    return np.concatenate(V),np.concatenate(F),np.concatenate(N),np.concatenate(C),np.concatenate(G)
 def yamac(m):   # y: 0 -> 20 geriye, basamaklar
     q=rs(m+20); p=[]; X=10.5; evr=[['F6B8A0','FFE0A8','F4F0E6','A8D0E6','F2A6A6'],['F4776B','FFC94A','5FB8D9','8ED08A','F09AC0','B48AE0'],['FFF1DC','F7D9B0','DDEBD0','F4F0E6'],['E9D8BE','DDC3A2','F0E4D0','D9B79A','C9D3DE'],['FFFFFF','FFF4DC','E6F1F7','FDE6D0']][m]; cat=['D9694F','C9583F','B8604A'] if m!=4 else ['8FA9B8','D9694F','6F93A6']; cim=['93C95C','8ABF5A','9AD063','7DAE66','8CBF62'][m]; ag=[['6DB84E','5AA648','F58AC0'],['6DB84E','5AA648'],['6DB84E','F58AC0','7CC75A','E8C04A'],['5F9E55','4E8C4C'],['3F8A4C','4F9A50','2F7445']][m]; evo=[.78,.92,.42,.92,.34][m]
     for r in range(9):
         y0=.0+r*2.15; h=.55+r*.80; p+=[serit_(X,y0,y0+2.9+(12 if r==8 else 0),h,cim,24),duvar_(X,y0,h,['EADFCB','DCCDB4'][r%2],24)]
         x=-X+.3+q.uniform(0,.6)
         while x<X-.4:
-            if q.rand()<evo*(1 if r<7 else .5) and r<8: w=q.uniform(.95,1.55); H=[.62,1.18,1.18,1.72][q.randint(4)]; p+=tasi(uzak_ev(w,.95,H,evr[q.randint(len(evr))],cat[q.randint(3)],q),(x+w/2,y0+1.18+q.uniform(-.28,.22),h-.02)); x+=w+q.uniform(.06,.40)
+            if q.rand()<evo*(1 if r<7 else .5) and r<8: w=q.uniform(.95,1.55); H=[.62,1.18,1.18,1.72][q.randint(4)]; ey=y0+1.18+q.uniform(-.28,.22); p+=[bir_(tasi(uzak_ev(w,.95,H,evr[q.randint(len(evr))],cat[q.randint(3)],q),(x+w/2,ey,h-.02)))]; x+=w+q.uniform(.06,.40)
             else: s=q.uniform(.85,1.35); p+=uzak_agac((x+.35,y0+1.1+q.uniform(-.35,.5),h-.03),s,ag[q.randint(len(ag))],q,r<2); x+=.72*s+q.uniform(0,.12)
             if q.rand()<.60: p+=uzak_agac((x+q.uniform(-.2,.2),y0+q.uniform(.38,.62),h-.03),q.uniform(.5,.95),ag[q.randint(len(ag))],q)
     # koy bicimi: siralar yay cizer; uzaklastikca renkler gok mavisine karisir
     ck=[]
     for V,F,N,C,G in p:
-        V=V.copy(); C=C.copy(); o=V.mean(0) if len(V)<400 and np.ptp(V[:,0])<3 else None; k=np.clip(V[:,1]/3,0,1) if o is None else np.clip(o[1]/3,0,1); x=V[:,0] if o is None else o[0]; Y=V[:,1] if o is None else o[1]
+        V=V.copy(); C=C.copy(); o=(V.min(0)+V.max(0))/2 if len(V)<4000 and np.ptp(V[:,0])<3 else None; k=np.clip(V[:,1]/3,0,1) if o is None else np.clip(o[1]/3,0,1); x=V[:,0] if o is None else o[0]; Y=V[:,1] if o is None else o[1]
         V[:,1]+=k*(.022*x*x+.34*np.sin(x*.55+Y*.13+m)); V[:,2]+=k*.16*np.sin(x*.8+Y*.35); t=np.clip((V[:,1:2]-2)/26,0,.52); C[:,:3]=C[:,:3]*(1-t)+R('CFE6F5')*t; ck.append((V,F,N,C,G))
     return ck
