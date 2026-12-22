@@ -8,7 +8,7 @@ K=os.path.dirname(os.path.abspath(__file__))+'/../../'; A=K+'PatiVapuru/Assets/P
 LAC=(20,49,92); KOYU=(11,35,66); KREM=(255,249,236); ALTIN=(255,201,77)
 # sahne, deniz (ust, alt), tabela rengi, figur, taraf (1 sag, -1 sol), figur eni
 SAHNE=[('SAHNE1',(58,190,222),(9,104,176),'lac','vapur',1,.60),('SAHNE2',(255,150,120),(214,62,86),'kir','kap',-1,.42),('ev_1_10',(92,214,190),(14,132,150),'lac','uclu',1,.62),('58_9_0.6',(160,140,240),(74,66,170),'lac','uyku',-1,.50),('kz_149',(255,196,90),(240,120,50),'kir','vapur2',1,.58),('ev_3_18',(70,120,200),(18,36,92),'lac','ikili',-1,.50)]
-SAHNE1,SAHNE2=os.environ.get('S1','21_6_0.5'),os.environ.get('S2','112_9_0.6')
+SAHNE1,SAHNE2=os.environ.get('S1','112_9_0.6'),os.environ.get('S2','47_9_0.6')
 SAHNE=[(dict(SAHNE1=SAHNE1,SAHNE2=SAHNE2).get(s[0],s[0]),)+s[1:] for s in SAHNE]
 YAZI={'tr':[('Vapura dokun,','kedileri topla!'),('Yerler dolmadan','karşıya geçir!'),('Kendi elinle kur:','Kedi Sahili'),('Uykucular, halatlar,','sürpriz vapurlar'),('Yüzlerce bölüm,','gitgide zorlaşır'),('Süre yok, can yok:','keyfine bak')],
 'en':[('Tap a ferry,','pick up the cats!'),('Get them across','before space runs out!'),('Build your own','Cat Cove'),('Sleepyheads, ropes','and more surprises'),('Hundreds of levels','that get tricky'),('No timers, no lives:','just relax')],
