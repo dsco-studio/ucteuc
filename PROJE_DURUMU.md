@@ -20,6 +20,10 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-22 11:30 — ATT düzeltmesi, beyanlar
+- **Ret riski bulundu:** `DD_ATTRequest` hiçbir yerden çağrılmıyordu. `UUAds.AttAkisi`: Google onayından sonra, reklam SDK'sinden önce iOS izleme iznini oyun kendisi sorar. Derleme 6 GÖNDERİLMEYECEK, yeni derleme bekleniyor.
+- App Store: yaş, içerik hakları ve App Privacy beyanı Çay Ocağı ile aynı verildi (Serkan onayladı 10:56). Kalan: yeni derleme + 5 ürünle birlikte incelemeye gönderim.
+
 ### 2026-12-22 12:55 — Mağaza kaydı, gerçek AdMob, YouTube (kullanıcı isteği: süreç otomatik)
 - App Store Connect'te "Üçte Üç: Çarşı Eşleştirme" kaydı açıldı (tr birincil, com.dsco.ucteuc, SKU ucteuc). Bundan sonrası `dedemindeposu-ios` deposunun `yayin` dalındaki `yayin.py` ile yapılır (durum / hazirla / gonder; `istek.json` değişip push edilince çalışır).
 - App Store: metinler (tr/en/de), görseller, video, 5 ürün, ücretsiz fiyat, 174 ülke ve derleme 6 bağlandı. KALAN: yaş + içerik hakları + App Privacy beyanı (Serkan onayı), sonra "gönder".
