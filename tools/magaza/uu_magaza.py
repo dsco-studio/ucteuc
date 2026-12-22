@@ -69,5 +69,6 @@ for lang in CAP:
     if not os.path.exists(os.path.join(SHOT, f"{lang}_{SCENES[0]}.png")): continue
     for i in range(len(SCENES)):
         make(lang, i, 1206, 2622, f"ios_{lang}_{i+1}.png")
+        make(lang, i, 1320, 2868, f"ios69_{lang}_{i+1}.png")
         make(lang, i, 1080, 1920, f"play_{lang}_{i+1}.png")
 print("tamam")

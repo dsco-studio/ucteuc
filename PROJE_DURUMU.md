@@ -20,6 +20,13 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-22 12:55 — Mağaza kaydı, gerçek AdMob, YouTube (kullanıcı isteği: süreç otomatik)
+- App Store Connect'te "Üçte Üç: Çarşı Eşleştirme" kaydı açıldı (tr birincil, com.dsco.ucteuc, SKU ucteuc). Bundan sonrası `dedemindeposu-ios` deposunun `yayin` dalındaki `yayin.py` ile yapılır (durum / hazirla / gonder; `istek.json` değişip push edilince çalışır).
+- AdMob iOS uygulaması ve iki birim açıldı: uygulama ~7146170182, geçiş /8039101955, ödüllü /7692965099 → `UUAds.cs` + `GoogleMobileAdsSettings.asset`. Android hâlâ TEST kimliği.
+- Gizlilik/destek/tanıtım sayfaları: https://dsco-studio.github.io/ucteuc-bilgi/ (`tools/ci/site.py`); oyundaki gizlilik bağlantısı buraya.
+- 6,9" ekran görüntüleri `magaza/out/ios69_*.jpg`, ürün inceleme görseli `magaza/out/iap.jpg`.
+- YouTube D&S Co. kanalı (UCd0xCb-YyKmQ47q1lb6-Zlw), hepsi liste dışı: TR yatay KBQ-UZ3814U, TR dikey 3CNdxCj-2oY, EN yatay jndz8BWQevU, EN dikey j-UD74tjfF0.
+
 ### 2026-12-22 10:20 — Mağaza paketi tamam
 - `magaza/out/`: ekran görüntüleri ZOR bölümlerle yeniden üretildi (iOS 1206×2622 ve Play 1080×1920, 6 sahne × 4 dil). Yazı/ortalama denetimi 4 dilde 0 sorun.
 - `magaza/video/`: `ucteuc_<tr|en>_appstore.mp4` (886×1920, 29,6 sn), `_dikey.mp4` (1080×1920) ve `_yatay.mp4` (1920×1080), reklam sürümlerinde bitiş kartı var. Üretim: `tools/ci/video_yap.py` + `video_ayar.json`.

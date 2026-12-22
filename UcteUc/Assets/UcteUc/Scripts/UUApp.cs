@@ -8,7 +8,7 @@ namespace UcteUc
     // Uygulamanin giris noktasi. Sahne kurulumu gerektirmez: her sey koddan olusturulur.
     public class UUApp : MonoBehaviour
     {
-        public const string PrivacyUrl = "https://dsco-studio.github.io/ucteuc/privacy.html";
+        public static string PrivacyUrl => "https://dsco-studio.github.io/ucteuc-bilgi/" + (UUSave.lang == "tr" || UUSave.lang == "az" ? "gizlilik.html" : "privacy.html");
         // v2.0 Ucte Uc kazanma odulu: normal / zor / cok zor + kalan su bonusu (her %5 icin 2 jeton, en fazla 20)
         public static readonly int[] TierReward = { 30, 48, 80 };   // tools/sim/uu_ekonomi.py ile ayarlandi (21 Ara 2026)
         public const int PerWater5 = 2, WaterBonusCap = 20;
