@@ -20,6 +20,10 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-22 12:50 — Nargile kaldırıldı, gönderim geri çekildi, Play kaydı
+- `es_kahve_05` nargileydi; Apple/Google "tütün yok" beyanıyla çeliştiği için mavi emaye kahve mangalıyla değiştirildi (ElevenLabs 190 kredi; kaynak /home/claude/uu_art/mangal*.png). Apple gönderimi (derleme 7) geri çekildi, yeni derlemeyle tekrar gönderilecek.
+- Play Console kaydı açıldı: uygulama kimliği 4972670831659269405. Beyanlar Çay Ocağı ile aynı (Serkan onayladı 12:15). Android imzası: `dedemindeposu` deposu → Actions "AAB imzala" (Pırıl Halı anahtarı, Serkan onayladı).
+
 ### 2026-12-22 12:10 — APPLE İNCELEMESİNE GÖNDERİLDİ (Serkan: "Herşeyi sen yap", 10:56)
 - 1.0.0 derleme 7 + 5 ürün ("6 Items Submitted"), onaydan sonra otomatik yayın. İnceleme notları `yayin/oyunlar.json` → `not`. Apple cihaz videosu isterse (2.1) Serkan iPhone'da çekecek.
 - App Privacy ve ürünleri gönderime ekleme yalnız web'den yapılabiliyor (ürün sayfası → Add for Review → mevcut taslak).
