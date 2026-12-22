@@ -62,7 +62,7 @@ namespace PatiVapuru
             }
             else yat = Mathf.Lerp(yat, 0, .1f);
             if (PVSave.renkKoru && !ortulu && PVApp.I.Oyun != null) { PVEfekt.Isaret(Ic.TransformPoint(new Vector3(V.cift ? -.26f : 0, 1.0f, Boy / 2 - 1.25f)), .42f, PVRenk.Lacivert, PVPalet.Isaret[V.renk]); if (V.cift) PVEfekt.Isaret(Ic.TransformPoint(new Vector3(.26f, 1.0f, Boy / 2 - 1.25f)), .42f, PVRenk.Lacivert, PVPalet.Isaret[V.renk2]); }
-            if (!ziplayan) { float g = sakin ? .2f : 1; Ic.localPosition = new Vector3(0, Mathf.Sin(T) * .03f * g, 0); Ic.localRotation = Quaternion.Euler(Mathf.Sin(T * .77f) * 1.3f * g - Mathf.Clamp(hiz, 0, 8) * .35f, 0, Mathf.Cos(T * .9f) * 1.6f * g + yat + sallan); float ol = transform.localScale.x; PVEfekt.Izle(transform.position + Vector3.up * .012f, 1.36f * 1.32f * ol, Boy * 1.20f * ol, transform.eulerAngles.y, new Color(1, 1, 1, .36f), PVEfekt.Goz.Kare); }
+            if (!ziplayan) { float g = sakin ? .2f : 1; Ic.localPosition = new Vector3(0, Mathf.Sin(T) * .03f * g, 0); Ic.localRotation = Quaternion.Euler(Mathf.Sin(T * .77f) * 1.3f * g - Mathf.Clamp(hiz, 0, 8) * .35f, 0, Mathf.Cos(T * .9f) * 1.6f * g + yat + sallan); float ol = transform.localScale.x; PVEfekt.Izle(transform.position + Vector3.up * .012f, 1.36f * 1.32f * ol, Boy * 1.20f * ol, transform.eulerAngles.y, new Color(1, 1, 1, .24f), PVEfekt.Goz.Kare); }
         }
         float yat, iz;
 

@@ -2,21 +2,21 @@
 import sys
 p = sys.argv[1]; s = open(p, encoding="utf-8").read()
 CSS = """<style id="co-tam-ekran">
-html,body{margin:0;height:100%;background:#bfe3f5;overflow:hidden}
+html,body{margin:0;height:100%;background:#2fc4da;overflow:hidden}
 #unity-container{position:fixed!important;top:0!important;left:50%!important;transform:translateX(-50%)!important;
   width:min(100vw,calc(100vh * 0.4615))!important;height:100vh!important}
 @supports (height:100dvh){#unity-container{width:min(100vw,calc(100dvh * 0.4615))!important;height:100dvh!important}}
 #unity-logo{display:none!important}
 #unity-loading-bar{top:auto!important;bottom:12%!important}
 #unity-fullscreen-container{width:100%!important;height:100%!important}
-#unity-canvas{width:100%!important;height:100%!important;background:#bfe3f5}
+#unity-canvas{width:100%!important;height:100%!important;background:#2fc4da}
 #unity-footer{display:none!important}
 </style>
 """
 if len(sys.argv) > 2 and sys.argv[2] == "--tur":
     # ekran turu: gorunum zaten telefon oraninda, tuvali dogrudan pencereye yay
     CSS = """<style id="co-tam-ekran">
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#bfe3f5}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#2fc4da}
 #unity-container{position:fixed!important;left:0!important;top:0!important;width:100vw!important;height:100vh!important;transform:none!important}
 #unity-fullscreen-container{width:100%!important;height:100%!important}
 #unity-canvas{width:100vw!important;height:100vh!important}
@@ -25,7 +25,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#bfe3f5}
 """
 if "co-tam-ekran" not in s:
     s = s.replace("</head>", CSS + "</head>", 1)
-s = __import__('re').sub(r'<title>.*?</title>', '<title>Pati Vapuru: Kelime Uçuşu</title>', s)
+s = __import__('re').sub(r'<title>.*?</title>', '<title>Pati Vapuru</title>', s)
 # onbellek kirici: derleme dosyalari ayni adli, tarayici eskisini getirmesin
 import os, time
 v = os.environ.get("GITHUB_RUN_NUMBER") or str(int(time.time()))

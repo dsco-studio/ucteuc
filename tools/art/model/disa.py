@@ -25,8 +25,8 @@ def yaz(ad,M,zemin=True,goz=None,uzak=0.8,aoyok=False):
     V,F,N,C,G=M; a=np.ones(len(V)) if aoyok else ao(V,F,N,zemin,uzak); n=len(V)
     d=np.zeros(n,dtype=[('p','<f4',3),('n','i1',3),('g','u1'),('c','u1',4),('ao','u1'),('goz','u1'),('b','u1',2)])
     d['p']=V[:,[0,2,1]]; d['n']=np.round(N[:,[0,2,1]]*127).clip(-127,127); d['g']=np.round(np.clip(G,0,1)*255); d['c']=np.round(np.clip(C,0,1)*255); d['ao']=np.round(a*255); d['goz']=0 if goz is None else goz; d['b'][:,0]=d['g']; d['g']=0
-    # unity: y-z takasi yansima oldugundan ucgen yonu korunur
-    with open(f'{CIK}/{ad}.bytes','wb') as f: f.write(b'PVM1'+struct.pack('<II',n,F.size)); f.write(d.tobytes()); f.write(F.astype('<u2' if n<65535 else '<u4').tobytes())
+    # unity: on yuz saat yonunde -> ucgen sirasi ters cevrilir
+    with open(f'{CIK}/{ad}.bytes','wb') as f: f.write(b'PVM1'+struct.pack('<II',n,F.size)); f.write(d.tobytes()); f.write(np.ascontiguousarray(np.asarray(F)[:,::-1]).astype('<u2' if n<65535 else '<u4').tobytes())
     print(f'{ad:14s} uc {n:6d} ucgen {len(F):6d} {os.path.getsize(CIK+"/"+ad+".bytes")//1024} KB'); return M
 def govdeli(f,alt,ust,adim,boya,hedef):
     V,F=orgu(f,alt,ust,adim); V,F=azalt(V,F,hedef); N=egim(f,V,0.008); C=boya(V,N); return (V,F,N,C,np.zeros(len(V)))

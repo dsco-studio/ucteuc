@@ -40,8 +40,8 @@ namespace PatiVapuru
 
         public static void Kaybettin(PVOyun o)
         {
-            bool olur = o.DevamOlur; var p = PVPencere.Ac("Kaybettin", new Vector2(880, olur ? 1000 : 720), L("kb.baslik"), false, -90); var ic = p.ic; float u = olur ? 0 : -140; var kap = PVUI.Img(p.kart, "kap_uzgun", new Vector2(0, 700 + u), new Vector2(500, 500)); kap.name = "Kemer"; kap.transform.SetSiblingIndex(0);
-            Metin(ic, L("kb.metin"), 40, 310 + u, 740, 120); var kn = PVUI.Img(ic, "ui_hap", new Vector2(0, 205 + u), new Vector2(330, 80)); kn.color = PVRenk.H("E7F1FA"); PVUI.Sira(kn.transform, 12, 2, 300, PVUI.Ikon(kn.transform, "ic_kedi", 84), PVUI.Txt(kn.transform, PVLoc.F("kb.kalan", o.S.KalanKedi), 34, La, Vector2.zero, new Vector2(200, 50)));
+            bool olur = o.DevamOlur; var p = PVPencere.Ac("Kaybettin", new Vector2(880, olur ? 940 : 700), L("kb.baslik"), false, -90); var ic = p.ic; float u = olur ? 0 : -140; var kap = PVUI.Img(p.kart, "kap_uzgun", new Vector2(0, 672 + u), new Vector2(500, 500)); kap.name = "Kemer"; kap.transform.SetSiblingIndex(0);
+            Metin(ic, L("kb.metin"), 40, 290 + u, 740, 120); var kn = PVUI.Img(ic, "ui_hap", new Vector2(0, 186 + u), new Vector2(330, 80)); kn.color = PVRenk.H("E7F1FA"); PVUI.Sira(kn.transform, 12, 2, 300, PVUI.Ikon(kn.transform, "ic_kedi", 84), PVUI.Txt(kn.transform, PVLoc.F("kb.kalan", o.S.KalanKedi), 34, La, Vector2.zero, new Vector2(200, 50)));
             bool bitti = false; void Dev() { if (bitti) return; bitti = true; p.Kapat(() => o.Devam()); }
             if (olur)
             {

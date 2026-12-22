@@ -17,6 +17,7 @@ namespace PatiVapuru
         public static bool Wanted => Url.Contains("tasma=1"); public static bool VideoMode => Url.Contains("video=1"); public static bool BotWanted => Url.Contains("bot=");
 #endif
         static bool WebShots => Url.Contains("ekran=1"); static bool Slow => Url.Contains("yavas=1");
+        static float Cek { get { var b = Param("bek"); return b == null ? 5f : float.Parse(b, System.Globalization.CultureInfo.InvariantCulture); } }
         static int count; static readonly HashSet<string> seen = new HashSet<string>();
         static string Param(string k) { var m = System.Text.RegularExpressions.Regex.Match(Url, k + "=([^&#]+)"); return m.Success ? m.Groups[1].Value : null; }
         static KeyValuePair<string, Action> Step(string n, Action a) => new KeyValuePair<string, Action>(n, a);
@@ -48,14 +49,14 @@ namespace PatiVapuru
                     try { st.Value(); } catch (Exception e) { Debug.Log("TASMA_HATA|" + lang + "|" + st.Key + "|" + e.Message + " " + e.StackTrace.Split('\n')[0]); }
                     yield return Bekle(st.Key.StartsWith("oyun") || st.Key == "ev" ? 2.2f : 1.2f); if (Slow) yield return Bekle(3f);
                     Audit(lang, st.Key); AuditOverlap(lang, st.Key); AuditCenter(lang, st.Key);
-                    if (WebShots && (lang == diller[0] || !kisa)) { Debug.Log("EKRAN_CEK|" + lang + "_" + st.Key); yield return Bekle(Slow ? 9f : 2.5f); }
+                    if (WebShots && (lang == diller[0] || !kisa)) { Debug.Log("EKRAN_CEK|" + lang + "_" + st.Key); yield return Bekle(Slow ? 9f : Cek); }
                     PVUI.Sil(app.ModalRoot); if (O != null && O.secim != 0) O.SecimBitir(false); yield return Bekle(0.25f);
                 }
                 if (lang != diller[0]) continue;
-                for (int m = 0; m < 5; m++) { Vitrin(30 + m * 40, m * 5 + (m == 4 ? 5 : 3)); app.EvGoster(); yield return Bekle(2f); if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_sahil" + m); yield return Bekle(Slow ? 9f : 2.5f); } }
+                for (int m = 0; m < 5; m++) { Vitrin(30 + m * 40, m * 5 + (m == 4 ? 5 : 3)); app.EvGoster(); yield return Bekle(2f); if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_sahil" + m); yield return Bekle(Slow ? 9f : Cek); } }
                 foreach (int bl in new[] { 9, 58, 77 })
                 {   // yarim oynanmis tahta
-                    app.Oyna(bl); yield return Bekle(1f); var c = Cozucu.Coz(new Durum(O.B), 60000); int m = c == null ? 0 : c.Count / 2; for (int i = 0; i < m; i++) yield return O.BotHamle(c[i]); yield return Bekle(.9f); if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_yarim" + bl); yield return Bekle(Slow ? 9f : 2.5f); } PVUI.Sil(app.ModalRoot);
+                    app.Oyna(bl); yield return Bekle(1f); var c = Cozucu.Coz(new Durum(O.B), 60000); int m = c == null ? 0 : c.Count / 2; for (int i = 0; i < m; i++) yield return O.BotHamle(c[i]); yield return Bekle(.9f); if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_yarim" + bl); yield return Bekle(Slow ? 9f : Cek); } PVUI.Sil(app.ModalRoot);
                 }
             }
             Debug.Log("TASMA_BITTI|" + count);

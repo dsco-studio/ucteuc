@@ -18,7 +18,7 @@ const fs = require('fs'), path = require('path');
   });
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   const t0 = Date.now();
-  while (!done && Date.now() - t0 < 35 * 60 * 1000) {
+  while (!done && Date.now() - t0 < 55 * 60 * 1000) {
     await new Promise(r => setTimeout(r, 5000));
     if (n === 0 && Date.now() - t0 > 90000 && Date.now() - t0 < 96000) await page.screenshot({ path: path.join(dir, '_baslangic.jpg'), type: 'jpeg' });
   }

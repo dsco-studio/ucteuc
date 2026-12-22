@@ -27,7 +27,7 @@ Shader "PV/Su"
                 float2 wob = float2(sin(u.y * 3.1 + t * 1.7), sin(u.x * 2.7 + t * 1.3)) * 0.035;
                 half k = SAMPLE_TEXTURE2D(_PVKiyi, sampler_PVKiyi, (u + wob - _PVKiyiST.xy) * _PVKiyiST.zw).r * 3.0h;   // kiyiya uzaklik (birim)
                 half sig = saturate(1 - k * 0.55h); half3 c = lerp(_Derin.rgb, _Sig.rgb, sig * sig * 0.85h + 0.10h + 0.10h * (half)sin(u.y * 0.35 + t * 0.2));
-                c += _Sig.rgb * smoothstep(0.30h, 0.75h, ag) * 0.42h;
+                c += _Sig.rgb * smoothstep(0.34h, 0.90h, ag) * 0.24h;
                 half kopuk = 1 - smoothstep(0.05h, 0.13h, k + (a - 0.5h) * 0.10h);
                 half faz = k * 3.4h - (half)frac(t * 0.36) * 3.4h; half hal = frac(faz); half cz = smoothstep(0.0h, 0.05h, hal) * (1 - smoothstep(0.07h, 0.17h, hal)) * saturate(1 - k * 0.95h) * step(0.35h, b + 0.25h) * step(0.02h, k);
                 Light g = GetMainLight(TransformWorldToShadowCoord(i.w)); half gol = lerp(0.70h, 1.0h, g.shadowAttenuation);
