@@ -20,6 +20,11 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-22 12:10 — APPLE İNCELEMESİNE GÖNDERİLDİ (Serkan: "Herşeyi sen yap", 10:56)
+- 1.0.0 derleme 7 + 5 ürün ("6 Items Submitted"), onaydan sonra otomatik yayın. İnceleme notları `yayin/oyunlar.json` → `not`. Apple cihaz videosu isterse (2.1) Serkan iPhone'da çekecek.
+- App Privacy ve ürünleri gönderime ekleme yalnız web'den yapılabiliyor (ürün sayfası → Add for Review → mevcut taslak).
+- Android: `ucteuc` deposunda imza anahtarı gizli bilgileri YOK (22 Ara sınandı); Play kaydı açılmadı.
+
 ### 2026-12-22 11:30 — ATT düzeltmesi, beyanlar
 - **Ret riski bulundu:** `DD_ATTRequest` hiçbir yerden çağrılmıyordu. `UUAds.AttAkisi`: Google onayından sonra, reklam SDK'sinden önce iOS izleme iznini oyun kendisi sorar. Derleme 6 GÖNDERİLMEYECEK, yeni derleme bekleniyor.
 - App Store: yaş, içerik hakları ve App Privacy beyanı Çay Ocağı ile aynı verildi (Serkan onayladı 10:56). Kalan: yeni derleme + 5 ürünle birlikte incelemeye gönderim.
