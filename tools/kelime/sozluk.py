@@ -19,7 +19,7 @@ def tr():
             ln=ln.split('#')[0].strip()
             if not ln: continue
             w=ln.split()[0]; tag=ln[len(w):]
-            if re.search(r'P:\s*(Punc|Num|Abbrv|Dup|Interj|Ques|.*Prop)',tag) or not w.islower(): continue
+            if re.search(r'P:\s*(Punc|Abbrv|Dup|Interj|Ques|.*Prop)',tag) or not w.islower(): continue
             if 'Unk' in tag: continue
             u=trup(w.replace('â','a').replace('î','i').replace('û','u'))
             if not all(c in TRL for c in u) or not 3<=len(u)<=10: continue
@@ -42,6 +42,15 @@ def tr():
         if m.endswith(('MAK','MEK')):
             r=m[:-1]
             if r in genis and zipf_frequency(low(r),'tr')>=2 and len(r)>=3: acc.setdefault(r,min(3.3,zipf_frequency(low(r),'tr')))
+    # -is adlari (donus, gecis, yuruyus) ve catili mastarlar (edilmek, yaptirmak); olumsuz mastar alinmaz
+    import re as _r
+    fiil={m[:-3] for m in kok if m.endswith(('MAK','MEK'))}
+    for g in genis:
+        if not 4<=len(g)<=10 or g in acc or not all(c in TRL for c in g): continue
+        z=zipf_frequency(low(g),'tr')
+        if g[-1]=='Ş' and g[-2] in 'IİUÜ' and z>=2.3 and (g[:-2] in fiil or g[:-3] in fiil and g[-3]=='Y' or g[:-2]+'E' in fiil or g[:-3]+'T' in fiil or any(g[:-2]==f+x for f in fiil for x in ('IL','İL','UL','ÜL','IN','İN','UN','ÜN','L','N'))): acc[g]=min(z,3.3)
+        elif g.endswith(('MAK','MEK')) and not g.endswith(('MAMAK','MEMEK')) and z>=1.8 and ([c for c in g[:-3] if c in 'AIOUEİÖÜ'] or 'A')[-1] in ('AIOU' if g.endswith('MAK') else 'EİÖÜ'): acc[g]=min(z,3.3)
+    for w in 'İNTERNET BONUS EŞLİK ÇARPAN DÖNÜŞ GİDİŞ ARTIŞ BRAVO TAVSİYE HAKSIZLIK İŞSİZLİK FARKLILIK BAĞLILIK PIRIL YILDIRIM KURTULUŞ DİRİLİŞ DOĞUŞ YÖRÜK'.split(): acc.setdefault(w,3.3)
     for w in open(HERE+'/tr_secme.txt').read().split():
         if 3<=len(w)<=10 and w not in ('ICAT','ZINCIR','ÜZERİK'): acc.setdefault(w,3.3)
     return acc

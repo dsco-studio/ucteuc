@@ -99,7 +99,7 @@ namespace Vizir
             // 4: Uzun Ucus
             app.SonsuzOyna(); yield return new WaitForSeconds(1.2f); for (int i = 0; i < 3; i++) { while (!O.Hazir) yield return null; yield return O.BotUc(O.BotSonsuzYol(), 0.09f); yield return new WaitForSeconds(0.25f); } yield return new WaitForSeconds(0.4f);
             // 5: cayirlar + harf petegi + ana ekran
-            VZSave.level = 148; app.EvGoster(); VZHarita.Ac(); yield return new WaitForSeconds(1.8f); VZUI.Sil(app.ModalRoot); VZHarfPetegi.Ac(); yield return new WaitForSeconds(1.8f); VZUI.Sil(app.ModalRoot); yield return new WaitForSeconds(1.6f);
+            Vitrin(148); app.EvGoster(); VZHarita.Ac(); yield return new WaitForSeconds(1.8f); VZUI.Sil(app.ModalRoot); VZHarfPetegi.Ac(); yield return new WaitForSeconds(1.8f); VZUI.Sil(app.ModalRoot); yield return new WaitForSeconds(1.6f);
             Debug.Log("VIDEO_BITTI");
         }
 
