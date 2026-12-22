@@ -24,6 +24,7 @@ namespace UcteUc
         {
             var m = Spawn<UUShop>("Carsi");
             m.Build();
+            UUOlay.Gonder("shop_open", "level", UUSave.level, "coins", UUSave.coins);
         }
 
         void Build()
@@ -119,7 +120,7 @@ namespace UcteUc
                 UUUI.Place((RectTransform)qb.transform, new Vector2(1, 1), new Vector2(-34, -34), new Vector2(56, 56));
                 var b = UUUI.Btn(c.transform, "Al", new Vector2(180, 88), UUColors.Green, () =>
                 {
-                    if (!UUApp.I.Spend(pk.price)) return;
+                    if (!UUApp.I.Spend(pk.price, "pack_" + pk.icon)) return;
                     pk.give(); UUSave.Save();
                     UUAudio.Play("sfx_buy", 0.8f);
                     UUToast.Show(UULoc2.T("shop.got"), 1.6f);
@@ -242,7 +243,7 @@ namespace UcteUc
                 if (UUAds.RewardedReady)
                 {
                     var ad = MainButton("", UUColors.Gold, UUColors.Ink, 90, 640, () =>
-                        UUAds.ShowRewarded(ok => { if (ok) Claim(2); }));
+                        UUAds.ShowRewarded(ok => { if (ok) Claim(2); }, "gift_double"));
                     UUConfirm.AdLabel(ad.transform.Find("Yuz"), UULoc2.F("gift.double2", ClaimShort(t, 2)));
                 }
             }
@@ -272,6 +273,7 @@ namespace UcteUc
             UUSave.giftDay = (UUSave.giftDay + 1) % Days.Length;
             UUSave.giftLast = UUSave.Today;
             UUSave.Save();
+            UUOlay.Gonder("gift_claim", "day", d + 1, "mult", mult);
             UUAudio.Play("sfx_coin", 0.9f);
             UUToast.Show(ClaimShort(t, mult) + (Big(d) ? "  ·  " + UULoc2.T("gift.chest") : ""), 2.2f);
             UUApp.I.RefreshHome();

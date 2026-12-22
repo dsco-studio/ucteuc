@@ -6,8 +6,8 @@ namespace UcteUc
     // Firebase: Editor/Olcum/GoogleService-Info.plist (iOS) ve Editor/Olcum/google-services.json (Android).
     public static class UUOlcumAyar
     {
-        public const string FacebookAppId = "";
-        public const string FacebookClientToken = "";
+        public const string FacebookAppId = "1633784731834428";
+        public const string FacebookClientToken = "050f5cdd71968408dd1812e53ffb4522";
         public static bool FacebookVar => FacebookAppId.Length > 0 && FacebookClientToken.Length > 0;
     }
 }

@@ -44,7 +44,7 @@ namespace UcteUc
                 {
                     if (!ok) { UUToast.Show(UULoc.T("ad.fail")); return; }
                     Close(() => board.AddWaterPack(true));
-                });
+                }, "continue");
             });
             // gorsel: [reklam klaketi]  [su] +N
             UUUI.IconRow(ad.transform.Find("Yuz"), 78, UUColors.Ink, "@adfilm", " ", "@chest", "+" + pack);
@@ -55,7 +55,7 @@ namespace UcteUc
             var buy = MainButton("", UUColors.Green, UUColors.Cream, y, 640, () =>
             {
                 if (UUSave.coins < price) { UUShop.Show(); return; }
-                if (!UUApp.I.Spend(price)) return;
+                if (!UUApp.I.Spend(price, "continue")) return;
                 Close(() => board.AddWaterPack(false));
             });
             var face = buy.transform.Find("Yuz");

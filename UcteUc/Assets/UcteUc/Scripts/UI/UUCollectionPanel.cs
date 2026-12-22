@@ -141,7 +141,7 @@ namespace UcteUc
             string nm = it.DisplayName;
             UUConfirm.Show(nm, UULoc2.T(it.room == 0 ? "shopd.buyQ" : it.room == 1 ? "shopd.buyQ1" : "shopd.buyQ2"), "collection", it.price, () =>
             {
-                if (!UUApp.I.Spend(it.price)) return;
+                if (!UUApp.I.Spend(it.price, "col_" + it.id)) return;
                 UUCollection.Own(it);
                 UUAudio.Play("sfx_buy", 0.85f, 0f);
                 UUHaptics.Play(UUHaptics.Kind.Success);

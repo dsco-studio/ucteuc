@@ -21,6 +21,7 @@ namespace UcteUc
         public bool InputLocked;
         public bool TutorialMode;
         public bool UsedBoosters { get; private set; }
+        public bool RafDoldu => G != null && G.lost && !Won;
         public int Continues { get; private set; }        // bu denemede kullanilan devam hakki
         public int Combo { get; private set; }
         public int Stars => Continues > 0 ? 1 : (UsedBoosters || (G != null && G.peakShelf >= 6)) ? 2 : 3;

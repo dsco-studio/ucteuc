@@ -336,6 +336,7 @@ namespace UcteUc
 
         public void ShowHome()
         {
+            UUOlay.BolumBitti(false, Board.Strokes, 0, Board.UsedBoosters, Board.RafDoldu ? "stuck" : "quit");
             if (tutorial != null) Destroy(tutorial.gameObject);
             Board.TutorialMode = false;
             UUAudio.SetGameMusic(false);
@@ -350,6 +351,7 @@ namespace UcteUc
 
         public void RestartLevel()
         {
+            UUOlay.BolumBitti(false, Board.Strokes, 0, Board.UsedBoosters, Board.RafDoldu ? "stuck" : "restart");
             if (tutorial != null) Destroy(tutorial.gameObject);
             Board.Restart();
             Board.InputLocked = false;
@@ -361,6 +363,7 @@ namespace UcteUc
             // ogretici yalniz 1. bolumde
             if (tutorial != null && (Board.LevelNumber != 1 || Board.IsDaily)) { Board.TutorialMode = false; Destroy(tutorial.gameObject); tutorial = null; }
             var d = Board.Def;
+            UUOlay.BolumBasla(Board.LevelNumber, Board.IsDaily ? "daily" : Board.LevelNumber > UULevels.Count ? "master" : Board.LevelNumber < UUSave.level ? "replay" : "normal");
             if (Board.LevelNumber == 1 && !Board.IsDaily && (UUSave.tutorialDone & (1 << 21)) == 0)
             {
                 tutorial = UUTutorial.Run(safe, Board, cam);
@@ -384,6 +387,7 @@ namespace UcteUc
 
         void OnLevelWon()
         {
+            UUOlay.BolumBitti(true, Board.Strokes, Board.Stars, Board.UsedBoosters);
             if (Board.IsDaily) { OnDailyWon(); return; }
             int n = Board.LevelNumber;
             bool replay = n < UUSave.level && n <= UULevels.Count;
@@ -447,18 +451,11 @@ namespace UcteUc
         void MaybeAskReview(int n, bool replay)
         {
             if (replay) return;
-            int bit = n == 20 ? 1 : n == 60 ? 2 : 0;
+            int bit = n == 8 ? 4 : n == 25 ? 8 : n == 80 ? 16 : 0;      // eskiden 20/60; cogu oyuncu oraya gelmeden birakiyordu
             if (bit == 0 || (UUSave.rated & bit) != 0) return;
             UUSave.rated |= bit;
             UUSave.Save();
-            StartCoroutine(UUAnim.Delay(1.2f, () =>
-            {
-#if UNITY_IOS && !UNITY_EDITOR
-                UnityEngine.iOS.Device.RequestStoreReview();
-#else
-                Debug.Log("Ucte Uc: magaza puan istegi (editorde gosterilmez)");
-#endif
-            }));
+            StartCoroutine(UUAnim.Delay(1.2f, () => UUOlay.PuanIste(n)));   // iOS: StoreKit, Android: Google Play penceresi
         }
 
         // bolum haritasindan secilen bolum (bitmis bolum = tekrar oynama)
@@ -512,7 +509,8 @@ namespace UcteUc
             UUDailyWin.Show(reward, bonus, UUSave.dailyStreak, () => { ShowHome(); UUAchievements.Check(); UUPush.AskOnce(); });
         }
 
-        public bool Spend(int price)
+        // ne: neye harcandi (olay kaydi icin)
+        public bool Spend(int price, string ne = "")
         {
             if (UUSave.coins < price)
             {
@@ -523,6 +521,7 @@ namespace UcteUc
             }
             UUSave.coins -= price;
             UUSave.Save();
+            UUOlay.Harcadi(price, ne);
             Hud.AnimateCoinsTo(UUSave.coins);
             home.Refresh();
             return true;

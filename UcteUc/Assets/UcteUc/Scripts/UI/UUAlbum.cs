@@ -238,7 +238,7 @@ namespace UcteUc
         {
             UUConfirm.Show(UULoc2.T("album.earlyT"), UULoc2.T("album.earlyB"), "book", EarlyPrice, () =>
             {
-                if (!UUApp.I.Spend(EarlyPrice)) return;
+                if (!UUApp.I.Spend(EarlyPrice, "album_early")) return;
                 UUAlbum.Collect(idx);
                 UUAudio.Play("sfx_buy", 0.85f, 0f);
                 UUAchievements.Check();

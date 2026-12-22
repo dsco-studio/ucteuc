@@ -229,7 +229,7 @@ namespace UcteUc
             {
                 int price = kind == 0 ? ApprenticePrice : SlotPrice;
                 if (UUSave.coins < price) { UUShop.Show(); return; }
-                if (!UUApp.I.Spend(price)) return;
+                if (!UUApp.I.Spend(price, kind == 0 ? "apprentice" : "slot")) return;
                 if (kind == 0) UUSave.bStartWater++; else UUSave.bStartWide++;
                 UUSave.Save();
                 UUAudio.Play("sfx_buy", 0.8f);

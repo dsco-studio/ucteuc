@@ -254,7 +254,7 @@ namespace UcteUc
                     UUAudio.Play("sfx_buy", 0.8f);
                     b.gameObject.SetActive(false);
                     if (row != null) row.anchoredPosition = new Vector2(0, rowY);
-                });
+                }, "double_win");
             });
             UUUI.Place((RectTransform)b.transform, new Vector2(0.5f, 1), new Vector2(200, rowY), new Vector2(220, 110));
             UUConfirm.AdLabel(b.transform.Find("Yuz"), "2×", 46);

@@ -1,10 +1,20 @@
-// Ucte Uc: reklam olcumu baslatma (Firebase Analytics + Facebook Core).
+// Ucte Uc: reklam olcumu (Firebase Analytics + Facebook Core), oyun ici olaylar ve cokme kaydi (Crashlytics).
 // Pod'lar Editor/UUOlcumDependencies.xml ile gelir; yoksa bu dosya bos derlenir.
 #import <UIKit/UIKit.h>
 
 #if __has_include(<FirebaseCore/FirebaseCore.h>)
 #import <FirebaseCore/FirebaseCore.h>
 #define UU_FIREBASE 1
+#endif
+
+#if __has_include(<FirebaseAnalytics/FirebaseAnalytics.h>)
+#import <FirebaseAnalytics/FirebaseAnalytics.h>
+#define UU_ANALITIK 1
+#endif
+
+#if __has_include(<FirebaseCrashlytics/FirebaseCrashlytics.h>)
+#import <FirebaseCrashlytics/FirebaseCrashlytics.h>
+#define UU_COKME 1
 #endif
 
 #if __has_include(<FBSDKCoreKit/FBSDKCoreKit.h>)
@@ -36,3 +46,32 @@
     }];
 }
 @end
+
+static NSString* UUMetin(const char* s) { return s ? ([NSString stringWithUTF8String:s] ?: @"") : @""; }
+
+extern "C"
+{
+    void UU_Olay(const char* ad, const char* json)
+    {
+#if defined(UU_FIREBASE) && defined(UU_ANALITIK)
+        NSString* a = UUMetin(ad);
+        id o = [NSJSONSerialization JSONObjectWithData:[UUMetin(json) dataUsingEncoding:NSUTF8StringEncoding] options:0 error:nil];
+        NSDictionary* p = [o isKindOfClass:[NSDictionary class]] ? (NSDictionary*)o : nil;
+        if (a.length == 0) return;
+        dispatch_async(dispatch_get_main_queue(), ^{ if ([FIRApp defaultApp] != nil) [FIRAnalytics logEventWithName:a parameters:p]; });
+#endif
+    }
+
+    void UU_Hata(const char* ad, const char* mesaj, const char* iz)
+    {
+#if defined(UU_FIREBASE) && defined(UU_COKME)
+        if ([FIRApp defaultApp] == nil) return;
+        FIRExceptionModel* m = [FIRExceptionModel exceptionModelWithName:UUMetin(ad) reason:UUMetin(mesaj)];
+        NSMutableArray<FIRStackFrame*>* f = [NSMutableArray array];
+        for (NSString* s in [UUMetin(iz) componentsSeparatedByString:@"\n"])
+            if (s.length > 0 && f.count < 60) [f addObject:[FIRStackFrame stackFrameWithSymbol:s file:@"" line:0]];
+        m.stackTrace = f;
+        [[FIRCrashlytics crashlytics] recordExceptionModel:m];
+#endif
+    }
+}

@@ -166,6 +166,7 @@ namespace UcteUc
             ad.OnAdFullScreenContentClosed += () => M(finish);
             ad.OnAdFullScreenContentFailed += (AdError e) => M(finish);
             AudioListener.pause = true;
+            UUOlay.Gonder("inter_ad", "level", completedLevel);
             ad.Show();
         }
 
@@ -185,10 +186,12 @@ namespace UcteUc
         }
 
         // done(true) = oyuncu odulu hak etti
-        public static void ShowRewarded(Action<bool> done)
+        // yer: hangi teklif izletti (olay kaydi icin)
+        public static void ShowRewarded(Action<bool> done, string yer = "other")
         {
             if (!RewardedReady)
             {
+                UUOlay.Gonder("reward_ad_none", "place", yer);
                 UUToast.Show(UULoc.T("ad.notReady"), 2f);
                 LoadRewarded();
                 done?.Invoke(false);
@@ -206,6 +209,7 @@ namespace UcteUc
                 AudioListener.pause = false;
                 ad.Destroy();
                 LoadRewarded();
+                UUOlay.Gonder("reward_ad", "place", yer, "earned", earned ? 1 : 0);
                 done?.Invoke(earned);
             };
             ad.OnAdFullScreenContentClosed += () => M(finish);
@@ -252,7 +256,7 @@ namespace UcteUc
                 await UnityServices.InitializeAsync();
                 sc = UnityIAPServices.StoreController();
                 sc.OnPurchasePending += OnPending;
-                sc.OnPurchaseFailed += f => Failed(f.FailureReason.ToString() + " " + f.Details);
+                sc.OnPurchaseFailed += f => { UUOlay.Gonder("iap_fail", "reason", f.FailureReason.ToString()); Failed(f.FailureReason.ToString() + " " + f.Details); };
                 sc.OnPurchaseConfirmed += o => Debug.Log("Ucte Uc IAP: satin alma onaylandi");
                 sc.OnPurchaseDeferred += d => Debug.Log("Ucte Uc IAP: odeme bekliyor (ertelendi)");
                 sc.OnProductsFetched += list => sc.FetchPurchases();
@@ -306,6 +310,7 @@ namespace UcteUc
             var p = sc != null ? sc.GetProductById(id) : null;
             if (!connected || p == null || !p.availableToPurchase) { UUToast.Show(UULoc.T("iap.unavailable"), 2f); done?.Invoke(false); return; }
             pending = done;
+            UUOlay.Gonder("iap_start", "product", p.definition.id);
             sc.PurchaseProduct(p);
         }
 
@@ -315,6 +320,7 @@ namespace UcteUc
             var p = NoAdsProduct;
             if (!connected || p == null || !p.availableToPurchase) { UUToast.Show(UULoc.T("iap.unavailable"), 2f); done?.Invoke(false); return; }
             pending = done;
+            UUOlay.Gonder("iap_start", "product", p.definition.id);
             sc.PurchaseProduct(p);
         }
 
@@ -369,6 +375,7 @@ namespace UcteUc
                 else if (fresh) UUToast.Show(UULoc.T("iap.done"), 2.4f);
                 if (UUApp.I != null) UUApp.I.RefreshHome();
             }
+            UUOlay.Gonder("iap_ok");
             sc.ConfirmPurchase(order);
         }
 
