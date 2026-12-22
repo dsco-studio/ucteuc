@@ -22,6 +22,7 @@
 
 ### 2026-12-22 12:55 — Mağaza kaydı, gerçek AdMob, YouTube (kullanıcı isteği: süreç otomatik)
 - App Store Connect'te "Üçte Üç: Çarşı Eşleştirme" kaydı açıldı (tr birincil, com.dsco.ucteuc, SKU ucteuc). Bundan sonrası `dedemindeposu-ios` deposunun `yayin` dalındaki `yayin.py` ile yapılır (durum / hazirla / gonder; `istek.json` değişip push edilince çalışır).
+- App Store: metinler (tr/en/de), görseller, video, 5 ürün, ücretsiz fiyat, 174 ülke ve derleme 6 bağlandı. KALAN: yaş + içerik hakları + App Privacy beyanı (Serkan onayı), sonra "gönder".
 - AdMob iOS uygulaması ve iki birim açıldı: uygulama ~7146170182, geçiş /8039101955, ödüllü /7692965099 → `UUAds.cs` + `GoogleMobileAdsSettings.asset`. Android: uygulama ~8905461062, geçiş /9521052085, ödüllü /6936764110.
 - Gizlilik/destek/tanıtım sayfaları: https://dsco-studio.github.io/ucteuc-bilgi/ (`tools/ci/site.py`); oyundaki gizlilik bağlantısı buraya.
 - 6,9" ekran görüntüleri `magaza/out/ios69_*.jpg`, ürün inceleme görseli `magaza/out/iap.jpg`.
