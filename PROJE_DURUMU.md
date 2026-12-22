@@ -24,6 +24,7 @@
 "İnsan botu" (yaygın kelimelerin bir kısmını gören, açgözlü oyuncu) kazanma oranı: ilk 20 bölüm %61, 20–60 %35, 100–200 ~%20, sonrası ~%15. Ayar: `tools/levels/Program.cs` → `AyarOf().hedef`.
 
 ## Değişiklik günlüğü
+- **22 Ara 2026 09:18** — Kullanıcı telefonda denedi, zorluğu onayladı ("Zorluk harika"). Bölümler ve uçuş sınırları bu hâliyle sabit; sorulmadan değiştirilmez.
 - **22 Ara 2026 10:40 (bulut)** — Mağaza görselleri, tanıtım videoları, son iPhone derlemesi (2).
 - **22 Ara 2026 09:30 (bulut)** — Türkçe sözlük genişledi (sayılar, dönüş/geçiş gibi adlar, edilmek/yaptırmak); Uzun Uçuş'ta her zaman yaygın kelime garantisi (`VZOyun.KelimeEk`).
 - **22 Ara 2026 08:00 (bulut)** — İlk ekran turu düzeltmeleri: arı kendi harfini örtmüyor, metinler, kart boşlukları, masaüstü tarayıcı.
