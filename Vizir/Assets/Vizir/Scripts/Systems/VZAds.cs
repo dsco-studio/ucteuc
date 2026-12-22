@@ -10,7 +10,7 @@ using Unity.Services.Core;
 namespace Vizir
 {
     // Reklamlar (Google AdMob): odullu reklam (oyuncu ister) + bolum arasi gecis reklami.
-    // Gizlilik: Google UMP onay penceresi (AB/KVKK); iOS'ta ATT istegi UMP mesajiyla gelir (AdMob panelinde IDFA mesaji acilmali).
+    // Gizlilik: Google UMP onay penceresi (AB/KVKK); iOS'ta izleme iznini (ATT) oyun kendisi sorar (AttAkisi).
     // "Reklamlari kaldir" satin alinirsa gecis reklami hic cikmaz; odullu reklam istege bagli kalir.
     // KIMLIKLER: gercek AdMob kimlikleri (iOS + Android), 22 Ara 2026. Test icin Google test kimliklerine donmek gerekmez; editorde reklam gosterilmez
     // (uygulama kimlikleri Editor/VZAdsSetup.cs ile GoogleMobileAdsSettings'e yazilir).
@@ -58,11 +58,47 @@ namespace Vizir
                 ConsentForm.LoadAndShowConsentFormIfRequired((FormError e2) =>
                 {
                     if (e2 != null) Debug.LogWarning("Vizir UMP form: " + e2.Message);
-                    if (ConsentInformation.CanRequestAds()) StartSdk();
+                    IzleIzni();
                 });
             });
-            if (ConsentInformation.CanRequestAds()) StartSdk();   // onceki oturumdan onay varsa hemen
+            if (AttSoruldu && ConsentInformation.CanRequestAds()) StartSdk();   // onceki oturumdan onay varsa hemen
 #endif
+        }
+
+        // iOS izleme izni (ATT): Google onayindan sonra, reklam SDK'si baslamadan ONCE oyun kendisi sorar.
+        // AdMob panelindeki IDFA mesajina bagli degildir (App Privacy'de "izleme var" beyani icin zorunlu).
+#if UNITY_IOS && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern int DD_ATTStatus();
+        [System.Runtime.InteropServices.DllImport("__Internal")] static extern void DD_ATTRequest();
+        static bool AttSoruldu => DD_ATTStatus() != 0;
+#else
+        static bool AttSoruldu => true;
+        static int DD_ATTStatus() => 3;
+        static void DD_ATTRequest() { }
+#endif
+        static bool attBasladi;
+        static void IzleIzni()
+        {
+            if (attBasladi) return;
+            attBasladi = true;
+            VZApp.I.StartCoroutine(AttAkisi());
+        }
+
+        static System.Collections.IEnumerator AttAkisi()
+        {
+            if (!AttSoruldu)
+            {
+                // pencere yalnizca uygulama etkinken cikar: onay formu kapanana ve oyun one gelene kadar bekle
+                yield return new WaitForSecondsRealtime(0.6f);
+                for (int deneme = 0; deneme < 3 && !AttSoruldu; deneme++)
+                {
+                    while (!Application.isFocused) yield return null;
+                    DD_ATTRequest();
+                    float t = 0;
+                    while (!AttSoruldu && t < 20f) { t += Time.unscaledDeltaTime; yield return null; }
+                }
+            }
+            if (ConsentInformation.CanRequestAds()) StartSdk();
         }
 
         static void StartSdk()
