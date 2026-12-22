@@ -25,7 +25,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#bfe3f5}
 """
 if "co-tam-ekran" not in s:
     s = s.replace("</head>", CSS + "</head>", 1)
-s = __import__('re').sub(r'<title>.*?</title>', '<title>Vızır: Kelime Uçuşu</title>', s)
+s = __import__('re').sub(r'<title>.*?</title>', '<title>Pati Vapuru: Kelime Uçuşu</title>', s)
 # onbellek kirici: derleme dosyalari ayni adli, tarayici eskisini getirmesin
 import os, time
 v = os.environ.get("GITHUB_RUN_NUMBER") or str(int(time.time()))

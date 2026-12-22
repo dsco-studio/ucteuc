@@ -1,9 +1,9 @@
-"""Vizir oynanabilir reklam: sablon.html + oyun varliklari -> cikti/<dil>/<ag>/index.html (+ Google zip). python3 yap.py"""
+"""PatiVapuru oynanabilir reklam: sablon.html + oyun varliklari -> cikti/<dil>/<ag>/index.html (+ Google zip). python3 yap.py"""
 import base64,io,json,zipfile,pathlib,subprocess
 from PIL import Image
-K=pathlib.Path(__file__).parent; R=K/'../../Vizir/Assets/Vizir/Resources'; A=R/'Art'; C=K/'cikti'; BOLUM={'tr':4,'en':4}
-IOS='https://apps.apple.com/app/idXXXXXXXXXX'; AND='https://play.google.com/store/apps/details?id=com.dsco.vizir'
-T={'tr':dict(appName='Vızır',surukle='Harfleri sürükle, arıyı uçur!',basla='“%” ile başlayan kelime',kisa='En az 3 harf',yok='“%” sözlükte yok',indir='İNDİR',oyna='HEMEN OYNA',kazan='Harika uçuş!',kaybet='Az kaldı!',alt='Yüzlerce bölüm seni bekliyor'),
+K=pathlib.Path(__file__).parent; R=K/'../../PatiVapuru/Assets/Pati/Resources'; A=R/'Art'; C=K/'cikti'; BOLUM={'tr':4,'en':4}
+IOS='https://apps.apple.com/app/idXXXXXXXXXX'; AND='https://play.google.com/store/apps/details?id=com.dsco.pativapuru'
+T={'tr':dict(appName='Pati Vapuru',surukle='Harfleri sürükle, arıyı uçur!',basla='“%” ile başlayan kelime',kisa='En az 3 harf',yok='“%” sözlükte yok',indir='İNDİR',oyna='HEMEN OYNA',kazan='Harika uçuş!',kaybet='Az kaldı!',alt='Yüzlerce bölüm seni bekliyor'),
    'en':dict(appName='Beeline',surukle='Drag letters to fly the bee!',basla='A word starting with “%”',kisa='At least 3 letters',yok='“%” isn’t a word',indir='INSTALL',oyna='PLAY NOW',kazan='Great flight!',kaybet='So close!',alt='Hundreds of levels are waiting')}
 def uri(b,m): return f'data:{m};base64,'+base64.b64encode(b).decode()
 def webp(f,n,q=86):
@@ -41,6 +41,6 @@ def main():
             for a,b in (('__LANG__',l),('__HEAD__',head),('__APPNAME__',T[l]['appName']),('__TEXTS__',json.dumps(T[l],ensure_ascii=False)),('__LEVEL__',lv),('__FONT__',fnt),('__IMAGES__',json.dumps(g)),('__SOUNDS__',json.dumps(sn)),('__IOS_URL__',IOS),('__ANDROID_URL__',AND)): s=s.replace(a,b)
             d=C/l/ag; d.mkdir(parents=True,exist_ok=True); (d/'index.html').write_text(s)
             if ag=='google':
-                with zipfile.ZipFile(C/f'vizir_oynanabilir_{l}_google.zip','w',zipfile.ZIP_DEFLATED) as z: z.write(d/'index.html','index.html')
+                with zipfile.ZipFile(C/f'pati_oynanabilir_{l}_google.zip','w',zipfile.ZIP_DEFLATED) as z: z.write(d/'index.html','index.html')
         print(l,round((C/l/'genel/index.html').stat().st_size/1024),'KB',len(json.loads(lv)['words']),'kelime')
 main()

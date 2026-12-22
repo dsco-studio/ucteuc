@@ -1,4 +1,4 @@
-# Vızır — GİZLİ ANAHTARLAR ASLA YÜKLENMEZ
+# Pati Vapuru — GİZLİ ANAHTARLAR ASLA YÜKLENMEZ
 gizli/
 *.keystore
 *.jks
@@ -8,26 +8,26 @@ gizli/
 keystore.txt
 
 # Unity'nin yeniden ürettikleri
-Vizir/Library/
-Vizir/Temp/
-Vizir/Logs/
-Vizir/obj/
-Vizir/UserSettings/
-Vizir/MemoryCaptures/
-Vizir/.vs/
-Vizir/.utmp/
-Vizir/*.csproj
-Vizir/*.sln
-Vizir/*.slnx
-Vizir/*.vsconfig
+PatiVapuru/Library/
+PatiVapuru/Temp/
+PatiVapuru/Logs/
+PatiVapuru/obj/
+PatiVapuru/UserSettings/
+PatiVapuru/MemoryCaptures/
+PatiVapuru/.vs/
+PatiVapuru/.utmp/
+PatiVapuru/*.csproj
+PatiVapuru/*.sln
+PatiVapuru/*.slnx
+PatiVapuru/*.vsconfig
 
 # Derleme çıktıları (yeniden üretilebilir)
 Build/
 Builds/
-Vizir/Build/
-Vizir/Builds/
-Vizir/build/
-Vizir/Data/
+PatiVapuru/Build/
+PatiVapuru/Builds/
+PatiVapuru/build/
+PatiVapuru/Data/
 *.apk
 *.aab
 *.ipa
@@ -47,7 +47,7 @@ graphify-out/.graphify_*
 Thumbs.db
 Desktop.ini
 
-# iOS derleme deposu (ayri depo: dsco-studio/vizir-ios)
+# iOS derleme deposu (ayri depo: dsco-studio/pati-ios)
 ios-ci/
 
 build/

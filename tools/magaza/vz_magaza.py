@@ -1,8 +1,8 @@
-"""Vizir magaza gorselleri (bu oyuna ozgu duzen): ustten akan bal + baslik, kahve cerceveli telefon, kosede Vizir.
+"""PatiVapuru magaza gorselleri (bu oyuna ozgu duzen): ustten akan bal + baslik, kahve cerceveli telefon, kosede PatiVapuru.
 python3 tools/magaza/vz_magaza.py <ekran_klasoru> <cikti>   (ekranlar: <dil>_<ad>.png, 402x874 @3x)"""
 import sys,os,math,random
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
-S,O=sys.argv[1:3]; os.makedirs(O,exist_ok=True); R=os.path.dirname(os.path.abspath(__file__))+'/../../Vizir/Assets/Vizir/Resources/'; A=R+'Art/'; F=R+'Fonts/Baloo2-ExtraBold.ttf'
+S,O=sys.argv[1:3]; os.makedirs(O,exist_ok=True); R=os.path.dirname(os.path.abspath(__file__))+'/../../PatiVapuru/Assets/Pati/Resources/'; A=R+'Art/'; F=R+'Fonts/Baloo2-ExtraBold.ttf'
 KAHVE=(74,42,18); KREM=(255,248,226); BAL=(255,196,52); BAL2=(240,154,20)
 SAHNE=[('oyun45','bg_1','ari_uc'),('ana','bg_4','ari_selam'),('yarim74','bg_3','ari_dusun'),('sonsuz','bg_6','ari_sevinc'),('petek','bg_2','ari_kavanoz'),('harita','bg_5','ari_uc')]
 YAZI={'tr':[('Kelimeyi çiz,','arıyı uçur!'),('Yüzlerce bölüm,','15 çiçekli çayır'),('Bütün çiçeklere','uğrayabilir misin?'),('Bitmeyen gece:','Uzun Uçuş'),('Her harfe','kelimeler bul'),('Süre yok, can yok:','keyfine bak')],

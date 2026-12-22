@@ -1,14 +1,14 @@
-# Vızır — bulutta Unity derlemesi (GitHub Actions, Ubuntu)
-# Elle başlatılır: GitHub > Actions > "Vızır derle" > Run workflow > hedef seç.
+# Pati Vapuru — bulutta Unity derlemesi (GitHub Actions, Ubuntu)
+# Elle başlatılır: GitHub > Actions > "Pati Vapuru derle" > Run workflow > hedef seç.
 #   webgl   : tarayıcıda oynanabilir önizleme (reklam/satın alma çalışmaz)
 #   android : Google Play AAB (imza anahtarı gizli bilgilerden)
-#   ios     : Xcode projesi (Mac'te Codemagic / vizir-ios derler)
+#   ios     : Xcode projesi (Mac'te Codemagic / pati-ios derler)
 # Gerekli gizli bilgiler (Settings > Secrets and variables > Actions):
 #   UNITY_USERNAME : Unity hesabı e-postası
 #   UNITY_PASSWORD : Unity hesabı şifresi
 #   (android için ayrıca) ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASS, ANDROID_KEYALIAS_NAME, ANDROID_KEYALIAS_PASS
 # Unity kişisel lisansı her derlemede e-posta/şifre ile etkinleştirilir ve iş bitince iade edilir.
-name: Vızır derle
+name: Pati Vapuru derle
 
 on:
   workflow_dispatch:
@@ -75,7 +75,7 @@ jobs:
         id: unity
         uses: RageAgainstThePixel/unity-setup@v3   # v3: Hub yerine resmi unity cli (Hub 4.x yol sorunu yok)
         with:
-          version-file: Vizir/ProjectSettings/ProjectVersion.txt
+          version-file: PatiVapuru/ProjectSettings/ProjectVersion.txt
           build-targets: ${{ steps.h.outputs.platform }}
           cache-installation: true
 
@@ -89,8 +89,8 @@ jobs:
       - name: Library önbelleği
         uses: actions/cache@v4
         with:
-          path: Vizir/Library
-          key: Library-${{ inputs.hedef }}-${{ hashFiles('Vizir/Packages/packages-lock.json', 'Vizir/ProjectSettings/ProjectVersion.txt') }}
+          path: PatiVapuru/Library
+          key: Library-${{ inputs.hedef }}-${{ hashFiles('PatiVapuru/Packages/packages-lock.json', 'PatiVapuru/ProjectSettings/ProjectVersion.txt') }}
           restore-keys: |
             Library-${{ inputs.hedef }}-
 
@@ -105,12 +105,12 @@ jobs:
         run: |
           set -o pipefail
           "$UNITY_EDITOR_PATH" -batchmode -nographics -quit \
-            -projectPath "$GITHUB_WORKSPACE/Vizir" \
+            -projectPath "$GITHUB_WORKSPACE/PatiVapuru" \
             -buildTarget ${{ steps.h.outputs.platform }} \
-            -executeMethod Vizir.EditorTools.VZCIBuild.Run \
+            -executeMethod PatiVapuru.EditorTools.PVCIBuild.Run \
             -ciHedef ${{ inputs.hedef }} \
             -logFile - 2>&1 | tee unity.log
-          grep -E "VZCIBuild: SONUC" unity.log
+          grep -E "PVCIBuild: SONUC" unity.log
 
       - name: Derleme günlüğü
         if: always()
@@ -131,10 +131,10 @@ jobs:
           timeout 2400 node ekran_turu.js "http://localhost:8000/?tasma=1&ekran=1" "$GITHUB_WORKSPACE/ekran" || true
           cd "$GITHUB_WORKSPACE/ekran"
           ls | wc -l
-          git init -q -b vizir-ekran
+          git init -q -b pati-ekran
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Ekran turu ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" vizir-ekran
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" pati-ekran
 
       - name: Tanitim videosu (oyun kendini oynar, kare kare kayit; TR + EN, 886x1920)
         if: inputs.hedef == 'video'
@@ -153,12 +153,12 @@ jobs:
           done
           cd "$GITHUB_WORKSPACE/video"
           ls -la
-          git init -q -b vizir-video
+          git init -q -b pati-video
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Tanitim videosu ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" vizir-video
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" pati-video
 
-      - name: iOS Xcode projesini 'ios-xcode' dalina koy (90 MB parcalar; vizir-ios deposu Mac'te derler)
+      - name: iOS Xcode projesini 'ios-xcode' dalina koy (90 MB parcalar; pati-ios deposu Mac'te derler)
         if: inputs.hedef == 'ios'
         run: |
           X="$GITHUB_WORKSPACE/ios-xcode"; mkdir -p "$X/xcode"; cd build/iOS
@@ -170,16 +170,16 @@ jobs:
           echo "dosya sayisi: $(find . -type f | wc -l)" > "$X/xcode/OKU.txt"
           ls -la "$X/xcode"
           cd "$X"
-          git init -q -b vizir-ios-xcode
+          git init -q -b pati-ios-xcode
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "iOS Xcode ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" vizir-ios-xcode
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" pati-ios-xcode
 
       - name: Çıktıyı yükle
         if: inputs.hedef != 'ekran' && inputs.hedef != 'ios' && inputs.hedef != 'video'
         uses: actions/upload-artifact@v4
         with:
-          name: Vizir-${{ inputs.hedef }}-${{ github.run_number }}
+          name: PatiVapuru-${{ inputs.hedef }}-${{ github.run_number }}
           path: build/${{ steps.h.outputs.platform }}
           retention-days: 14
           if-no-files-found: error
@@ -190,10 +190,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/aab" && cp build/Android/*.aab "$RUNNER_TEMP/aab/" && cd "$RUNNER_TEMP/aab"
           ls -la
           for f in *.aab; do s=$(stat -c%s "$f"); if [ $s -gt 95000000 ]; then split -b 90m -d "$f" "$f.part-" && rm "$f"; fi; done
-          git init -q -b vizir-android
+          git init -q -b pati-android
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Android AAB ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" vizir-android
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" pati-android
 
       - name: WebGL'i 'webgl' dalina koy (onizleme / GitHub Pages)
         if: inputs.hedef == 'webgl'
@@ -202,7 +202,7 @@ jobs:
           cp -r tools/ci/indir build/WebGL/indir   # iPhone ad-hoc kurulum sayfasi
           cd build/WebGL
           touch .nojekyll
-          git init -q -b vizir-webgl
+          git init -q -b pati-webgl
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "WebGL derleme ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" vizir-webgl
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" pati-webgl

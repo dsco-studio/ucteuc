@@ -1,9 +1,9 @@
-"""Vizir gorselleri: sayfalari keser + arayuz parcalarini cizer. python3 tools/art/yap.py <kaynak_klasor>"""
+"""PatiVapuru gorselleri: sayfalari keser + arayuz parcalarini cizer. python3 tools/art/yap.py <kaynak_klasor>"""
 import sys,os,math
 import numpy as np, cv2, cairocffi as cairo
 from PIL import Image
 from scipy import ndimage as ndi
-S=sys.argv[1]; H=os.path.dirname(os.path.abspath(__file__)); V=H+'/../../Vizir/Assets/Vizir'; O=V+'/Resources/Art'
+S=sys.argv[1]; H=os.path.dirname(os.path.abspath(__file__)); V=H+'/../../PatiVapuru/Assets/Pati'; O=V+'/Resources/Art'
 for d in (O,V+'/Icon',V+'/Marka'): os.makedirs(d,exist_ok=True)
 def kes(f,c,r,names,size,pad=4,onek=''):
     a=np.array(Image.open(f'{S}/{f}.png').convert('RGBA')); h,w=a.shape[:2]; lab,n=ndi.label(a[...,3]>20); sl=ndi.find_objects(lab)

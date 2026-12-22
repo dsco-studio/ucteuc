@@ -1,0 +1,78 @@
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.UI;
+
+namespace PatiVapuru
+{
+    // Giris noktasi: sahne kurulumu yok, her sey koddan kurulur.
+    public class PVApp : MonoBehaviour
+    {
+        public static PVApp I { get; private set; }
+        public Transform EkranRoot, ModalRoot; public PVEv Ev; public PVOyun Oyun; RectTransform guvenli, tuval; public Canvas Tuval;
+        public RectTransform Guvenli => guvenli;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void Boot() { if (I != null) return; var go = new GameObject("PatiVapuru"); DontDestroyOnLoad(go); I = go.AddComponent<PVApp>(); I.Kur(); }
+
+        void Kur()
+        {
+            Application.targetFrameRate = 60;
+            if (PVDebugTour.VideoMode) { Application.targetFrameRate = -1; Time.captureFramerate = 30; }
+            PVSave.Load();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            {   // onizleme: ?bolum=37 o bolumden baslar; ?dil=en
+                var url = Application.absoluteURL ?? ""; var m = System.Text.RegularExpressions.Regex.Match(url, "bolum=([0-9]+)");
+                var dm = System.Text.RegularExpressions.Regex.Match(url, "[?&]dil=([a-z]+)"); if (dm.Success && System.Array.IndexOf(PVLoc.Langs, dm.Groups[1].Value) >= 0) PVSave.lang = dm.Groups[1].Value;
+                if (m.Success) PVSave.level = Mathf.Clamp(int.Parse(m.Groups[1].Value), 1, 9999);
+            }
+#endif
+            PVDunya.Kur(transform);
+            var cg = new GameObject("Tuval", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster)); cg.transform.SetParent(transform);
+            var c = cg.GetComponent<Canvas>(); Tuval = c; c.renderMode = RenderMode.ScreenSpaceOverlay; var sc = cg.GetComponent<CanvasScaler>(); sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; sc.referenceResolution = new Vector2(1080, 1920); sc.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            tuval = (RectTransform)cg.transform;
+            var es = new GameObject("OlaySistemi", typeof(EventSystem), typeof(InputSystemUIInputModule)); es.transform.SetParent(transform);
+            es.GetComponent<EventSystem>().pixelDragThreshold = 4;
+            EkranRoot = PVUI.Doldur(PVUI.Kutu(tuval, "Ekran", Vector2.zero, Vector2.zero));
+            var g = PVUI.Doldur(PVUI.Kutu(tuval, "Pencereler", Vector2.zero, Vector2.zero)); guvenli = g; ModalRoot = g;
+            var ust = PVUI.Doldur(PVUI.Kutu(tuval, "Bildirimler", Vector2.zero, Vector2.zero)); ust.gameObject.AddComponent<PVGuvenliAlan>(); PVToast.Create(ust);
+            PVAudio.Create(transform);
+            StartCoroutine(Acilis());
+        }
+
+        IEnumerator Acilis()
+        {
+            // acilis gorseli (Unity acilis ekraniyla ayni) uzerinden yumusak gecis
+            var ort = PVUI.Doldur(PVUI.Kutu(tuval, "Acilis", Vector2.zero, Vector2.zero)); PVUI.Zemin(ort, "acilis_tam"); var gr = PVUI.Grup(ort.gameObject);
+            yield return null; yield return null;
+            _ = PVBolumler.Sayi; yield return null; foreach (var m in new[] { "kedi", "vapur4", "vapur6", "vapur8" }) PVModel.Al(m); yield return null;
+            if (PVSave.level == 1 && !PVDebugTour.Wanted && !PVDebugTour.VideoMode) Oyna(1); else EvGoster();   // ilk acilista dogrudan ilk bolum
+            yield return PVTime.Wait(0.5f);
+            yield return PVAnim.Run(0.35f, t => gr.alpha = 1 - t); Destroy(ort.gameObject);
+            PVAds.Init(); PVStore.Init(); PVPush.Reschedule();
+            if (PVDebugTour.VideoMode) StartCoroutine(PVDebugTour.VideoRun());
+            else if (PVDebugTour.Wanted) StartCoroutine(PVDebugTour.Run());
+            else if (PVDebugTour.BotWanted) StartCoroutine(PVDebugTour.BotRun());
+        }
+
+        void Temizle() { PVUI.Sil(EkranRoot); PVUI.Sil(ModalRoot); Ev = null; Oyun = null; }
+        public void EvGoster() { Temizle(); Ev = PVEv.Kur(EkranRoot); PVAudio.SetGameMusic(false); }
+        public void Oyna(int n) { Temizle(); Oyun = PVOyun.Kur(EkranRoot, n); PVAudio.SetGameMusic(true); if (!PVDebugTour.Sessiz) StartCoroutine(PVAnim.Delay(.55f, () => { if (Oyun != null && Oyun.n == n && ModalRoot.childCount == 0) PVPaneller.BolumBasi(Oyun); })); }
+        public void Yenile() { if (Ev != null) Ev.Yenile(); if (Oyun != null) Oyun.Hud.YardimciYaz(); PVPaneller.Yenile(); }
+        public void DilDegis(string l) { PVSave.lang = l; PVSave.Save(); EvGoster(); }
+        void OnApplicationPause(bool p) { if (p) PVSave.Save(); }
+        void OnApplicationQuit() => PVSave.Save();
+        void Update()
+        {
+            var k = UnityEngine.InputSystem.Keyboard.current; if (k != null && k.escapeKey.wasPressedThisFrame) Geri();
+        }
+        void Geri()   // Android geri tusu
+        {
+            PVPencere ust = null; foreach (Transform t in ModalRoot) { var p = t.GetComponent<PVPencere>(); if (p != null) ust = p; }
+            if (ust != null) { if (ust.disKapat) ust.Kapat(); return; }
+            if (Oyun != null) PVPaneller.Duraklat(Oyun); else if (Application.platform == RuntimePlatform.Android) Application.Quit();
+        }
+    }
+}
