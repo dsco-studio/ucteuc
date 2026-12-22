@@ -16,14 +16,14 @@ namespace PatiVapuru
     // (uygulama kimlikleri Editor/PVAdsSetup.cs ile GoogleMobileAdsSettings'e yazilir).
     public static class PVAds
     {
-        public const string AndroidAppId = "ca-app-pub-3940256099942544~3347511713";   // Google TEST kimligi (kayit acilinca degisecek)
-        public const string IosAppId = "ca-app-pub-3940256099942544~1458002511";       // Google TEST kimligi (kayit acilinca degisecek)
+        public const string AndroidAppId = "ca-app-pub-3947173934640302~1109665869";
+        public const string IosAppId = "ca-app-pub-3947173934640302~5156722085";
 #if UNITY_IOS
-        const string InterstitialId = "ca-app-pub-3940256099942544/4411468910";        // iOS Gecis
-        const string RewardedId = "ca-app-pub-3940256099942544/1712485313";            // iOS Odullu
+        const string InterstitialId = "ca-app-pub-3947173934640302/2231175848";        // iOS Gecis
+        const string RewardedId = "ca-app-pub-3947173934640302/7271749531";            // iOS Odullu
 #else
-        const string InterstitialId = "ca-app-pub-3940256099942544/1033173712";        // Android Gecis
-        const string RewardedId = "ca-app-pub-3940256099942544/5224354917";            // Android Odullu
+        const string InterstitialId = "ca-app-pub-3947173934640302/8843676491";        // Android Gecis
+        const string RewardedId = "ca-app-pub-3947173934640302/1848032466";            // Android Odullu
 #endif
         // gecis reklami kurallari
         public const int FirstLevel = 10;           // bu bolumden once hic gecis reklami yok

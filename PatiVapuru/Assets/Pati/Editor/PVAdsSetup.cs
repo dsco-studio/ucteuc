@@ -8,7 +8,7 @@ using UnityEngine;
 namespace PatiVapuru.EditorTools
 {
     // v1.3: Google Mobile Ads ayar dosyasina (GoogleMobileAdsSettings) uygulama kimliklerini yazar.
-    // Kimlikler PVAds.AndroidAppId / IosAppId'den gelir (simdilik Google TEST kimlikleri).
+    // Kimlikler PVAds.AndroidAppId / IosAppId'den gelir.
     // Eklentinin ayar sinifi "internal" oldugu icin yansima + SerializedObject ile yapilir.
     [InitializeOnLoad]
     public static class PVAdsSetup
