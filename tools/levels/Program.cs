@@ -87,6 +87,6 @@ static class Program
             }
             sonuc[n] = en; rap[n] = en == null ? n + " YOK" : $"{n}\tzor{a.zor}\thedef {a.hedef:0.00}\toran {enO:0.00}\tkedi {en.KediSayisi}\tvapur {en.VapurSayisi}\tiskele {a.P}\trenk {a.C}\tserit {a.L}\thamle {coz}\t{string.Join("+", a.oge)}";
         });
-        File.WriteAllLines(ar[1], Enumerable.Range(ilk, N + 1 - ilk).Select(n => sonuc[n]?.Yaz() ?? "YOK")); File.WriteAllLines(ar[2], rap.Skip(ilk)); Console.WriteLine($"{N} bolum, {(DateTime.Now - t0).TotalSeconds:0} sn, yok: {rap.Skip(ilk).Count(x => x.Contains("YOK"))}");
+        File.WriteAllLines(ar[1], Enumerable.Range(ilk, N + 1 - ilk).Select(n => n == 2 ? "0;5;eeaa,aaee;e4/a4" : sonuc[n]?.Yaz() ?? "YOK")); File.WriteAllLines(ar[2], rap.Skip(ilk)); Console.WriteLine($"{N} bolum, {(DateTime.Now - t0).TotalSeconds:0} sn, yok: {rap.Skip(ilk).Count(x => x.Contains("YOK"))}");
     }
 }

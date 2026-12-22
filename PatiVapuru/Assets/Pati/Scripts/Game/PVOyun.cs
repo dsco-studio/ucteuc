@@ -124,7 +124,7 @@ namespace PatiVapuru
         public void Kadraj()
         {
             float W = Screen.width, H = Screen.height, sin = Mathf.Sin(PVDunya.Egim * Mathf.Deg2Rad); float ust = UstZ + .95f, enBoy = 0; for (int s = 0; s < serit.Length; s++) if (serit[s].Count > 0) enBoy = Mathf.Max(enBoy, serit[s][0].Boy); float alt = SiraZ - Mathf.Max(3.1f, enBoy) - .15f;
-            float bosPx = H - Hud.UstPx - Hud.AltPx; ppu = Mathf.Min(W / 9.75f, bosPx / ((ust - alt) * sin)); float artan = bosPx - (ust - alt) * sin * ppu; PVDunya.I.Yerlestir(ppu, new Vector2(W / 2, H - Hud.UstPx - Mathf.Min(artan * .22f, 70 * Hud.Olcek)), new Vector3(0, 0, ust)); PVEtiket.Ppu = ppu; foreach (var q in isk) FazlaYaz(q); SeritYaz(); boyut = new Vector2Int(Screen.width, Screen.height);
+            float bosPx = H - Hud.UstPx - Hud.AltPx; ppu = Mathf.Min(W / 9.75f, bosPx / ((ust - alt) * sin)); float artan = bosPx - (ust - alt) * sin * ppu; PVDunya.I.Yerlestir(ppu, new Vector2(W / 2, H - Hud.UstPx - Mathf.Min(artan * .34f, 190 * Hud.Olcek)), new Vector3(0, 0, ust)); PVEtiket.Ppu = ppu; foreach (var q in isk) FazlaYaz(q); SeritYaz(); boyut = new Vector2Int(Screen.width, Screen.height);
         }
         Vector2Int boyut; void Update() { if (boyut.x != Screen.width || boyut.y != Screen.height) { Hud.Yerles(); Kadraj(); } }
         void LateUpdate()
