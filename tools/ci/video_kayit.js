@@ -8,7 +8,7 @@ const fs = require('fs'), path = require('path');
   const [url, dir, w, h] = process.argv.slice(2);
   fs.mkdirSync(dir, { recursive: true });
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-webgl'] });
-  const page = await browser.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: 2 });
+  const page = await browser.newPage({ viewport: { width: 2 * w, height: 2 * h }, deviceScaleFactor: 1 });
   await page.addInitScript(() => {
     window.__q = []; window.__vt = 0;
     window.requestAnimationFrame = cb => { window.__q.push(cb); return window.__q.length; };
@@ -26,6 +26,7 @@ const fs = require('fs'), path = require('path');
     const m = t.match(/VSES\|(\S+)\|([\d.]+)\|([\d.]+)/);
     if (m && started) ses.write(frame + ' ' + m[1] + ' ' + m[2] + ' ' + m[3] + '\n');
   });
+  const cdp = await page.context().newCDPSession(page);
   await page.goto(url, { waitUntil: 'load', timeout: 120000 });
   // yukleme + acilis: kayit yok, kareleri hizla ilerlet
   const t0 = Date.now();
@@ -37,8 +38,11 @@ const fs = require('fs'), path = require('path');
   // kayit: her adimda bir kare
   while (!done && frame < 100 * 30) {
     await page.evaluate(() => window.__step());
-    // toDataURL bazi projelerde (preserveDrawingBuffer yok) siyah donuyordu: birlesik sayfa goruntusu al
-    await page.screenshot({ path: path.join(dir, String(frame).padStart(5, '0') + '.jpg'), type: 'jpeg', quality: 92 });
+    // playwright'in screenshot'i rAF bekliyor (rAF bizde): dogrudan CDP ile al
+    let g = null;
+    for (let d = 0; d < 20 && !g; d++) { try { g = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 92, optimizeForSpeed: true }); } catch (e) { await new Promise(r => setTimeout(r, 250)); } }
+    if (!g) { console.log('kare alinamadi', frame); break; }
+    fs.writeFileSync(path.join(dir, String(frame).padStart(5, '0') + '.jpg'), Buffer.from(g.data, 'base64'));
     frame++;
     if (frame % 150 === 0) console.log('kare', frame);
   }
