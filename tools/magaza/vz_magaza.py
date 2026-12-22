@@ -48,5 +48,5 @@ def grafik(l):
     a=Image.open(A+'ari_uc.png').resize((400,400),Image.LANCZOS); z.alpha_composite(a,(610,52)); z.convert('RGB').save(f'{O}/one_cikan_{l}.png')
 for l in YAZI:
     grafik(l)
-    for i in range(6): yap(l,i,1206,2622,f'ios_{l}_{i+1}.png'); yap(l,i,1080,1920,f'play_{l}_{i+1}.png')
+    for i in range(6): yap(l,i,1206,2622,f'ios_{l}_{i+1}.png'); yap(l,i,1320,2868,f'ios69_{l}_{i+1}.png'); yap(l,i,1080,1920,f'play_{l}_{i+1}.png')
 Image.open(R+'../Icon/app_icon_1024.png').resize((512,512),Image.LANCZOS).save(O+'/play_ikon_512.png'); print('tamam')

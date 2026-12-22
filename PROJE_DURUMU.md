@@ -8,7 +8,7 @@
 - 300 bölüm TR + 300 bölüm EN (her dilin kendi kelimeleri), 300'den sonra usta turu (180 bölümlük aynalı/zor dönüşler).
 - Uzun Uçuş (bitmeyen mod), Harf Peteği (kelime koleksiyonu), Bal Kavanozu, Çayırlar haritası, Balcı, ayarlar, öğretici kartlar.
 - İpucu her zaman o anki durumdan hesaplanır; yol çıkmazsa kaç uçuş geri alınacağını söyler (Çay Ocağı'ndaki "geri al" hatası burada yok).
-- Reklam (AdMob TEST kimlikleri), satın alma kodu, yerel hatırlatma, iOS ad-hoc hattı.
+- Reklam (iOS gerçek AdMob kimlikleri, Android TEST), satın alma kodu, yerel hatırlatma, iOS ad-hoc hattı.
 - Mağaza: `magaza/metinler.md`, `magaza/out` (iOS 1206×2622 + Play 1080×1920 ×6 ×2 dil, öne çıkan 1024×500, ikon 512), `magaza/video` (App Store, dikey, yatay), `tools/reklam/cikti` (oynanabilir reklam).
 
 ## Denetimler (22 Ara)
@@ -24,6 +24,7 @@
 "İnsan botu" (yaygın kelimelerin bir kısmını gören, açgözlü oyuncu) kazanma oranı: ilk 20 bölüm %61, 20–60 %35, 100–200 ~%20, sonrası ~%15. Ayar: `tools/levels/Program.cs` → `AyarOf().hedef`.
 
 ## Değişiklik günlüğü
+- **22 Ara 2026 12:55 (bulut)** — App Store Connect kaydı açıldı ("Vızır: Kelime Uçuşu", tr, SKU vizir). AdMob iOS: uygulama ~6004478900, geçiş /3058238012, ödüllü /5422024972 → `VZAds.cs` + ayar dosyası; Android hâlâ TEST. 6,9" görseller `magaza/out/ios69_*.jpg`, ürün inceleme görseli `iap.jpg`. YouTube (D&S Co. kanalı, liste dışı): TR yatay cw_dVfn8TwY, TR dikey bqk_rm-F9VU, EN yatay HiCz293qc74, EN dikey k8PT0mOFX5w. Mağazaya yükleme `dedemindeposu-ios` deposu `yayin` dalı (`yayin.py`).
 - **22 Ara 2026 09:18** — Kullanıcı telefonda denedi, zorluğu onayladı ("Zorluk harika"). Bölümler ve uçuş sınırları bu hâliyle sabit; sorulmadan değiştirilmez.
 - **22 Ara 2026 10:40 (bulut)** — Mağaza görselleri, tanıtım videoları, son iPhone derlemesi (2).
 - **22 Ara 2026 09:30 (bulut)** — Türkçe sözlük genişledi (sayılar, dönüş/geçiş gibi adlar, edilmek/yaptırmak); Uzun Uçuş'ta her zaman yaygın kelime garantisi (`VZOyun.KelimeEk`).
