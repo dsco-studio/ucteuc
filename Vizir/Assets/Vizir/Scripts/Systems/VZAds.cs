@@ -12,18 +12,18 @@ namespace Vizir
     // Reklamlar (Google AdMob): odullu reklam (oyuncu ister) + bolum arasi gecis reklami.
     // Gizlilik: Google UMP onay penceresi (AB/KVKK); iOS'ta ATT istegi UMP mesajiyla gelir (AdMob panelinde IDFA mesaji acilmali).
     // "Reklamlari kaldir" satin alinirsa gecis reklami hic cikmaz; odullu reklam istege bagli kalir.
-    // KIMLIKLER: iOS gercek AdMob kimlikleri; Android hala GOOGLE TEST kimligi (Play kaydindan once degisecek). Test icin Google test kimliklerine donmek gerekmez; editorde reklam gosterilmez
+    // KIMLIKLER: gercek AdMob kimlikleri (iOS + Android), 22 Ara 2026. Test icin Google test kimliklerine donmek gerekmez; editorde reklam gosterilmez
     // (uygulama kimlikleri Editor/VZAdsSetup.cs ile GoogleMobileAdsSettings'e yazilir).
     public static class VZAds
     {
-        public const string AndroidAppId = "ca-app-pub-3940256099942544~3347511713";   // GOOGLE TEST kimligi
+        public const string AndroidAppId = "ca-app-pub-3947173934640302~7278032121";   // AdMob (22 Ara 2026)
         public const string IosAppId = "ca-app-pub-3947173934640302~6004478900";       // AdMob (22 Ara 2026)
 #if UNITY_IOS
         const string InterstitialId = "ca-app-pub-3947173934640302/3058238012";        // iOS Gecis
         const string RewardedId = "ca-app-pub-3947173934640302/5422024972";            // iOS Odullu
 #else
-        const string InterstitialId = "ca-app-pub-3940256099942544/1033173712";        // GOOGLE TEST Android Gecis
-        const string RewardedId = "ca-app-pub-3940256099942544/5224354917";            // GOOGLE TEST Android Odullu
+        const string InterstitialId = "ca-app-pub-3947173934640302/8232021148";        // Android Gecis
+        const string RewardedId = "ca-app-pub-3947173934640302/4292776131";            // Android Odullu
 #endif
         // gecis reklami kurallari
         public const int FirstLevel = 10;           // bu bolumden once hic gecis reklami yok
