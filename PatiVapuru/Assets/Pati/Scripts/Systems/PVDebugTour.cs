@@ -12,9 +12,9 @@ namespace PatiVapuru
     {
         static string Url => Application.absoluteURL ?? "";
 #if UNITY_EDITOR
-        public static bool Wanted => false; public static bool VideoMode => false; public static bool BotWanted => false;
+        public static bool Wanted => false; public static bool VideoMode => false; public static bool BotWanted => false; public static bool MagazaWanted => false;
 #else
-        public static bool Wanted => Url.Contains("tasma=1"); public static bool VideoMode => Url.Contains("video=1"); public static bool BotWanted => Url.Contains("bot=");
+        public static bool Wanted => Url.Contains("tasma=1"); public static bool VideoMode => Url.Contains("video=1"); public static bool BotWanted => Url.Contains("bot="); public static bool MagazaWanted => Url.Contains("sahne=");
 #endif
         static bool WebShots => Url.Contains("ekran=1"); static bool Slow => Url.Contains("yavas=1");
         static float Cek { get { var b = Param("bek"); return b == null ? 5f : float.Parse(b, System.Globalization.CultureInfo.InvariantCulture); } }
@@ -22,10 +22,10 @@ namespace PatiVapuru
         static string Param(string k) { var m = System.Text.RegularExpressions.Regex.Match(Url, k + "=([^&#]+)"); return m.Success ? m.Groups[1].Value : null; }
         static KeyValuePair<string, Action> Step(string n, Action a) => new KeyValuePair<string, Action>(n, a);
 
-        public static bool Sessiz => Wanted || BotWanted || VideoMode;   // tanitim kartlari kendiliginden acilmasin
+        public static bool Sessiz => Wanted || BotWanted || VideoMode || MagazaWanted;   // tanitim kartlari kendiliginden acilmasin
         static void Vitrin(int bolum, int yapi = 13)
         {
-            PVSave.level = bolum; PVSave.balik = 1240; PVSave.ogretici = 0x7FFFFFFF; for (int i = 0; i < 4; i++) PVSave.Yardimci(i, 3 - PVSave.Yardimci(i)); for (int m = 0; m < 5; m++) for (int k = 0; k < 5; k++) if (m * 5 + k < yapi) PVSave.YapiYap(m, k); PVSave.mahalle = Mathf.Min(4, yapi / 5);
+            PVSave.level = bolum; PVSave.balik = 1240; PVSave.ogretici = 0x7FFFFFFF; for (int i = 0; i < 4; i++) PVSave.Yardimci(i, 3 - PVSave.Yardimci(i)); PVSave.TestYapi(yapi); PVSave.mahalle = Mathf.Min(4, yapi / 5);
         }
         static PVOyun O => PVApp.I.Oyun;
         static IEnumerator Bekle(float s) { yield return new WaitForSecondsRealtime(s); }
@@ -88,6 +88,25 @@ namespace PatiVapuru
                 float t = Time.realtimeSinceStartup; while (PVApp.I.ModalRoot.Find("Kaybettin") == null && Time.realtimeSinceStartup - t < 20) yield return null; bool g1 = PVApp.I.ModalRoot.Find("Kaybettin") != null; yield return Bekle(.6f); if (g1) foreach (var bt in PVApp.I.ModalRoot.Find("Kaybettin").GetComponentsInChildren<Button>()) if (bt.name == "Dugme:") bt.onClick.Invoke(); yield return Bekle(1.6f); bool g2 = g1 && O.S.yuva.Length == 6 && O.Hazir && PVSave.balik == 500 - PVSave.DevamFiyat; Debug.Log("BOT|akis|kaybet " + g1 + "|devam " + g2 + "|yer " + O.S.yuva.Length + "|" + O.Denetle());
             }
             Debug.Log("BOT_BITTI|" + ok + "|kotu " + kotu);
+        }
+
+        // Magaza goruntuleri: ?sahne=58:9:0.6,ev:1:10,kz:149&vlang=tr   bolum:hamle:bekleme | ev:mahalle:toplam yapi | kz:bolum. Goruntu alinirken oyun saati durur.
+        public static IEnumerator MagazaRun()
+        {
+            var app = PVApp.I; string l = Param("vlang") ?? "tr"; PVSave.lang = l; PVDunya.I.Kam.enabled = false; PVSave.reduceMotion = false; yield return Bekle(1f);
+            foreach (var sh in Param("sahne").Split(','))
+            {
+                var q = sh.Split(':'); UnityEngine.Random.InitState(7); PVUI.Sil(app.ModalRoot); string ad = l + "_" + sh.Replace(':', '_');
+                if (q[0] == "ev") { Vitrin(38, int.Parse(q[2])); PVSave.balik = 860; PVSave.mahalle = int.Parse(q[1]); app.EvGoster(); yield return Bekle(5f); }
+                else if (q[0] == "kz") { Vitrin(int.Parse(q[1]), 13); app.Oyna(int.Parse(q[1])); yield return Bekle(1.5f); PVPaneller.Kazandin(O); yield return Bekle(2.4f); }
+                else
+                {
+                    int n = int.Parse(q[0]), m = int.Parse(q[1]); Vitrin(n); app.Oyna(n); yield return Bekle(1.2f); var c = Cozucu.Coz(new Durum(O.B), 60000); for (int i = 0; i < m && i < c.Count; i++) { yield return O.BotHamle(c[i]); if (i < m - 5) while (O.S != null && !O.Bos) yield return null; else yield return Bekle(.42f); }
+                    yield return Bekle(float.Parse(q[2], System.Globalization.CultureInfo.InvariantCulture));
+                }
+                PVTime.Kat = .0001f; yield return Resim(ad); PVTime.Kat = 1;
+            }
+            Debug.Log("TASMA_BITTI|0");
         }
 
         // Tanitim videosu: 30 kare/sn sabit zaman (Time.captureFramerate); disaridaki Chrome her kareyi alir.

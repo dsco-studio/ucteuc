@@ -11,6 +11,7 @@ namespace PatiVapuru
         static readonly int[] yard = new int[YardimciSay]; static readonly int[] yapi = new int[MahalleSay];
         public static int Yardimci(int i, int ekle = 0) { yard[i] = Mathf.Max(0, yard[i] + ekle); return yard[i]; }
         public static bool YapiVar(int m, int i) => (yapi[m] & (1 << i)) != 0; public static void YapiYap(int m, int i) { yapi[m] |= 1 << i; Save(); }
+        public static void TestYapi(int toplam) { for (int m = 0; m < MahalleSay; m++) { yapi[m] = 0; for (int i = 0; i < YapiSay; i++) if (m * YapiSay + i < toplam) yapi[m] |= 1 << i; } }
         public static int YapiSayisi(int m) { int t = 0; for (int i = 0; i < YapiSay; i++) if (YapiVar(m, i)) t++; return t; }
         public static bool MahalleBitti(int m) => YapiSayisi(m) >= YapiSay;
         public static int ToplamYapi { get { int t = 0; for (int m = 0; m < MahalleSay; m++) t += YapiSayisi(m); return t; } }

@@ -48,12 +48,12 @@ namespace PatiVapuru
             var ort = PVUI.Doldur(PVUI.Kutu(tuval, "Acilis", Vector2.zero, Vector2.zero)); PVUI.Zemin(ort, "acilis_tam"); var gr = PVUI.Grup(ort.gameObject);
             yield return null; yield return null;
             _ = PVBolumler.Sayi; yield return null; foreach (var m in new[] { "kedi", "vapur4", "vapur6", "vapur8" }) PVModel.Al(m); yield return null;
-            if (PVSave.level == 1 && !PVDebugTour.Wanted && !PVDebugTour.VideoMode) Oyna(1); else EvGoster();   // ilk acilista dogrudan ilk bolum
+            if (PVSave.level == 1 && !PVDebugTour.Sessiz) Oyna(1); else EvGoster();   // ilk acilista dogrudan ilk bolum
             yield return PVTime.Wait(0.5f);
             yield return PVAnim.Run(0.35f, t => gr.alpha = 1 - t); Destroy(ort.gameObject);
             PVAds.Init(); PVStore.Init(); PVPush.Reschedule();
             if (PVDebugTour.VideoMode) StartCoroutine(PVDebugTour.VideoRun());
-            else if (PVDebugTour.Wanted) StartCoroutine(PVDebugTour.Run());
+            else if (PVDebugTour.Wanted) StartCoroutine(PVDebugTour.Run()); else if (PVDebugTour.MagazaWanted) StartCoroutine(PVDebugTour.MagazaRun());
             else if (PVDebugTour.BotWanted) StartCoroutine(PVDebugTour.BotRun());
         }
 
