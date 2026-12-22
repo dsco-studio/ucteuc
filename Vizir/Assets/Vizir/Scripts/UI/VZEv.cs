@@ -52,7 +52,7 @@ namespace Vizir
             dolgu.rectTransform.sizeDelta = new Vector2(Mathf.Max(44, BarBoy * o), 44); dolgu.enabled = VZSave.kavanoz > 0; bool dolu = VZSave.kavanoz >= h;
             kavT.text = dolu ? VZLoc.T("al") : VZSave.kavanoz + "/" + h; kavIsik.SetActive(dolu); harfNokta.SetActive(VZHarfPetegi.OdulVar());
         }
-        void KavanozTik()
+        public void KavanozTik()
         {
             if (VZSave.kavanoz < VZSave.KavanozHedef) { VZPaneller.Bilgi("ev.kavanoz", "ic_kavanoz", VZLoc.T("ev.kavanozBilgi")); return; }
             int od = VZSave.KavanozOdul; VZSave.kavanoz -= VZSave.KavanozHedef; VZSave.kavanozSira++; VZSave.bal += od; int gc = VZSave.kavanozSira % 3; VZSave.Guc(gc, 1); VZSave.Save(); VZAudio.Odul();

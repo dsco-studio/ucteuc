@@ -25,8 +25,8 @@ namespace Vizir
 #if UNITY_WEBGL && !UNITY_EDITOR
             {   // onizleme: ?bolum=37 o bolumden baslar; ?dil=en
                 var url = Application.absoluteURL ?? ""; var m = System.Text.RegularExpressions.Regex.Match(url, "bolum=([0-9]+)");
-                if (m.Success) VZSave.level = Mathf.Clamp(int.Parse(m.Groups[1].Value), 1, 9999);
                 if (url.Contains("dil=en")) VZSave.lang = VZDil.Kod = "en"; if (url.Contains("dil=tr")) VZSave.lang = VZDil.Kod = "tr";
+                if (m.Success) VZSave.level = Mathf.Clamp(int.Parse(m.Groups[1].Value), 1, 9999);
             }
 #endif
             var cam = Camera.main; if (cam != null) { cam.backgroundColor = VZRenk.H("BFE3F5"); cam.clearFlags = CameraClearFlags.SolidColor; cam.cullingMask = 0; }

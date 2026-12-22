@@ -73,6 +73,13 @@ namespace Vizir
                 }
                 float t = Time.realtimeSinceStartup; while (VZApp.I.ModalRoot.childCount == 0 && Time.realtimeSinceStartup - t < 6) yield return null; bool kaz = VZApp.I.ModalRoot.Find("Kazandin") != null; if (kaz) ok++; else kotu++; Debug.Log("BOT|" + n + "|" + (kaz ? "kazandi" : "KAZANAMADI") + "|" + O.S.ucus + "/" + O.S.sinir + not + "|" + (Time.realtimeSinceStartup - t0).ToString("0.0") + "sn");
             }
+            {   // hak bitti -> +2 ucus -> kazan -> siradaki bolum; ve hak bitti -> son ucusu geri al
+                IEnumerator Panel(string ad) { float t = Time.realtimeSinceStartup; while (VZApp.I.ModalRoot.Find(ad) == null && Time.realtimeSinceStartup - t < 8) yield return null; yield return new WaitForSecondsRealtime(0.5f); }
+                void Bas(string pencere, string dugme) { foreach (var bt in VZApp.I.ModalRoot.Find(pencere).GetComponentsInChildren<Button>()) if (bt.name == "Dugme:" + VZLoc.T(dugme)) { bt.onClick.Invoke(); return; } Debug.Log("BOT|dugme yok " + dugme); }
+                VZSave.bal = 500; VZApp.I.Oyna(20); yield return null; yield return null; O.S.sinir = 1; var c = O.S.L.cozum; yield return O.BotUc(c[0], 0); yield return Panel("Kaybettin"); Bas("Kaybettin", "kb.geri"); yield return new WaitForSecondsRealtime(1f); bool g1 = O.S.ucus == 0 && O.Hazir && !O.Bitti && VZApp.I.ModalRoot.childCount == 0;
+                yield return O.BotUc(c[0], 0); yield return Panel("Kaybettin"); int once = VZSave.bal; Bas("Kaybettin", "kb.iki"); yield return new WaitForSecondsRealtime(1f); bool g2 = O.S.Kalan == 2 && O.Hazir && VZSave.bal < once; O.S.sinir = 9; for (int i = 1; i < c.Count; i++) yield return O.BotUc(c[i], 0); yield return Panel("Kazandin"); Bas("Kazandin", "kz.sonraki"); yield return new WaitForSecondsRealtime(1f);
+                Debug.Log("BOT|akis|geri " + g1 + "|arti2 " + g2 + "|sonraki " + (O != null && O.n == 21)); int kb = VZSave.bal; VZSave.kavanoz = VZSave.KavanozHedef + 5; VZApp.I.EvGoster(); yield return null; VZApp.I.Ev.KavanozTik(); Debug.Log("BOT|kavanoz|odul " + (VZSave.bal - kb) + "|kalan " + VZSave.kavanoz);
+            }
             // Uzun Ucus: ipucuyla bitene kadar
             VZApp.I.SonsuzOyna(); yield return null; yield return null; int k = 0; while (!O.Bitti && k < 60) { while (!O.Hazir) yield return null; var y = O.BotSonsuzYol(); if (y == null) { Debug.Log("BOT|sonsuz|kelime yok"); break; } yield return O.BotUc(y, 0); k++; } Debug.Log("BOT|sonsuz|" + k + " ucus|puan " + O.puan + "|nektar " + O.nektar);
             Debug.Log("BOT_BITTI|" + ok + "|kotu " + kotu);
