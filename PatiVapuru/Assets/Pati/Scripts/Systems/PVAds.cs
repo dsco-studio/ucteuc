@@ -166,6 +166,7 @@ namespace PatiVapuru
             ad.OnAdFullScreenContentClosed += () => M(finish);
             ad.OnAdFullScreenContentFailed += (AdError e) => M(finish);
             AudioListener.pause = true;
+            PVOlay.Gonder("inter_ad", "level", completedLevel);
             ad.Show();
         }
 
@@ -185,10 +186,12 @@ namespace PatiVapuru
         }
 
         // done(true) = oyuncu odulu hak etti
-        public static void ShowRewarded(Action<bool> done)
+        // yer: hangi teklif izletti (olay kaydi icin)
+        public static void ShowRewarded(Action<bool> done, string yer = "other")
         {
             if (!RewardedReady)
             {
+                PVOlay.Gonder("reward_ad_none", "place", yer);
                 PVToast.Show(PVLoc.T("ad.notReady"), 2f);
                 LoadRewarded();
                 done?.Invoke(false);
@@ -206,6 +209,7 @@ namespace PatiVapuru
                 AudioListener.pause = false;
                 ad.Destroy();
                 LoadRewarded();
+                PVOlay.Gonder("reward_ad", "place", yer, "earned", earned ? 1 : 0);
                 done?.Invoke(earned);
             };
             ad.OnAdFullScreenContentClosed += () => M(finish);
@@ -252,7 +256,7 @@ namespace PatiVapuru
                 await UnityServices.InitializeAsync();
                 sc = UnityIAPServices.StoreController();
                 sc.OnPurchasePending += OnPending;
-                sc.OnPurchaseFailed += f => Failed(f.FailureReason.ToString() + " " + f.Details);
+                sc.OnPurchaseFailed += f => { PVOlay.Gonder("iap_fail", "reason", f.FailureReason.ToString()); Failed(f.FailureReason.ToString() + " " + f.Details); };
                 sc.OnPurchaseConfirmed += o => Debug.Log("PatiVapuru IAP: satin alma onaylandi");
                 sc.OnPurchaseDeferred += d => Debug.Log("PatiVapuru IAP: odeme bekliyor (ertelendi)");
                 sc.OnProductsFetched += list => sc.FetchPurchases();
@@ -310,6 +314,7 @@ namespace PatiVapuru
             var p = sc != null ? sc.GetProductById(id) : null;
             if (!connected || p == null || !p.availableToPurchase) { PVToast.Show(PVLoc.T("iap.unavailable"), 2f); done?.Invoke(false); return; }
             pending = done;
+            PVOlay.Gonder("iap_start", "product", p.definition.id);
             sc.PurchaseProduct(p);
         }
 
@@ -319,6 +324,7 @@ namespace PatiVapuru
             var p = NoAdsProduct;
             if (!connected || p == null || !p.availableToPurchase) { PVToast.Show(PVLoc.T("iap.unavailable"), 2f); done?.Invoke(false); return; }
             pending = done;
+            PVOlay.Gonder("iap_start", "product", p.definition.id);
             sc.PurchaseProduct(p);
         }
 
@@ -373,6 +379,7 @@ namespace PatiVapuru
                 else if (fresh) PVToast.Show(PVLoc.T("iap.done"), 2.4f);
                 PVApp.I?.Yenile();
             }
+            PVOlay.Gonder("iap_ok");
             sc.ConfirmPurchase(order);
         }
 

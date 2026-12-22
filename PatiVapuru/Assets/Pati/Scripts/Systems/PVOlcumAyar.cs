@@ -6,8 +6,8 @@ namespace PatiVapuru
     // Firebase: Editor/Olcum/GoogleService-Info.plist (iOS) ve Editor/Olcum/google-services.json (Android).
     public static class PVOlcumAyar
     {
-        public const string FacebookAppId = "";
-        public const string FacebookClientToken = "";
+        public const string FacebookAppId = "1806692324378089";
+        public const string FacebookClientToken = "36bb8ecc8ef00f8c7c1654ba43b0db2e";
         public static bool FacebookVar => FacebookAppId.Length > 0 && FacebookClientToken.Length > 0;
     }
 }

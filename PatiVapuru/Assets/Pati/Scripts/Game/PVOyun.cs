@@ -11,7 +11,7 @@ namespace PatiVapuru
     public class PVOyun : MonoBehaviour, IPointerDownHandler
     {
         public const float ILK = 1.75f, ADIM = 1.72f, SER = 1.22f, ONX = 2.12f, YUVAZ = -.90f, KiyiX = 4.65f, SiraZ = -4.80f; const int Gorunen = 11;
-        public int n; public Durum S; public Bolum B; public PVHud Hud; public bool Bitti, Kaybetti; public int binen, enUzunSeri; Transform kok; float ppu;
+        public int n; public Durum S; public Bolum B; public PVHud Hud; public bool Bitti, Kaybetti, yardimli; public int binen, enUzunSeri; Transform kok; float ppu;
         class Olay { public Sefer s; public bool korna, hazir; }
         class IsG { public int no; public float yan, z; public List<PVKediG> kuyruk = new List<PVKediG>(); public Transform turnike; public PVEtiket turnikeY, fazla; public List<Transform> bulut = new List<Transform>(); public List<Olay> olay = new List<Olay>(); public bool sis; public int turnikeN; }
         class Halat { public PVVapurG a, b; public Transform[] t; }
@@ -253,10 +253,10 @@ namespace PatiVapuru
         {
             Kaybetti = true; Hud.Uyar(true); g.Titre(); PVAudio.Fail(); PVHaptics.Play(PVHaptics.Kind.Error); foreach (var v in yuva) if (v != null) v.Titre(); for (int i = 0; i < 3; i++) { PVEfekt.Hava(g.transform.position + Vector3.up * 1.5f, new Vector3((i - 1) * .7f, 1.6f, 0), PVEfekt.Goz.Damla, .22f, .1f, .8f, PVRenk.H("8FD3FF"), .5f); yield return PVTime.Wait(.22f); } yield return PVTime.Wait(.45f); PVPaneller.Kaybettin(this);
         }
-        public bool DevamOlur => S.yuva.Length < 8;
+        public bool DevamOlur => S.yuva.Length < 8; public int Sefer => bilet;
         public void Devam()   // bir bagalama yeri daha: batan vapur oraya gecer
         {
-            if (!Kaybetti || batan == null) return; S.Devam(batan); Kaybetti = false; Hud.Uyar(false); YuvaKur(); var g = batanG; int yv = batan.donusYuva; batan = null; batanG = null; StartCoroutine(DevamC(g, yv));
+            if (!Kaybetti || batan == null) return; yardimli = true; S.Devam(batan); Kaybetti = false; Hud.Uyar(false); YuvaKur(); var g = batanG; int yv = batan.donusYuva; batan = null; batanG = null; StartCoroutine(DevamC(g, yv));
         }
         IEnumerator DevamC(PVVapurG g, int yv) { aktif++; yield return PVTime.Wait(.35f); yuva[yv] = g; yield return g.Zipla(YuvaYer(yv, g.Boy), 0, YuvaOlcek); g.bekliyor = false; aktif--; }
 
@@ -265,12 +265,12 @@ namespace PatiVapuru
         {
             if (!Hazir) return; if (secim != 0) { bool ayni = secim == i + 1; SecimBitir(false); if (ayni) return; } if (PVSave.level < PVSave.YardimciBolum[i] && n < PVSave.YardimciBolum[i]) { PVAudio.Kilit(); PVToast.Show(PVLoc.F("y.kilit", PVSave.YardimciBolum[i])); return; }
             if (PVSave.Yardimci(i) <= 0) { PVPaneller.YardimciAl(this, i); return; }
-            if (i == 1) { if (S.yuva.Length >= 7) { PVToast.Show(PVLoc.T("y.enCok")); return; } PVSave.Yardimci(1, -1); PVSave.Save(); StartCoroutine(EkIskele()); }
-            else if (i == 2) { int kal = 0; foreach (var l in serit) kal += l.Count; if (kal < 2) { PVToast.Show(PVLoc.T("y.bos")); return; } PVSave.Yardimci(2, -1); PVSave.Save(); StartCoroutine(Lodos()); }
+            if (i == 1) { if (S.yuva.Length >= 7) { PVToast.Show(PVLoc.T("y.enCok")); return; } yardimli = true; PVSave.Yardimci(1, -1); PVSave.Save(); StartCoroutine(EkIskele()); }
+            else if (i == 2) { int kal = 0; foreach (var l in serit) kal += l.Count; if (kal < 2) { PVToast.Show(PVLoc.T("y.bos")); return; } yardimli = true; PVSave.Yardimci(2, -1); PVSave.Save(); StartCoroutine(Lodos()); }
             else { secim = i + 1; Hud.Secim(PVLoc.T("y.sec" + i), i); OnleriAc(); }
             Hud.YardimciYaz();
         }
-        public void SecimBitir(bool kullan) { int i = secim - 1; secim = 0; if (kullan) { PVSave.Yardimci(i, -1); PVSave.Save(); } Hud.Secim(null, -1); Hud.YardimciYaz(); OnleriAc(); }
+        public void SecimBitir(bool kullan) { int i = secim - 1; secim = 0; if (kullan) { yardimli = true; PVSave.Yardimci(i, -1); PVSave.Save(); } Hud.Secim(null, -1); Hud.YardimciYaz(); OnleriAc(); }
         IEnumerator EkIskele() { S.YuvaEkle(); YuvaKur(); PVAudio.Insa(); yield return null; }
         IEnumerator Lodos()
         {

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "463026299413",
+    "project_id": "dsco-yayin-robotu",
+    "storage_bucket": "dsco-yayin-robotu.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:463026299413:android:dacf9102f221483968241c",
+        "android_client_info": {
+          "package_name": "com.dsco.pativapuru"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA9JBQ6tsjD3Uw810oVYSDLhoOsN27sRQY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -6,7 +6,7 @@ namespace PatiVapuru
     public static class PVSave
     {
         const string P = "pv1_"; public const int YardimciSay = 4, MahalleSay = 5, YapiSay = 5;
-        public static bool Loaded; public static int level = 1, balik, interCount, ogretici, seri, enSeri, tasinan, mahalle, kazanilan;
+        public static bool Loaded; public static int level = 1, balik, interCount, ogretici, seri, enSeri, tasinan, mahalle, kazanilan, puan;
         public static bool music = true, sfx = true, haptics = true, reduceMotion, noAds, remind, inceleSoruldu, renkKoru; public static string lang = "tr";
         static readonly int[] yard = new int[YardimciSay]; static readonly int[] yapi = new int[MahalleSay];
         public static int Yardimci(int i, int ekle = 0) { yard[i] = Mathf.Max(0, yard[i] + ekle); return yard[i]; }
@@ -19,7 +19,7 @@ namespace PatiVapuru
         public static void Load()
         {
             Loaded = true; int I(string k, int v) => PlayerPrefs.GetInt(P + k, v); bool B(string k, int v = 0) => PlayerPrefs.GetInt(P + k, v) == 1;
-            level = Mathf.Max(1, I("bolum", 1)); balik = I("balik", 0); interCount = I("inter", 0); ogretici = I("ogretici", 0); seri = I("seri", 0); enSeri = I("enSeri", 0); tasinan = I("tasinan", 0); mahalle = Mathf.Clamp(I("mahalle", 0), 0, MahalleSay - 1); kazanilan = I("kazanilan", 0);
+            level = Mathf.Max(1, I("bolum", 1)); balik = I("balik", 0); interCount = I("inter", 0); ogretici = I("ogretici", 0); seri = I("seri", 0); enSeri = I("enSeri", 0); tasinan = I("tasinan", 0); mahalle = Mathf.Clamp(I("mahalle", 0), 0, MahalleSay - 1); kazanilan = I("kazanilan", 0); puan = I("puan", 0);
             music = B("muzik", 1); sfx = B("ses", 1); haptics = B("titresim", 1); reduceMotion = B("azHareket", PVPlatform.SystemReduceMotion() ? 1 : 0); noAds = B("noads"); remind = B("hatirlat"); inceleSoruldu = B("incele"); renkKoru = B("renkKoru");
             for (int i = 0; i < YardimciSay; i++) yard[i] = I("y" + i, 0); for (int i = 0; i < MahalleSay; i++) yapi[i] = I("m" + i, 0);
             lang = PlayerPrefs.GetString(P + "dil", PVLoc.Cihaz()); if (System.Array.IndexOf(PVLoc.Langs, lang) < 0) lang = "en";
@@ -27,7 +27,7 @@ namespace PatiVapuru
         public static void Save()
         {
             if (!Loaded) return; void I(string k, int v) => PlayerPrefs.SetInt(P + k, v); void B(string k, bool v) => PlayerPrefs.SetInt(P + k, v ? 1 : 0);
-            I("bolum", level); I("balik", balik); I("inter", interCount); I("ogretici", ogretici); I("seri", seri); I("enSeri", enSeri); I("tasinan", tasinan); I("mahalle", mahalle); I("kazanilan", kazanilan);
+            I("bolum", level); I("balik", balik); I("inter", interCount); I("ogretici", ogretici); I("seri", seri); I("enSeri", enSeri); I("tasinan", tasinan); I("mahalle", mahalle); I("kazanilan", kazanilan); I("puan", puan);
             B("muzik", music); B("ses", sfx); B("titresim", haptics); B("azHareket", reduceMotion); B("noads", noAds); B("hatirlat", remind); B("incele", inceleSoruldu); B("renkKoru", renkKoru);
             for (int i = 0; i < YardimciSay; i++) I("y" + i, yard[i]); for (int i = 0; i < MahalleSay; i++) I("m" + i, yapi[i]); PlayerPrefs.SetString(P + "dil", lang); PlayerPrefs.Save();
         }

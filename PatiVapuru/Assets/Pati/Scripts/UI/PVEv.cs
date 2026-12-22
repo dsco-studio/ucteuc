@@ -64,7 +64,7 @@ namespace PatiVapuru
         void Kur(int i)
         {
             if (mesgul) return; int f = PVSave.YapiFiyat(m, i); if (PVSave.balik < f) { PVAudio.Kilit(); PVToast.Show(PVLoc.F("ev.eksik", PVPaneller.Sayi(f - PVSave.balik))); return; }
-            mesgul = true; PVSave.balik -= f; PVSave.YapiYap(m, i); Yenile(); Baslik(); StartCoroutine(KurC(i));
+            mesgul = true; PVSave.balik -= f; PVOlay.Harcadi(f, "building_" + m + "_" + i); PVSave.YapiYap(m, i); Yenile(); Baslik(); StartCoroutine(KurC(i));
         }
         IEnumerator KurC(int i)
         {
