@@ -20,6 +20,10 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-22 13:45 — Google kapalı testi ONAYLADI, testçiler başladı; Apple'a yeniden gönderildi
+- Google Play: Kapalı test – Alpha ETKİN (1.0.0, kod 1). Testers Community'ye gönderildi (Starter, 15 testçi, 1 kredi; Serkan 5 kredi aldı ve onayladı 13:25). Katılım: https://play.google.com/apps/testing/com.dsco.ucteuc. ~5-7 Ocak: Play'de üretim başvurusu (AEA + Birleşik Krallık hariç).
+- Apple: 1.0.0 derleme 8 (nargilesiz, izleme izni düzeltilmiş) + 5 ürün → WAITING_FOR_REVIEW (13:36). Onaydan sonra otomatik yayın.
+
 ### 2026-12-22 13:25 — GOOGLE PLAY İNCELEMESİNE GÖNDERİLDİ (kapalı test; Serkan onayladı 12:15)
 - Mağaza girişi tr/en/de/az (metin, simge, öne çıkan, 6'şar görsel, video), YZ etiketi hepsinde. AAB 1 (1.0.0), hedef SDK 36, imza Pırıl Halı anahtarı (`imzali-ucteuc` dalı, `dedemindeposu`). Kapalı test – Alpha: 178 ülke, `testers-community@googlegroups.com`, geri bildirim dsco.studio@icloud.com. 19 değişiklik incelemede.
 - 5 ürün etkin (`satin-al`; 2,99 / 4,99 / 0,99 / 2,99 / 6,99 USD; TR 184,99 / 309,99 / 60,99 / 184,99 / ...). AdMob AB rıza mesajı artık 10 uygulamada (iki yeni oyun × iOS/Android eklendi).
