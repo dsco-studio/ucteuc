@@ -57,10 +57,10 @@ namespace Vizir
             else if (VZDebugTour.BotWanted) StartCoroutine(VZDebugTour.BotRun());
         }
 
-        void Temizle() { VZUI.Sil(EkranRoot); VZUI.Sil(ModalRoot); Ev = null; Oyun = null; }
+        void Temizle() { if (Oyun != null) VZOlay.BolumBitti(false, Oyun.S != null ? Oyun.S.ucus : 0, 0, Oyun.yardimli, Oyun.Bitti ? "moves" : "quit"); VZUI.Sil(EkranRoot); VZUI.Sil(ModalRoot); Ev = null; Oyun = null; }
         public void EvGoster() { Temizle(); Ev = VZEv.Kur(EkranRoot); VZAudio.SetGameMusic(false); }
-        public void Oyna(int n) { Temizle(); Oyun = VZOyun.Kur(EkranRoot, n, false); VZAudio.SetGameMusic(true); }
-        public void SonsuzOyna() { Temizle(); Oyun = VZOyun.Kur(EkranRoot, 0, true); VZAudio.SetGameMusic(true); }
+        public void Oyna(int n) { Temizle(); VZOlay.BolumBasla(n, n < VZSave.level ? "replay" : "normal"); Oyun = VZOyun.Kur(EkranRoot, n, false); VZAudio.SetGameMusic(true); }
+        public void SonsuzOyna() { Temizle(); VZOlay.BolumBasla(0, "endless"); Oyun = VZOyun.Kur(EkranRoot, 0, true); VZAudio.SetGameMusic(true); }
         public void Yenile() { if (Ev != null) Ev.Yenile(); if (Oyun != null) Oyun.Yenile(); VZDukkan.Yenile(); }
         public void DilDegis(string l) { VZSave.lang = l; VZDil.Kod = l; VZSave.Save(); EvGoster(); }
         void OnApplicationPause(bool p) { if (p) VZSave.Save(); }

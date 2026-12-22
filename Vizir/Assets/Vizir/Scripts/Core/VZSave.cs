@@ -11,7 +11,7 @@ namespace Vizir
         const string P = "vz1_";
         public static bool Loaded;
         public static int bal, interCount, ogretici, kavanoz, kavanozSira, sonsuzRekor, sonsuzOyun, toplamKelime;
-        public static bool music = true, sfx = true, haptics = true, reduceMotion, noAds, remind, inceleSoruldu;
+        public static bool music = true, sfx = true, haptics = true, reduceMotion, noAds, remind, inceleSoruldu; public static int puan;
         public static string lang = "tr", enUzun = "";
         static readonly int[] guc = new int[3];               // 0 ipucu, 1 joker, 2 kanat
         static readonly Dictionary<string, int> seviye = new Dictionary<string, int>();
@@ -50,7 +50,7 @@ namespace Vizir
             sonsuzRekor = PlayerPrefs.GetInt(P + "sonsuz", 0); sonsuzOyun = PlayerPrefs.GetInt(P + "sonsuzOyun", 0); toplamKelime = PlayerPrefs.GetInt(P + "toplamKelime", 0);
             music = PlayerPrefs.GetInt(P + "muzik", 1) == 1; sfx = PlayerPrefs.GetInt(P + "ses", 1) == 1; haptics = PlayerPrefs.GetInt(P + "titresim", 1) == 1;
             reduceMotion = PlayerPrefs.GetInt(P + "azHareket", VZPlatform.SystemReduceMotion() ? 1 : 0) == 1; noAds = PlayerPrefs.GetInt(P + "noads", 0) == 1;
-            remind = PlayerPrefs.GetInt(P + "hatirlat", 0) == 1; inceleSoruldu = PlayerPrefs.GetInt(P + "incele", 0) == 1;
+            remind = PlayerPrefs.GetInt(P + "hatirlat", 0) == 1; inceleSoruldu = PlayerPrefs.GetInt(P + "incele", 0) == 1; puan = PlayerPrefs.GetInt(P + "puan", 0);
             enUzun = PlayerPrefs.GetString(P + "enUzun", "");
             lang = PlayerPrefs.GetString(P + "dil", Application.systemLanguage == SystemLanguage.Turkish ? "tr" : "en");
             if (lang != "tr" && lang != "en") lang = "en";
@@ -64,7 +64,7 @@ namespace Vizir
             if (!Loaded) return;
             void I(string k, int v) => PlayerPrefs.SetInt(P + k, v);
             I("bal", bal); I("inter", interCount); I("ogretici", ogretici); I("kavanoz", kavanoz); I("kavanozSira", kavanozSira); I("sonsuz", sonsuzRekor); I("sonsuzOyun", sonsuzOyun); I("toplamKelime", toplamKelime);
-            I("muzik", music ? 1 : 0); I("ses", sfx ? 1 : 0); I("titresim", haptics ? 1 : 0); I("azHareket", reduceMotion ? 1 : 0); I("noads", noAds ? 1 : 0); I("hatirlat", remind ? 1 : 0); I("incele", inceleSoruldu ? 1 : 0);
+            I("muzik", music ? 1 : 0); I("ses", sfx ? 1 : 0); I("titresim", haptics ? 1 : 0); I("azHareket", reduceMotion ? 1 : 0); I("noads", noAds ? 1 : 0); I("hatirlat", remind ? 1 : 0); I("incele", inceleSoruldu ? 1 : 0); I("puan", puan);
             I("g0", guc[0]); I("g1", guc[1]); I("g2", guc[2]);
             PlayerPrefs.SetString(P + "dil", lang); PlayerPrefs.SetString(P + "enUzun", enUzun);
             foreach (var kv in seviye) I("bolum_" + kv.Key, kv.Value);

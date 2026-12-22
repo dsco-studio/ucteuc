@@ -166,6 +166,7 @@ namespace Vizir
             ad.OnAdFullScreenContentClosed += () => M(finish);
             ad.OnAdFullScreenContentFailed += (AdError e) => M(finish);
             AudioListener.pause = true;
+            VZOlay.Gonder("inter_ad", "level", completedLevel);
             ad.Show();
         }
 
@@ -185,10 +186,12 @@ namespace Vizir
         }
 
         // done(true) = oyuncu odulu hak etti
-        public static void ShowRewarded(Action<bool> done)
+        // yer: hangi teklif izletti (olay kaydi icin)
+        public static void ShowRewarded(Action<bool> done, string yer = "other")
         {
             if (!RewardedReady)
             {
+                VZOlay.Gonder("reward_ad_none", "place", yer);
                 VZToast.Show(VZLoc.T("ad.notReady"), 2f);
                 LoadRewarded();
                 done?.Invoke(false);
@@ -206,6 +209,7 @@ namespace Vizir
                 AudioListener.pause = false;
                 ad.Destroy();
                 LoadRewarded();
+                VZOlay.Gonder("reward_ad", "place", yer, "earned", earned ? 1 : 0);
                 done?.Invoke(earned);
             };
             ad.OnAdFullScreenContentClosed += () => M(finish);
@@ -252,7 +256,7 @@ namespace Vizir
                 await UnityServices.InitializeAsync();
                 sc = UnityIAPServices.StoreController();
                 sc.OnPurchasePending += OnPending;
-                sc.OnPurchaseFailed += f => Failed(f.FailureReason.ToString() + " " + f.Details);
+                sc.OnPurchaseFailed += f => { VZOlay.Gonder("iap_fail", "reason", f.FailureReason.ToString()); Failed(f.FailureReason.ToString() + " " + f.Details); };
                 sc.OnPurchaseConfirmed += o => Debug.Log("Vizir IAP: satin alma onaylandi");
                 sc.OnPurchaseDeferred += d => Debug.Log("Vizir IAP: odeme bekliyor (ertelendi)");
                 sc.OnProductsFetched += list => sc.FetchPurchases();
@@ -310,6 +314,7 @@ namespace Vizir
             var p = sc != null ? sc.GetProductById(id) : null;
             if (!connected || p == null || !p.availableToPurchase) { VZToast.Show(VZLoc.T("iap.unavailable"), 2f); done?.Invoke(false); return; }
             pending = done;
+            VZOlay.Gonder("iap_start", "product", p.definition.id);
             sc.PurchaseProduct(p);
         }
 
@@ -319,6 +324,7 @@ namespace Vizir
             var p = NoAdsProduct;
             if (!connected || p == null || !p.availableToPurchase) { VZToast.Show(VZLoc.T("iap.unavailable"), 2f); done?.Invoke(false); return; }
             pending = done;
+            VZOlay.Gonder("iap_start", "product", p.definition.id);
             sc.PurchaseProduct(p);
         }
 
@@ -373,6 +379,7 @@ namespace Vizir
                 else if (fresh) VZToast.Show(VZLoc.T("iap.done"), 2.4f);
                 VZApp.I?.Yenile();
             }
+            VZOlay.Gonder("iap_ok");
             sc.ConfirmPurchase(order);
         }
 

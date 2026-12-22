@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "121382126062",
+    "project_id": "dsco-vizir",
+    "storage_bucket": "dsco-vizir.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:121382126062:android:30c86213134cd73f048eff",
+        "android_client_info": {
+          "package_name": "com.dsco.vizir"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDiZk5A8fEGcqzzAPsg27KP4_gMNjSzUVI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

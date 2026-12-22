@@ -11,7 +11,7 @@ namespace Vizir
     // Oyun ekrani: altigen harf cayiri (bolum) ve gece cayiri (Uzun Ucus).
     public class VZOyun : MonoBehaviour
     {
-        public VZState S; public int n; public bool sonsuz; public bool Bitti;
+        public VZState S; public int n; public bool sonsuz; public bool Bitti, yardimli;
         class Goz { public RectTransform karoRt, ustRt; public Image karo, sus; public Text harf; public Vector2 yer; }
         Goz[] goz; RectTransform alan, karoK, cizgiK, harfK, efektK, ari; float hucre; Vector2 alanBoy;
         Image hap; Text hapT, ucusT, cicekT, balT, baslikT, puanT; Image[] madalya; Image ucusIkon, cicekIkon, nektarDolgu; RectTransform cicekHedef;
@@ -271,7 +271,7 @@ namespace Vizir
             secMod = i; HepsiniCiz(); Yenile(); Hap();
         }
         void BalYok() { VZToast.Show(VZLoc.T("balYok")); VZDukkan.Ac(); }
-        bool Ode(int i) { if (VZSave.Guc(i) > 0) { VZSave.Guc(i, -1); return true; } if (VZSave.bal >= GucFiyat[i]) { VZSave.bal -= GucFiyat[i]; VZAudio.Coin(); return true; } BalYok(); return false; }
+        bool Ode(int i) { yardimli = true; if (VZSave.Guc(i) > 0) { VZSave.Guc(i, -1); return true; } if (VZSave.bal >= GucFiyat[i]) { VZSave.bal -= GucFiyat[i]; VZOlay.Harcadi(GucFiyat[i], "helper" + i); VZAudio.Coin(); return true; } yardimli = false; BalYok(); return false; }
         void Sec(int i)
         {
             if (!Hedef(i)) { VZAudio.Error(); return; } int m = secMod; secMod = -1; if (!Ode(m - 1)) { HepsiniCiz(); Yenile(); Hap(); return; } ipucu.Clear(); ipucuYol = null; ipucuKelime = null;
@@ -291,8 +291,8 @@ namespace Vizir
             if (S.gecmis.Count == 0) { VZToast.Show(VZLoc.T("g.geriYok")); return; }
             var sonH = S.gecmis[S.gecmis.Count - 1];   // guc kullanimi geri alinirsa guc de geri gelir (hak harcanmaz)
             if (sonH.jokerGoz >= 0 || sonH.kanat) { VZSave.Guc(sonH.kanat ? 2 : 1, 1); GeriAl(); return; }
-            if (geriHak > 0) geriHak--; else if (VZSave.bal >= GeriFiyat) { VZSave.bal -= GeriFiyat; VZAudio.Coin(); }
-            else if (VZAds.RewardedReady) { VZAds.ShowRewarded(ok => { if (ok) { geriHak += 3; Yenile(); } }); return; } else { BalYok(); return; }
+            if (geriHak > 0) geriHak--; else if (VZSave.bal >= GeriFiyat) { VZSave.bal -= GeriFiyat; VZOlay.Harcadi(GeriFiyat, "undo"); VZAudio.Coin(); }
+            else if (VZAds.RewardedReady) { VZAds.ShowRewarded(ok => { if (ok) { geriHak += 3; Yenile(); } }, "undo"); return; } else { BalYok(); return; }
             GeriAl();
         }
         public void GeriAl()
