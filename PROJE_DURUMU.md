@@ -24,6 +24,7 @@
 "İnsan botu" (yaygın kelimelerin bir kısmını gören, açgözlü oyuncu) kazanma oranı: ilk 20 bölüm %61, 20–60 %35, 100–200 ~%20, sonrası ~%15. Ayar: `tools/levels/Program.cs` → `AyarOf().hedef`.
 
 ## Değişiklik günlüğü
+- **22 Ara 2026 13:45 (bulut)** — **Apple'a yeniden gönderildi:** 1.0.0 derleme 6 (temiz sözlük, izleme izni düzeltilmiş) + 5 ürün → WAITING_FOR_REVIEW (13:38). Google Play kapalı testi incelemede; onaylanınca Testers Community'ye 1 krediyle gönderilecek (Serkan onayladı 13:25, kalan kredi 4).
 - **22 Ara 2026 13:25 (bulut)** — **GOOGLE PLAY İNCELEMESİNE GÖNDERİLDİ** (kapalı test, Serkan onayladı 12:15): mağaza girişi tr/en, AAB 1 (1.0.0; `dedemindeposu` → `imzali-vizir`), 178 ülke, `testers-community@googlegroups.com`, 5 ürün etkin (2,99/4,99/0,99/2,99/6,99 USD). AdMob AB rıza mesajına eklendi. KALAN: onaydan sonra Testers Community kredisi (Serkan) → 14 gün → üretim başvurusu (AEA + BK hariç). Tarayıcı betikleri `main` dalında `tools/play/`.
 - **22 Ara 2026 12:50 (bulut)** — Sözlük temizliği: cinsel, uyuşturucu, alkol, tütün, kumar, şiddet kelimeleri kabul listesinden çıkarıldı (TR 75, EN 160; hiçbir bölüm çözümünde yoktu; `tools/kelime/*_kotu.txt`). Apple gönderimi (derleme 5) geri çekildi, yeni derlemeyle tekrar gönderilecek. Play Console kaydı: 4972052277579692588. Android imzası `dedemindeposu` → Actions "AAB imzala".
 - **22 Ara 2026 12:13 (bulut)** — **APPLE İNCELEMESİNE GÖNDERİLDİ**: 1.0.0 derleme 5 + 5 ürün, onaydan sonra otomatik yayın (Serkan onayladı). Android: imza anahtarı ve Play kaydı yok.
