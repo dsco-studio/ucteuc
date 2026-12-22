@@ -55,7 +55,7 @@ def yap(l,i,W,H,ad):
     for x in (px-fr/2,px+pw+fr/2):
         for y in np.arange(py+rd*1.25,H,W*.17): R=fr*.27; d.ellipse((x-R,y-R+k*.2,x+R,y+R+k*.2),fill=(150,110,40)); d.ellipse((x-R,y-R,x+R,y+R),fill=ALTIN)
     for x in (tx+tw*.16,tx+tw*.84): zincir(z,x,0,ty+k*2,k); 
-    T=emaye(tw,th,tb=='kir',k); golge(z,T.getchannel('A'),(tx,ty),W//50,W//60,120); z.alpha_composite(T,(tx,ty)); d=ImageDraw.Draw(z); p,q=YAZI[l][i]; ic=tw-k*17; f1=fnt(p,int(th*.27),ic); f2=fnt(q,int(th*.36),ic); kr=(120,18,20) if tb=='kir' else KOYU
+    T=emaye(tw,th,tb=='kir',k); golge(z,T.getchannel('A'),(tx,ty),W//50,W//60,120); z.alpha_composite(T,(tx,ty)); d=ImageDraw.Draw(z); p,q=YAZI[l][i]; ic=tw-k*22; f1=fnt(p,int(th*.27),ic); f2=fnt(q,int(th*.36),ic); kr=(120,18,20) if tb=='kir' else KOYU
     yaziz(d,(W/2,ty+th*.31),p,f1,(255,255,255),k*.55,kr); yaziz(d,(W/2,ty+th*.665),q,f2,(255,214,92),k*.75,kr)
     gen=int(W*.016); wy=int(H*.925) if dar else int(H*.915); koy=tuple(int(c*.86) for c in a); dalga(z,W,H,wy,gen,i*1.3+.6,tuple(int(c*.93+255*.07) for c in a),(236,250,255))
     g=fig(fg); fe=fe*(1 if dar else .80); gw=int(W*fe); gh=round(gw*g.height/g.width); g=g.resize((gw,gh),Image.LANCZOS); gx=int(W-gw*(.93 if fg.startswith('vapur') else 1.0)-W*.01) if yan>0 else int(W*.015); su=.12 if fg.startswith('vapur') else .05; gy=int(H*.962)-int(gh*(1-su)); golge(z,g.getchannel('A'),(gx,gy),W//45,W//70,110) if 1 else 0; z.alpha_composite(g,(max(0,gx),gy)) if gx+gw<=W else z.alpha_composite(g.crop((0,0,W-gx,gh)),(gx,gy))

@@ -23,7 +23,7 @@ namespace PatiVapuru
         {
             if (bindi || !gorunur) return; var p = transform.position; PVEfekt.Izle(new Vector3(p.x, taban0 + .012f, p.z), .66f * olcek / .76f, .52f * olcek / .76f, 0, new Color(.16f, .10f, .22f, .30f), PVEfekt.Goz.Nokta);
             if (PVSave.renkKoru && !gizli && PVApp.I.Oyun != null) PVEfekt.Isaret(p + new Vector3(0, uyuyor ? .62f : 1.0f, 0), .36f, PVRenk.Lacivert, PVPalet.Isaret[renk]);
-            if (uyuyor) { zz -= PVTime.Dt; if (zz < 0) { zz = 1.1f; PVEfekt.Hava(p + new Vector3(.1f, .45f, 0), new Vector3(.18f, .5f, 0), PVEfekt.Goz.Z, .12f, .27f, 1.5f, PVRenk.H("3B5B9A")); } }
+            if (uyuyor) { zz -= Mathf.Min(PVTime.Dt, .05f); if (zz < 0) { zz = 1.1f; PVEfekt.Hava(p + new Vector3(.1f, .45f, 0), new Vector3(.18f, .5f, 0), PVEfekt.Goz.Z, .12f, .27f, 1.5f, PVRenk.H("3B5B9A")); } }
         }
         public float taban0 = .305f;
         void Tek(IEnumerator e) { if (hareket != null) StopCoroutine(hareket); hareket = StartCoroutine(e); }
