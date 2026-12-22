@@ -10,7 +10,7 @@ sec=sys.argv[1].split(',') if len(sys.argv)>1 else ['vapur','uclu','uyku','ikili
 if 'vapur' in sec or 'vapur2' in sec:
     for ad,c,ks,dn in (('vapur','k','kmsypt',205),('vapur2','m','stmpbo',152)):
         if ad not in sec: continue
-        s=kur(1000,900,(0,0,.50),13,24,17); koy('v',birles(vapur(3)),(0,0,0),dn,1.0,RENK[c]); a=math.radians(dn)
+        s=kur(1100,1000,(0,0,.58),13,24,10.6); koy('v',birles(vapur(3)),(0,0,0),dn,1.0,RENK[c]); a=math.radians(dn)
         for i,(x,y) in enumerate(koltuk(3)): koy('k%d'%i,KEDI,(x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a),.68),(-14,10,6,-9,12,-4)[i],.60,RENK[ks[i]])
         bit(s,ad)
 if 'uclu' in sec:

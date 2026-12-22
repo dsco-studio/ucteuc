@@ -10,13 +10,13 @@ LAC=(20,49,92); KOYU=(11,35,66); KREM=(255,249,236); ALTIN=(255,201,77)
 SAHNE=[('SAHNE1',(58,190,222),(9,104,176),'lac','vapur',1,.60),('SAHNE2',(255,150,120),(214,62,86),'kir','kap',-1,.42),('ev_1_10',(92,214,190),(14,132,150),'lac','uclu',1,.62),('58_9_0.6',(160,140,240),(74,66,170),'lac','uyku',-1,.50),('kz_149',(255,196,90),(240,120,50),'kir','vapur2',1,.58),('ev_3_18',(70,120,200),(18,36,92),'lac','ikili',-1,.50)]
 SAHNE1,SAHNE2=os.environ.get('S1','21_6_0.5'),os.environ.get('S2','112_9_0.6')
 SAHNE=[(dict(SAHNE1=SAHNE1,SAHNE2=SAHNE2).get(s[0],s[0]),)+s[1:] for s in SAHNE]
-YAZI={'tr':[('Vapura dokun,','kedileri topla!'),('Yerler dolmadan','karşıya geçir!'),('Kendi elinle kur:','Kedi Sahili'),('Uykucular, halatlar,','sisli iskeleler'),('Yüzlerce bölüm,','gitgide zorlaşır'),('Süre yok, can yok:','keyfine bak')],
-'en':[('Tap a ferry,','pick up the cats!'),('Get them across','before space runs out!'),('Build your own','Cat Cove'),('Sleepyheads, ropes','and foggy piers'),('Hundreds of levels','that get tricky'),('No timers, no lives:','just relax')],
-'de':[('Fähre antippen,','Katzen einsammeln!'),('Alle hinüber, bevor','kein Platz mehr ist!'),('Bau sie selbst auf:','die Katzenbucht'),('Schlafmützen, Taue','und Nebelstege'),('Hunderte Level,','immer kniffliger'),('Keine Uhr, keine Leben:','einfach entspannen')],
-'es':[('Toca un ferri,','¡recoge los gatos!'),('¡Crúzalos antes de','quedarte sin sitio!'),('Construye tu propia','Cala Gatuna'),('Dormilones, cuerdas','y muelles con niebla'),('Cientos de niveles','cada vez más difíciles'),('Sin tiempo ni vidas:','solo relájate')],
-'fr':[('Touche un ferry,','embarque les chats !'),('Fais-les traverser','avant le trop-plein !'),('Construis toi-même','la Crique aux Chats'),('Dormeurs, cordages','et quais brumeux'),('Des centaines de niveaux','de plus en plus corsés'),('Ni chrono ni vies :','détends-toi')],
-'pt':[('Toque na balsa,','busque os gatos!'),('Atravesse todos','antes que lote!'),('Construa a sua','Enseada dos Gatos'),('Dorminhocos, cordas','e cais com neblina'),('Centenas de níveis','cada vez mais difíceis'),('Sem tempo, sem vidas:','só relaxe')],
-'it':[('Tocca un traghetto,','raccogli i gatti!'),('Portali di là prima','che finisca il posto!'),('Costruisci la tua','Baia dei Gatti'),('Dormiglioni, funi','e moli nella nebbia'),('Centinaia di livelli','sempre più tosti'),('Niente tempo né vite:','rilassati')]}
+YAZI={'tr':[('Vapura dokun,','kedileri topla!'),('Yerler dolmadan','karşıya geçir!'),('Kendi elinle kur:','Kedi Sahili'),('Uykucular, halatlar,','sürpriz vapurlar'),('Yüzlerce bölüm,','gitgide zorlaşır'),('Süre yok, can yok:','keyfine bak')],
+'en':[('Tap a ferry,','pick up the cats!'),('Get them across','before space runs out!'),('Build your own','Cat Cove'),('Sleepyheads, ropes','and more surprises'),('Hundreds of levels','that get tricky'),('No timers, no lives:','just relax')],
+'de':[('Fähre antippen,','Katzen einsammeln!'),('Alle hinüber, bevor','kein Platz mehr ist!'),('Bau sie selbst auf:','die Katzenbucht'),('Schlafmützen, Taue','und Überraschungen'),('Hunderte Level,','immer kniffliger'),('Keine Uhr, keine Leben:','einfach entspannen')],
+'es':[('Toca un ferri,','¡recoge los gatos!'),('¡Crúzalos antes de','quedarte sin sitio!'),('Construye tu propia','Cala Gatuna'),('Dormilones, cuerdas','y más sorpresas'),('Cientos de niveles','cada vez más difíciles'),('Sin tiempo ni vidas:','solo relájate')],
+'fr':[('Touche un ferry,','embarque les chats !'),('Fais-les traverser','avant le trop-plein !'),('Construis toi-même','la Crique aux Chats'),('Dormeurs, cordages','et autres surprises'),('Des centaines de niveaux','de plus en plus corsés'),('Ni chrono ni vies :','détends-toi')],
+'pt':[('Toque na balsa,','busque os gatos!'),('Atravesse todos','antes que lote!'),('Construa a sua','Enseada dos Gatos'),('Dorminhocos, cordas','e mais surpresas'),('Centenas de níveis','cada vez mais difíceis'),('Sem tempo, sem vidas:','só relaxe')],
+'it':[('Tocca un traghetto,','raccogli i gatti!'),('Portali di là prima','che finisca il posto!'),('Costruisci la tua','Baia dei Gatti'),('Dormiglioni, funi','e altre sorprese'),('Centinaia di livelli','sempre più tosti'),('Niente tempo né vite:','rilassati')]}
 SU=np.asarray(Image.open(A+'su_isik.png').convert('L')).astype(np.float32)/255
 def kapla(im,W,H): r=max(W/im.width,H/im.height); im=im.resize((round(im.width*r)+1,round(im.height*r)+1),Image.LANCZOS); x,y=(im.width-W)//2,(im.height-H)//2; return im.crop((x,y,x+W,y+H))
 def fnt(s,b,w):
@@ -63,7 +63,7 @@ def yap(l,i,W,H,ad):
 def grafik(l):
     W,H=1024,500; z=deniz(W,H,(74,204,232),(10,112,186),.20); lo=Image.open(K+f"tools/art/cikti/logo_{'tr' if l=='tr' else 'en'}.png").convert('RGBA'); lo=lo.crop(lo.getbbox()); w=500; h=round(w*lo.height/lo.width); 
     if h>310: h=310; w=round(h*lo.width/lo.height)
-    dalga(z,W,H,390,12,.4,(22,132,200),(236,250,255)); g=fig('vapur'); gw=520; g=g.resize((gw,round(gw*g.height/g.width)),Image.LANCZOS); z.alpha_composite(g,(490,440-g.height)); dalga(z,W,H,428,11,2.1,(10,100,170),(236,250,255)); lo=lo.resize((w,h),Image.LANCZOS); z.alpha_composite(lo,(268-w//2,30)); d=ImageDraw.Draw(z)
+    dalga(z,W,H,390,12,.4,(22,132,200),(236,250,255)); g=fig('vapur'); gh=432; g=g.resize((round(gh*g.width/g.height),gh),Image.LANCZOS); z.alpha_composite(g,(770-g.width//2,452-gh)); dalga(z,W,H,428,11,2.1,(10,100,170),(236,250,255)); lo=lo.resize((w,h),Image.LANCZOS); z.alpha_composite(lo,(268-w//2,30)); d=ImageDraw.Draw(z)
     T=emaye(470,74,True,5); z.alpha_composite(T,(33,372)); d=ImageDraw.Draw(z); s={'tr':'Kedileri vapura bindir!','en':'All aboard, kitties!','de':'Alle Katzen an Bord!','es':'¡Todos a bordo!','fr':'Tous les chats à bord !','pt':'Todos a bordo!','it':'Tutti a bordo!'}[l]; yaziz(d,(268,408),s,fnt(s,34,360),(255,255,255),3,(120,18,20)); z.convert('RGB').save(f'{O}/one_cikan_{l}.png')
 for l in DL:
     if 'ek' in BY: grafik(l)
