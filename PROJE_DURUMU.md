@@ -1,4 +1,30 @@
 # Vızır — proje durumu
 
+**Ad:** TR "Vızır: Kelime Uçuşu", EN "Beeline: Word Flight" · Paket `com.dsco.vizir` · Sürüm 1.0.0
+**Depo:** şimdilik `dsco-studio/ucteuc` deposunun `vizir` dalı (buluttan yeni depo açılamıyor). iOS imzalama: `dedemindeposu-ios` deposunun `vizir` dalı.
+**Site:** https://dsco-studio.github.io/vizir/ (tarayıcıda oyna: `/oyna/`, iPhone test kurulumu: `/indir/`, gizlilik, destek). Kaynak: `tools/ci/site.py`.
+
+## Hazır
+- 300 bölüm TR + 300 bölüm EN (her dilin kendi kelimeleri), 300'den sonra usta turu (180 bölümlük aynalı/zor dönüşler).
+- Uzun Uçuş (bitmeyen mod), Harf Peteği (kelime koleksiyonu), Bal Kavanozu, Çayırlar haritası, Balcı, ayarlar, öğretici kartlar.
+- İpucu her zaman o anki durumdan hesaplanır; yol çıkmazsa kaç uçuş geri alınacağını söyler (Çay Ocağı'ndaki "geri al" hatası burada yok).
+- Reklam (AdMob TEST kimlikleri), satın alma kodu, yerel hatırlatma, iOS ad-hoc hattı.
+- Mağaza: `magaza/metinler.md`, `magaza/out` (iOS 1206×2622 + Play 1080×1920 ×6 ×2 dil, öne çıkan 1024×500, ikon 512), `magaza/video` (App Store, dikey, yatay), `tools/reklam/cikti` (oynanabilir reklam).
+
+## Denetimler (22 Ara)
+- Yazı taşması 0, üst üste binme 0 (haritada kaydırma dışında kalan satır yanlış alarmı), ortalama 0 (ayar ikonları yanlış alarmı).
+- Bot: 167 bölüm (TR+EN) gerçek tahtada oynandı, hepsi kazanıldı; ipucu ve geri alma her birinde sınandı. Hak bitti → +2 uçuş / geri al → kazan → sonraki bölüm akışı doğrulandı.
+- Denenmeyen: gerçek cihazda ses, titreşim, reklam, satın alma, bildirim.
+
+## Kullanıcıda
+- App Store Connect ve Play Console kaydı, uygulama içi ürünler (`magaza/metinler.md` sonunda), AdMob uygulaması, Firebase/Meta kaydı, Android imza anahtarı.
+- "Beeline" adının ABD'de marka/isim çakışması ayrıca bakılmalı (tek kelime olarak başka uygulamalarda kullanılıyor).
+
+## Zorluk
+"İnsan botu" (yaygın kelimelerin bir kısmını gören, açgözlü oyuncu) kazanma oranı: ilk 20 bölüm %61, 20–60 %35, 100–200 ~%20, sonrası ~%15. Ayar: `tools/levels/Program.cs` → `AyarOf().hedef`.
+
 ## Değişiklik günlüğü
-- **22 Ara 2026 06:00 (bulut)** — Proje kuruldu: kurallar, sözlükler (TR 26 bin / EN 60 bin), 300+300 bölüm, görseller, sesler, bütün ekranlar.
+- **22 Ara 2026 10:40 (bulut)** — Mağaza görselleri, tanıtım videoları, son iPhone derlemesi (2).
+- **22 Ara 2026 09:30 (bulut)** — Türkçe sözlük genişledi (sayılar, dönüş/geçiş gibi adlar, edilmek/yaptırmak); Uzun Uçuş'ta her zaman yaygın kelime garantisi (`VZOyun.KelimeEk`).
+- **22 Ara 2026 08:00 (bulut)** — İlk ekran turu düzeltmeleri: arı kendi harfini örtmüyor, metinler, kart boşlukları, masaüstü tarayıcı.
+- **22 Ara 2026 06:00 (bulut)** — Proje kuruldu: kurallar, sözlükler (TR 26 bin / EN 60 bin), bölümler, görseller, sesler, bütün ekranlar.
