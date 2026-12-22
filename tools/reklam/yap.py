@@ -3,7 +3,7 @@ Once: ciz.py zemin|kedi|vapur ace (Blender, /tmp/rk) + zemin kopugu (zemin2.png)
 import base64,io,json,zipfile,pathlib,subprocess,os
 from PIL import Image
 K=pathlib.Path(__file__).parent; R=K/'../../PatiVapuru/Assets/Pati/Resources'; A=R/'Art'; C=K/'cikti'; G=K/'gorsel'; G.mkdir(exist_ok=True); RK=pathlib.Path('/tmp/rk')
-IOS=os.environ.get('PATI_IOS','https://apps.apple.com/app/idXXXXXXXXXX'); AND='https://play.google.com/store/apps/details?id=com.dsco.pativapuru'
+IOS=os.environ.get('PATI_IOS','https://apps.apple.com/app/id6850791064'); AND='https://play.google.com/store/apps/details?id=com.dsco.pativapuru'
 SEVIYE=dict(p=['ccccccae','ccceaaaaa','eaaeee','eecceeeec'],s=['eec','cea','ac'],k=[(.275,1.31-.36-.25-1e-9)]*0)
 L_=2*.5+1.62; y0=-L_/2+.36+.25; SEVIYE['k']=[(s*.275,round(y0+i*.5,3)) for i in range(2) for s in (-1,1)][::-1]
 T={'tr':dict(appName='Pati Vapuru',goster='Vapura dokun!',ipucu='Bu vapuru gönder',hedef='Kedileri karşıya geçir',indir='İNDİR',oyna='HEMEN OYNA',kazan='Miyavtastik!',kaybet='Az kaldı!',alt='Yüzlerce bölüm seni bekliyor'),
