@@ -6,12 +6,12 @@ _g=orgu(tum,(-0.5,-0.55,-0.03),(0.5,0.5,1.22),0.013); KEDI=birles([(_g[0],_g[1],
 def koy(ad,M,yer,don=0,ol=1,ton='FFFFFF'): o=nesne(ad,M,ton); o.location=yer; o.rotation_euler=(0,0,math.radians(don)); o.scale=(ol,)*3; return o
 def kur(gw,gh,hedef,uzak,egim,fov,donus=0): s=temiz(); s.cycles.samples=40; s.render.film_transparent=True; isik(s,hedef,uzak,egim,fov,donus,None,gun=2.9,ortam=1.0,boy=(gw,gh)); s.render.image_settings.color_mode='RGBA'; return s
 def bit(s,ad): ciz(s,f'{O}/{ad}.png'); print(ad,flush=True)
-sec=sys.argv[1].split(',') if len(sys.argv)>1 else ['vapur','uclu','uyku','ikili','vapur2']
+sec=sys.argv[1].split(",") if len(sys.argv)>1 else ["vapur","uclu","uyku","ikili","vapur2"]
 if 'vapur' in sec or 'vapur2' in sec:
-    for ad,c,ks,dn in (('vapur','k','kmsypt',205),('vapur2','m','stmpbo',152)):
+    for ad,c,ks,dn in (('vapur','k','kmsypt',222),('vapur2','m','stmpbo',138)):
         if ad not in sec: continue
-        s=kur(1100,1000,(0,0,.58),13,24,10.6); koy('v',birles(vapur(3)),(0,0,0),dn,1.0,RENK[c]); a=math.radians(dn)
-        for i,(x,y) in enumerate(koltuk(3)): koy('k%d'%i,KEDI,(x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a),.68),(-14,10,6,-9,12,-4)[i],.60,RENK[ks[i]])
+        s=kur(1200,1000,(0,0,.56),13,28,14.2); koy('v',birles(vapur(3)),(0,0,0),dn,1.0,RENK[c]); a=math.radians(dn)
+        for i,(x,y) in enumerate(koltuk(3)): koy('k%d'%i,KEDI,(x*math.cos(a)-y*math.sin(a),x*math.sin(a)+y*math.cos(a),.68),(-14,10,6,-9,12,-4)[i],.64,RENK[ks[i]])
         bit(s,ad)
 if 'uclu' in sec:
     s=kur(1000,760,(0,0,.52),9.5,14,18); 
