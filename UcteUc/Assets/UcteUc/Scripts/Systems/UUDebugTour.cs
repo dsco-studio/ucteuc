@@ -148,6 +148,10 @@ namespace UcteUc
                 Step("ogretici", () => { UUSave.tutorialDone &= ~(1 << 21); app.PlayLevel(1); }),
                 Step("ana_on_guc", () => { Clean(); UUSave.level = 30; UUSave.bStartWater = 2; app.ShowHome(); }),
             };
+            // magaza gorselleri: ?adim=^mag_ (rafi yari dolu bolumler, ilerlemis oyuncu)
+            foreach (var mg in new[] { 34, 36, 75, 190, 225, 268, 300, 345, 385, 430, 480 }) { int no = mg; steps.Add(Step("mag_raf" + no, () => { Clean(); app.PlayLevel(no); app.Board.DebugRaf(); })); }
+            steps.Add(Step("mag_ana", () => { Clean(); UUSave.level = 212; UUSave.coins = 2450; UUSave.bStartWater = 2; UUSave.bStartWide = 1; if (UUSave.stars.Length < 211) { var sb = new System.Text.StringBuilder(); for (int i = 0; i < 211; i++) sb.Append(i % 5 == 3 ? '2' : '3'); UUSave.stars = sb.ToString(); } UUSave.InvalidateStars(); app.ShowHome(); }));
+            steps.Add(Step("mag_dukkanlar", () => UUJourneyMap.Show())); steps.Add(Step("mag_hafta", () => { UUHafta.DebugSet(52); UUHaftaPanel.Show(); })); steps.Add(Step("mag_siparis", () => UUOrdersPanel.Show())); steps.Add(Step("mag_kazandin", () => UUWin.Show(212, true, 64, 14, 5, 3, null)));
             for (int i = 0; i < 6; i++) UUSave.tutorialDone |= 1 << (22 + i);
             int oldTut = UUSave.tutorialDone, oldM3 = UUSave.bStartWater, oldSG = UUSave.bStartWide;
             count = 0; seen.Clear();

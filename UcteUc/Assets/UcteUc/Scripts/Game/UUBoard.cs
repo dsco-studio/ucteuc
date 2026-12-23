@@ -571,6 +571,16 @@ namespace UcteUc
             int moves = Mathf.RoundToInt(G.tiles.Length * frac);
             for (int n = 0; n < moves && !Won && !G.lost; n++) { int i = UUOyuncuBot.Choose(G, rng, 0); if (i < 0) break; Tap(i); }
         }
+        // yalniz ekran turu (magaza gorseli): rafa iki cift ve bir tek koyar; ciftlerin ucuncusu tezgahta acikta kalir
+        public void DebugRaf(int cift = 2)
+        {
+            var kullanilan = new HashSet<int>();
+            for (int t = 0; t <= cift; t++)
+            {
+                var say = new Dictionary<int, List<int>>(); for (int i = 0; i < views.Length; i++) if (views[i].where == Where.Board && views[i].free && !views[i].hidden && G.tiles[i].ob == 0 && !kullanilan.Contains(G.tiles[i].kind)) { if (!say.TryGetValue(G.tiles[i].kind, out var l)) say[G.tiles[i].kind] = l = new List<int>(); l.Add(i); }
+                int en = -1; foreach (var kv in say) if (en < 0 || kv.Value.Count > say[en].Count) en = kv.Key; if (en < 0) return; kullanilan.Add(en); int al = t < cift ? Mathf.Min(2, say[en].Count) : 1; for (int k = 0; k < al; k++) Tap(say[en][k]);
+            }
+        }
         // yalniz ekran turu: musteriyi memnun et / gonder
         public void DebugMusteri(bool memnun) { if (Musteri == null) return; if (memnun) { Musteri.hal = UUMusteri.Hal.Memnun; MusteriMemnun(); } else { Musteri.sabir = 0; Musteri.hal = UUMusteri.Hal.Gitti; } Changed?.Invoke(); }
         public void DebugEmptyWater()
