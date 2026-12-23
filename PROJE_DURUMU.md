@@ -20,6 +20,10 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-23 17:40 — Mağaza seti: iPad ve tablet (bulut)
+- `magaza-uu11` dalı yenilendi: telefon + iPad 2064×2752 + Play tablet 1440×2560 (8 dil) + App Store önizlemesi (yazılar rafın altındaki boş şeritte). Play sayfasına yüklendi.
+- Ekran turu: raf sahnelerinde taşlar inene kadar bekler (`Bekleme`).
+
 ### 2026-12-23 16:05 — 1.1.0 (3) Play'de, ana sayfa etiketleri (bulut)
 - **1.1.0 (Android 3) Play kapalı testine yüklendi (15:52)**; iOS 13 yeni kodla derlendi, Mac kuyruğunda. Geniş pencere turu temiz (65 ekran × 3 boy, taşma 0).
 - Ana sayfadaki "Çırak" ve "Bereket" etiketleri açık taş zeminde soluktu: altlarına lacivert hap (`UI/UUHome.cs` `PreChip`).
