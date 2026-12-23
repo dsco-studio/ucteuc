@@ -62,10 +62,10 @@ def yap(l,i,W,H,ad):
     g=fig(fg); fe=fe*(1 if dar else .80); gw=int(W*fe); gh=round(gw*g.height/g.width); g=g.resize((gw,gh),Image.LANCZOS); gx=int(W-gw*(.93 if fg.startswith('vapur') else 1.0)-W*.01) if yan>0 else int(W*.015); su=.12 if fg.startswith('vapur') else .05; gy=int(H*.962)-int(gh*(1-su)); golge(z,g.getchannel('A'),(gx,gy),W//45,W//70,110) if 1 else 0; z.alpha_composite(g,(max(0,gx),gy)) if gx+gw<=W else z.alpha_composite(g.crop((0,0,W-gx,gh)),(gx,gy))
     dalga(z,W,H,int(H*.962),gen,i*1.7+2.4,koy,(236,250,255)); z.convert('RGB').save(f'{O}/{ad}',quality=93)
 def grafik(l):
-    W,H=1024,500; z=deniz(W,H,(74,204,232),(10,112,186),.20); lo=Image.open(K+f"tools/art/cikti/logo_{'tr' if l=='tr' else 'en'}.png").convert('RGBA'); lo=lo.crop(lo.getbbox()); w=500; h=round(w*lo.height/lo.width); 
-    if h>310: h=310; w=round(h*lo.width/lo.height)
-    dalga(z,W,H,390,12,.4,(22,132,200),(236,250,255)); g=fig('vapur'); gh=432; g=g.resize((round(gh*g.width/g.height),gh),Image.LANCZOS); z.alpha_composite(g,(770-g.width//2,452-gh)); dalga(z,W,H,428,11,2.1,(10,100,170),(236,250,255)); lo=lo.resize((w,h),Image.LANCZOS); z.alpha_composite(lo,(268-w//2,30)); d=ImageDraw.Draw(z)
-    T=emaye(470,74,True,5); z.alpha_composite(T,(33,372)); d=ImageDraw.Draw(z); s={'tr':'Kedileri vapura bindir!','en':'All aboard, kitties!','de':'Alle Katzen an Bord!','es':'¡Todos a bordo!','fr':'Tous les chats à bord !','pt':'Todos a bordo!','it':'Tutti a bordo!'}[l]; yaziz(d,(268,408),s,fnt(s,34,360),(255,255,255),3,(120,18,20)); z.convert('RGB').save(f'{O}/one_cikan_{l}.png')
+    W,H=1024,500; z=deniz(W,H,(74,204,232),(10,112,186),.20); lo=Image.open(K+f"tools/art/cikti/logo_{'tr' if l=='tr' else 'en'}.png").convert('RGBA'); lo=lo.crop(lo.getbbox()); w=548; h=round(w*lo.height/lo.width); 
+    if h>334: h=334; w=round(h*lo.width/lo.height)
+    dalga(z,W,H,390,12,.4,(22,132,200),(236,250,255)); g=fig('vapur'); gh=432; g=g.resize((round(gh*g.width/g.height),gh),Image.LANCZOS); z.alpha_composite(g,(784-g.width//2,452-gh)); dalga(z,W,H,428,11,2.1,(10,100,170),(236,250,255)); lo=lo.resize((w,h),Image.LANCZOS); z.alpha_composite(lo,(290-w//2,18)); d=ImageDraw.Draw(z)
+    T=emaye(524,96,True,5); z.alpha_composite(T,(28,364)); d=ImageDraw.Draw(z); s={'tr':'Kedileri vapura bindir!','en':'All aboard, kitties!','de':'Alle Katzen an Bord!','es':'¡Todos a bordo!','fr':'Tous les chats à bord !','pt':'Todos a bordo!','it':'Tutti a bordo!'}[l]; yaziz(d,(290,411),s,fnt(s,46,396),(255,255,255),3.4,(120,18,20)); z.convert('RGB').save(f'{O}/one_cikan_{l}.png')
 for l in DL:
     if 'ek' in BY: grafik(l)
     for i in range(8):

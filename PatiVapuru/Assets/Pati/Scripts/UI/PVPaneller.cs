@@ -21,7 +21,7 @@ namespace PatiVapuru
             int n = o.n, odul = PVSave.Odul(o.B.zorluk) + Mathf.Min(PVSave.seri, 5) * 2; if (n >= PVSave.level) PVSave.level = n + 1; PVSave.seri++; PVSave.enSeri = Mathf.Max(PVSave.enSeri, PVSave.seri); PVSave.tasinan += o.B.KediSayisi; PVSave.balik += odul; PVSave.kazanilan++; PVSave.Save(); PVSave.PushCloud(); PVOlay.BolumBitti(true, o.Sefer, 0, o.yardimli);
             var p = PVPencere.Ac("Kazandin", new Vector2(900, 1010), L("kz.baslik" + (n % 3)), false, -70); var ic = p.ic; PVUI.Img(p.kart, "ui_isin", new Vector2(0, 560), new Vector2(980, 980), new Color(1, 1, 1, .85f)).gameObject.AddComponent<PVSpin>(); p.kart.Find("ui_isin")?.SetAsFirstSibling();
             var kap = PVUI.Img(p.kart, "kap_mutlu", new Vector2(0, 724), new Vector2(560, 560)); kap.name = "Kemer"; kap.transform.SetSiblingIndex(1); kap.gameObject.AddComponent<PVSuzul>().Baslat();
-            Metin(ic, PVLoc.F("kz.tasindi", o.B.KediSayisi), 40, 330, 760, 60, false, Gr); var kutu = PVUI.Img(ic, "ui_cukur", new Vector2(0, 200), new Vector2(560, 150)); var y = Fiyat(kutu.transform, odul, 76, new Vector2(0, 2), La, 520, "+");
+            var y = Bilet(p, 262, PVLoc.F("kz.tasindi", o.B.KediSayisi), "#" + n, odul, false);
             // siradaki yapi: Kedi Sahili ilerlemesi
             bool hazir = Siradaki(out int m, out int k); float dy = 0; if (hazir)
             {
@@ -30,11 +30,24 @@ namespace PatiVapuru
                 p.StartCoroutine(PVAnim.Run(1.1f, t => { if (d != null) d.rectTransform.sizeDelta = new Vector2(Mathf.Max(46, 508 * Mathf.Lerp(once, oran, PVAnim.OutCubic(Mathf.Clamp01(t * 1.6f - .6f)))), 42); })); PVUI.Txt(kart.transform, Sayi(Mathf.Min(PVSave.balik, f)) + " / " + Sayi(f), 30, La, new Vector2(80, -29), new Vector2(500, 44));
             }
             else dy = 90;
-            bool ikiKat = false; RectTransform b2 = null; b2 = PVUI.Btn(ic, "sari", L("kz.iki"), 46, new Vector2(0, -170 + dy), new Vector2(620, 142), () => PVAds.ShowRewarded(ok => { if (!ok || ikiKat || p == null) return; ikiKat = true; PVSave.balik += odul; PVSave.Save(); y.text = "+" + Sayi(odul * 2); p.StartCoroutine(PVAnim.Punch(y.transform, .4f, .5f)); PVAudio.Coin(); PVParca.Sac(ic, new Vector2(0, 200), "ic_balik", 12, 760, 62); b2.gameObject.SetActive(false); }, "double_win"), "s_video");
+            bool ikiKat = false; RectTransform b2 = null; b2 = PVUI.Btn(ic, "sari", L("kz.iki"), 46, new Vector2(0, -170 + dy), new Vector2(620, 142), () => PVAds.ShowRewarded(ok => { if (!ok || ikiKat || p == null) return; ikiKat = true; PVSave.balik += odul; PVSave.Save(); y.text = "+" + Sayi(odul * 2); p.StartCoroutine(PVAnim.Punch(y.transform, .4f, .5f)); PVAudio.Coin(); PVParca.Sac(ic, new Vector2(-140, 248), "ic_balik", 12, 760, 62); b2.gameObject.SetActive(false); }, "double_win"), "s_video");
             bool gitti = false; void Git(Action a) { if (gitti) return; gitti = true; p.Kapat(() => PVAds.AfterLevel(n, () => { a(); PuanSor(n); })); }
             bool yapVar = hazir && PVSave.balik >= PVSave.YapiFiyat(m, k); var bd = PVUI.Btn(ic, "kirmizi", L(yapVar ? "kz.insa" : "kz.sonraki"), 54, new Vector2(-72, -340 + dy), new Vector2(476, 156), () => Git(() => { if (yapVar) PVApp.I.EvGoster(); else PVApp.I.Oyna(PVSave.level); }));
             PVUI.Yuv(ic, "krem", yapVar ? "s_ok" : "s_ev", 134, new Vector2(243, -338 + dy), () => Git(() => { if (yapVar) PVApp.I.Oyna(PVSave.level); else PVApp.I.EvGoster(); }));
-            p.StartCoroutine(Say(y, odul)); PVParca.Sac(ic, new Vector2(0, 200), "ic_balik", 8, 640, 54);
+            p.StartCoroutine(Say(y, odul)); PVParca.Sac(ic, new Vector2(-140, 248), "ic_balik", 8, 640, 54);
+        }
+        // sefer bileti: solda yazi ve odul, koparma yerinin saginda sefer numarasi (gece: tarih); pati muhru sonradan vurulur. Gorseller: tools/art/bilet.py
+        public static Text Bilet(PVPencere p, float yer, string yazi, string kocan, int odul, bool gece)
+        {
+            var b = PVUI.Img(p.ic, gece ? "ui_bilet_gece" : "ui_bilet", new Vector2(0, yer), new Vector2(740, 244)); var t = b.transform; b.name = "Bilet";
+            PVUI.Sigdir(PVUI.Txt(t, yazi, 34, Gr, new Vector2(-118, 60), new Vector2(450, 50), false), 20); var y = Fiyat(t, odul, 74, new Vector2(-140, -14), La, 330, "+"); PVUI.Sigdir(PVUI.Txt(t, kocan, 50, La, new Vector2(269, 10), new Vector2(164, 80)), 26);
+            var m = PVUI.Img(t, gece ? "ui_muhur_ay" : "ui_muhur", new Vector2(116, -14), new Vector2(124, 124), new Color(1, 1, 1, 0)); m.name = "Kemer"; m.transform.localEulerAngles = new Vector3(0, 0, 14); p.StartCoroutine(Muhurle(t, m)); return y;
+        }
+        static IEnumerator Muhurle(Transform b, Image m)
+        {
+            yield return PVTime.Wait(1f); if (m == null) yield break; bool sakin = PVSave.reduceMotion;
+            yield return PVAnim.Run(sakin ? .25f : .16f, k => { if (m == null) return; m.color = new Color(1, 1, 1, .92f * Mathf.Clamp01(k * 1.6f)); m.transform.localScale = Vector3.one * (sakin ? 1f : Mathf.Lerp(2.2f, 1f, PVAnim.InCubic(k))); });
+            if (m == null) yield break; PVAudio.Play("sfx_pat", .85f, .02f, .8f); PVHaptics.Play(PVHaptics.Kind.Light); if (!sakin) yield return PVAnim.Punch(b, .035f, .2f);
         }
         static IEnumerator Say(Text t, int n) { yield return PVTime.Wait(.25f); int son = 0; yield return PVAnim.Run(.6f, k => { int v = Mathf.RoundToInt(n * k); if (v != son && t != null) { son = v; t.text = "+" + Sayi(v); } }); PVAudio.Coin(); }
         public static bool Siradaki(out int m, out int k) { for (m = 0; m < PVSave.MahalleSay; m++) for (k = 0; k < PVSave.YapiSay; k++) if (!PVSave.YapiVar(m, k)) return true; m = k = 0; return false; }
