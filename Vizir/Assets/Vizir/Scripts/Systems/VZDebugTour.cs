@@ -24,6 +24,7 @@ namespace Vizir
         static void Vitrin(int bolum)
         {
             VZSave.level = bolum; VZSave.bal = 1240; VZSave.ogretici = 0x7FFFFFFF; VZSave.sonsuzRekor = 1385; VZSave.kavanoz = 74; VZSave.kavanozSira = 3; var r = new System.Random(5); for (int i = 1; i < bolum; i++) VZSave.YildizYaz(i, r.Next(10) < 6 ? 3 : r.Next(10) < 7 ? 2 : 1);
+            VZSave.mkSeri = 4; VZSave.mkGun = VZSave.Bugun - 1; VZSave.mkEn = 7; VZSave.mkGizli = 6; VZSave.mkToplam = 12; VZSave.ciySeri = 2; VZSave.ciyGun = VZSave.Bugun - 1; VZSave.ciyToplam = 9; VZSave.nisan = 1 | 2 | 16; for (int i = 0; i < 15; i++) VZSave.ev[i] = i < 3 ? 2 : i < 6 ? 1 : 0;
             var d = VZLevels.Yaygin; var k = VZSave.Kelimeler(); for (int i = 0; i < d.Count; i += 9) k.Add(d[i]); foreach (char c in "ABKSTMECDR") VZSave.HarfOdulYaz(c, 1 + r.Next(2));
         }
         static VZOyun O => VZApp.I.Oyun;
@@ -36,9 +37,13 @@ namespace Vizir
             {
                 Step("ana", () => app.EvGoster()), Step("harita", () => VZHarita.Ac()), Step("bolge", () => VZHarita.Bolge(2)), Step("petek", () => VZHarfPetegi.Ac()), Step("balci", () => VZDukkan.Ac()), Step("ayarlar", () => VZPaneller.Ayarlar()), Step("nasil", () => VZPaneller.Nasil()), Step("sonsuzkart", () => VZPaneller.SonsuzKart()), Step("odul", () => VZPaneller.Odul(VZLoc.T("ev.kavanozAc"), 80, 1)), Step("bilgi", () => VZPaneller.Bilgi("ev.kavanoz", "ic_kavanoz", VZLoc.T("ev.kavanozBilgi"))), Step("reklamsiz", () => VZPaneller.ReklamsizOner()),
                 Step("oyun1", () => app.Oyna(1)), Step("oyun12", () => app.Oyna(12)), Step("oyun45", () => app.Oyna(45)), Step("oyun56", () => app.Oyna(56)), Step("oyun97", () => app.Oyna(97)), Step("oyun150", () => app.Oyna(150)), Step("mola", () => VZPaneller.Duraklat(O)), Step("kaybettin", () => VZPaneller.Kaybettin(O)), Step("oyun320", () => app.Oyna(320)), Step("sonsuz", () => app.SonsuzOyna()), Step("sonsuzson", () => VZPaneller.SonsuzSon(1385, 41, "KARABİBER", true, 69, true, null)),
+                Step("oyun81", () => app.Oyna(81)), Step("oyun141", () => app.Oyna(141)), Step("oyun165", () => app.Oyna(165)), Step("mektup_oyun", () => app.MektupOyna()), Step("ana2", () => app.EvGoster()), Step("mektup", () => VZGunluk.Mektup()), Step("ciy", () => VZGunluk.Ciy()), Step("koy", () => VZKoy.Ac()), Step("nisanlar", () => VZGunluk.Nisanlar()),
+                Step("koy_alt", () => { VZKoy.Ac(); var ic = (RectTransform)VZApp.I.ModalRoot.Find("Koy").GetComponentInChildren<ScrollRect>().content; app.StartCoroutine(VZAnim.Delay(0.5f, () => ic.anchoredPosition = new Vector2(0, 9999))); }), Step("mektup_kazan", () => { app.MektupOyna(); O.GizliBulundu = true; VZGunluk.MektupKazandin(O); }), Step("mektup_tamam", () => { app.EvGoster(); VZGunluk.Mektup(); }), Step("ciy_tamam", () => { VZSave.ciyGun = VZSave.Bugun; VZGunluk.Ciy(); }), Step("nasil", () => VZPaneller.Nasil()),
+                Step("ogretici81", () => VZPaneller.Ogretici("ic_zambak", VZLoc.T("og.81"), null)), Step("ogretici141", () => VZPaneller.Ogretici("c_unutmabeni", VZLoc.T("og.141"), null)), Step("buyuk_ayar", () => { VZSave.buyuk = true; app.EvGoster(); VZPaneller.Ayarlar(); }), Step("buyuk_balci", () => VZDukkan.Ac()), Step("buyuk_petek", () => VZHarfPetegi.Ac()), Step("buyuk_harita", () => VZHarita.Ac()), Step("buyuk_nisan", () => VZGunluk.Nisanlar()), Step("buyuk_mektup", () => VZGunluk.Mektup()), Step("buyuk_oyun", () => app.Oyna(97)), Step("buyuk_son", () => { VZSave.buyuk = false; app.EvGoster(); }),
                 Step("ogretici", () => VZPaneller.Ogretici("ic_gonca", VZLoc.T("og.1"), null)), Step("ogretici56", () => VZPaneller.Ogretici("ic_kovan", VZLoc.T("og.56"), null)),
             };
-            foreach (var lang in new[] { "tr", "en" })
+            var diller = (Param("diller") ?? string.Join(",", VZLoc.Langs)).Split(','); string sz = Param("adim"); if (sz != null) { sz = Uri.UnescapeDataString(sz); adimlar = adimlar.FindAll(x => System.Text.RegularExpressions.Regex.IsMatch(x.Key, sz)); }
+            foreach (var lang in diller)
             {
                 VZSave.lang = VZDil.Kod = lang; Vitrin(148); app.EvGoster(); yield return Bekle(1f);
                 foreach (var st in adimlar)
@@ -50,7 +55,7 @@ namespace Vizir
                     VZUI.Sil(app.ModalRoot); yield return Bekle(0.2f);
                 }
                 // yarim oynanmis + kazandin
-                foreach (int b in new[] { 34, 74, 131, 140 })
+                if (sz == null) foreach (int b in new[] { 34, 74, 131, 140 })
                 {
                     app.Oyna(b); yield return Bekle(1f); var c = O.S.L.cozum; int m = b == 34 || b == 140 ? c.Count : c.Count / 2 + 1; for (int i = 0; i < m; i++) yield return O.BotUc(c[i], 0); yield return Bekle(Slow ? 6f : 3f);
                     Audit(lang, "yarim" + b); AuditOverlap(lang, "yarim" + b); AuditCenter(lang, "yarim" + b); if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_yarim" + b); yield return Bekle(Slow ? 9f : 2.5f); } VZUI.Sil(app.ModalRoot);

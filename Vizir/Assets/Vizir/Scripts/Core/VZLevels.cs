@@ -11,6 +11,10 @@ namespace Vizir
         static readonly Dictionary<string, VZSozluk> sozluk = new Dictionary<string, VZSozluk>();
         static string[] Satirlar { get { if (!satir.TryGetValue(VZSave.lang, out var s)) satir[VZSave.lang] = s = Resources.Load<TextAsset>("Levels/" + VZSave.lang).text.Trim().Split('\n'); return s; } }
         public static int Count => Satirlar.Length;
+        // Gunun Mektubu: Resources/Levels/gun_<dil>.txt (120 gun, sonra basa sarar); bolum no = GunTaban + gun
+        public const int GunTaban = 100000; public static int GunNo() => GunTaban + VZSave.Bugun;
+        static readonly Dictionary<string, string[]> gun = new Dictionary<string, string[]>();
+        static VZLevel Gun(int n) { if (!gun.TryGetValue(VZSave.lang, out var s)) gun[VZSave.lang] = s = Resources.Load<TextAsset>("Levels/gun_" + VZSave.lang).text.Trim().Split('\n'); var v = VZLevel.Oku(s[(n - GunTaban) % s.Length].Trim()); v.id = n; return v; }
         public static VZSozluk Kabul => Soz(VZSave.lang);
         public static VZSozluk Yaygin => Soz(VZSave.lang + "_y");
         static VZSozluk Soz(string ad) { if (!sozluk.TryGetValue(ad, out var d)) { sozluk[ad] = d = new VZSozluk(Resources.Load<TextAsset>("Words/" + ad).text.Split('\n')); } return d; }
@@ -18,6 +22,7 @@ namespace Vizir
         // 300'den sonrasi: ileri bolumlerin dikey aynasi, sinir = par (usta turu)
         public static VZLevel Get(int n)
         {
+            if (n >= GunTaban) return Gun(n);
             var s = Satirlar;
             if (n <= s.Length) return VZLevel.Oku(s[n - 1].Trim());
             var v = VZLevel.Oku(s[s.Length - 180 + (n - s.Length - 1) % 180].Trim());
@@ -41,6 +46,6 @@ namespace Vizir
         public static int BolgeSayisi => Count / BolgeBoy;
         public static string CicekOf(int n) => "c_" + Cicek[Bolge(n)];
         public static string ZeminOf(int n) => "bg_" + Zemin[Bolge(n)];
-        public static string BolgeAdi(int b) => VZLoc.T("bolge." + b);
+        public static string BolgeAdi(int b) => VZLoc.T("bolge." + b % 25); public static string CicekAdi(int b) => "c_" + Cicek[b % Cicek.Length];
     }
 }

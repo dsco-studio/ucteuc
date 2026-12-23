@@ -13,7 +13,7 @@ namespace Vizir
     {
 #if UNITY_IOS && !UNITY_EDITOR
         [DllImport("__Internal")] static extern void _COPushRequest();
-        [DllImport("__Internal")] static extern void _COPushSchedule(double seconds, string title, string body);
+        [DllImport("__Internal")] static extern void _COPushSchedule(int slot, double seconds, string title, string body);
         [DllImport("__Internal")] static extern void _COPushCancel();
 #elif UNITY_ANDROID && !UNITY_EDITOR
         // v1.2 Android: Unity Mobile Notifications paketi (com.unity.mobile.notifications)
@@ -31,10 +31,10 @@ namespace Vizir
             // Android 13+: bildirim izni (diger surumlerde hemen "izinli" doner)
             if (AndroidNotificationCenter.UserPermissionToPost != PermissionStatus.Allowed) new PermissionRequest();
         }
-        static void _COPushSchedule(double seconds, string title, string body)
+        static void _COPushSchedule(int slot, double seconds, string title, string body)
         {
             EnsureChannel();
-            AndroidNotificationCenter.CancelAllScheduledNotifications();
+            if (slot == 0) AndroidNotificationCenter.CancelAllScheduledNotifications();
             var n = new AndroidNotification { Title = title, Text = body, FireTime = DateTime.Now.AddSeconds(seconds) };
             AndroidNotificationCenter.SendNotification(n, Channel);
         }
@@ -44,7 +44,7 @@ namespace Vizir
         }
 #else
         static void _COPushRequest() { }
-        static void _COPushSchedule(double seconds, string title, string body) { Debug.Log("Vizir hatirlatma (editor): " + Mathf.RoundToInt((float)(seconds / 60)) + " dk sonra: " + body); }
+        static void _COPushSchedule(int slot, double seconds, string title, string body) { Debug.Log("Vizir hatirlatma (editor): " + slot + " " + Mathf.RoundToInt((float)(seconds / 60)) + " dk sonra: " + body); }
         static void _COPushCancel() { }
 #endif
         public const int Hour = 20;
@@ -59,9 +59,13 @@ namespace Vizir
         public static void Reschedule()
         {
             if (!VZSave.remind) { _COPushCancel(); return; }
-            var now = DateTime.Now; var at = now.Date.AddHours(Hour).AddDays(1);
-            _COPushSchedule((at - now).TotalSeconds, VZLoc.T("ad"), VZLoc.T("hatirlat.metin"));
+            // bugunun mektubu cozulmediyse bu aksam, cozulduyse yarin; donmezse 3. ve 7. gun birer kez daha (sonra susar)
+            var now = DateTime.Now; var at = now.Date.AddHours(Hour); if (!VZSave.MektupAcik || VZSave.MektupBitti || at <= now.AddMinutes(30)) at = at.AddDays(1);
+            _COPushSchedule(0, (at - now).TotalSeconds, VZLoc.T("ad"), Metin());
+            _COPushSchedule(1, (at.AddDays(2) - now).TotalSeconds, VZLoc.T("hatirlat.b2"), VZLoc.T("hatirlat.ciy"));
+            _COPushSchedule(2, (at.AddDays(6) - now).TotalSeconds, VZLoc.T("hatirlat.b3"), VZLoc.F("hatirlat.bolum", VZSave.level));
         }
+        static string Metin() => VZSave.MektupSeri >= 2 ? VZLoc.F("hatirlat.seri", VZSave.MektupSeri) : VZLoc.T(VZSave.MektupAcik ? "hatirlat.mektup" : "hatirlat.metin");
     }
 
     // iCloud anahtar-deger yedegi: VZSave tum ilerlemeyi JSON olarak yazar; acilista iCloud'daki kayit daha ilerideyse o alinir.

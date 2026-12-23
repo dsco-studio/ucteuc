@@ -30,7 +30,9 @@ namespace Vizir
         {
             var rt = Kutu(ust, "Yazi", capa ?? Orta, yer, boy); var t = rt.gameObject.AddComponent<Text>();
             t.font = kalin ? VZArt.Kalin : VZArt.Orta; t.text = s; t.fontSize = punto; t.color = renk; t.alignment = hiza; t.raycastTarget = false; t.lineSpacing = 0.76f; t.supportRichText = true;
-            t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Overflow; return t;
+            t.horizontalOverflow = HorizontalWrapMode.Wrap; t.verticalOverflow = VerticalWrapMode.Overflow;
+            if (VZSave.buyuk && punto <= 46 && boy.x > 60) { t.fontSize = Mathf.RoundToInt(punto * 1.18f); if (boy.y > 0) { t.resizeTextForBestFit = true; t.resizeTextMinSize = Mathf.Min(20, punto); t.resizeTextMaxSize = t.fontSize; t.verticalOverflow = VerticalWrapMode.Truncate; } }
+            return t;
         }
         // sigmazsa kucult
         public static Text Sigdir(Text t, int enAz) { t.resizeTextForBestFit = true; t.resizeTextMinSize = enAz; t.resizeTextMaxSize = t.fontSize; t.verticalOverflow = VerticalWrapMode.Truncate; return t; }
@@ -61,7 +63,7 @@ namespace Vizir
         public static void Sira(Transform ust, float bosluk, float y, float enCok, params Graphic[] g)
         {
             float top = 0; Text yz = null;
-            foreach (var x in g) { if (x is Text t) { t.horizontalOverflow = HorizontalWrapMode.Overflow; t.alignment = TextAnchor.MiddleCenter; t.rectTransform.sizeDelta = new Vector2(t.preferredWidth + 2, Mathf.Max(t.rectTransform.sizeDelta.y, t.fontSize * 1.5f)); yz = t; } top += x.rectTransform.sizeDelta.x; }
+            foreach (var x in g) { if (x is Text t) { t.resizeTextForBestFit = false; t.verticalOverflow = VerticalWrapMode.Overflow; t.horizontalOverflow = HorizontalWrapMode.Overflow; t.alignment = TextAnchor.MiddleCenter; t.rectTransform.sizeDelta = new Vector2(t.preferredWidth + 2, Mathf.Max(t.rectTransform.sizeDelta.y, t.fontSize * 1.5f)); yz = t; } top += x.rectTransform.sizeDelta.x; }
             top += bosluk * (g.Length - 1);
             if (enCok > 0 && top > enCok && yz != null)
             {

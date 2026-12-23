@@ -36,7 +36,7 @@ namespace Vizir
             for (int i = 0; i < 3; i++) { var m = VZUI.Ikon(p.ic, i < yildiz ? "ic_yildiz" : "ic_yildiz0", i == 1 ? 230 : 180, new Vector2((i - 1) * 215, u - (i == 1 ? 215 : 245))); if (i < yildiz && !VZSave.reduceMotion) p.StartCoroutine(Belir(m.transform, 0.25f + 0.22f * i)); }
             VZUI.Ikon(p.ic, "ari_sevinc", 300, new Vector2(0, u - 465)).gameObject.AddComponent<VZSuzul>().Baslat();
             Yazi(p.ic, VZLoc.F("kz.ucus", o.S.ucus), 50, u - 645, new Vector2(800, 70), null, true); Yazi(p.ic, string.Join("   ", kel), 38, u - 725, new Vector2(800, 110), VZRenk.KahveAcik);
-            if (bolgeBitti) { var s = VZUI.Img(p.ic, "ui_btn_yesil", new Vector2(0, u - 825), new Vector2(760, 84)); VZUI.Kontur(VZUI.Sigdir(VZUI.Txt(s.transform, VZLoc.F("kz.bolge", VZLevels.BolgeAdi(VZLevels.Bolge(o.n))), 44, Color.white, new Vector2(0, 5), new Vector2(700, 66)), 24), VZRenk.Kahve, 2); }
+            if (bolgeBitti) { var s = VZUI.Img(p.ic, "ui_btn_yesil", new Vector2(0, u - 825), new Vector2(760, 84)); VZUI.Kontur(VZUI.Sigdir(VZUI.Txt(s.transform, VZLoc.F("kz.bolge", VZLevels.BolgeAdi((o.n - 1) / VZLevels.BolgeBoy)), 44, Color.white, new Vector2(0, 5), new Vector2(700, 66)), 24), VZRenk.Kahve, 2); }
             var od = VZUI.Kutu(p.ic, "OdulSatiri", new Vector2(0, u - 850 - ek), new Vector2(600, 100)); var ib = VZUI.Ikon(od, "ic_bal", 96); var tb = VZUI.Txt(od, "+" + odul, 70, VZRenk.Kahve, Vector2.zero, new Vector2(200, 90)); VZUI.Sira(od, 12, 0, 0, ib, tb);
             bool video = VZAds.RewardedReady && odul >= 10; int n = o.n; float yy = u - 990 - ek;
             Action git = () => { var sonra = (Action)(() => VZApp.I.Oyna(n + 1)); VZAds.AfterLevel(n, sonra); Incele(n, yildiz); };
@@ -66,7 +66,7 @@ namespace Vizir
             var b = VZUI.Btn(p.ic, "amber", VZLoc.T("kb.iki"), 54, new Vector2(video ? 205 : 0, y), new Vector2(video ? 390 : 520, 140), () => { if (VZSave.bal < EkFiyat) { VZToast.Show(VZLoc.T("balYok")); VZDukkan.Ac(); return; } VZSave.bal -= EkFiyat; VZSave.Save(); VZOlay.Harcadi(EkFiyat, "continue"); VZAudio.Coin(); p.Kapat(() => o.UcusEkle(2)); });
             var bt = b.GetComponentInChildren<Text>(); var bi = VZUI.Ikon(b, "ic_bal", 62); var bf = VZUI.Txt(b, EkFiyat.ToString(), 50, VZRenk.Kahve, Vector2.zero, new Vector2(100, 90)); bt.resizeTextForBestFit = false; bt.fontSize = video ? 46 : 54; VZUI.Sira(b, 12, 6, video ? 340 : 470, bt, bi, bf);
             VZUI.Btn(p.ic, "krem", VZLoc.T("kb.geri"), 46, new Vector2(0, y - 155), new Vector2(560, 124), () => p.Kapat(() => o.GeriAl()), "ic_geri");
-            VZUI.Btn(p.ic, "yesil", VZLoc.T("kb.yeniden"), 50, new Vector2(0, y - 300), new Vector2(560, 130), () => VZApp.I.Oyna(o.n)); VZUI.Btn(p.ic, "krem", VZLoc.T("du.cik"), 38, new Vector2(0, y - 412), new Vector2(400, 92), () => VZApp.I.EvGoster());
+            VZUI.Btn(p.ic, "yesil", VZLoc.T("kb.yeniden"), 50, new Vector2(0, y - 300), new Vector2(560, 130), () => VZApp.I.Tekrar(o)); VZUI.Btn(p.ic, "krem", VZLoc.T("du.cik"), 38, new Vector2(0, y - 412), new Vector2(400, 92), () => VZApp.I.EvGoster());
         }
 
         // ---------------- mola ----------------
@@ -74,7 +74,7 @@ namespace Vizir
         {
             var p = VZPencere.Ac("Mola", new Vector2(860, 1030), VZLoc.T("du.baslik"), true); AcKapa(p.ic, new Vector2(0, 285));
             VZUI.Btn(p.ic, "yesil", VZLoc.T("du.devam"), 56, new Vector2(0, 105), new Vector2(600, 136), () => p.Kapat());
-            VZUI.Btn(p.ic, "krem", VZLoc.T("du.yeniden"), 48, new Vector2(0, -50), new Vector2(600, 124), () => { if (o.sonsuz) { o.SonsuzKaydet(); VZApp.I.SonsuzOyna(); } else VZApp.I.Oyna(o.n); });
+            VZUI.Btn(p.ic, "krem", VZLoc.T("du.yeniden"), 48, new Vector2(0, -50), new Vector2(600, 124), () => { if (o.sonsuz) o.SonsuzKaydet(); VZApp.I.Tekrar(o); });
             VZUI.Btn(p.ic, "krem", VZLoc.T("du.nasil"), 48, new Vector2(0, -190), new Vector2(600, 124), () => Nasil()); VZUI.Btn(p.ic, "krem", VZLoc.T("du.cik"), 48, new Vector2(0, -330), new Vector2(600, 124), () => { if (o.sonsuz) o.SonsuzKaydet(); VZApp.I.EvGoster(); });
         }
         // muzik / ses / titresim uclusu
@@ -91,21 +91,21 @@ namespace Vizir
         }
         public static void Nasil()
         {
-            var p = VZPencere.Ac("Nasil", new Vector2(960, 1500), VZLoc.T("du.nasil"), true); string[] ik = { "ari_uc", "ic_kanat", "ari_dusun", "hex_mum", "ic_gonca", "ic_joker", "ic_kovan" }; int[] b = { 1, 2, 3, 9, 21, 36, 56 };
-            for (int i = 0; i < 7; i++) { float y = 560 - i * 194; var k = VZUI.Img(p.ic, "ui_kart", new Vector2(0, y), new Vector2(860, 180)); VZUI.Ikon(k.transform, ik[i], 136, new Vector2(-340, 0)); VZUI.Sigdir(VZUI.Txt(k.transform, VZLoc.T("og." + b[i]).Replace("\n\n", " "), 36, VZRenk.Kahve, new Vector2(80, 0), new Vector2(660, 156), false, TextAnchor.MiddleLeft), 24); }
+            var p = VZPencere.Ac("Nasil", new Vector2(980, 1660), VZLoc.T("du.nasil"), true); string[] ik = { "ari_uc", "ic_kanat", "ari_dusun", "hex_mum", "ic_gonca", "ic_joker", "ic_kovan", "ic_zambak", "c_unutmabeni" }; int[] b = { 1, 2, 3, 9, 21, 36, 56, 81, 141 };
+            for (int i = 0; i < 9; i++) { float y = 664 - i * 169; var k = VZUI.Img(p.ic, "ui_kart", new Vector2(0, y), new Vector2(890, 159)); VZUI.Ikon(k.transform, ik[i], 124, new Vector2(-355, 0)); VZUI.Sigdir(VZUI.Txt(k.transform, VZLoc.T("og." + b[i]).Replace("\n\n", " "), 36, VZRenk.Kahve, new Vector2(80, 0), new Vector2(700, 146), false, TextAnchor.MiddleLeft), 24); }
         }
 
         // ---------------- ayarlar ----------------
         public static void Ayarlar()
         {
-            var p = VZPencere.Ac("Ayarlar", new Vector2(920, 1330), VZLoc.T("ayar.baslik"), true); AcKapa(p.ic, new Vector2(0, 450));
-            Anahtar(p.ic, "ayar.hatirlat", 265, () => VZSave.remind, v => { VZSave.remind = v; VZSave.Save(); VZPush.OnSettingChanged(v); }); Anahtar(p.ic, "ayar.hareket", 145, () => VZSave.reduceMotion, v => { VZSave.reduceMotion = v; VZSave.Save(); });
-            var d = VZUI.Img(p.ic, "ui_kart", new Vector2(0, -42), new Vector2(800, 220)); VZUI.Ikon(d.transform, "ic_dil", 84, new Vector2(-330, 44)); VZUI.Sigdir(VZUI.Txt(d.transform, VZLoc.T("ayar.dil"), 40, VZRenk.Kahve, new Vector2(-155, 44), new Vector2(240, 60), true, TextAnchor.MiddleLeft), 24);
-            for (int i = 0; i < 2; i++) { string l = VZLoc.Langs[i]; bool s = VZSave.lang == l; VZUI.Btn(d.transform, s ? "yesil" : "krem", l == "tr" ? "Türkçe" : "English", 38, new Vector2(78 + i * 206, 44), new Vector2(200, 92), () => { if (!s) VZApp.I.DilDegis(l); }); }
-            VZUI.Sigdir(VZUI.Txt(d.transform, VZLoc.T("ayar.dilNot"), 32, VZRenk.KahveAcik, new Vector2(0, -58), new Vector2(740, 60), false), 22);
-            VZUI.Btn(p.ic, "krem", VZLoc.T("du.nasil"), 42, new Vector2(0, -225), new Vector2(620, 108), () => Nasil()); VZUI.Btn(p.ic, "krem", VZLoc.T("dk.geriYukle"), 42, new Vector2(0, -345), new Vector2(620, 108), () => VZStore.Restore(null));
-            bool izin = VZAds.PrivacyOptionsRequired; VZUI.Btn(p.ic, "krem", VZLoc.T("ayar.gizlilik"), 40, new Vector2(izin ? -160 : 0, -465), new Vector2(izin ? 300 : 620, 108), () => Application.OpenURL(GizlilikUrl)); if (izin) VZUI.Btn(p.ic, "krem", VZLoc.T("ayar.izin"), 40, new Vector2(160, -465), new Vector2(300, 108), () => VZAds.ShowPrivacyOptions());
-            VZUI.Txt(p.ic, "v" + Application.version + "  ·  D&S Co.", 30, VZRenk.KahveAcik, new Vector2(0, -575), new Vector2(600, 44), false);
+            int dil = VZLoc.Langs.Length; float dk = dil > 2 ? 116 : 0; var p = VZPencere.Ac("Ayarlar", new Vector2(920, 1450 + dk), VZLoc.T("ayar.baslik"), true); var kok = VZUI.Kutu(p.ic, "Icerik", new Vector2(0, 60 + dk / 2), new Vector2(900, 1330)); AcKapa(kok, new Vector2(0, 450));
+            Anahtar(kok, "ayar.hatirlat", 265, () => VZSave.remind, v => { VZSave.remind = v; VZSave.Save(); VZPush.OnSettingChanged(v); }); Anahtar(kok, "ayar.hareket", 145, () => VZSave.reduceMotion, v => { VZSave.reduceMotion = v; VZSave.Save(); }); Anahtar(kok, "ayar.buyuk", 25, () => VZSave.buyuk, v => { VZSave.buyuk = v; VZSave.Save(); p.Kapat(() => { VZApp.I.EvGoster(); Ayarlar(); }); });
+            var d = VZUI.Img(kok, "ui_kart", new Vector2(0, -162 - dk / 2), new Vector2(800, 220 + dk)); float du = 44 + dk / 2; VZUI.Ikon(d.transform, "ic_dil", 84, new Vector2(-330, du)); VZUI.Sigdir(VZUI.Txt(d.transform, VZLoc.T("ayar.dil"), 40, VZRenk.Kahve, new Vector2(-155, du), new Vector2(240, 60), true, TextAnchor.MiddleLeft), 24);
+            for (int i = 0; i < dil; i++) { string l = VZLoc.Langs[i]; bool s = VZSave.lang == l; VZUI.Btn(d.transform, s ? "yesil" : "krem", VZLoc.Adlar[i], 38, new Vector2(78 + i % 2 * 206, du - i / 2 * 108), new Vector2(200, 92), () => { if (!s) VZApp.I.DilDegis(l); }); }
+            VZUI.Sigdir(VZUI.Txt(d.transform, VZLoc.T("ayar.dilNot"), 32, VZRenk.KahveAcik, new Vector2(0, -58 - dk / 2), new Vector2(740, 60), false), 22);
+            float y0 = -345 - dk; VZUI.Btn(kok, "krem", VZLoc.T("du.nasil"), 42, new Vector2(0, y0), new Vector2(620, 108), () => Nasil()); VZUI.Btn(kok, "krem", VZLoc.T("dk.geriYukle"), 42, new Vector2(0, y0 - 120), new Vector2(620, 108), () => VZStore.Restore(null));
+            bool izin = VZAds.PrivacyOptionsRequired; VZUI.Btn(kok, "krem", VZLoc.T("ayar.gizlilik"), 40, new Vector2(izin ? -160 : 0, y0 - 240), new Vector2(izin ? 300 : 620, 108), () => Application.OpenURL(GizlilikUrl)); if (izin) VZUI.Btn(kok, "krem", VZLoc.T("ayar.izin"), 40, new Vector2(160, y0 - 240), new Vector2(300, 108), () => VZAds.ShowPrivacyOptions());
+            VZUI.Txt(kok, "v" + Application.version + "  ·  D&S Co.", 30, VZRenk.KahveAcik, new Vector2(0, y0 - 340), new Vector2(600, 44), false);
         }
         public static string GizlilikUrl => "https://dsco-studio.github.io/vizir/" + (VZSave.lang == "tr" ? "gizlilik.html" : "privacy.html");
         static void Anahtar(Transform t, string ad, float y, Func<bool> al, Action<bool> yaz)
@@ -152,7 +152,7 @@ namespace Vizir
             for (int b = 0; b < say; b++)
             {
                 int j = b, ilk = b * VZLevels.BolgeBoy + 1; bool acik = VZSave.level >= ilk; var k = VZUI.Img(ic, "ui_kart", new Vector2(0, -8 - sat * (b + 0.5f)), new Vector2(850, sat - 14), acik ? Color.white : new Color(0.86f, 0.84f, 0.8f), VZUI.Ust, true); k.name = "Bolge" + b;
-                VZUI.Ikon(k.transform, "c_" + VZLevels.Cicek[b], 146, new Vector2(-330, 0), acik ? Color.white : new Color(1, 1, 1, 0.45f)); VZUI.Sigdir(VZUI.Txt(k.transform, VZLevels.BolgeAdi(b), 46, VZRenk.Kahve, new Vector2(22, 34), new Vector2(520, 70), true, TextAnchor.MiddleLeft), 26);
+                VZUI.Ikon(k.transform, VZLevels.CicekAdi(b), 146, new Vector2(-330, 0), acik ? Color.white : new Color(1, 1, 1, 0.45f)); VZUI.Sigdir(VZUI.Txt(k.transform, VZLevels.BolgeAdi(b), 46, VZRenk.Kahve, new Vector2(22, 34), new Vector2(520, 70), true, TextAnchor.MiddleLeft), 26);
                 if (!acik) { VZUI.Sigdir(VZUI.Txt(k.transform, VZLoc.F("hr.kilit", ilk), 34, VZRenk.KahveAcik, new Vector2(22, -36), new Vector2(520, 50), false, TextAnchor.MiddleLeft), 22); VZUI.Ikon(k.transform, "ic_kilit", 92, new Vector2(345, 0)); continue; }
                 int y = 0; for (int i = 0; i < VZLevels.BolgeBoy; i++) y += VZSave.Yildiz(ilk + i); var bar = VZUI.Img(k.transform, "ui_bar", new Vector2(-73, -38), new Vector2(330, 44)); float o = y / (float)(VZLevels.BolgeBoy * 3); if (o > 0) { var dl = VZUI.Img(bar.transform, "ui_dolgu", new Vector2(6, 0), new Vector2(Mathf.Max(34, 318 * o), 32), null, new Vector2(0, 0.5f)); dl.pixelsPerUnitMultiplier = 1.4f; dl.rectTransform.pivot = new Vector2(0, 0.5f); }
                 VZUI.Ikon(k.transform, "ic_yildiz", 56, new Vector2(134, -38)); VZUI.Txt(k.transform, y + "/" + VZLevels.BolgeBoy * 3, 36, VZRenk.Kahve, new Vector2(240, -37), new Vector2(140, 50), true, TextAnchor.MiddleLeft);
@@ -162,7 +162,7 @@ namespace Vizir
         }
         public static void Bolge(int b)
         {
-            var p = VZPencere.Ac("BolgeKarti", new Vector2(960, 1290), VZLevels.BolgeAdi(b), true); int ilk = b * VZLevels.BolgeBoy + 1; VZUI.Ikon(p.ic, "c_" + VZLevels.Cicek[b], 170, new Vector2(0, 450));
+            var p = VZPencere.Ac("BolgeKarti", new Vector2(960, 1290), VZLevels.BolgeAdi(b), true); int ilk = b * VZLevels.BolgeBoy + 1; VZUI.Ikon(p.ic, VZLevels.CicekAdi(b), 170, new Vector2(0, 450));
             for (int i = 0; i < VZLevels.BolgeBoy; i++)
             {   // petek duzeni: 4-3-4-3-4... yerine 4'lu bes satir (tek satirlar kaymaz, hepsi ortali)
                 int m = ilk + i; bool acik = m <= VZSave.level; int y = VZSave.Yildiz(m); float x = (i % 4 - 1.5f) * 212, yy = 260 - (i / 4) * 196; bool simdi = m == VZSave.level;

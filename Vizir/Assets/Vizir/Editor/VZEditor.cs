@@ -131,7 +131,7 @@ namespace Vizir.EditorTools
     public static class PHiOSPostBuild
     {
         // iCloud kayit yedegi (App ID'de iCloud yetenegi gerekir). Imzalama sorunu olursa false yap.
-        public const bool EnableICloud = false;   // Vizir: App ID'de iCloud yok
+        public const bool EnableICloud = true;   // App ID'de iCloud acik (23 Ara 2026)
         // Game Center (App ID'de varsayilan acik gelir). Siralama/basarim kimlikleri App Store Connect'te tanimlanmali.
         public const bool EnableGameCenter = false;   // Vizir: Game Center kullanilmiyor
 

@@ -11,7 +11,9 @@ namespace Vizir
     // Oyun ekrani: altigen harf cayiri (bolum) ve gece cayiri (Uzun Ucus).
     public class VZOyun : MonoBehaviour
     {
-        public VZState S; public int n; public bool sonsuz; public bool Bitti, yardimli;
+        public VZState S; public int n; public bool sonsuz, mektup; public bool Bitti, yardimli;
+        // Gunun Mektubu: gizli kelimenin acilan harfleri
+        public bool GizliBulundu; bool[] gizliAcik; RectTransform gizliK; string Gizli => S.L.gizli;
         class Goz { public RectTransform karoRt, ustRt; public Image karo, sus; public Text harf; public Vector2 yer; }
         Goz[] goz; RectTransform alan, karoK, cizgiK, harfK, efektK, ari; float hucre; Vector2 alanBoy;
         Image hap; Text hapT, ucusT, cicekT, balT, baslikT, puanT; Image[] madalya; Image ucusIkon, cicekIkon, nektarDolgu; RectTransform cicekHedef;
@@ -26,7 +28,7 @@ namespace Vizir
 
         public static VZOyun Kur(Transform ust, int n, bool sonsuz)
         {
-            var rt = VZUI.Doldur(VZUI.Kutu(ust, "Oyun", Vector2.zero, Vector2.zero)); var o = rt.gameObject.AddComponent<VZOyun>(); o.n = n; o.sonsuz = sonsuz; o.kabul = VZLevels.Kabul;
+            var rt = VZUI.Doldur(VZUI.Kutu(ust, "Oyun", Vector2.zero, Vector2.zero)); var o = rt.gameObject.AddComponent<VZOyun>(); o.n = n; o.sonsuz = sonsuz; o.mektup = n >= VZLevels.GunTaban; o.kabul = VZLevels.Kabul;
             o.S = new VZState(sonsuz ? o.SonsuzAlan() : VZLevels.Get(n)); o.Ekran(rt); o.StartCoroutine(o.Giris()); return o;
         }
 
@@ -36,7 +38,7 @@ namespace Vizir
             VZUI.Zemin(kok, sonsuz ? "bg_6" : VZLevels.ZeminOf(n));
             var g = VZUI.Doldur(VZUI.Kutu(kok, "Guvenli", Vector2.zero, Vector2.zero)); g.gameObject.AddComponent<VZGuvenliAlan>();
             VZUI.Hex(g, "krem", "s_duraklat", 118, new Vector2(-84, -84), Duraklat, Vector2.one); balT = VZBalHap.Kur(g, new Vector2(170, -84), new Vector2(0, 1));
-            baslikT = VZUI.Kontur(VZUI.Sigdir(VZUI.Txt(g, sonsuz ? VZLoc.T("ss.baslik") : VZLoc.F("bolum", n), 60, Color.white, new Vector2(74, -84), new Vector2(430, 84), true, TextAnchor.MiddleCenter, VZUI.Ust), 32), VZRenk.Kahve, 3);
+            baslikT = VZUI.Kontur(VZUI.Sigdir(VZUI.Txt(g, sonsuz ? VZLoc.T("ss.baslik") : mektup ? VZLoc.T("mk.ad") : VZLoc.F("bolum", n), 60, Color.white, new Vector2(74, -84), new Vector2(430, 84), true, TextAnchor.MiddleCenter, VZUI.Ust), 32), VZRenk.Kahve, 3);
             // durum seridi
             var d = VZUI.Img(g, "ui_kart", new Vector2(0, -216), new Vector2(980, 124), null, VZUI.Ust); d.name = "Durum";
             if (!sonsuz)
@@ -47,6 +49,11 @@ namespace Vizir
                 if (k) VZUI.Ikon(d.transform, "ic_kovan", 92, new Vector2(x2 + 104, 0));
                 madalya = new Image[3]; for (int i = 0; i < 3; i++) madalya[i] = VZUI.Ikon(d.transform, "ic_yildiz", 78, new Vector2(x3 + (i - 1) * 82, 0));
                 foreach (float x in new[] { -178f, 178f }) VZUI.Img(d.transform, "px", new Vector2(x, 0), new Vector2(4, 72), VZRenk.H("E6CB92"));
+                if (mektup)
+                {   // yildiz yerine gizli kelimenin harfleri: serit altinda ayri kart
+                    foreach (var m in madalya) m.gameObject.SetActive(false); VZUI.Ikon(d.transform, "ic_mektup", 104, new Vector2(x3 - 86, 0)); VZUI.Sigdir(VZUI.Txt(d.transform, Gizli.Length + "", 66, VZRenk.Kahve, new Vector2(x3 + 28, 2), new Vector2(90, 96)), 30); VZUI.Ikon(d.transform, "hex_bal", 58, new Vector2(x3 + 96, 0));
+                    gizliAcik = new bool[Gizli.Length]; gizliAcik[0] = true; gizliK = VZUI.Img(g, "ui_kart", new Vector2(0, -456), new Vector2(900, 118), null, VZUI.Ust).rectTransform; gizliK.name = "GizliKelime"; GizliCiz();
+                }
             }
             else
             {
@@ -57,7 +64,7 @@ namespace Vizir
             // kelime hapi
             hap = VZUI.Img(g, "ui_hap", new Vector2(0, -344), new Vector2(900, 104), null, VZUI.Ust); hap.name = "KelimeHap"; hapT = VZUI.Sigdir(VZUI.Txt(hap.transform, "", 56, VZRenk.Kahve, new Vector2(0, 2), new Vector2(830, 92)), 24);
             // tahta
-            alan = VZUI.Doldur(VZUI.Kutu(g, "Tahta", Vector2.zero, Vector2.zero), 0, 300, 0, 412); var dok = alan.gameObject.AddComponent<VZDokun>(); dok.color = new Color(0, 0, 0, 0); dok.bas = Bas; dok.surukle = Surukle; dok.birak = Birak;
+            alan = VZUI.Doldur(VZUI.Kutu(g, "Tahta", Vector2.zero, Vector2.zero), 0, 300, 0, mektup ? 528 : 412); var dok = alan.gameObject.AddComponent<VZDokun>(); dok.color = new Color(0, 0, 0, 0); dok.bas = Bas; dok.surukle = Surukle; dok.birak = Birak;
             karoK = VZUI.Kutu(alan, "Karolar", Vector2.zero, Vector2.zero); cizgiK = VZUI.Kutu(alan, "Cizgiler", Vector2.zero, Vector2.zero); harfK = VZUI.Kutu(alan, "Harfler", Vector2.zero, Vector2.zero); efektK = VZUI.Kutu(alan, "Efektler", Vector2.zero, Vector2.zero);
             goz = new Goz[S.L.N];
             for (int i = 0; i < S.L.N; i++)
@@ -79,6 +86,14 @@ namespace Vizir
             Yenile(); Hap();
         }
 
+        void GizliCiz() { VZUI.Sil(gizliK); VZGunluk.Harfler(gizliK, Gizli, i => gizliAcik[i], 0, 850, 92); }
+        // her ucustan sonra bir harf acilir; kelimeyi oyuncu kendisi yazarsa hepsi acilir
+        void GizliIlerlet(string w)
+        {
+            if (!mektup || GizliBulundu) return; if (w == Gizli) { GizliBulundu = true; for (int i = 0; i < gizliAcik.Length; i++) gizliAcik[i] = true; GizliCiz(); VZAudio.Odul(); VZToast.Show(VZLoc.T("mk.buldun"), 2f); VZParca.Sac(gizliK, Vector2.zero, "ic_bal", 14, 700, 48); for (int i = 0; i < gizliK.childCount; i++) StartCoroutine(VZAnim.Punch(gizliK.GetChild(i), 0.3f, 0.5f)); return; }
+            for (int i = 1; i < gizliAcik.Length - 1; i++) if (!gizliAcik[i]) { gizliAcik[i] = true; GizliCiz(); StartCoroutine(VZAnim.Punch(gizliK.GetChild(gizliK.childCount - gizliAcik.Length + i), 0.35f, 0.45f)); return; }
+        }
+
         void Yerlestir()
         {
             var r = alan.rect; if (r.width < 10 || goz == null) return; alanBoy = r.size; int w = S.L.w, h = S.L.h;
@@ -98,10 +113,10 @@ namespace Vizir
             var q = goz[i]; if (q == null) return; bool sec = yol.Contains(i) && yol.Count > 1, aribu = S.ari == i; string k;
             if (S.kapali[i]) k = "hex_mum"; else if (sec) k = "hex_secili"; else if (aribu) k = "hex_ari"; else if (S.dolu[i]) k = "hex_bal"; else if (ipucu.Contains(i)) k = "hex_joker"; else k = "hex_bos";
             q.karo.sprite = VZArt.Get(k); bool ac = secMod < 0 || Hedef(i); q.karo.color = ac ? Color.white : new Color(0.62f, 0.62f, 0.62f, 1);
-            var oz = S.ozel[i]; bool joker = S.harf[i] == '*'; string sus = joker ? "ic_joker" : oz == VZOzel.Cicek ? (sonsuz ? "c_unutmabeni" : VZLevels.CicekOf(n)) : oz == VZOzel.Gonca ? "ic_gonca" : S.L.ozel[i] == VZOzel.Kovan ? "ic_kovan" : null;
+            var oz = S.ozel[i]; bool joker = S.harf[i] == '*'; string sus = joker ? "ic_joker" : oz == VZOzel.Cicek ? (sonsuz ? "c_unutmabeni" : VZLevels.CicekOf(n)) : oz == VZOzel.Gonca ? "ic_gonca" : oz == VZOzel.Zambak ? "ic_zambak" : oz == VZOzel.Gece ? (S.GeceAcik ? "c_unutmabeni" : "ic_gece0") : S.L.ozel[i] == VZOzel.Kovan ? "ic_kovan" : null;
             if (S.kapali[i] && joker) sus = null;
             q.sus.gameObject.SetActive(sus != null); if (sus != null) q.sus.sprite = VZArt.Get(sus);
-            bool alt = sus != null && !joker; q.sus.rectTransform.sizeDelta = Vector2.one * hucre * (joker ? 0.72f : 0.5f); q.sus.rectTransform.anchoredPosition = new Vector2(0, joker ? 0 : S.kapali[i] ? 0 : -hucre * 0.25f);
+            bool alt = sus != null && !joker; q.sus.rectTransform.sizeDelta = Vector2.one * hucre * (joker ? 0.72f : oz == VZOzel.Zambak ? 0.56f : 0.5f); q.sus.rectTransform.anchoredPosition = new Vector2(0, joker ? 0 : S.kapali[i] ? 0 : -hucre * 0.25f);
             q.harf.text = joker || S.kapali[i] ? "" : S.harf[i].ToString(); q.harf.fontSize = Mathf.RoundToInt(hucre * (alt ? 0.46f : 0.56f)); q.harf.rectTransform.sizeDelta = Vector2.one * hucre; q.harf.rectTransform.anchoredPosition = new Vector2(0, alt ? hucre * 0.19f : hucre * 0.02f);
             if (aribu) { q.harf.fontSize = Mathf.RoundToInt(hucre * 0.46f); q.harf.rectTransform.anchoredPosition = new Vector2(-hucre * 0.17f, -hucre * 0.15f); if (alt) q.sus.gameObject.SetActive(false); }
             q.harf.color = sec ? VZRenk.H("1F4A06") : aribu ? VZRenk.H("0E4766") : S.dolu[i] ? VZRenk.H("7A430A", 0.42f) : VZRenk.Kahve; if (secMod >= 0 && !ac) q.harf.color = VZRenk.A(q.harf.color, 0.4f);
@@ -162,7 +177,8 @@ namespace Vizir
         }
         void Ogret()
         {
-            int[] b = { 1, 2, 3, 9, 21, 36, 56 }; string[] ik = { "ari_selam", "ic_kanat", "ari_dusun", "hex_mum", "ic_gonca", "ic_joker", "ic_kovan" };
+            if (mektup) { if (!VZSave.Ogrendi(20)) { mesgul = true; VZPaneller.Ogretici("ic_mektup", VZLoc.T("og.mektup"), () => { VZSave.OgrendiYaz(20); mesgul = false; }); } return; }
+            int[] b = { 1, 2, 3, 9, 21, 36, 56, 81, 141 }; string[] ik = { "ari_selam", "ic_kanat", "ari_dusun", "hex_mum", "ic_gonca", "ic_joker", "ic_kovan", "ic_zambak", "c_unutmabeni" };
             for (int i = 0; i < b.Length; i++) if (n == b[i] && !VZSave.Ogrendi(i)) { int j = i; mesgul = true; VZPaneller.Ogretici(ik[i], VZLoc.T("og." + b[i]), () => { VZSave.OgrendiYaz(j); mesgul = false; if (n == 1) StartCoroutine(ParmakGoster()); }); return; }
         }
         // ilk bolum: ilk kelimenin yolunu gosteren hayalet cizgi
@@ -199,7 +215,7 @@ namespace Vizir
         void Tazele()
         {
             HepsiniCiz(); CizgiCiz(); if (yol.Count < 2) { Hap(); return; }
-            var h = S.Denetle(yol, kabul, out string w); string ham = S.Ham(yol).Replace('*', '?'); if (h == VZHata.Yok) Hap(w, 1); else if (h == VZHata.GoncaKisa || h == VZHata.KovanErken || h == VZHata.Tekrar) Hap(w, 2); else Hap(ham);
+            var h = S.Denetle(yol, kabul, out string w); string ham = S.Ham(yol).Replace('*', '?'); if (h == VZHata.Yok) Hap(w, 1); else if (h == VZHata.GoncaKisa || h == VZHata.KovanErken || h == VZHata.Tekrar || h == VZHata.ZambakKon || h == VZHata.GeceKapali) Hap(w, 2); else Hap(ham);
         }
         void Birak()
         {
@@ -207,7 +223,7 @@ namespace Vizir
             suruk = false; if (mesgul) return; if (yol.Count < 2) { yol.Clear(); Tazele(); return; }
             var h = S.Denetle(yol, kabul, out string w);
             if (h == VZHata.Yok) { StartCoroutine(Uc(yol.ToArray(), w)); return; }
-            string m = h == VZHata.Kisa ? VZLoc.T("h.kisa") : h == VZHata.SozlukteYok ? VZLoc.F("h.yok", S.Ham(yol).Replace('*', '?')) : h == VZHata.Tekrar ? VZLoc.F("h.tekrar", w) : VZLoc.T(h == VZHata.GoncaKisa ? "h.gonca" : "h.kovan");
+            string m = h == VZHata.Kisa ? VZLoc.T("h.kisa") : h == VZHata.SozlukteYok ? VZLoc.F("h.yok", S.Ham(yol).Replace('*', '?')) : h == VZHata.Tekrar ? VZLoc.F("h.tekrar", w) : VZLoc.T(h == VZHata.GoncaKisa ? "h.gonca" : h == VZHata.ZambakKon ? "h.zambak" : h == VZHata.GeceKapali ? "h.gece" : "h.kovan");
             StartCoroutine(Yanlis(m));
         }
         IEnumerator Yanlis(string m)
@@ -232,7 +248,7 @@ namespace Vizir
             }
             ari.localScale = Vector3.one; HepsiniCiz(); CizgiCiz(); KelimeYaz(w); if (sonsuz) yield return SonsuzUcus(h, w); Yenile(); mesgul = false; Hap();
             if (sonsuz) { if (nektar <= 0) SonsuzBitti(); yield break; }
-            VZSave.kavanoz += w.Length;
+            VZSave.kavanoz += w.Length; GizliIlerlet(w);
             if (S.Kazandi) { StartCoroutine(Kazan(kovanGoz)); yield break; }
             if (S.Bitti) { Bitti = true; yield return VZTime.Wait(0.5f); VZAudio.Fail(); VZPaneller.Kaybettin(this); yield break; }
             if (!S.KelimeVar(kabul)) { VZToast.Show(VZLoc.T("cikmaz"), 2.6f); if (guc[0] != null) StartCoroutine(VZAnim.Punch(guc[0].rt, 0.25f, 0.6f)); }
@@ -251,8 +267,9 @@ namespace Vizir
 
         IEnumerator Kazan(int kovan)
         {
+            if (mektup) { Bitti = true; mesgul = true; VZAudio.Win(); VZHaptics.Play(VZHaptics.Kind.Success); ari.GetComponent<Image>().sprite = VZArt.Get("ari_sevinc"); Hap(VZLoc.T("kz.baslik2"), 1); yield return VZTime.Wait(0.9f); VZGunluk.MektupKazandin(this); yield break; }
             Bitti = true; mesgul = true; int y = VZState.Yildiz(S.ucus, S.L.par, S.L.limit), once = VZSave.Yildiz(n); bool ilk = once == 0; bool zor = n % 10 == 0 && n > 5;
-            int od = ilk ? 10 + 5 * y + (zor ? 10 : 0) : y > once ? 5 * (y - once) + 3 : 3; VZSave.YildizYaz(n, y); VZSave.bal += od; if (n >= VZSave.level) VZSave.level = n + 1; VZSave.Save(); VZAudio.Win(); VZHaptics.Play(VZHaptics.Kind.Success);
+            int od = ilk ? 10 + 5 * y + (zor ? 10 : 0) : y > once ? 5 * (y - once) + 3 : 3; VZSave.YildizYaz(n, y); VZSave.bal += od; if (n >= VZSave.level) VZSave.level = n + 1; VZSave.Save(); VZSave.PushCloud(); VZAudio.Win(); VZHaptics.Play(VZHaptics.Kind.Success);
             ari.GetComponent<Image>().sprite = VZArt.Get("ari_sevinc"); Hap(VZLoc.T("kz.baslik" + (y - 1)), 1); for (int i = 0; i < 3; i++) VZParca.Sac(efektK, new Vector2(UnityEngine.Random.Range(-300, 300), 200), "fx_yaprak", 14, 900, 34, VZRenk.H("FFFFFF"), VZRenk.H("FF9EC4"), VZRenk.H("FFD75A"), VZRenk.H("8FD64A"), VZRenk.H("7CC9F2"));
             yield return VZAnim.Run(0.9f, t => { foreach (var q in goz) if (q != null) { float d = Vector2.Distance(q.yer, goz[S.ari].yer) / hucre; float e = Mathf.Clamp01((t * 9 - d) / 1.6f); q.karoRt.localScale = Vector3.one * (1 + (VZSave.reduceMotion ? 0 : 0.14f) * Mathf.Sin(e * Mathf.PI)); } });
             yield return VZTime.Wait(0.35f); VZPaneller.Kazandin(this, y, od, ilk && n % VZLevels.BolgeBoy == 0);

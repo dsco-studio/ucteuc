@@ -9,7 +9,7 @@ namespace Vizir
     //  - Gecilen gozler bal dolar, bir daha kullanilamaz. Ari kelimenin son harfinde kalir.
     //  - Amac: ucus (kelime) hakki bitmeden butun cicekleri ziyaret etmek (kovan varsa son kelime kovanda bitmeli).
     public enum VZCell : byte { Yok, Normal, Mum }
-    public enum VZOzel : byte { Yok, Cicek, Gonca, Kovan }
+    public enum VZOzel : byte { Yok, Cicek, Gonca, Kovan, Zambak, Gece }   // Zambak: kelime uzerinde bitmeli; Gece (aksamsefasi): yalniz cift siradaki ucuslarda (2., 4., 6.) acik
 
     public static class VZHarf
     {
@@ -59,7 +59,7 @@ namespace Vizir
 
     public class VZLevel
     {
-        public int id, w, h, start, limit, par; public double oran;
+        public int id, w, h, start, limit, par; public double oran; public string gizli;   // gizli: Gunun Mektubu'nun kelimesi
         public char[] harf;            // '*' = joker
         public VZCell[] cell;
         public VZOzel[] ozel;
@@ -68,7 +68,8 @@ namespace Vizir
 
         const string B64 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_";
         // satir: id|w|h|harfler|turler|baslangic|sinir|par|cozum
-        // turler: . yok, - normal, f cicek, b gonca, k kovan, m mumlu, x mumlu cicek
+        // turler: . yok, - normal, f cicek, b gonca, z zambak, g gece cicegi, k kovan, m mumlu, x mumlu cicek
+        public static bool CicekMi(VZOzel o) => o == VZOzel.Cicek || o == VZOzel.Gonca || o == VZOzel.Zambak || o == VZOzel.Gece;
         public string Yaz()
         {
             var t = new StringBuilder(); var l = new StringBuilder();
@@ -76,11 +77,11 @@ namespace Vizir
             {
                 l.Append(cell[i] == VZCell.Yok ? '.' : harf[i]);
                 t.Append(cell[i] == VZCell.Yok ? '.' : cell[i] == VZCell.Mum ? (ozel[i] == VZOzel.Cicek ? 'x' : 'm')
-                    : ozel[i] == VZOzel.Cicek ? 'f' : ozel[i] == VZOzel.Gonca ? 'b' : ozel[i] == VZOzel.Kovan ? 'k' : '-');
+                    : ozel[i] == VZOzel.Cicek ? 'f' : ozel[i] == VZOzel.Gonca ? 'b' : ozel[i] == VZOzel.Zambak ? 'z' : ozel[i] == VZOzel.Gece ? 'g' : ozel[i] == VZOzel.Kovan ? 'k' : '-');
             }
             var c = new StringBuilder();
             foreach (var p in cozum) { if (c.Length > 0) c.Append(','); foreach (int i in p) c.Append(B64[i]); }
-            return id + "|" + w + "|" + h + "|" + l + "|" + t + "|" + start + "|" + limit + "|" + par + "|" + c;
+            return id + "|" + w + "|" + h + "|" + l + "|" + t + "|" + start + "|" + limit + "|" + par + "|" + c + (gizli != null ? "|" + gizli : "");
         }
         public static VZLevel Oku(string s)
         {
@@ -91,14 +92,14 @@ namespace Vizir
             {
                 char t = a[4][i];
                 v.cell[i] = t == '.' ? VZCell.Yok : t == 'm' || t == 'x' ? VZCell.Mum : VZCell.Normal;
-                v.ozel[i] = t == 'f' || t == 'x' ? VZOzel.Cicek : t == 'b' ? VZOzel.Gonca : t == 'k' ? VZOzel.Kovan : VZOzel.Yok;
+                v.ozel[i] = t == 'f' || t == 'x' ? VZOzel.Cicek : t == 'b' ? VZOzel.Gonca : t == 'z' ? VZOzel.Zambak : t == 'g' ? VZOzel.Gece : t == 'k' ? VZOzel.Kovan : VZOzel.Yok;
             }
             foreach (var p in a[8].Split(',')) { if (p.Length == 0) continue; var r = new int[p.Length]; for (int i = 0; i < p.Length; i++) r[i] = B64.IndexOf(p[i]); v.cozum.Add(r); }
-            return v;
+            if (a.Length > 9 && a[9].Length > 0) v.gizli = a[9]; return v;
         }
     }
 
-    public enum VZHata { Yok, Kisa, SozlukteYok, Tekrar, GoncaKisa, KovanErken }
+    public enum VZHata { Yok, Kisa, SozlukteYok, Tekrar, GoncaKisa, KovanErken, ZambakKon, GeceKapali }
 
     public class VZHamle { public int[] yol; public string kelime; public int eskiAri; public List<int> cicek = new List<int>(), mum = new List<int>(); public List<int> joker = new List<int>(); public bool kanat; public int jokerGoz = -1; public char eskiHarf; }
 
@@ -119,7 +120,7 @@ namespace Vizir
         {
             L = l; harf = (char[])l.harf.Clone(); dolu = new bool[l.N]; kapali = new bool[l.N]; ozel = (VZOzel[])l.ozel.Clone();
             ari = l.start; dolu[ari] = true; sinir = l.limit;
-            for (int i = 0; i < l.N; i++) { kapali[i] = l.cell[i] == VZCell.Mum; if (ozel[i] == VZOzel.Cicek || ozel[i] == VZOzel.Gonca) kalanCicek++; if (ozel[i] == VZOzel.Kovan) kovanli = true; }
+            for (int i = 0; i < l.N; i++) { kapali[i] = l.cell[i] == VZCell.Mum; if (VZLevel.CicekMi(ozel[i])) kalanCicek++; if (ozel[i] == VZOzel.Kovan) kovanli = true; }
         }
         VZState(VZState o)
         {
@@ -141,6 +142,7 @@ namespace Vizir
             int nx = x + d[k, 0], ny = y + d[k, 1];
             return nx < 0 || ny < 0 || nx >= w || ny >= h ? -1 : ny * w + nx;
         }
+        public bool GeceAcik => (ucus & 1) == 1;   // siradaki ucus 2., 4., 6. ... ise aksamsefasi acik
         public bool KomsuMu(int a, int b) { for (int k = 0; k < 6; k++) if (Komsu(L.w, L.h, a, k) == b) return true; return false; }
         public bool Gecilir(int i) => i >= 0 && L.cell[i] != VZCell.Yok && !dolu[i] && !kapali[i];
         // kovan, butun cicekler toplanmadan yolun icinden gecilemez
@@ -184,7 +186,9 @@ namespace Vizir
             for (int i = 1; i < yol.Count; i++)
             {
                 if (ozel[yol[i]] == VZOzel.Gonca && yol.Count < 5) return VZHata.GoncaKisa;
-                if (ozel[yol[i]] == VZOzel.Cicek || ozel[yol[i]] == VZOzel.Gonca) cic++;
+                if (ozel[yol[i]] == VZOzel.Zambak && i != yol.Count - 1) return VZHata.ZambakKon;
+                if (ozel[yol[i]] == VZOzel.Gece && !GeceAcik) return VZHata.GeceKapali;
+                if (VZLevel.CicekMi(ozel[yol[i]])) cic++;
                 if (ozel[yol[i]] == VZOzel.Kovan) kov = i;
             }
             if (kov >= 0 && (kov != yol.Count - 1 || cic != kalanCicek)) return VZHata.KovanErken;
@@ -200,7 +204,7 @@ namespace Vizir
                 int c = yol[i];
                 if (harf[c] == '*') { h.joker.Add(c); harf[c] = kelime[i]; }
                 dolu[c] = true;
-                if (ozel[c] == VZOzel.Cicek || ozel[c] == VZOzel.Gonca) { h.cicek.Add(c); ozel[c] = VZOzel.Yok; kalanCicek--; }
+                if (VZLevel.CicekMi(ozel[c])) { h.cicek.Add(c); ozel[c] = VZOzel.Yok; kalanCicek--; }
                 for (int k = 0; k < 6; k++) { int n = Komsu(L.w, L.h, c, k); if (n >= 0 && kapali[n]) { kapali[n] = false; h.mum.Add(n); } }
             }
             ari = yol[yol.Count - 1]; ucus++; kullanilan.Add(kelime); gecmis.Add(h);
@@ -212,7 +216,7 @@ namespace Vizir
             var h = new VZHamle { yol = new[] { ari, hedef }, eskiAri = ari, kanat = true };
             if (harf[hedef] == '*') return null;
             dolu[hedef] = true;
-            if (ozel[hedef] == VZOzel.Cicek || ozel[hedef] == VZOzel.Gonca) { h.cicek.Add(hedef); ozel[hedef] = VZOzel.Yok; kalanCicek--; }
+            if (VZLevel.CicekMi(ozel[hedef])) { h.cicek.Add(hedef); ozel[hedef] = VZOzel.Yok; kalanCicek--; }
             for (int k = 0; k < 6; k++) { int n = Komsu(L.w, L.h, hedef, k); if (n >= 0 && kapali[n]) { kapali[n] = false; h.mum.Add(n); } }
             ari = hedef; gecmis.Add(h); return h;
         }
@@ -253,7 +257,7 @@ namespace Vizir
             {
                 int n = Komsu(L.w, L.h, son, k);
                 if (n < 0 || gez[n] || !Gecilir(n)) continue;
-                if (ozel[son] == VZOzel.Kovan) continue;
+                if (ozel[son] == VZOzel.Kovan || ozel[son] == VZOzel.Zambak) continue;
                 gez[n] = true; yol.Add(n);
                 if (harf[n] != '*') { sb.Append(harf[n]); int p = d.Prefix(sb, lo); if (p >= 0) Dal(d, p, yol, sb, gez, res, azami, enUzun); sb.Length--; }
                 else foreach (char j in VZDil.Harfler) { sb.Append(j); int p = d.Prefix(sb, lo); if (p >= 0) Dal(d, p, yol, sb, gez, res, azami, enUzun); sb.Length--; }
@@ -266,7 +270,7 @@ namespace Vizir
         {
             int t = 0, ax, ay; Eksen(ari, out ax, out ay);
             for (int i = 0; i < L.N; i++)
-                if (ozel[i] == VZOzel.Cicek || ozel[i] == VZOzel.Gonca)
+                if (VZLevel.CicekMi(ozel[i]))
                 {
                     Eksen(i, out int bx, out int by); int dx = bx - ax, dy = by - ay;
                     t += (Math.Abs(dx) + Math.Abs(dy) + Math.Abs(dx + dy)) / 2;
@@ -292,7 +296,7 @@ namespace Vizir
                     var gorulen = new HashSet<long>();
                     foreach (var y in ks)
                     {
-                        int c = 0; foreach (int i in y) if (u.s.ozel[i] == VZOzel.Cicek || u.s.ozel[i] == VZOzel.Gonca) c++;
+                        int c = 0; foreach (int i in y) if (VZLevel.CicekMi(u.s.ozel[i])) c++;
                         long imza = y[y.Length - 1] * 1000003L; foreach (int i in y) imza ^= (i + 1L) * (i + 77L) * 2654435761L;
                         if (!gorulen.Add(imza)) continue;
                         aday.Add(new Dugum { yol = y, puan = -100 * c + y.Length });

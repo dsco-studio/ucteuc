@@ -6,7 +6,7 @@ namespace Vizir
     // Ana ekran: ari bahcesi. Masada Bal Kavanozu, yaninda Vizir, altta oyna dugmesi ve dort yer.
     public class VZEv : MonoBehaviour
     {
-        Transform g; Text balT, kavT; Image dolgu; RectTransform kavanoz; GameObject kavIsik, harfNokta;
+        Transform g; Text balT, kavT; Image dolgu; RectTransform kavanoz; GameObject kavIsik, harfNokta, mkNokta, ciyNokta, koyNokta, nsNokta;
         const float BarBoy = 330;
 
         public static VZEv Kur(Transform ust)
@@ -38,7 +38,15 @@ namespace Vizir
             var hp = Yer(130, "bg", "ic_defter", "ev.harf", () => VZHarfPetegi.Ac());
             harfNokta = VZUI.Img(hp, "ui_duz", new Vector2(-14, -22), new Vector2(40, 40), VZRenk.Kirmizi, Vector2.one).gameObject;
             Yer(390, "bg", "ic_dukkan", "ev.dukkan", () => VZDukkan.Ac());
+            // yanlarda dort gunluk yer: Mektup, Koy (sol) - Ciy, Nisanlar (sag)
+            mkNokta = VZGunluk.Nokta(Yan(-1, 0, "ic_mektup", "ev.mektup", VZGunluk.Mektup, !VZSave.MektupAcik)); koyNokta = VZGunluk.Nokta(Yan(-1, 1, "ic_koy", "ev.koy", VZKoy.Ac, VZSave.EnBolum < VZSave.KoyBolum));
+            ciyNokta = VZGunluk.Nokta(Yan(1, 0, "ic_ciy", "ev.ciy", VZGunluk.Ciy, VZSave.EnBolum < VZSave.CiyBolum)); nsNokta = VZGunluk.Nokta(Yan(1, 1, "ic_nisan", "ev.nisan", VZGunluk.Nisanlar, false));
             Yenile();
+        }
+        RectTransform Yan(int yon, int sira, string ikon, string ad, System.Action a, bool kilit)
+        {
+            var capa = new Vector2(yon < 0 ? 0 : 1, 1); float x = -yon * 104, y = -640 - sira * 196; var h = VZUI.Hex(g, kilit ? "gri" : "krem", ikon, 150, new Vector2(x, y), a, capa, kilit ? new Color(1, 1, 1, 0.5f) : (Color?)null, 0.66f); if (kilit) VZUI.Ikon(h, "ic_kilit", 58, new Vector2(36, -34));
+            var et = VZUI.Img(g, "ui_hap", new Vector2(x, y - 98), new Vector2(190, 52), null, capa); et.name = "Et:" + ad; VZUI.Sigdir(VZUI.Txt(et.transform, VZLoc.T(ad), 30, VZRenk.Kahve, new Vector2(0, 2), new Vector2(166, 44)), 20); return h;
         }
         RectTransform Yer(float x, string _, string ikon, string ad, System.Action a, bool kilit = false)
         {
@@ -50,7 +58,8 @@ namespace Vizir
         {
             balT.text = VZSave.bal.ToString(); int h = VZSave.KavanozHedef; float o = Mathf.Clamp01(VZSave.kavanoz / (float)h);
             dolgu.rectTransform.sizeDelta = new Vector2(Mathf.Max(44, BarBoy * o), 44); dolgu.enabled = VZSave.kavanoz > 0; bool dolu = VZSave.kavanoz >= h;
-            kavT.text = dolu ? VZLoc.T("al") : VZSave.kavanoz + "/" + h; kavIsik.SetActive(dolu); harfNokta.SetActive(VZHarfPetegi.OdulVar());
+            kavT.text = dolu ? VZLoc.T("al") : VZSave.kavanoz + "/" + h; kavIsik.SetActive(dolu); harfNokta.SetActive(VZHarfPetegi.OdulVar()); if (mkNokta == null) return;
+            mkNokta.SetActive(VZSave.MektupAcik && !VZSave.MektupBitti); ciyNokta.SetActive(VZSave.CiyVar); koyNokta.SetActive(VZSave.EnBolum >= VZSave.KoyBolum && VZKoy.Yapilabilir); nsNokta.SetActive(VZGunluk.NisanHazir);
         }
         public void KavanozTik()
         {

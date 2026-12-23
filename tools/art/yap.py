@@ -18,6 +18,12 @@ kes('ari',3,2,['uc','sevinc','dusun','uzgun','selam','kavanoz'],512,onek='ari_')
 kes('cicek',4,4,['papatya','lavanta','ihlamur','kekik','aycicegi','kestane','akasya','gelincik','yonca','peygamber','kadife','kiraz','portakal','menekse','hibiskus','unutmabeni'],256,onek='c_')
 kes('ikon1',4,3,['bal','geri','ipucu','joker','kanat','kavanoz','kovan','gonca','yildiz','yildiz0','dukkan','defter'],256,onek='ic_')
 kes('ikon2',4,3,['ayar','kilit','video','hediye','muzik','ses','titresim','dil','bal1','bal2','bal3','tac'],256,onek='ic_')
+kes('koy',5,3,[str(i) for i in range(15)],300,onek='ev_')
+kes('ek',3,3,['ic_mektup','ic_mektup2','ic_zambak','ic_ciy','ari_kralice','ic_nisan','ic_koy','ic_arsa','ic_petek3'],300)
+# gece cicegi (aksamsefasi): kapali = goncanin mor tonu
+def renkle(src,dst,kay,doy=1.0):
+    a=np.array(Image.open(f'{O}/{src}.png').convert('RGBA')); h=cv2.cvtColor(a[...,:3],cv2.COLOR_RGB2HSV).astype(np.int32); pem=((h[...,0]>150)|(h[...,0]<12))&(h[...,1]>40)&(h[...,2]>120); h[...,0]=np.where(pem,(h[...,0]+kay)%180,h[...,0]); h[...,1]=np.where(pem,np.minimum(255,h[...,1]*doy),h[...,1]); a[...,:3]=cv2.cvtColor(h.astype(np.uint8),cv2.COLOR_HSV2RGB); Image.fromarray(a).save(f'{O}/{dst}.png')
+renkle('ic_gonca','ic_gece0',-38,1.5)
 for l in 'tr','en':
     im=Image.open(f'{S}/logo_{l}.png').convert('RGBA'); im=im.crop(im.getchannel('A').point(lambda v:255 if v>16 else 0).getbbox()); im.thumbnail((900,900),Image.LANCZOS); im.save(f'{O}/logo_{l}.png')
 for i in range(1,7):
