@@ -18,7 +18,7 @@ namespace PatiVapuru
         readonly List<IsG> isk = new List<IsG>(); List<PVVapurG>[] serit, gor;   // gor: seritte fiziksel olarak duranlar (kalkis sirasi bekleyenler dahil)
         PVVapurG[] yuva; readonly List<Transform> ponton = new List<Transform>(); readonly List<Halat> halat = new List<Halat>(); readonly List<PVEtiket> seritY = new List<PVEtiket>();
         int bilet, siraBilet, aktif; PVVapurG sonKalkan; PVVapurG.Yol halka; Sefer batan; PVVapurG batanG; bool kilit; public int secim;   // secim: 0 yok, 1 duduk, 4 balik kovasi
-        public bool Bos => aktif == 0; public bool Hazir => !Bitti && !Kaybetti && !kilit && PVApp.I.ModalRoot.childCount == 0;
+        public bool Gece => PVBolumler.GeceMi(n); public bool Bos => aktif == 0; public bool Hazir => !Bitti && !Kaybetti && !kilit && PVApp.I.ModalRoot.childCount == 0;
         int H2 => isk.Count / 2; float SonZ => ILK + (H2 - 1) * ADIM; float UstZ => SonZ + 1.75f;
 
         public static PVOyun Kur(Transform ust, int n)
@@ -27,7 +27,7 @@ namespace PatiVapuru
         }
         void Yap()
         {
-            kok = PVDunya.I.Temizle(); PVDunya.I.Isik(false); int N = B.iskele.Length;
+            kok = PVDunya.I.Temizle(); if (Gece) PVDunya.I.Gece(); else PVDunya.I.Isik(false); int N = B.iskele.Length;
             for (int i = 0; i < N; i++) isk.Add(new IsG { no = i, yan = i < N / 2 ? 1 : -1, z = ILK + (i < N / 2 ? i : N - 1 - i) * ADIM, sis = B.iskele[i].sis, turnikeN = B.iskele[i].turnike });
             Hud = PVHud.Kur(this); Cevre(); foreach (var q in isk) IskeleKur(q); YuvaKur(); SiraKur(); Kadraj(); Hud.Bitir();
             halka = PVVapurG.Yol.Yap(1.12f, new Vector3(SER, 0, 0), new Vector3(SER, 0, UstZ), new Vector3(-SER, 0, UstZ), new Vector3(-SER, 0, 0));
@@ -56,6 +56,7 @@ namespace PatiVapuru
             else if (H2 == 2) { PVModel.Koy(kok, "kaya1", new Vector3(0, -.03f, ILK + 1.5f), 20, .8f); daire.Add(new Vector3(0, ILK + 1.5f, .3f)); PVMarti.Koy(kok, new Vector3(0, .10f, ILK + 1.5f), 1.15f, true, 200); }
             var sm = PVModel.Koy(kok, "samandira", new Vector3(0, 0, .95f), 0, .85f); sm.gameObject.AddComponent<PVYuz>(); if (H2 >= 2) { var s2 = PVModel.Koy(kok, "samandira", new Vector3(0, 0, SonZ + .55f), 0, .7f); s2.gameObject.AddComponent<PVYuz>(); }
             foreach (var q in isk) kiyi.Add(new PVDunya.Kutu(q.yan > 0 ? ONX + .1f : -KiyiX, q.z - .5f, q.yan > 0 ? KiyiX : -ONX - .1f, q.z + .5f)); PVDunya.I.Kiyi(kiyi, daire, Rect.MinMaxRect(-9, -14, 9, UstZ + 8));
+            if (Gece) foreach (float s in new[] { 1f, -1f }) { for (int i = 0; i <= H2; i++) PVFener.Koy(kok, new Vector3(s * (KiyiX + .30f), .28f, ILK - .86f + i * ADIM)); PVFener.Koy(kok, new Vector3(s * (KiyiX + .5f), .28f, UstZ + 1.3f)); }
             PVMarti.Koy(kok, new Vector3(-9, 3, 4), 1.1f, false); if (H2 > 2) PVMarti.Koy(kok, new Vector3(-9, 3, 2), 1.0f, false);
         }
         static readonly string[] agac = { "cinar", "cinar2", "erguvan", "selvi", "cinar" };

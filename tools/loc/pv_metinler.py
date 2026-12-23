@@ -44,6 +44,38 @@ ayar.geriyukle|Geri yükle|Restore|Wiederherstellen|Restaurar|Restaurer|Restaura
 ayar.destek|Destek|Support|Hilfe|Ayuda|Aide|Suporte|Assistenza
 ayar.gizlilik|Gizlilik|Privacy|Datenschutz|Privacidad|Confidentialité|Privacidade|Privacy
 ayar.reklamtercih|Reklam tercihleri|Ad choices|Anzeigenwahl|Anuncios|Choix des pubs|Anúncios|Scelte annunci
+gece.ad|Gece Seferi|Night Sailing|Nachtfahrt|Travesía nocturna|Traversée de nuit|Travessia noturna|Traversata notturna
+gece.metin|Her gün tek bir gece vapuru kalkar. Serin büyüdükçe balığın da artar!|One night ferry sails each day. The longer your streak, the more fish you earn!|Jeden Tag fährt eine Nachtfähre. Je länger deine Serie, desto mehr Fische!|Cada día zarpa un ferri nocturno. ¡Cuanto más larga tu racha, más peces!|Un ferry de nuit part chaque jour. Plus ta série dure, plus tu gagnes de poissons !|Todo dia parte uma balsa noturna. Quanto maior a sequência, mais peixes!|Ogni giorno parte un traghetto notturno. Più lunga la serie, più pesci!
+gece.kalk|KALK|SET SAIL|ABLEGEN|ZARPAR|LARGUER|ZARPAR|SALPA
+gece.tamam|Bu geceki sefer tamam. Yarın yine kalkıyoruz!|Tonight's sailing is done. We leave again tomorrow!|Die heutige Fahrt ist geschafft. Morgen geht es weiter!|La travesía de hoy está hecha. ¡Mañana zarpamos otra vez!|La traversée de ce soir est faite. On repart demain !|A travessia de hoje está feita. Amanhã tem mais!|La traversata di oggi è fatta. Domani si riparte!
+gece.seri|{0} gecelik seri|{0}-night streak|Serie: {0} Nächte|Racha: {0} noches|Série : {0} nuits|Sequência: {0} noites|Serie: {0} notti
+gece.serisiz|Seriye bu gece başla|Start your streak tonight|Starte heute deine Serie|Empieza tu racha hoy|Commence ta série ce soir|Comece sua sequência hoje|Inizia la serie stasera
+gece.bitti|Karşı kıyının ışıkları yandı!|The far shore is all lit up!|Das andere Ufer leuchtet!|¡La otra orilla se ha iluminado!|L’autre rive s’illumine !|A outra margem se iluminou!|L’altra riva si è illuminata!
+sandik.ad|Balıkçı Sandığı|Fisherman's Crate|Fischerkiste|Caja del pescador|Caisse du pêcheur|Caixa do pescador|Cassa del pescatore
+sandik.metin|Balıkçı Reis bugünkü payını iskeleye bıraktı.|The old fisherman left today's share at the pier.|Der alte Fischer hat deinen Anteil am Pier gelassen.|El viejo pescador dejó tu parte en el muelle.|Le vieux pêcheur a laissé ta part au quai.|O velho pescador deixou sua parte no cais.|Il vecchio pescatore ha lasciato la tua parte al molo.
+sandik.al|AL|TAKE IT|NEHMEN|COGER|PRENDRE|PEGAR|PRENDI
+sandik.gun|{0}. gün|Day {0}|Tag {0}|Día {0}|Jour {0}|Dia {0}|Giorno {0}
+defter|Seyir Defteri|Captain's Log|Logbuch|Bitácora|Journal de bord|Diário de bordo|Diario di bordo
+df.0|Acemi Tayfa|Deckhand|Matrose|Grumete|Matelot|Marujo|Mozzo
+df.1|Dümenci|Helmsman|Steuermann|Timonel|Timonier|Timoneiro|Timoniere
+df.2|Kaptan|Captain|Kapitän|Capitán|Capitaine|Capitão|Capitano
+df.3|Usta Kaptan|Master Captain|Meisterkapitän|Capitán maestro|Maître capitaine|Capitão mestre|Capitano esperto
+df.4|Amiral|Admiral|Admiral|Almirante|Amiral|Almirante|Ammiraglio
+df.5|İlk Yolcular|First Riders|Erste Gäste|Primeros viajeros|Premiers passagers|Primeiros viajantes|Primi passeggeri
+df.6|Dolu İskele|Busy Pier|Voller Pier|Muelle lleno|Quai bondé|Cais cheio|Molo affollato
+df.7|Kedi Denizi|Sea of Cats|Katzenmeer|Mar de gatos|Mer de chats|Mar de gatos|Mare di gatti
+df.8|Rüzgâr Arkanda|Tailwind|Rückenwind|Viento a favor|Vent arrière|Vento a favor|Vento in poppa
+df.9|Durdurulamaz|Unstoppable|Unaufhaltsam|Imparable|Inarrêtable|Imparável|Inarrestabile
+df.10|İlk Mahalle|First Quarter|Erstes Viertel|Primer barrio|Premier quartier|Primeiro bairro|Primo quartiere
+df.11|Sahil Mimarı|Shore Builder|Uferbaumeister|Arquitecto costero|Bâtisseur de côte|Arquiteto da costa|Architetto della riva
+df.12|Gece Kuşu|Night Owl|Nachteule|Ave nocturna|Oiseau de nuit|Coruja|Nottambulo
+df.13|Yedi Gece|Seven Nights|Sieben Nächte|Siete noches|Sept nuits|Sete noites|Sette notti
+df.14|Ay Kaptanı|Moon Captain|Mondkapitän|Capitán lunar|Capitaine lunaire|Capitão da lua|Capitano della luna
+hatirlat.b2|Kaptan Tekir seni özledi 🐾|Captain Tabby misses you 🐾|Käpt’n Tabby vermisst dich 🐾|El capitán Tabby te extraña 🐾|Le capitaine Tabby s’ennuie 🐾|O capitão Tabby sente sua falta 🐾|Capitan Tabby sente la tua mancanza 🐾
+hatirlat.b3|Vapurlar boş bekliyor ⛴|The ferries are waiting empty ⛴|Die Fähren warten leer ⛴|Los ferris esperan vacíos ⛴|Les ferries attendent vides ⛴|As balsas esperam vazias ⛴|I traghetti aspettano vuoti ⛴
+hatirlat.seri|{0} gecelik serin sürüyor. Bu geceki seferi kaçırma!|Your {0}-night streak is alive. Don't miss tonight's sailing!|Deine {0}-Nächte-Serie läuft. Verpass die heutige Fahrt nicht!|Tu racha de {0} noches sigue. ¡No pierdas la travesía de hoy!|Ta série de {0} nuits continue. Ne rate pas la traversée de ce soir !|Sua sequência de {0} noites continua. Não perca a travessia de hoje!|La tua serie di {0} notti continua. Non perdere la traversata di oggi!
+hatirlat.yapi|Kedi Sahili'ndeki yeni yapı için {0} balık yeter!|Just {0} more fish for the next building in Cat Cove!|Nur noch {0} Fische bis zum nächsten Bau in der Katzenbucht!|¡Solo {0} peces más para la próxima obra en Cala Gatuna!|Plus que {0} poissons pour la prochaine construction !|Só faltam {0} peixes para a próxima construção!|Mancano solo {0} pesci per la prossima costruzione!
+hatirlat.bolum|{0}. bölümdeki kediler hâlâ iskelede.|The cats on level {0} are still at the pier.|Die Katzen in Level {0} warten noch am Pier.|Los gatos del nivel {0} siguen en el muelle.|Les chats du niveau {0} sont encore au quai.|Os gatos do nível {0} ainda estão no cais.|I gatti del livello {0} sono ancora al molo.
 hatirlat.metin|Kediler iskelede seni bekliyor. Vapurlar hazır!|The cats are waiting at the pier. The ferries are ready!|Die Katzen warten am Pier. Die Fähren sind bereit!|Los gatos te esperan en el muelle. ¡Los ferris están listos!|Les chats t’attendent au quai. Les ferries sont prêts !|Os gatos esperam no cais. As balsas estão prontas!|I gatti ti aspettano al molo. I traghetti sono pronti!
 dukkan|Balıkçı|Fish Market|Fischmarkt|Pescadería|Poissonnerie|Peixaria|Pescheria
 dk.paket|Kaptan Paketi|Captain's Pack|Kapitänspaket|Pack del capitán|Pack du capitaine|Pacote do capitão|Pacchetto capitano

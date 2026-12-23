@@ -119,5 +119,12 @@ def vid(c): yk(c,8,24,84,52,15); c.fill(); c.set_operator(cairo.OPERATOR_CLEAR);
 glif('s_video',vid)
 def kilit(c): c.set_line_width(11); c.arc(50,40,18,math.pi,0); c.line_to(68,52); c.move_to(32,40); c.line_to(32,52); c.stroke(); yk(c,20,46,60,42,11); c.fill(); c.set_operator(cairo.OPERATOR_CLEAR); c.arc(50,63,6.5,0,7); c.fill(); yk(c,46.5,64,7,14,3); c.fill(); c.set_operator(cairo.OPERATOR_OVER)
 glif('s_kilit',kilit)
+def ay_(c):
+    c.arc(46,52,34,0,7); c.fill(); c.set_operator(cairo.OPERATOR_CLEAR); c.arc(62,42,29,0,7); c.fill(); c.set_operator(cairo.OPERATOR_OVER)
+    for x,y,r in ((72,30,9),(84,58,6)): c.save(); c.translate(x,y); c.move_to(0,-r); [c.line_to(*q) for q in ((r*.28,-r*.28),(r,0),(r*.28,r*.28),(0,r),(-r*.28,r*.28),(-r,0),(-r*.28,-r*.28))]; c.close_path(); c.fill(); c.restore()
+glif('s_ay',ay_)
+def defter_(c):
+    yk(c,18,12,64,76,9); c.fill(); c.set_operator(cairo.OPERATOR_CLEAR); yk(c,28,12,5,76,0.1); c.fill(); c.arc(57,42,13,0,7); c.set_line_width(5); c.stroke(); cz(c,(57,29),(57,55),lw=4); cz(c,(44,42),(70,42)); yk(c,44,68,26,6,3); c.fill(); c.set_operator(cairo.OPERATOR_OVER)
+glif('s_defter',defter_)
 def kap(c): c.set_source_rgba(*h('E8483F')); cz(c,(18,18),(82,82),lw=12)
 glif('s_kapali',kap)

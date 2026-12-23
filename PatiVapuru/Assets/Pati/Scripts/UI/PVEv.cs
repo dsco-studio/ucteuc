@@ -21,16 +21,17 @@ namespace PatiVapuru
         {
             m = Mathf.Min(PVSave.mahalle, SonAcik()); etiketler = PVUI.Doldur(PVUI.Kutu(transform, "Etiketler", Vector2.zero, Vector2.zero)); ust = PVUI.Kutu(transform, "Ust", PVUI.Ust, Vector2.zero, Vector2.zero); alt = PVUI.Kutu(transform, "Alt", PVUI.Alt, Vector2.zero, Vector2.zero);
             PVUI.Yuv(ust, "lacivert", "s_ayar", 116, new Vector2(-456, -80), PVPaneller.Ayarlar);
+            if (PVSave.level >= 5) defterR = PVGunluk.Rozet(PVUI.Yuv(ust, "lacivert", "s_defter", 116, new Vector2(456, -216), PVGunluk.Defter)); if (PVSave.GeceAcik) geceR = PVGunluk.Rozet(PVUI.Yuv(ust, "lacivert", "s_ay", 116, new Vector2(-456, -216), PVGunluk.Gece));
             var b = PVUI.Img(ust, "ui_hap", new Vector2(372, -80), new Vector2(300, 92), null, null, true); b.name = "Balik"; PVUI.Tikla(b.gameObject, () => PVPaneller.Dukkan()); PVUI.Ikon(b.transform, "ic_balik", 96, new Vector2(-112, 4)); balikY = PVUI.Sigdir(PVUI.Txt(b.transform, "", 42, PVRenk.Lacivert, new Vector2(4, 3), new Vector2(136, 60)), 22); var ar = PVUI.Img(b.transform, "yb_yesil", new Vector2(110, 0), new Vector2(72, 72)); PVUI.Ikon(ar.transform, "s_arti", 38, new Vector2(0, 1));
             var oy = PVUI.Btn(alt, "kirmizi", "", 80, new Vector2(0, 178), new Vector2(560, 206), () => PVApp.I.Oyna(PVSave.level)); oy.name = "Oyna"; PVUI.Sigdir(PVUI.Txt(oy, PVLoc.T("oyna"), 84, Color.white, new Vector2(0, 34), new Vector2(480, 100)), 40); int z = PVBolumler.Zorluk(PVSave.level); PVUI.Sigdir(PVUI.Txt(oy, PVLoc.F("bolum", PVSave.level) + (z == 0 ? "" : "  •  " + PVLoc.T(z == 1 ? "zor" : "cokzor")), 38, PVRenk.H("FFE3A0"), new Vector2(0, -44), new Vector2(480, 52)), 22);
             PVUI.Yuv(alt, "sari", "ic_dukkan", 146, new Vector2(-396, 170), () => PVPaneller.Dukkan(), null, .82f); var ra = PVUI.Yuv(alt, "krem", "ic_reklamsiz", 146, new Vector2(396, 170), PVPaneller.ReklamsizOner, null, .76f); ra.name = "ReklamsizD"; reklamsiz = ra.gameObject;
             Yerles(); Sahne(); Yenile();
         }
-        GameObject reklamsiz;
+        GameObject reklamsiz, geceR, defterR; Transform sandik; PVTakip sandikE;
         void Yerles() { float sf = PVApp.I.Tuval.scaleFactor; if (sf <= 0) sf = 1; ust.anchoredPosition = new Vector2(0, -(Screen.height - Screen.safeArea.yMax) / sf); alt.anchoredPosition = new Vector2(0, Screen.safeArea.yMin / sf); boyut = new Vector2Int(Screen.width, Screen.height); PVDunya.I.EvKadraj(Screen.safeArea.yMin + 560 * sf, sf); }
         public void Yenile()
         {
-            if (balikY == null) return; balikY.text = PVPaneller.Sayi(PVSave.balik); reklamsiz.SetActive(!PVSave.noAds); foreach (var f in fiyat) if (f != null) f.Yeter(PVSave.balik);
+            if (balikY == null) return; if (geceR != null) geceR.SetActive(!PVSave.GeceBitti); if (defterR != null) defterR.SetActive(PVGunluk.MuhurHazir); balikY.text = PVPaneller.Sayi(PVSave.balik); reklamsiz.SetActive(!PVSave.noAds); foreach (var f in fiyat) if (f != null) f.Yeter(PVSave.balik);
         }
         void Baslik()
         {
@@ -49,10 +50,13 @@ namespace PatiVapuru
             for (int i = 0; i < 5; i++) { arsa[i] = yapi[i] = null; if (PVSave.YapiVar(m, i)) YapiKoy(i); else ArsaKoy(i); }
             var g = new GameObject("KaptanVapuru"); vapur = g.transform; vapur.SetParent(kok, false); vapur.localPosition = new Vector3(.55f, 0, -7.6f); vapur.localRotation = Quaternion.Euler(0, 0, 0); var gv = new GameObject("Govde").transform; gv.SetParent(vapur, false); PVModel.Koy(gv, "vapur6", Vector3.zero, 0, 1.25f, PVModel.Malzeme(PVPalet.Renk[m == 0 ? 0 : m == 1 ? 4 : m == 2 ? 6 : m == 3 ? 5 : 3])); gv.gameObject.AddComponent<PVYuz>(); for (int i = 0; i < 4; i++) { var y = PVKediG.Koy(gv, new Vector3((i % 2 == 0 ? -.275f : .275f) * 1.25f, .85f, (-Boy6 / 2 + .61f + i / 2 * .5f) * 1.25f), (i * 2 + m) % 9, 0, 0, .7f); y.bindi = true; }
             PVModel.Koy(kok, "samandira", new Vector3(-3.4f, 0, -7.4f)).gameObject.AddComponent<PVYuz>(); PVMarti.Koy(kok, new Vector3(5.6f, Taban, -4.0f), 1.3f, true, 160); PVMarti.Koy(kok, new Vector3(-9, 3, 4), 1.3f, false); PVMarti.Koy(kok, new Vector3(-9, 3, 2), 1.2f, false);
+            // gunluk hediye: iskeleye yanasan balikci sandigi
+            if (sandikE != null) Destroy(sandikE.gameObject); sandikE = null; sandik = null; if (PVSave.SandikVar) { sandik = new GameObject("Sandik").transform; sandik.SetParent(kok, false); sandik.localPosition = new Vector3(-2.15f, -.06f, -6.25f); PVModel.Koy(sandik, "sandik", Vector3.zero, -14, 1.12f); sandik.gameObject.AddComponent<PVYuz>().gen = .05f; sandikE = PVTakip.Hediye(etiketler, PVLoc.T("sandik.al"), SandikAc); sandikE.Bagla(new Vector3(-2.15f, 1.02f, -6.25f)); }
             // kaptan: meydanin onunde
             kaptan = PVKediG.Koy(kok, new Vector3(-.9f, Taban, -3.35f), 0, 0, 14, 1.28f); kaptan.taban0 = Taban; kaptan.KaptanYap(); int kac = Mathf.Min(13, 4 + PVSave.YapiSayisi(m) * 2); for (int i = 0; i < kac; i++) KediEkle(i);
             StartCoroutine(KaptanC());
         }
+        void SandikAc() { if (mesgul || PVApp.I.ModalRoot.childCount > 0) return; PVGunluk.Sandik(() => { if (sandikE != null) Destroy(sandikE.gameObject); sandikE = null; if (sandik == null) return; var s = sandik; sandik = null; PVEfekt.Pirilti(s.position + Vector3.up * .5f, 10, PVRenk.H("FFF2A8"), .8f); PVEfekt.Sicrama(s.position, 1.2f); StartCoroutine(PVAnim.Run(.35f, k => { if (s != null) s.localScale = Vector3.one * (1 - k); })); }); }
         const float Boy6 = 3.12f;
         void KediEkle(int i) { var p = PVGezgin.Bos(); var k = PVKediG.Koy(kok, new Vector3(p.x, Taban, p.y), (i * 4 + m * 2) % 9, 0, UnityEngine.Random.Range(-30f, 30f), .84f); k.taban0 = Taban; kedi.Add(k.gameObject.AddComponent<PVGezgin>()); }
         IEnumerator KaptanC() { while (true) { yield return PVTime.Wait(UnityEngine.Random.Range(3f, 6f)); if (kaptan != null) kaptan.Hopla(.3f); } }
@@ -78,6 +82,7 @@ namespace PatiVapuru
             var p = PVDunya.I.Zemin(e.position, Taban + .35f); float en = .62f; PVGezgin s = null; foreach (var k in kedi) { if (k == null) continue; float d = Vector2.Distance(new Vector2(p.x, p.z), new Vector2(k.transform.position.x, k.transform.position.z)); if (d < en) { en = d; s = k; } }
             if (s != null) { s.Sevin(); PVAudio.Miyav(); PVEfekt.Kalp(s.transform.position + Vector3.up * .8f, PVRenk.H("FF6B9A"), 3); return; } if (kaptan != null && Vector3.Distance(p, kaptan.transform.position) < 1f) { kaptan.Hopla(.35f); PVAudio.Miyav(); PVEfekt.Kalp(kaptan.transform.position + Vector3.up * 1.2f, PVRenk.H("FF6B9A"), 3); return; }
             for (int i = 0; i < 5; i++) if (arsa[i] != null && Vector2.Distance(new Vector2(p.x, p.z), new Vector2(Yer[i].x, Yer[i].y)) < 1f) { Kur(i); return; }
+            if (sandik != null) { var z = PVDunya.I.Zemin(e.position, .25f); if (Mathf.Abs(z.x - sandik.position.x) < .85f && Mathf.Abs(z.z - sandik.position.z) < .75f) { PVAudio.Tap(); SandikAc(); return; } }
             if (vapur != null && Mathf.Abs(p.x - vapur.position.x) < 1 && Mathf.Abs(p.z - vapur.position.z) < 2) { PVAudio.Duduk(); PVEfekt.Duman(vapur.position + new Vector3(0, 1.8f, .7f), 1.8f); }
         }
         float dum; void Update() { if (boyut.x != Screen.width || boyut.y != Screen.height) Yerles(); dum -= PVTime.Dt; if (dum < 0 && vapur != null) { dum = .5f; PVEfekt.Duman(vapur.position + new Vector3(0, 1.62f, (Boy6 / 2 - .98f) * 1.25f), .9f); } }
@@ -92,6 +97,11 @@ namespace PatiVapuru
         {
             var im = PVUI.Img(ust, "ui_fiyat", Vector2.zero, new Vector2(176, 190), null, Vector2.zero, true); im.name = "FiyatEtiketi"; var t = im.gameObject.AddComponent<PVTakip>(); t.rt = im.rectTransform; t.zemin = im; t.fiyat = n; PVUI.Tikla(im.gameObject, a, false); PVUI.Ikon(im.transform, gorsel, 122, new Vector2(0, 32)); t.f = UnityEngine.Random.value * 6;
             var k = PVUI.Kutu(im.transform, "Fiyat", new Vector2(0, -38), new Vector2(160, 50)); t.yazi = PVUI.Txt(k, PVPaneller.Sayi(n), 32, PVRenk.Lacivert, Vector2.zero, new Vector2(100, 50)); PVUI.Sira(k, 4, 0, 150, PVUI.Ikon(k, "ic_balik", 48), t.yazi); return t;
+        }
+        // yesil "AL" etiketi (balikci sandigi)
+        public static PVTakip Hediye(Transform ust, string yazi, Action a)
+        {
+            var b = PVUI.Btn(ust, "yesil", yazi, 34, Vector2.zero, new Vector2(170, 88), a, null, Vector2.zero); b.name = "SandikEtiketi"; var t = b.gameObject.AddComponent<PVTakip>(); t.rt = b; t.yeter = true; t.f = 1; return t;
         }
         public void Yeter(int balik) { bool v = balik >= fiyat; zemin.sprite = PVArt.Get(v ? "ui_fiyat_yesil" : "ui_fiyat"); yazi.color = v ? Color.white : PVRenk.Lacivert; var a = yazi; yeter = v; } bool yeter;
         public void Bagla(Vector3 p) { nokta = p; Koy(); }

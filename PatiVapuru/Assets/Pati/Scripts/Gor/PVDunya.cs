@@ -35,6 +35,8 @@ namespace PatiVapuru
         {
             Shader.SetGlobalColor(gGun, aksam ? new Color(.80f, .49f, .34f) : new Color(.75f, .70f, .61f)); Shader.SetGlobalColor(gGok, aksam ? new Color(.36f, .34f, .54f) : new Color(.40f, .45f, .54f)); Shader.SetGlobalColor(gYer, aksam ? new Color(.27f, .20f, .30f) : new Color(.27f, .29f, .31f));
         }
+        // Gece Seferi: ay isigi (kedi renkleri ayirt edilecek kadar aydinlik)
+        public void Gece() { Shader.SetGlobalColor(gGun, new Color(.52f, .56f, .74f)); Shader.SetGlobalColor(gGok, new Color(.30f, .34f, .58f)); Shader.SetGlobalColor(gYer, new Color(.18f, .20f, .36f)); }
         void Update() { Shader.SetGlobalFloat(gZaman, PVTime.T % 3600f); }
         public Transform Temizle() { PVEfekt.Temizle(); if (Kok != null) { Kok.gameObject.SetActive(false); Destroy(Kok.gameObject); } var kk = new GameObject("Sahne"); kk.transform.SetParent(transform, false); return Kok = kk.transform; }
 
@@ -65,6 +67,13 @@ namespace PatiVapuru
         {
             Kam.orthographic = true; Kam.orthographicSize = Screen.height / (2 * pxBirim); Kam.transform.rotation = Quaternion.Euler(Egim, 0, 0); var t = Kam.transform; Vector2 f = (ekranPx - new Vector2(Screen.width, Screen.height) / 2) / pxBirim; t.position = zeminNokta - t.right * f.x - t.up * f.y - t.forward * 34;
         }
+    }
+
+    // gece feneri: direk + yumusak isik halesi
+    public class PVFener : MonoBehaviour
+    {
+        float t; public static void Koy(Transform ust, Vector3 yer) { PVModel.Koy(ust, "fener", yer, 0, .92f).gameObject.AddComponent<PVFener>().t = Random.value * .6f; }
+        void Update() { t -= PVTime.Dt; if (t > 0) return; t = .7f; var p = transform.position; PVEfekt.Hava(p + new Vector3(0, 1.12f, -.05f), Vector3.zero, PVEfekt.Goz.Duman, 1.25f, 1.45f, 1.5f, new Color(1, .86f, .48f, .30f)); PVEfekt.Hava(p + new Vector3(0, 1.12f, -.08f), Vector3.zero, PVEfekt.Goz.Nokta, .34f, .36f, 1.5f, new Color(1, .95f, .72f, .75f)); }
     }
 
     // suda hafif yuzme

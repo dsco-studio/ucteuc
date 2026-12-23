@@ -1,5 +1,6 @@
 using System; using System.Collections.Generic; using System.IO; using System.Linq; using System.Text; using System.Threading.Tasks; using PatiVapuru;
-// Bolum uretici: levels.dll <adet> <cikti.txt> <rapor.txt> [ilk]
+// Bolum uretici: levels.dll <son> <cikti.txt> <rapor.txt> [ilk] [tohum]
+// Gece Seferi havuzu (gece.txt): 50-79, 140-169, 300-329 araliklari tohum 1 ile (30'ar bolum, uc basamak)
 static class Program
 {
     public class Ayar { public int P, C, T, L; public double hedef; public int zor; public HashSet<string> oge = new HashSet<string>(); public int[] kap; public double pay; }
@@ -74,10 +75,10 @@ static class Program
     }
     static void Main(string[] ar)
     {
-        int N = int.Parse(ar[0]), ilk = ar.Length > 3 ? int.Parse(ar[3]) : 1; var sonuc = new Bolum[N + 1]; var rap = new string[N + 1]; var t0 = DateTime.Now;
+        int N = int.Parse(ar[0]), ilk = ar.Length > 3 ? int.Parse(ar[3]) : 1, tohum = ar.Length > 4 ? int.Parse(ar[4]) : 0; var sonuc = new Bolum[N + 1]; var rap = new string[N + 1]; var t0 = DateTime.Now;
         Parallel.For(ilk, N + 1, new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, n =>
         {
-            var r = new Random(7919 * n + 13); var a = AyarOf(n, r); Bolum en = null; double enF = 9, enO = 0; int coz = 0; double kar = n <= 3 ? 0.4 : 2.5, alt = 0, ust = 14;
+            var r = new Random(7919 * n + 13 + tohum * 1000003); var a = AyarOf(n, r); Bolum en = null; double enF = 9, enO = 0; int coz = 0; double kar = n <= 3 ? 0.4 : 2.5, alt = 0, ust = 14;
             for (int d = 0; d < 260 && enF > 0.03; d++)
             {
                 double k = Math.Max(0, kar + (r.NextDouble() - 0.5) * 2.5); var b = Kur(a, k, r); if (!Uygun(b, a)) continue;
@@ -87,6 +88,6 @@ static class Program
             }
             sonuc[n] = en; rap[n] = en == null ? n + " YOK" : $"{n}\tzor{a.zor}\thedef {a.hedef:0.00}\toran {enO:0.00}\tkedi {en.KediSayisi}\tvapur {en.VapurSayisi}\tiskele {a.P}\trenk {a.C}\tserit {a.L}\thamle {coz}\t{string.Join("+", a.oge)}";
         });
-        File.WriteAllLines(ar[1], Enumerable.Range(ilk, N + 1 - ilk).Select(n => n == 2 ? "0;5;eeaa,aaee;e4/a4" : sonuc[n]?.Yaz() ?? "YOK")); File.WriteAllLines(ar[2], rap.Skip(ilk)); Console.WriteLine($"{N} bolum, {(DateTime.Now - t0).TotalSeconds:0} sn, yok: {rap.Skip(ilk).Count(x => x.Contains("YOK"))}");
+        File.WriteAllLines(ar[1], Enumerable.Range(ilk, N + 1 - ilk).Select(n => n == 2 && tohum == 0 ? "0;5;eeaa,aaee;e4/a4" : sonuc[n]?.Yaz() ?? "YOK")); File.WriteAllLines(ar[2], rap.Skip(ilk)); Console.WriteLine($"{N} bolum, {(DateTime.Now - t0).TotalSeconds:0} sn, yok: {rap.Skip(ilk).Count(x => x.Contains("YOK"))}");
     }
 }

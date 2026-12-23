@@ -398,3 +398,103 @@
 398	zor0	hedef 0.17	oran 0.19	kedi 108	vapur 20	iskele 8	renk 7	serit 4	hamle 39	ortu+uyku+cift
 399	zor2	hedef 0.08	oran 0.03	kedi 126	vapur 21	iskele 8	renk 9	serit 4	hamle 43	uyku
 400	zor0	hedef 0.32	oran 0.35	kedi 98	vapur 16	iskele 8	renk 8	serit 5	hamle 24	uyku+sis
+401	zor0	hedef 0.17	oran 0.15	kedi 102	vapur 16	iskele 10	renk 7	serit 4	hamle 43	sis
+402	zor0	hedef 0.17	oran 0.18	kedi 110	vapur 19	iskele 10	renk 8	serit 4	hamle 42	ortu
+403	zor0	hedef 0.17	oran 0.18	kedi 94	vapur 17	iskele 10	renk 7	serit 4	hamle 38	cift+sis
+404	zor1	hedef 0.12	oran 0.11	kedi 100	vapur 16	iskele 10	renk 9	serit 5	hamle 41	cift
+405	zor0	hedef 0.17	oran 0.15	kedi 108	vapur 18	iskele 8	renk 8	serit 4	hamle 45	ortu+turnike+sis
+406	zor0	hedef 0.17	oran 0.18	kedi 114	vapur 18	iskele 8	renk 9	serit 4	hamle 36	
+407	zor0	hedef 0.17	oran 0.18	kedi 98	vapur 15	iskele 8	renk 8	serit 4	hamle 29	sis
+408	zor0	hedef 0.17	oran 0.16	kedi 102	vapur 19	iskele 8	renk 7	serit 5	hamle 48	sis+cift
+409	zor2	hedef 0.08	oran 0.09	kedi 120	vapur 20	iskele 8	renk 9	serit 4	hamle 51	
+410	zor0	hedef 0.32	oran 0.32	kedi 90	vapur 15	iskele 8	renk 7	serit 4	hamle 37	cift+ortu
+411	zor0	hedef 0.17	oran 0.14	kedi 100	vapur 19	iskele 8	renk 9	serit 4	hamle 36	halat+turnike+cift
+412	zor0	hedef 0.17	oran 0.15	kedi 110	vapur 19	iskele 8	renk 8	serit 5	hamle 48	
+413	zor0	hedef 0.17	oran 0.19	kedi 112	vapur 18	iskele 10	renk 7	serit 4	hamle 41	sis+uyku
+414	zor1	hedef 0.12	oran 0.12	kedi 98	vapur 15	iskele 10	renk 8	serit 4	hamle 44	ortu
+415	zor0	hedef 0.17	oran 0.18	kedi 102	vapur 18	iskele 10	renk 7	serit 4	hamle 34	
+416	zor0	hedef 0.17	oran 0.16	kedi 110	vapur 18	iskele 10	renk 9	serit 5	hamle 51	semsiye+sis
+417	zor0	hedef 0.17	oran 0.18	kedi 92	vapur 15	iskele 8	renk 8	serit 4	hamle 28	cift
+418	zor0	hedef 0.17	oran 0.14	kedi 100	vapur 16	iskele 8	renk 9	serit 4	hamle 33	halat+sis
+419	zor2	hedef 0.08	oran 0.08	kedi 116	vapur 19	iskele 8	renk 8	serit 4	hamle 45	sis
+420	zor0	hedef 0.32	oran 0.33	kedi 114	vapur 19	iskele 8	renk 7	serit 5	hamle 45	ortu
+421	zor0	hedef 0.17	oran 0.20	kedi 94	vapur 17	iskele 8	renk 9	serit 4	hamle 42	cift+semsiye
+422	zor0	hedef 0.17	oran 0.19	kedi 104	vapur 17	iskele 8	renk 7	serit 4	hamle 36	sis
+423	zor0	hedef 0.17	oran 0.18	kedi 112	vapur 21	iskele 8	renk 9	serit 5	hamle 33	sis+cift+uyku
+424	zor1	hedef 0.12	oran 0.10	kedi 90	vapur 15	iskele 10	renk 8	serit 5	hamle 32	uyku
+425	zor0	hedef 0.17	oran 0.17	kedi 100	vapur 16	iskele 10	renk 9	serit 4	hamle 34	
+426	zor0	hedef 0.17	oran 0.17	kedi 104	vapur 16	iskele 10	renk 8	serit 4	hamle 35	sis+cift
+427	zor0	hedef 0.17	oran 0.18	kedi 114	vapur 19	iskele 10	renk 7	serit 5	hamle 46	semsiye
+428	zor0	hedef 0.17	oran 0.20	kedi 96	vapur 15	iskele 8	renk 9	serit 5	hamle 36	
+429	zor2	hedef 0.08	oran 0.05	kedi 116	vapur 18	iskele 8	renk 7	serit 4	hamle 35	cift
+430	zor0	hedef 0.32	oran 0.32	kedi 108	vapur 17	iskele 8	renk 9	serit 4	hamle 28	uyku
+431	zor0	hedef 0.17	oran 0.15	kedi 94	vapur 16	iskele 8	renk 8	serit 5	hamle 43	
+432	zor0	hedef 0.17	oran 0.18	kedi 100	vapur 18	iskele 8	renk 7	serit 5	hamle 57	sis
+433	zor0	hedef 0.17	oran 0.15	kedi 110	vapur 19	iskele 8	renk 8	serit 4	hamle 43	sis+semsiye
+434	zor1	hedef 0.12	oran 0.13	kedi 112	vapur 21	iskele 8	renk 7	serit 4	hamle 46	
+435	zor0	hedef 0.17	oran 0.16	kedi 96	vapur 15	iskele 8	renk 9	serit 5	hamle 33	cift
+436	zor0	hedef 0.17	oran 0.18	kedi 104	vapur 19	iskele 10	renk 8	serit 5	hamle 42	ortu+cift+turnike
+437	zor0	hedef 0.17	oran 0.20	kedi 112	vapur 18	iskele 10	renk 9	serit 4	hamle 41	cift
+438	zor0	hedef 0.17	oran 0.18	kedi 96	vapur 15	iskele 10	renk 8	serit 4	hamle 21	uyku+sis
+439	zor2	hedef 0.08	oran 0.08	kedi 112	vapur 20	iskele 10	renk 7	serit 5	hamle 50	ortu
+440	zor0	hedef 0.32	oran 0.33	kedi 106	vapur 17	iskele 8	renk 9	serit 4	hamle 43	semsiye
+441	zor0	hedef 0.17	oran 0.17	kedi 116	vapur 19	iskele 8	renk 7	serit 4	hamle 36	cift+turnike
+442	zor0	hedef 0.17	oran 0.20	kedi 98	vapur 17	iskele 8	renk 9	serit 4	hamle 28	uyku
+443	zor0	hedef 0.17	oran 0.17	kedi 104	vapur 18	iskele 8	renk 8	serit 5	hamle 40	ortu+cift
+444	zor1	hedef 0.12	oran 0.10	kedi 110	vapur 18	iskele 8	renk 7	serit 4	hamle 41	
+445	zor0	hedef 0.17	oran 0.20	kedi 92	vapur 14	iskele 8	renk 8	serit 4	hamle 39	ortu
+446	zor0	hedef 0.17	oran 0.14	kedi 98	vapur 15	iskele 8	renk 7	serit 4	hamle 45	sis+ortu
+447	zor0	hedef 0.17	oran 0.15	kedi 108	vapur 17	iskele 8	renk 9	serit 5	hamle 41	
+448	zor0	hedef 0.17	oran 0.16	kedi 112	vapur 21	iskele 10	renk 8	serit 4	hamle 40	cift+uyku+sis
+449	zor2	hedef 0.08	oran 0.06	kedi 106	vapur 18	iskele 10	renk 9	serit 4	hamle 35	cift
+450	zor0	hedef 0.32	oran 0.33	kedi 106	vapur 19	iskele 10	renk 8	serit 4	hamle 44	
+451	zor0	hedef 0.17	oran 0.18	kedi 114	vapur 20	iskele 10	renk 7	serit 5	hamle 39	cift+sis
+452	zor0	hedef 0.17	oran 0.15	kedi 94	vapur 16	iskele 8	renk 9	serit 4	hamle 41	semsiye
+453	zor0	hedef 0.17	oran 0.14	kedi 102	vapur 17	iskele 8	renk 7	serit 4	hamle 39	
+454	zor1	hedef 0.12	oran 0.13	kedi 104	vapur 18	iskele 8	renk 9	serit 4	hamle 40	cift
+455	zor0	hedef 0.17	oran 0.17	kedi 112	vapur 20	iskele 8	renk 8	serit 5	hamle 38	uyku
+456	zor0	hedef 0.17	oran 0.17	kedi 98	vapur 16	iskele 8	renk 7	serit 4	hamle 38	halat+sis
+457	zor0	hedef 0.17	oran 0.19	kedi 102	vapur 18	iskele 8	renk 8	serit 4	hamle 42	sis
+458	zor0	hedef 0.17	oran 0.16	kedi 108	vapur 18	iskele 8	renk 7	serit 4	hamle 37	cift+sis
+459	zor2	hedef 0.08	oran 0.09	kedi 102	vapur 17	iskele 10	renk 9	serit 5	hamle 46	sis
+460	zor0	hedef 0.32	oran 0.33	kedi 100	vapur 17	iskele 10	renk 8	serit 4	hamle 29	cift
+461	zor0	hedef 0.17	oran 0.18	kedi 106	vapur 18	iskele 10	renk 9	serit 4	hamle 41	semsiye+cift+sis
+462	zor0	hedef 0.17	oran 0.16	kedi 114	vapur 20	iskele 10	renk 8	serit 4	hamle 40	sis
+463	zor0	hedef 0.17	oran 0.18	kedi 94	vapur 16	iskele 8	renk 7	serit 5	hamle 39	
+464	zor1	hedef 0.12	oran 0.13	kedi 102	vapur 17	iskele 8	renk 9	serit 4	hamle 34	ortu
+465	zor0	hedef 0.17	oran 0.16	kedi 110	vapur 20	iskele 8	renk 7	serit 4	hamle 48	sis
+466	zor0	hedef 0.17	oran 0.18	kedi 90	vapur 14	iskele 8	renk 9	serit 4	hamle 43	
+467	zor0	hedef 0.17	oran 0.16	kedi 102	vapur 15	iskele 8	renk 8	serit 5	hamle 27	uyku
+468	zor0	hedef 0.17	oran 0.18	kedi 108	vapur 18	iskele 8	renk 7	serit 4	hamle 42	semsiye+sis
+469	zor2	hedef 0.08	oran 0.08	kedi 104	vapur 17	iskele 8	renk 8	serit 4	hamle 46	cift+ortu
+470	zor0	hedef 0.32	oran 0.35	kedi 94	vapur 16	iskele 8	renk 7	serit 4	hamle 49	ortu
+471	zor0	hedef 0.17	oran 0.14	kedi 108	vapur 16	iskele 10	renk 9	serit 5	hamle 37	sis+halat
+472	zor0	hedef 0.17	oran 0.18	kedi 112	vapur 19	iskele 10	renk 8	serit 4	hamle 41	
+473	zor0	hedef 0.17	oran 0.18	kedi 96	vapur 16	iskele 10	renk 9	serit 4	hamle 31	uyku+cift+semsiye
+474	zor1	hedef 0.12	oran 0.11	kedi 98	vapur 15	iskele 10	renk 8	serit 4	hamle 37	turnike+sis
+475	zor0	hedef 0.17	oran 0.17	kedi 108	vapur 17	iskele 8	renk 7	serit 5	hamle 36	sis
+476	zor0	hedef 0.17	oran 0.19	kedi 114	vapur 18	iskele 8	renk 9	serit 4	hamle 41	cift+turnike
+477	zor0	hedef 0.17	oran 0.15	kedi 94	vapur 15	iskele 8	renk 7	serit 4	hamle 31	semsiye
+478	zor0	hedef 0.17	oran 0.18	kedi 104	vapur 17	iskele 8	renk 9	serit 5	hamle 31	ortu+uyku
+479	zor2	hedef 0.08	oran 0.08	kedi 120	vapur 21	iskele 8	renk 8	serit 5	hamle 43	sis+cift+uyku
+480	zor0	hedef 0.32	oran 0.31	kedi 90	vapur 15	iskele 8	renk 7	serit 4	hamle 37	cift
+481	zor0	hedef 0.17	oran 0.20	kedi 100	vapur 16	iskele 8	renk 8	serit 4	hamle 37	turnike+ortu
+482	zor0	hedef 0.17	oran 0.20	kedi 106	vapur 18	iskele 10	renk 7	serit 5	hamle 35	
+483	zor0	hedef 0.17	oran 0.18	kedi 118	vapur 18	iskele 10	renk 9	serit 5	hamle 41	semsiye
+484	zor1	hedef 0.12	oran 0.10	kedi 98	vapur 15	iskele 10	renk 8	serit 4	hamle 34	halat+uyku
+485	zor0	hedef 0.17	oran 0.18	kedi 106	vapur 18	iskele 10	renk 9	serit 4	hamle 46	
+486	zor0	hedef 0.17	oran 0.18	kedi 108	vapur 17	iskele 8	renk 8	serit 5	hamle 33	sis+semsiye+uyku
+487	zor0	hedef 0.17	oran 0.16	kedi 94	vapur 17	iskele 8	renk 7	serit 5	hamle 38	sis
+488	zor0	hedef 0.17	oran 0.15	kedi 98	vapur 17	iskele 8	renk 8	serit 4	hamle 40	
+489	zor2	hedef 0.08	oran 0.10	kedi 118	vapur 19	iskele 8	renk 7	serit 4	hamle 44	sis+halat
+490	zor0	hedef 0.32	oran 0.30	kedi 112	vapur 17	iskele 8	renk 9	serit 5	hamle 38	sis
+491	zor0	hedef 0.17	oran 0.15	kedi 96	vapur 16	iskele 8	renk 8	serit 5	hamle 45	
+492	zor0	hedef 0.17	oran 0.19	kedi 104	vapur 19	iskele 8	renk 9	serit 4	hamle 31	uyku
+493	zor0	hedef 0.17	oran 0.15	kedi 110	vapur 16	iskele 8	renk 8	serit 4	hamle 46	sis
+494	zor1	hedef 0.12	oran 0.21	kedi 90	vapur 15	iskele 10	renk 7	serit 5	hamle 32	cift+sis
+495	zor0	hedef 0.17	oran 0.18	kedi 98	vapur 15	iskele 10	renk 9	serit 4	hamle 32	ortu
+496	zor0	hedef 0.17	oran 0.20	kedi 108	vapur 17	iskele 10	renk 7	serit 4	hamle 43	sis+cift
+497	zor0	hedef 0.17	oran 0.15	kedi 116	vapur 18	iskele 10	renk 9	serit 4	hamle 40	cift
+498	zor0	hedef 0.17	oran 0.18	kedi 94	vapur 15	iskele 8	renk 8	serit 5	hamle 27	uyku
+499	zor2	hedef 0.08	oran 0.08	kedi 118	vapur 20	iskele 8	renk 7	serit 4	hamle 43	ortu+semsiye
+500	zor0	hedef 0.32	oran 0.32	kedi 108	vapur 18	iskele 8	renk 8	serit 4	hamle 44	sis

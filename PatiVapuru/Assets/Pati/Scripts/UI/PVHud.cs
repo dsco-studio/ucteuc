@@ -23,8 +23,8 @@ namespace PatiVapuru
             tehlike = PVUI.Img(transform, "ui_tehlike", Vector2.zero, Vector2.zero, new Color(1, 1, 1, 0)); PVUI.Doldur(tehlike.rectTransform); tehlike.type = Image.Type.Sliced; tehlike.preserveAspect = false;
             ust = PVUI.Kutu(transform, "Ust", PVUI.Ust, Vector2.zero, Vector2.zero); alt = PVUI.Kutu(transform, "Alt", PVUI.Alt, Vector2.zero, Vector2.zero);
             // zincirle asili bolum tabelasi
-            int z = O.B.zorluk; var tb = PVUI.Img(ust, z == 0 ? "ui_tabela" : z == 1 ? "ui_tabela_sari" : "ui_tabela_kirmizi", new Vector2(0, -74), new Vector2(430, 124)); tb.name = "Tabela"; for (int i = -1; i <= 1; i += 2) { var c = PVUI.Img(ust, "ui_zincir", new Vector2(i * 130, 8), new Vector2(30, 74)); c.transform.SetAsFirstSibling(); }
-            PVUI.Sigdir(PVUI.Txt(tb.transform, PVLoc.F("bolumB", O.n), 50, z == 1 ? PVRenk.Lacivert : Color.white, new Vector2(0, z == 0 ? 5 : 18), new Vector2(340, 62)), 26);
+            int z = O.Gece ? 0 : O.B.zorluk; var tb = PVUI.Img(ust, z == 0 ? "ui_tabela" : z == 1 ? "ui_tabela_sari" : "ui_tabela_kirmizi", new Vector2(0, -74), new Vector2(430, 124)); tb.name = "Tabela"; for (int i = -1; i <= 1; i += 2) { var c = PVUI.Img(ust, "ui_zincir", new Vector2(i * 130, 8), new Vector2(30, 74)); c.transform.SetAsFirstSibling(); }
+            PVUI.Sigdir(PVUI.Txt(tb.transform, O.Gece ? PVLoc.T("gece.ad") : PVLoc.F("bolumB", O.n), 50, z == 1 ? PVRenk.Lacivert : Color.white, new Vector2(0, z == 0 ? 5 : 18), new Vector2(340, 62)), 26);
             if (z > 0) PVUI.Sigdir(PVUI.Txt(tb.transform, PVLoc.T(z == 1 ? "zor" : "cokzor"), 27, z == 1 ? PVRenk.Lacivert : PVRenk.H("FFE3A0"), new Vector2(0, -24), new Vector2(330, 36)), 18);
             PVUI.Yuv(ust, "lacivert", "s_dur", 112, new Vector2(-462, -78), Duraklat);
             // sag: kalan kedi sayaci
@@ -44,7 +44,7 @@ namespace PatiVapuru
         {
             for (int i = 0; i < 4; i++)
             {
-                if (yard[i] == null) continue; bool kilit = PVSave.level < PVSave.YardimciBolum[i] && O.n < PVSave.YardimciBolum[i]; int a = PVSave.Yardimci(i); yZemin[i].sprite = PVArt.Get(kilit ? "ui_kare_gri" : O.secim == i + 1 ? "ui_kare_sari" : "ui_kare_lacivert");
+                if (yard[i] == null) continue; bool kilit = PVSave.level < PVSave.YardimciBolum[i] && (O.Gece || O.n < PVSave.YardimciBolum[i]); int a = PVSave.Yardimci(i); yZemin[i].sprite = PVArt.Get(kilit ? "ui_kare_gri" : O.secim == i + 1 ? "ui_kare_sari" : "ui_kare_lacivert");
                 var ik = yard[i].Find("Ikon").GetComponent<Image>(); ik.sprite = PVArt.Get(kilit ? "s_kilit" : Ikon[i]); ik.color = kilit ? PVRenk.H("8094B4") : Color.white; ik.rectTransform.sizeDelta = Vector2.one * (kilit ? 74 : 136); ik.rectTransform.anchoredPosition = new Vector2(0, kilit ? 26 : 10);
                 yRozet[i].rectTransform.anchoredPosition = kilit ? new Vector2(0, -46) : new Vector2(72, 66); yRozet[i].enabled = !kilit; yYazi[i].text = kilit ? PVLoc.F("bolumK", PVSave.YardimciBolum[i]) : a > 0 ? a.ToString() : "+"; yYazi[i].color = kilit ? PVRenk.H("5D7396") : a > 0 ? PVRenk.Lacivert : Color.white; yYazi[i].fontSize = kilit ? 27 : 36; yYazi[i].rectTransform.sizeDelta = new Vector2(kilit ? 170 : 66, 60); yRozet[i].color = a > 0 || kilit ? Color.white : PVRenk.H("43B94B");
             }

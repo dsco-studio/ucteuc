@@ -398,3 +398,103 @@
 0;5;zeiiizddddzddcccc,ecezddddaaaaha,eeebbdezeaaiihhh,aacccbbdddhzh,dizhhhhazaabddhzhh,deecchhehiecc,diiibbzaabbb,ddzdibbbbaaihhhh;ae4 b4 H4 c6 b6/d6 a8 h6 i4 h4/d6 c6 e4 e6 h6/d8 i8 b4 da4 a4
 2;5;zhhccdeehehaaaaaa,hhaaaeaehhddddcc,fzffdddggghhzazacca,fffbbaaahgggdff,iiiaaaaaaeeeafff,ziiiddzeggbbheczcc,zcccaabbzbbagdddzaa,ffcabbzdzgdaaazacfa;i6 a8 h8 g4 f6 a4/f8 d6 e6 a8 d4/h4 g6 b6 e4 a6/c6 b4 a8 c8 d6
 0;5;~ffffbggbbaaa,zaaeeeeebbb,aaaddzdaaaah,aebbdddbiaddhh,aaeeeebaaahhh,hheeegbbbdaddd,zebbbezggzggbziii,~hhhehzgbiiii;f4 d6 a6/e8 a6 g4/a8 b8 d6 h6/h6 e8 b4/b6 g4 i8
+0;5;iiiididdc,eiiffibbccccc,feiffffbcb,~iigigggfffb,bbdddiibib,bbfddffffb,~eegeggbgbb,~eecffcccc,ebbdcidfbcb,iiididbbb;d6 e8 c4 f6/b8 i6 b8 g8/f6 i8 f6 d6/c6 c4 i6 b6
+0;5;hhhifhibbb,ccccfdfff,fggffbbbbbb,cccdidddbb,hhhdhdddbbaaaa,caafafbfbb,fggghhhabaa,hhadbddbba,haahfhfffffbb,ggigiibbbbbb;b4 H4 I6 b6 d8/d4 f6 c8 b6 a8/a6 g4 h4 f4/h8 B6 f8 b6 g4
+0;5;iiiaabbbbbb,bbbaadddd,dddddgbbb,~fffhhgfbff,~iiidhhhfbb,aaahhbf,fddddhhdh,dddiiggdgdd,~ffgdgfffddd,adbdbbd;db6 a4 b6 d8/gb6 d8 a4 gi4/b4 h4 d6 i6/fg4 bd6 f6 f6 h6
+1;5;aacccbcdbd,eecedcdbeee,aiaafffh,iichichheee,iiifdbdbb,gghfgdddddd,aacaddcddd,ehaeddadcc,geaaahhhcc,ifafdfdhhh;d6 fc8 h4/h8 d8 c6/i8 f4 e6 a6/d8 g4 b6/c4 a8 e6
+0;5;ccbfffaaeeecc,~aagggegbbccfcff,caiaidaacacff,#6:aaaidddiaaeef,#6:ababbdiiiabbb,fffffidiiicccff,caaaiiieeeecc,~aabbfafeeabbb;b8 E4 b6 i6/a6 d6 i8 c4 f6/a6 a4 f8 C4/a8 g4 f4 e8 c8
+0;5;iddddedecgggf,gdgggeeddddddf,bbddddddccgcdfff,ghhehiicaaacdd,iiibdfbffcgeee,iigggefgdgcfeee,bbbbhhiiaaaddee,dddhbbbbffgcc;i6 d6 a6 d8/e6 g8 d6 b6 c4/g8 c6 i4 f6/h6 b6 f6 d8 e8
+0;5;ggaabbeeebb,bahhbedddbhcc,iaagbehebhhhcc,~bbbbhhhcbbbhhh,iiiicchhhbb,bbbahhhhhbbbb,~iiaaeecccbcc,iggghhhddd;d6 h4 c6 i8/a8 h6 b6/h6 b8 e8 c6/g6 b6 b6 h8
+0;5;ifficccddhii,fffcdeecdddd,ddhcggdidifff,fiiciicccefeeii,~fffhchhcchh,~eecechdddhhddd,feffiggigiii,ggdcgdeedeeei;e4 i4 f4/e4 fg4 d4 e6/d4 d6 h6 f6/g6 c4 i6 c8/if8 hc8 i4 d6
+2;5;ififgfddidiiddd,iiiigdgdaababbbb,ehehgghhhhhhiii,effffffaccddhhh,ihhhcccbbeeedh,eeifffaaabhhaaaa,eeeehcdaeeiiaaaa,eeggebgbbeeeb;f6 f6 h4 a4 b6/e6 c6 d6 i8 a4/g8 d6 b6 i8 h4/h6 h4 a8 e6 e8
+0;5;cghhfhffgggii,cgcggbdhhh,ihifgffdgdb,cgggdggiiibb,iiiidfiidi,cggfffbbbfff,fififdddhdhh,chhffgbfgb;b6 G6 hg6/i8 F6 c6 F4/d8 hf6 hb6 hg6/id4 f6 i6 G6
+0;5;hiiicccaddc,#1:hdddggghhgggc,eeeeffffgeec,ddiaaafggccc,ccdbbbeeeeccc,hhdadafaadccc,#3:daeeaaccheeee,#6:ceeahahhadccc;e6 i4 a4!2 f4!1/ge4 d6 e4!2 d4!1 ch6/h4 a6 fc4 c6 c6/cd6 gh6 bc6 ga8 e6
+0;5;dddcccggfagff,gggaacgahhfaaf,bbafafggfgfffff,hheheehgehaaf,gggacfgggffhh,ggaabbcccffhhhh,dbdbdbbdbabfff,dhffgggghhghh;h4 f8 f6 g8/a8 e4 a6 h4/c4 h4 g8/b4 f4 c4 b6/f6 g8 d8 h6
+0;5;dhhhhhhddh,~eeebbbddddd,~zgggdadhhhzeee,eefeaaahezhh,fffzffdbbbb,hhzhddhhhh,dbdbehhehhhzh,~dzddddhhhhhh,gzebaadhdhhdddd,gzgbebddbbzhzhh;h6 f6 h8 d4 b6/b8 d6 d6 h4/e8 a6 g6 h8 d6/h6 e6 d6 h6
+1;5;cgcddfffccc,ieieegbfgff,ciggcefef,ciihibbb,cccdebfbf,cegcceegf,gggggegeeggg,igighhhccc,ggehefhggg,ceedddggg;f6 g8 g6/c6 f6 g6 h6/e8 c6 c6 d6/g6 E8 I8 B6
+0;5;hdddhhhddd,iiiahaehhe,hfhffiiif,eeehehhhhe,hhhaaiiiaee,eaeaieeifff,fddhidieee,iffeddehdee,iaieaefff,hcccciiaaaf;i6 e6 d8 h8/c4 e6 f4 a4 h6/a8 f4 i6 e6/i6 e4 d4 h6 f6
+0;5;ffbccCCgCegGg,dhhihIiaIii,fffhGaeaaEg,fFcfeceCe,fffeaEAggg,ddddiigiAIGG,fddeggggdEe,~dHhHageegegG,hdbgbBgaaE,dbbeEeEeDdd;d6 e8 g8 a4/d4 g8 i6 f6/c8 e6 b6/f6 d4 h8 g6/i4 a6 e6
+0;5;fafaaedde,egggaaaffa,eeggggdddeec,dfadaffggcccc,ffgeeggffff,ifieieegggg,ffhhaeeggggg,ffhhhiciccdccc;df4 c8 a8/f8 hi4 eh6 d4/g8 e8 ig6 eg6/f8 g4 cg6 da4
+0;5;~acdaaabbccc,ccffgggbgccd,aahiihiiieeehh,cchheeggggiii,dddfffieeed,hhhhhbihbcbdd,~cccfeiiiiihih,ddfefeeiiihih;d6 c8 h4 c6/e6 b6 i6 i6/g8!2 a6 f8!1 h6/h6!2 e6 i8!1 d4
+2;5;~iiibbhhhaigggdd,iddbbbbbiihhiid,eegggicihbbbdd,eeeeddhaaiaiii,iidddhhhhiiiiii,cgdcbihaaahhbb,eicecccbahhhh,iccccciiiigbbddd;b8 c6 g4 b4 i6/h4 e8 h8 i6 i6/h6 d8 a8 i4 c6/g4 i8 b4 d8
+0;5;ggggccgggcaeheh,aahhhhcccaaaah,aaahhccccaceee,hhbhbeeecceieh,hhhccgcgagaaiii,iiiccecccccgg,iiibbhhhhaceaaaa,gagbbecegcgaa;c8 g6 a6 i6/a6 g6 B6 i4/e8 h8 a6 C4/g4 C6 e6/h8 c8 a4 H4
+0;5;fHhDheEEed,fhhgcgccheF,aaiIcaCdDde,ghgadeAeeeE,hEidhdIaIhhH,ififhheeeif,fFhDdhhhiifiEee,gbBggDacaAffF;g4 ed8 a4 ig6/h8 h6 ad6 d4/ai4 e6 f4 he8 f6/bf4 i6 c6 e4
+0;5;aaacccaaaafff,accbdbbbiiii,icbbiiicccaaa,aaaddddddffccc,fbbbbhhhhhhaaa,~ffiihicahif,fffiihhccaaccc,fafddiadhhiii;a8 h6 f8 d6/c6 c6 a6 f6/i4 i6 i8 c6 a8/h6 b6 b4 d4
+0;5;ziiieeeeecczccaaa,zizidiazaggccchhh,bbzbcaccaaaacc,fffbbbeecgcbzbb,dddchhiiigccc,~fddaggiiigzggaaa,ieeaaggzcfffcaaza,iiiiihhbbbbgh;f4 g6 b4 a6/d6 a6 a4 h4/e6 ei6 c4 c6/i4 h4 c6 ba6/i8 b6 c4 g6 if6
+1;5;ihchczcffiiizi,zezeeiihfff,eeeaaahhzhi,gggbaaii,aabbbiii,afzaaahbbb,zfzfgggaafff,ziiiccahi,zhhgigccc,bfbcczbzbb;c6 i6 h6/g8 a6 b6/f4 e6 i8/h4 b6 c4/i4 a8 f8
+0;5;fffhhcaaaa,eeefifbbb,ffeecccdhd,eeeeddaac,fffdddaac,eeffcicacaa,gegdgddhcd,gfgfbbhah,hhebebbbbddd,gggcicicccc;e8 b6 d8 b4/g8 d6 h4 f6/f8 c8 a8 c8/h4 e6 i4 a4
+0;5;~didciehch,fafeeeehii,iciiicce,fbfbhicch,cchhhhchhfff,cciibbbdiiii,iiiihdddbbbb,dddbdadddffff,dddbbbccf,ffbiihhiii;c6 ei4 b8 d8/i8 hi4 d8 c8/i8 f6 f8 ai4/h8 bi4 e4 hb8
+0;5;ddggccHhhcB,ddddhhhhbhibb,iIDiHhhhCCii,ddcChDbbbbbb,bhhhHIiiBBI,bbbhhHhhhc,gDGgiiGhcc,iidiggGiifbb,hIfFfhIfiff,fddGcChhccff;c6 b6 c8/g6 i6 h8 d8/b4 b8 f4 h6/i4 g4 f6 h6/i4 d6 i6 h8
+0;5;ddidieeiiib,hheeeeaaaaadddd,eggeehdhiiii,ggfgfcccbbd,ffifhfihgbb,fhfeeegggbib,dddchhhabaddd,hhhegehaddd;a8 c4 b8/d8 g6 e6/d4 d6 i8/f8 h8 g4/e8 i4 h6
+2;5;ffaiigghhghbbb,eeahahhbbbbeeee,ehhhheebbhbge,bbggeghehhhhhbb,bbiaaafffbbbbebe,ebeeaaeehbhhbgg,bbibiiiibbbegbg,eeeiiibbbbbbg;b8 fi6 b4 h6/ge6 g4 gb4 a8 hf4/b8 e6 gb6 hb8/e6 h8 b8 e8 i8
+0;5;aaiieedddcczccfff,gzgefecczchhcccf,gfzffeccddhhhg,ffeeeeeddddc,gggebbbhzcccg,affieebbcccgf,iiiiibchczcccfff,aaaeeedddhggzg;i8 e8 c4 c8/g6 e8 c6 d6 g6/a6 d6 h4 c6/f8 b6 h4 f8
+0;5;ddbbbaaaccg,iddicdccihhi,biibbggagiai,eeideacahagggg,eeeheggaciii,iihihhcccgigg,iiiiaahahh,eeaeaaggga;i8 i8 h6/a6 g8 h4/i4 g8 e4/e6 a4 a6/c4 d6 c6 b6
+0;5;gddcdgcgcii,hgigiigggccchh,~bhchcgiieidhdhh,~gggcchghgii,dhdiiihiidid,bhbhbhiiiiddh,bbbeeeececee,bedebbgegeee;h6 i8 d6 d6/h6 g6 e6/c6 e4 b4 i6/g4 c6 e4 b6/g6 i6 h4
+0;5;~fgAgcccBdaadb,aaagccIidddBb,aaaggddddaaDd,~aAggGidbBAbAff,ffFabBceaeEbbff,abAbiBaaiiiB,fAfGGddbBbdbddf,abaggdbebibbfff;b8 b6 g6 a6 d6/a6 a4 f6 b4 d6/g6 i4 d6 e4/a8 b6 c6 i4 f8
+1;5;iigghhhddiicd,iicgdcdddhiii,fiheddidcdddddd,fhhhhddddcciccc,ffgggccccciiic,eeihhcchhcccgg,egedgddddhhghg,eeedciciiidgdg;i6 h4 d4 d4 c6/g6 e8 i4 c4 g8/c6 i4 d6 d6 f4/h6 c6 d4 d4 h6 i6
+0;5;bfeefeggaga,babahffdfgaaa,aeeehhdddaaa,eeehaacgcacccc,fefeeddaccggg,aaeahghgaa,bbbaadedddaa,iaiihhdgdgg;c4 e6 h8/ia6 a4 b6/cd8 d8 g6/gf6 e8 g4/a6 af8 a8
+0;5;hhhciiaaff,gggfccggi,#2:dcdccddgdc,#4:dddiiaigg,afaffddfccc,iiibcbcfchccc,#4:aiabdcbccc,igdbibdddhh,hfffcfgch,gigiicdciicc;h4 C4 cb4 fh8/d4 ga6 i4 C6/d6 C6 A4/ig6 I6 bc8 D6/i4 c4 G6 f8
+0;5;iaaggggiiei,biibbbeeeeee,bbbccdfffi,eehhhbbfffcc,feggiidddiii,eeedbfdeeecc,bbbabaafffc,ifhibbddfe,iifcaaceaecc,ahahiieefc;e6 f4 c4 c8/d8 g6 i6 fe6 f8/e6 a4 a6 i6/e6 i6 b8 h6 b8
+0;5;gfgededff,iigggddaaa,cccabbaba,zfffeeecaaaaaza,gffeaeaa,~zcggzgeeczcaaa,zggaabzbbff,iggezecazc,~iiiaaddcf,gggaezazacczf;g8 e6 d6 a6/c4 a6 e6 a6/g8 b6 a8 f6/i6 f6 c8
+2;5;dcbhbahhhah,deddbicbccc,ahhhbhiaaac,abeebbebhbh,aiiaicaaaaa,abccccaabbccc,deeeeiiiiii,bheaheiiccccc,ecaehbccbaa,bdibcciia;i6 c6 i6 b6/e6 a4 h6 b6/e6 c6 d6 b6/c4 H4 a4 a8/a6 i4 C8 H4
+0;5;iiibIgfafafac,gGgbbbdDADAaA,giigigffCfcca,iedbbDddAaahhh,idddggddffccA,giigGgHhChAaeeE,iIdedeEaaaAc,gibbhHhchcHhe;g6 b8 d8 h6/e4 g8 e4 f8 a8/d6 h6 c4 c6/i6 a4 a6 i8
+0;5;ccaaagggccchhhhh,#5:aaaaaggbbffhhh,aaeeeebbbbfgbb,chhaabbeeeecggcc,hfhfggeeeebggg,#1:hhggeeebbbbbhh,fffaageeeecccc,cccfeeeccgcggb;c6 e8 e6 f6 h4/e8 c6 a8 fg6/h4 g8 b6 b8 g6/gh4 a6 h6 c4 bc6
+0;5;aaaccciiiddcczcc,zaaaazbgghhzhddzd,zaazaiiiehhhcdc,faczaaccaadd,fffiaaaiziii,aaazabbbeeeiii,zazaccbbbggddd,ffiibeeeed;f6 g4 i6 i4/a4 c8 e8 d6/b4 a6 b4 c6/a6 a8 i6 d6 h6
+0;5;ceehhhdbhdcccc,diidaaaddddi,eeehehagaididdd,chciiiaaabcac,hdhbhddddiii,heeiiidddbcdb,hhhddbbaacccb,hhhgahgdddee;gd6 B4 H8/d6 cd6 A6 c4/a6 i8 H8 d6/e8 i4 d6/c6 ib4 hd4 eb4
+1;5;ddedechhhchhh,dcccddaahddggg,gcggcffaahha,hhhaaaachhdhhdd,cdcacafeeeeggg,hcgccddddddaaa,gdgaaeeaaddad,ccceecfcchhhaaa;h8 d6 a8 d6/c6 g6 f4 d6 d4/g6 c8 e4 a6/h4 e6 a8 c6 h8
+0;5;fdhdfffggg,fifiifffeeeee,eeddeaafaf,ehchcchhhheee,hhhddfffhii,eeacfaaggg,fcfcddgheeee,fffiiigeieiii;e6 A6 e6/f8 G8 i6 h6/h6 e8 c6/f8 d8 f4 i6
+0;5;aabgggggfbbbe,bfbaaaahhh,fffffaaaeef,aababfffgbgee,eebbbbhahgbeee,~bigggbbeggbgbb,iifieffeeff,aeeefhefggff;f8 a6 f6/e6 e6 b8 A8/g8 f6 H6 b8/g8 b4 I4 E6
+0;5;iiiiiaccdbbbe,ibfbgggfffhh,fffbbgegeehhee,dddbgccfcffe,igbbbaacddgee,iiiiiadaabbhh,fffgggcdcbdhhhh,fdddggeeebbhhggg;f8 a6 i6/g8 c8 b8/i6 h8 g4 d6/e6 f6 h4 e6/g4 d6 b8
+0;5;iiiiihhfzgfd,~dfffcchiziid,~feiiddiiceee,zahhihdaazeii,zddhzhhfhfzfii,zeeegfhfffff,~ggfffhchzgcgg,zaazhgffiidddd,zagzghhhhaaaa,dddhhhhehe;e4 i6 a4 hd6 d6/f6 di4 cg4 e6 h8/d4 h4 f4 i4 gi8 ic6/g4 h8 a6 f4 f6
+2;5;fcfdgggggi,hhddddadiii,aaaaaaeaeb,iiicccegggbbb,ffebbffff,iiiiibbiibb,feeeggggg,ffeeebbeiiei,ffcfcgbbbb,hhffddddiii;i6 f4 g4 d6 g4/e6 f8 b6 bd8/g6 b6 c6 fa8/h4 i8 i6 a4 e6
+0;5;bibiideheh,dccceeeeeebb,eaaaagggbcb,bddgdggccc,ihhddhdddi,iihhcgehhb,ggggehehib,eeedegdghgh,abagheecccbb,cccegeggii;g4 e4 d4 g8/c6 e4 c8 a6 h6/d4 e6 g6 i4 b8/i6 b4 d4 h8 e6
+0;5;ehehheecic,ceeeffeffddd,dddccccciii,adaaaiiiaaai,cchhcicfiif,~diiiiddfdfff,dddedddeeieii,eehhahaffff,~fhheecfaed,ceaaiiihhaaa;d6 ia6 c4 a4/e6 d8 e6 f4/a4 e4 c6 di8/ia8 i6 f6 f4/h8 eh4 fh4 ic8
+0;5;aaaDgaahhgg,hHddBdbhhig,agggaffFbGFF,aaAggfbibiaaaa,eiiibBBbbIi,hBhbbAbcIaa,aEebefbfffff,hHiiccichFhf;b8 i6 g4 i6/f8 h6 b8 c4/a8 a4 d4 e4/h6 a6 f6 g6
+0;5;iiigeeeeaab,iiccgggeegggg,gggebccccaagb,dddaaacccggg,gigeeegggibgbb,gecaeaaggaeea,cggcgaaaaiiii,dddcbbbcgggib;c8 g4 a6 e8/d6 g8 g6 b4/i6 a4 g6 b6 e6/g6 a6 c6 i6
+1;5;fffegghgeeeedd,ddgdggbaaabbb,hhhchcbbiiib,ddfdffbbbbdd,ffghgbbbbiii,hhcebeeeefffhhh,bbghghaababbh,bbhfhhhciiccc;g6 b4 h6 g4/f6 d6 i4 ib8 e6/fb6 c4 dh8 a6/b4 e4 b8 cf6 h8
+0;5;aahzhgggaaaff,iiccccaahhifff,dddgggggazcccf,ddgggbcchhfzfgfff,iiaazbabbcccfif,dddgggaafffggg,agggzgbgbgiifgggg,zizihhffzfffzcccc;a6 g4 f6 f4/c4 g8 a8 g8/g4 h4 f8 i4/i6 f4 c8 b6/d8 g4 c4 h4
+0;5;~bbbbbaeaeiif,fcccbbbeecfff,fddbdfffcccc,aaaccceeccbbb,facaacaaaeb,~fdddiifccccee,ffffiffiiece,abaaiffeeeff;d6 b4!1 f8 b4/i4!2 f8!1 a6 f6/c6!2 i4 b6 e8/a8 c8 c6 e6
+0;5;eeeihihbiaggi,gbibbbieeeggii,~fffchbbbfffii,feeicicacgggg,efccceheeaaaa,~gggbhbhahaa,iiiiciaaagaggg,fiihahfhffi;i4 i6 b6 g8/i6 f6 a8 g4 i4/f6 a6 g4 e6/e6 h6 h4 b4 c8
+0;5;~cbchbhbbbhhhb,ddbbdbbadadgg,egeeeeccehh,ccacecbhcchhe,~bdcbbbhhhgbbee,gggbbhhhhhgggeee,ddaababaaaddb,dddhhebeecbcbbb;b8 he8 ed6 g6/ce6 d4 a4 g4 ha6/c4 b8 bh6 e6 c6/b8 h8 ha4 d6
+2;5;iigieggiiihh,ababbgghhh,iihhhhcccc,gdgdddhhi,iiddidechhch,~gggfgdhbgbb,gieifffb,~iieieiegiii,abbgbggghhh,iaafafee;g6 c6 e4/a6 i8 h6 g6/h8 d8 i6/g6 f6 b6 i8/h4 b4 e4
+0;5;dhhccciii,afifidghgg,hfffifigbbb,ggghhhiggg,ddbchcdddbbb,iiiicfhhhg,hhhhhffggg,aaabfffhhggg,gafaiccii,hhhbbbb;f6 di6 g8 d4/g4 hf6 f4 i4/b6 i8 h6 c8/h6 g6 a6 h6 b6
+0;5;~ggaaabbebeE,bbbbhHHhH,adaDbaaaGFg,gghhBAeheeG,afiiiAeaAaaa,~aAaaaeefef,afffBbbhhh,bgbhhiiIHFff,gDffiiegEg,gDccccaAag;f6 c4 b6 a4/i8 a4 h6 a6 g6/d4 g4 a8 e6/f6 e6 ag6 b8 h8
+0;5;iiaaaafacggg,ieeeccccgiii,ihicggcccec,iiihahcceeiii,bbgbghhfacai,hhhaaaaceee,~bbaabababi,eeeggggffff,fafaahhhhaa,~ffccaababbb;i8 g8 a8 i4 b6/c6 f4 a4 f6 c4/h6 i4 a6 c6 g4/a6 e6 e6 b6 h6
+0;5;cgcgcaacagcgg,ccffhhbfghg,iiccbbbbbiggg,igigiiigggg,iiggihfhgggg,ccccfbbbcc,iiiifaahhiii,icffiahbbbii;h8 g4 b6 i6/i4 g6 c6/g6 b6 c6/g6 c4 a6/i6 i6 f8
+1;5;cccbeeeegiiiaa,aaaddeccece,caaiiahbbbcaa,fffdddbbbeee,cbbbbaecccc,cccaddaaggaeaaa,fffidhibbcc,cccchhgggbbbiii;b8 b8 f6 e6/c8 A8 C4 i4/c4 g6 A4 i6/a6 e6 H4 d8 C6
+0;5;~igbgbbaaidiii,fggbgffdfdiideee,ddiiaiafffef,faabbbffffeeff,faaaffbddffff,fffeebfbdbdd,ddeeffdfeeeeiiii,ffagbbffbfeeff;g6 b4 f6 e4 i6/a6 d4 f6 d4 e8/f8 i4 i4 d6 b6/f8 f8 a4 b4 e4
+0;5;iigiaagccgg,hhghagiai,ffgfgabaabb,heheheiiiibbb,hhbbabccgbbbb,bbeedddccbbbb,iegddaaaggg,fbbbgaidi;b6 g6 b8 a6/i4 f4 d6/g8 b8 h8/i8 e6 a6 c6
+0;5;zbcczciccccciii,bbbiiieeeeeiizi,dbbbgzigziiaah,dddiiccizizaae,biiiggccieezhzh,dddggeeaacch,dddggiiceeehhh,dzdiciiiicceh;i6 e8 i8/d6 b8 c8/c4 i8 c6/d6 g8 i6/a6 e6 h8
+0;5;geEfeffdgAa,aahHfgfgGggHhh,ccHFhdDddddggggg,~cccceeehGGGghH,ahahHheeeEaae,aFadfDfdADeGe,gGgEedFfFaaEee,~gegeeehhhhaHH;e8 g6 g6 f6/d6 g4 h8 e4/g6 d6 c6 a8 h4/h8 f6 a6 e6 e4
+2;5;iiidaacccciii,gccdeeaaaii,hdidiibbbhiig,hchcacaahihhiii,igggiieieieii,iicccaeeeeii,gdgadaccciiii,heheheaaahhggg;g4 I6 a6 D6 i8/i6 G6 h6 c6/be6 h6 A8 e6/c6 i6 I6 ec6
+0;5;ffdedebabbgg,ggeeeeabaab,hhghgeggagag,ggegeggbgg,fbbfebbbbhhh,bgfbebbaaahh,ddbeabbabbbb,hfhhffffbahhh;b6 H8 E6 b6/b8 f4 h6 G8/b4 d4 a4 g4/g6 e6 F6 a8
+0;5;ggidfddgff,~ciidgddgggg,~ggbibbbff,iidbbdbaghhh,gfgdfageehhh,cciigiggeegg,iiiiiibgf,~diigdaaafff,iiiiidgggggg,ccfffcgagg;f6 d6 f8!1/h6 e4 g8!1 d6/b8!2 a6 c6/i6!2 g6!3 g8/i8 i8!3 g8
+0;5;iicccaaddd,iiieehdhbbiii,cfffhhabahhh,iihhhddddada,deeehhfffd,bdddhhhhhhbb,eieeffffahii,bbhbhfhffa,bfbffddddbi,ccddiiiiaa;a6 f8 h6 f4/d6 i8 i6 f4 e8/c6 i4 d6 b6 h6/h6 a4 h4 d8 b6
+0;5;dEefFcHcE,bbIhiHff,eeiezbcBizi,zgeghchcczeaEe,zciChbbbFi,zaadddiicc,aaAazffIfi,addddIBiI,eeefffifaaa,eefhhFfFggg;ae6 f4 b6 hi4/ge4 cb4 d8 i6/e6 ae8 a4 f8/if8 h6 gi6 c8
+1;5;ccagiedehh,~hdhhagdiddii,diddgigi,ffaaaiiid,~ffcggagaa,fhhhgaaih,ffagaaaahhh,#1:cccgagagiii,#4:ddddaaiii,~hfaheieddd;i6 i6 d8 g6/h8 a8 a6 a6/h6 d8 g6/c6 i6 f8 e4
+0;5;dgggffieiaaaaa,eegfffefbafa,eedebdabaaaddd,ddgggbfegeggggg,eeeddeeefddg,~aaaeefeeiiiaa,addddbdebaffaa,gdfdfffiiigdaa;f6 f4 e6/a4 g8 f6/d6 b6 d8/d6 a4 e6 g8/e8 a6 a8 i8
+0;5;iaaddiiicccchh,#5:ieieeeciifffbbb,iididddgcgggbhh,baaafibbgbbbbh,bbeddehhcccbbb,ibbeeiiiiaaab,aiefeffiiabbbh,#3:bbbeeeecgcbbbbb;a6 a4 d8 g6 b8/b8 i6 cf6 i6/f4 e6 hb4 b6/e8 c8 b6 i8 h6
+0;5;hhhheEeCCccCC,iIdddiiIigggg,fDdeidiggc,iigEceiiiifFF,ffccdgggdgf,fcFfdcdiggg,dhcCdIiiccC,hhghgGgcCCcC;i4 h8 i8/g6 f4 e6 g6/f6 c6 i6 d6/c8 g6 c8 d6
+0;5;eeeccccccaaa,hhhzhccccbbbfzf,hddddbbbhhaa,ihhfzbzhfbzhaabb,iiiaaaabbbafff,dedzgfffbbbaf,iiffggzgccccbbbb,eezaafffaaahhh;f4 d6 b6 A6/h8 B8 F6/g4 c8 a6/i6 A6 b6/e6 C6 f6 H6
+2;5;ddeeeggggaaddii,zbzbbebziiigbgiziff,fzfffeebcczaaabdi,~ziiicccggagzagigi,zdddebggggaaaiif,zdzcbbaaazazabbiiff,ibbbbaazaeeeddzdf,zffceczcczfzffddiii;e8 i4 g6 i4/d6 c8 f6 g4 d8/f6 gi6 b4 a6/b6 cg4 fe6 i6/b6 a6 a6 i4
+0;5;ccccciciig,cccceeaaac,ggeeegeeghhh,bhhbibciicc,eebccggghh,eeaacceeeehhh,bhbaaaahacc,bghbchchghggg;a6 hc4 h6/a4 c6 b8 ge8/h6 ge6 c6 i6/eh4 c8 g6 e6
+0;5;biiihhheeeii,bcbdddhhiiiiccc,#3:ccbdddaaahaccc,cdcdeaaicchh,cbbiiiaeee,#1:ggbbiiaihhh,#3:ggggihicicddd,cceeieiieedcc;b8 e4 e8 C8/c8 g6 I6 i4/a8 I6 h6 c4/i6 d8 D4 h6
+0;5;fcffefecccb,hhhhehhddbb,iibibeeeccc,cccbbbbdddb,dfffeedddb,cccbcbdddb,bddbeeeeec,iiibbdbbdd,ddedhhbhbbb,ehfeeeececc;h4 c4 d8/d6 c4 f8 b4/e6 c6 b6 h6/d6 c4 b8/e8 i6 b6 e6
+0;5;ggccfcffFehhh,gccHhdcdcciii,eAcebbBeiei,eeeCCceFaaah,hggfgeeaeaA,acAccbfFIiii,aeAeeddiieIi,hHcHcDDFcCch,heebbbbCCi,gAghHffhFhHH;a6 h4 h6/f6 c6 e8 c8/i6 b8 e6 f6/h8 i8 d6 a6/g8 e4 c8
+1;5;eehhhchcbcb,iibiiiieee,hhhhfcfzfbb,zaahfzhffic,aaiizcdddb,ibbbbhiiiizi,zebeiiddec,zeebzbhhhcdc,iiiffzhccee,aahhhhhcb;e6 h6!2 b6 i6/a6 d6!2 c6 c6/f8 i6!1 e6 h8/h6 i8!1 b8
+0;5;gebbffebdd,fhhaiaihih,afaaedeee,ggbbdahhhhcc,hhececcccc,eeeddfifibbb,gbebeeaaa,fggfgiaacccc,gggaaaebeb,ggggddiidddd;g6 h4 e6 d6/c8 a8 g8 c4 b6/e4 a6 d6 b6 h6/e6 f4 f4 i8
+0;5;zeeedddAzaazbBb,ggGGeeddDzhGbggg,zeeeGGHeehhee,zgggfffzfdhzfaaa,~ggiiHhHhhfzeaAa,~izizddhHfeFfFbBGG,iiAaaeebebebb,eedggGddbzbbbGG;f4 f6 b8 b6/d6 g8 e8/a6 d6 h6/g6 h6 e4/i6 e8 a6 g8
+0;5;hhhhdgcigii,heehfhghgddd,gghggdcgccii,igeeiciggiiii,~hhhegedggggd,ifiidccdcci,~iifffcihhhii,hhhhifgcchd;g4 i6 h6 e6/g8 h6 h4/h4 f6 c6/d4 i4 d6/i8 c6 i4 g6
+0;5;ggggaahhccc,giiaaiacichh,bbbacachcdbbcc,ggaaaaiccccc,geeeechhiibbb,biieeeeccchh,bbddahhhddbb,iiiddcccbcdc;a6 h8 b6 i8/c4 e8 c6 b4/a6 c8 d4 d4/c6 g8 i4 b4 h4
+2;5;eebbbiibgbbhhbh,~eeffhcciieeccc,ggggccbffeefe,eeehhhbifgcccee,ggeeeiiiiieehheh,ggbbcbbbggccecee,eeffebeeffffceee,eeceiiigibgbb;c6 i6 f8 b6 c6!1/e6 e8 e6!3 g8!2 e8!1/c4 f4 b6!3 g6!2/e6 b6 h6 h4 i8
+0;5;bbccciiaiggiii,bbegeadddeehh,hhccggdddaiahh,hhhgaaaaaaeiih,~cceffffccciiifff,bbgggaiaggggh,cheeadgdccciii,bbeeeaaaeeeiif;i4 h6 i8 h6/f4 i6 g6 c6/b8 a8 d8/e6 c8 a8/f4 g8 e8
+0;5;hhahhahdgdd,hbaaccabddbc,haaahhhbdff,bfbfbcccbbb,bbgggddddfccc,gaaacacgbgf,hhhiicgiggcccc,hfiifibbdbddd;b6 a6 g4/h8 b4 g6 c8/b6 a6 h6/i6 f4 d8/d6 c8 f4
+0;5;fffaaaaaeebiii,iiefezfdddzgggzg,ffffbbcczbbbfidd,ffffhcceeefdd,iiiaahhhhifif,eezffagdddebb,zeezeegggaaiiff,ifbbffhzccii;i6 h6 a6 i6/a4 c6 b6 d6 d4/f8 b4 f4 f6 g4/f6 e8 g4 e6 i4
+0;5;~aggggbdddaffgg,aafffifiiaaaeae,gcgciiiiggfgggg,eeeibicigggeee,aaabbdcdbcaaca,aeabffbbgggfe,gccgcddcdcff,eeccciiccaaaa;c8 f6 c8 g8/a6 a8 b8 e6/d8 g6 a6 i6/g8 i6 e6 f6
+1;5;gbgiibbd,heehdddeeee,egiiiiee,bbbiiiiii,bbbdbbdaa,eeehhhhh,~gahhhbbhb,geegebbb,bagddbeeeee,egaddadaa;a4 hb4 hb6/e8 a4 ge8/i4 i8 b8/h6 d8 b6/e6 de6 g4
+0;5;ffccceaa,ifffeccicii,iicehehddhh,bbbbggghhh,fbebececi,iicccacaah,iicgigdigd,ffiigegad,ibbeehhhddd,cccchaaii;b8 i6 d8/c6 f8 h6 h6/i6 e6 c6 a8/g8 I6 e4 c6
+0;5;ehffeeebbeb,bbbadedeebbb,hbhhhggga,bhahhaaee,~efeeggeeeaaa,bfhhggbhaaaaa,bbbfbffbb,bbfffgghghh,~eeeggegggg,bbbbbeebbbhh;g6 h6 e8 g6/b6 b8 e6 b4 e8/ag8 ba6 h6 df4/h4 b8 a6 f8
+0;5;hhhhccccfeeee,hbhbdgeeieii,ddggeecffee,hibbbbbffiii,heieeeccbgbgg,bdaeagegddg,iibbdgbdbb,hccdcfgffb,bhbbcbdbdgdg,hbbbcccdddii;b6 gc6 e8 dh6/h8 b6 c6 f8/b6 d8 i8 dg8 b6/ac4 ce6 i4 g6 e6
+0;5;gggcccdezeddd,zbddaaahheeggg,bfffaddhzhdcc,zbbdzddhhhbbzgcc,ffccbbbbbd,gfaabbhzgggg,aadcddzeebbb,zabbzaaadeeddzd;c6 b4 d8/b6 g4 h8/a8 e8 c4/f6 d8 b8/a4 d4 g8
+2;5;bcccbbGbIbbddie,ddidbibbccbbbd,ggeeeiIiHhiiIee,bbCIigggiBBiGgeE,gGdidBcbccddbD,deEehccChhhbgbg,gGdDhdichhHBBGE,bDbbhhhhCccccg;g6 b6 c8 e6 b8/h6 D6 g6 b8 i8/c6 c4 g4 D4 I4/h8 d6 i4 e6 b4
+0;5;ccceiggbbbicc,daaabgbbbgbii,~gdaicieccibbb,gggfgffbbicfe,~cccffcfccbfiff,dddiiiibbbicee,ggadbbbbcccc,gaiegeeegccibeee;g8 c8 f6 g6 f4/e6 e6 b8 c4/b6 c6 c4 i8/b4 d6 i8 b4 a6

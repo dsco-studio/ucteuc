@@ -59,10 +59,10 @@ namespace PatiVapuru
 
         void Temizle() { PVUI.Sil(EkranRoot); PVUI.Sil(ModalRoot); Ev = null; Oyun = null; }
         public void EvGoster() { if (Oyun != null) PVOlay.BolumBitti(false, Oyun.Sefer, 0, false, Oyun.Kaybetti ? "stuck" : "quit"); Temizle(); Ev = PVEv.Kur(EkranRoot); PVAudio.SetGameMusic(false); }
-        public void Oyna(int n) { if (Oyun != null) PVOlay.BolumBitti(false, Oyun.Sefer, 0, false, Oyun.Kaybetti ? "stuck" : "restart"); Temizle(); PVOlay.BolumBasla(n, n < PVSave.level ? "replay" : "normal"); Oyun = PVOyun.Kur(EkranRoot, n); PVAudio.SetGameMusic(true); if (!PVDebugTour.Sessiz) StartCoroutine(PVAnim.Delay(.55f, () => { if (Oyun != null && Oyun.n == n && ModalRoot.childCount == 0) PVPaneller.BolumBasi(Oyun); })); }
+        public void Oyna(int n) { if (Oyun != null) PVOlay.BolumBitti(false, Oyun.Sefer, 0, false, Oyun.Kaybetti ? "stuck" : "restart"); Temizle(); if (PVBolumler.GeceMi(n)) PVOlay.BolumBasla(n - PVBolumler.GeceTaban + 1, "night"); else PVOlay.BolumBasla(n, n < PVSave.level ? "replay" : "normal"); Oyun = PVOyun.Kur(EkranRoot, n); PVAudio.SetGameMusic(true); if (!PVDebugTour.Sessiz) StartCoroutine(PVAnim.Delay(.55f, () => { if (Oyun != null && Oyun.n == n && ModalRoot.childCount == 0) PVPaneller.BolumBasi(Oyun); })); }
         public void Yenile() { if (Ev != null) Ev.Yenile(); if (Oyun != null) Oyun.Hud.YardimciYaz(); PVPaneller.Yenile(); }
         public void DilDegis(string l) { PVSave.lang = l; PVSave.Save(); EvGoster(); }
-        void OnApplicationPause(bool p) { if (p) PVSave.Save(); }
+        void OnApplicationPause(bool p) { if (p) { PVSave.Save(); PVSave.PushCloud(); PVPush.Reschedule(); } }
         void OnApplicationQuit() => PVSave.Save();
         void Update()
         {

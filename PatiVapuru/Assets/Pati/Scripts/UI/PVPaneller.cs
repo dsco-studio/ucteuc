@@ -17,7 +17,8 @@ namespace PatiVapuru
         // ---- bolum sonu ----
         public static void Kazandin(PVOyun o)
         {
-            int n = o.n, odul = PVSave.Odul(o.B.zorluk) + Mathf.Min(PVSave.seri, 5) * 2; if (n >= PVSave.level) PVSave.level = n + 1; PVSave.seri++; PVSave.enSeri = Mathf.Max(PVSave.enSeri, PVSave.seri); PVSave.tasinan += o.B.KediSayisi; PVSave.balik += odul; PVSave.kazanilan++; PVSave.Save(); PVOlay.BolumBitti(true, o.Sefer, 0, o.yardimli);
+            if (o.Gece) { PVGunluk.GeceKazandin(o); return; }
+            int n = o.n, odul = PVSave.Odul(o.B.zorluk) + Mathf.Min(PVSave.seri, 5) * 2; if (n >= PVSave.level) PVSave.level = n + 1; PVSave.seri++; PVSave.enSeri = Mathf.Max(PVSave.enSeri, PVSave.seri); PVSave.tasinan += o.B.KediSayisi; PVSave.balik += odul; PVSave.kazanilan++; PVSave.Save(); PVSave.PushCloud(); PVOlay.BolumBitti(true, o.Sefer, 0, o.yardimli);
             var p = PVPencere.Ac("Kazandin", new Vector2(900, 1010), L("kz.baslik" + (n % 3)), false, -70); var ic = p.ic; PVUI.Img(p.kart, "ui_isin", new Vector2(0, 560), new Vector2(980, 980), new Color(1, 1, 1, .85f)).gameObject.AddComponent<PVSpin>(); p.kart.Find("ui_isin")?.SetAsFirstSibling();
             var kap = PVUI.Img(p.kart, "kap_mutlu", new Vector2(0, 724), new Vector2(560, 560)); kap.name = "Kemer"; kap.transform.SetSiblingIndex(1); kap.gameObject.AddComponent<PVSuzul>().Baslat();
             Metin(ic, PVLoc.F("kz.tasindi", o.B.KediSayisi), 40, 330, 760, 60, false, Gr); var kutu = PVUI.Img(ic, "ui_cukur", new Vector2(0, 200), new Vector2(560, 150)); var y = Fiyat(kutu.transform, odul, 76, new Vector2(0, 2), La, 520, "+");
@@ -55,7 +56,7 @@ namespace PatiVapuru
                 var b1 = PVUI.Btn(ic, "sari", L("kb.video"), 44, new Vector2(0, 70), new Vector2(700, 146), () => PVAds.ShowRewarded(ok => { if (ok) Dev(); }, "continue"), "s_video");
                 var b2 = PVUI.Btn(ic, "turkuaz", "", 44, new Vector2(0, -94), new Vector2(700, 146), () => { if (PVSave.balik < PVSave.DevamFiyat) { PVPaneller.Dukkan(true); return; } PVSave.balik -= PVSave.DevamFiyat; PVSave.Save(); PVOlay.Harcadi(PVSave.DevamFiyat, "continue"); PVAudio.Coin(); Dev(); }); var t1 = PVUI.Txt(b2, L("kb.ek"), 44, Color.white, Vector2.zero, new Vector2(300, 70)); var t2 = PVUI.Txt(b2, PVSave.DevamFiyat.ToString(), 44, Color.white, Vector2.zero, new Vector2(100, 70)); SiraUc(b2, t1, PVUI.Ikon(b2, "ic_balik", 70), t2, 620);
             }
-            PVUI.Btn(ic, "kirmizi", L("kb.yeniden"), 44, new Vector2(66, olur ? -258 : -60 + u + 60), new Vector2(568, 146), () => { if (bitti) return; bitti = true; PVSave.seri = 0; PVSave.Save(); p.Kapat(() => PVAds.AfterLevel(o.n, () => PVApp.I.Oyna(o.n))); }, "s_yenile").name = "Kemer"; PVUI.Yuv(ic, "krem", "s_ev", 126, new Vector2(-287, olur ? -258 : -60 + u + 60), () => { if (bitti) return; bitti = true; PVSave.seri = 0; PVSave.Save(); p.Kapat(() => PVApp.I.EvGoster()); }).name = "Kemer";
+            PVUI.Btn(ic, "kirmizi", L("kb.yeniden"), 44, new Vector2(66, olur ? -258 : -60 + u + 60), new Vector2(568, 146), () => { if (bitti) return; bitti = true; if (!o.Gece) PVSave.seri = 0; PVSave.Save(); p.Kapat(() => PVAds.AfterLevel(o.Gece ? PVSave.level : o.n, () => PVApp.I.Oyna(o.n))); }, "s_yenile").name = "Kemer"; PVUI.Yuv(ic, "krem", "s_ev", 126, new Vector2(-287, olur ? -258 : -60 + u + 60), () => { if (bitti) return; bitti = true; if (!o.Gece) PVSave.seri = 0; PVSave.Save(); p.Kapat(() => PVApp.I.EvGoster()); }).name = "Kemer";
         }
         static void SiraUc(Transform t, Text a, Image i, Text b, float en) { a.rectTransform.sizeDelta = new Vector2(a.preferredWidth + 2, 70); float dig = i.rectTransform.sizeDelta.x + b.preferredWidth + 30; if (a.preferredWidth + dig > en) { a.fontSize = Mathf.FloorToInt(a.fontSize * (en - dig) / a.preferredWidth); } PVUI.Sira(t, 12, 7, 0, a, i, b); }
 
@@ -63,7 +64,7 @@ namespace PatiVapuru
         public static void Duraklat(PVOyun o)
         {
             if (PVApp.I.ModalRoot.childCount > 0) return; var p = PVPencere.Ac("Mola", new Vector2(820, 850), L("mola"), true); var ic = p.ic; SesSatiri(ic, 260);
-            PVUI.Btn(ic, "turkuaz", L("devam"), 50, new Vector2(0, 90), new Vector2(620, 146), () => p.Kapat(), "s_oynat"); PVUI.Btn(ic, "sari", L("kb.yeniden"), 46, new Vector2(0, -80), new Vector2(620, 146), () => { PVSave.seri = 0; p.Kapat(() => PVApp.I.Oyna(o.n)); }, "s_yenile"); PVUI.Btn(ic, "krem", L("ev"), 46, new Vector2(0, -250), new Vector2(620, 146), () => p.Kapat(() => PVApp.I.EvGoster()), "s_ev");
+            PVUI.Btn(ic, "turkuaz", L("devam"), 50, new Vector2(0, 90), new Vector2(620, 146), () => p.Kapat(), "s_oynat"); PVUI.Btn(ic, "sari", L("kb.yeniden"), 46, new Vector2(0, -80), new Vector2(620, 146), () => { if (!o.Gece) PVSave.seri = 0; p.Kapat(() => PVApp.I.Oyna(o.n)); }, "s_yenile"); PVUI.Btn(ic, "krem", L("ev"), 46, new Vector2(0, -250), new Vector2(620, 146), () => p.Kapat(() => PVApp.I.EvGoster()), "s_ev");
         }
         static void SesSatiri(Transform ic, float y)
         {
@@ -128,12 +129,18 @@ namespace PatiVapuru
         public static void BolumBasi(PVOyun o)
         {   // bolume girince: once yeni yardimci hediyesi, sonra yeni oge
             for (int i = 0; i < 4; i++) if (o.n == PVSave.YardimciBolum[i] && !PVSave.Ogrendi(16 + i)) { int k = i; PVSave.OgrendiYaz(16 + i); PVSave.Yardimci(i, 2); PVSave.Save(); Tanit(PVHud.Ikon[i], L("y.ad" + i), L("y.metin" + i) + "\n" + PVLoc.F("y.hediye", 2), L("tamam"), () => { if (o != null) o.Hud.YardimciYaz(); }); return; }
-            for (int i = 0; i < PVBolumler.Oge.Length; i++) if (o.n >= PVBolumler.Oge[i].Key && o.n < PVBolumler.Oge[i].Key + 3 && !PVSave.Ogrendi(i)) { string a = PVBolumler.Oge[i].Value; PVSave.OgrendiYaz(i); Tanit("og_" + a, L("oge." + a), L("oge." + a + "M"), L("tamam"), null); return; }
+            for (int i = 0; i < PVBolumler.Oge.Length; i++) if ((o.Gece ? OgeVar(o.B, PVBolumler.Oge[i].Value) : o.n >= PVBolumler.Oge[i].Key && o.n < PVBolumler.Oge[i].Key + 3) && !PVSave.Ogrendi(i)) { string a = PVBolumler.Oge[i].Value; PVSave.OgrendiYaz(i); Tanit("og_" + a, L("oge." + a), L("oge." + a + "M"), L("tamam"), null); return; }
+        }
+        // Gece Seferi'nde henuz tanitilmamis bir oge varsa karti gosterilir
+        static bool OgeVar(Bolum b, string a)
+        {
+            foreach (var i in b.iskele) { if (a == "turnike" && i.turnike > 0 || a == "sis" && i.sis) return true; foreach (var k in i.kuyruk) if (a == "semsiye" && k.tur == 1 || a == "uyku" && k.tur == 2) return true; }
+            foreach (var s in b.serit) foreach (var v in s) if (a == "ortu" && v.ortulu || a == "halat" && v.halat > 0 || a == "cift" && v.cift) return true; return false;
         }
         public static void MahalleBitti(int m, Action a)
         {
             var p = PVPencere.Ac("Mahalle", new Vector2(860, 900), L("mh." + m), false, -60); PVUI.Img(p.kart, "ui_isin", new Vector2(0, 500), new Vector2(980, 980), new Color(1, 1, 1, .85f)).gameObject.AddComponent<PVSpin>(); var kap = PVUI.Img(p.kart, "kap_mutlu", new Vector2(0, 664), new Vector2(540, 540)); kap.name = "Kemer"; kap.transform.SetAsFirstSibling(); p.kart.Find("ui_isin").SetAsFirstSibling();
-            Metin(p.ic, L(m < PVSave.MahalleSay - 1 ? "mh.bitti" : "mh.hepsi"), 42, 180, 720, 170, false); int od = 100 + m * 50; var ku = PVUI.Img(p.ic, "ui_cukur", new Vector2(0, -10), new Vector2(480, 140)); Fiyat(ku.transform, od, 70, new Vector2(0, 2), La, 440, "+"); PVSave.balik += od; PVSave.Save(); PVAudio.Win(); PVUI.Btn(p.ic, "kirmizi", L(m < PVSave.MahalleSay - 1 ? "mh.sonraki" : "tamam"), 48, new Vector2(0, -260), new Vector2(560, 150), () => p.Kapat(a));
+            Metin(p.ic, L(m < PVSave.MahalleSay - 1 ? "mh.bitti" : "mh.hepsi"), 42, 180, 720, 170, false); int od = 100 + m * 50; var ku = PVUI.Img(p.ic, "ui_cukur", new Vector2(0, -10), new Vector2(480, 140)); Fiyat(ku.transform, od, 70, new Vector2(0, 2), La, 440, "+"); PVSave.balik += od; PVSave.Save(); PVSave.PushCloud(); PVAudio.Win(); PVUI.Btn(p.ic, "kirmizi", L(m < PVSave.MahalleSay - 1 ? "mh.sonraki" : "tamam"), 48, new Vector2(0, -260), new Vector2(560, 150), () => p.Kapat(a));
         }
     }
 }

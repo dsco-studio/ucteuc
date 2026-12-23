@@ -13,7 +13,7 @@ namespace PatiVapuru
     {
 #if UNITY_IOS && !UNITY_EDITOR
         [DllImport("__Internal")] static extern void _COPushRequest();
-        [DllImport("__Internal")] static extern void _COPushSchedule(double seconds, string title, string body);
+        [DllImport("__Internal")] static extern void _COPushSchedule(int slot, double seconds, string title, string body);
         [DllImport("__Internal")] static extern void _COPushCancel();
 #elif UNITY_ANDROID && !UNITY_EDITOR
         // v1.2 Android: Unity Mobile Notifications paketi (com.unity.mobile.notifications)
@@ -31,10 +31,10 @@ namespace PatiVapuru
             // Android 13+: bildirim izni (diger surumlerde hemen "izinli" doner)
             if (AndroidNotificationCenter.UserPermissionToPost != PermissionStatus.Allowed) new PermissionRequest();
         }
-        static void _COPushSchedule(double seconds, string title, string body)
+        static void _COPushSchedule(int slot, double seconds, string title, string body)
         {
             EnsureChannel();
-            AndroidNotificationCenter.CancelAllScheduledNotifications();
+            if (slot == 0) AndroidNotificationCenter.CancelAllScheduledNotifications();
             var n = new AndroidNotification { Title = title, Text = body, FireTime = DateTime.Now.AddSeconds(seconds) };
             AndroidNotificationCenter.SendNotification(n, Channel);
         }
@@ -44,7 +44,7 @@ namespace PatiVapuru
         }
 #else
         static void _COPushRequest() { }
-        static void _COPushSchedule(double seconds, string title, string body) { Debug.Log("PatiVapuru hatirlatma (editor): " + Mathf.RoundToInt((float)(seconds / 60)) + " dk sonra: " + body); }
+        static void _COPushSchedule(int slot, double seconds, string title, string body) { Debug.Log("PatiVapuru hatirlatma (editor): " + slot + " " + Mathf.RoundToInt((float)(seconds / 60)) + " dk sonra: " + body); }
         static void _COPushCancel() { }
 #endif
         public const int Hour = 20;
@@ -59,8 +59,18 @@ namespace PatiVapuru
         public static void Reschedule()
         {
             if (!PVSave.remind) { _COPushCancel(); return; }
-            var now = DateTime.Now; var at = now.Date.AddHours(Hour).AddDays(1);
-            _COPushSchedule((at - now).TotalSeconds, PVLoc.T("ad"), PVLoc.T("hatirlat.metin"));
+            // bugunun gece seferi yapilmadiysa bu aksam, yapildiysa yarin; donmezse 3. ve 7. gun birer kez daha (sonra susar). Metin oyuncunun kaldigi yere gore.
+            var now = DateTime.Now; var at = now.Date.AddHours(Hour); if (!PVSave.GeceAcik || PVSave.GeceBitti || at <= now.AddMinutes(30)) at = at.AddDays(1);
+            _COPushSchedule(0, (at - now).TotalSeconds, PVLoc.T("ad"), Metin(true));
+            _COPushSchedule(1, (at.AddDays(2) - now).TotalSeconds, PVLoc.T("hatirlat.b2"), Metin(false));
+            _COPushSchedule(2, (at.AddDays(6) - now).TotalSeconds, PVLoc.T("hatirlat.b3"), PVLoc.F("hatirlat.bolum", PVSave.level));
+        }
+
+        static string Metin(bool ilk)
+        {
+            if (ilk && PVSave.GeceSeri >= 2) return PVLoc.F("hatirlat.seri", PVSave.GeceSeri);
+            if (PVPaneller.Siradaki(out int m, out int k)) { int eksik = PVSave.YapiFiyat(m, k) - PVSave.balik; if (eksik > 0 && eksik <= 60) return PVLoc.F("hatirlat.yapi", eksik); }
+            return PVLoc.T("hatirlat.metin");
         }
     }
 
