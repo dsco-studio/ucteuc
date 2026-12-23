@@ -49,7 +49,7 @@ def dalga(z,W,H,y,gen,faz,renk,kop):
 def yaziz(d,xy,s,f,c,k,kr): d.text((xy[0],xy[1]+k*.9),s,font=f,fill=kr,anchor='mm',stroke_width=int(k),stroke_fill=kr); d.text(xy,s,font=f,fill=c,anchor='mm',stroke_width=int(k),stroke_fill=kr); d.text(xy,s,font=f,fill=c,anchor='mm')
 def yap(l,i,W,H,ad):
     ek,u,a,tb,fg,yan,fe=SAHNE[i]; dar=W/H<.5; z=deniz(W,H,u,a); k=max(4,W//110); tw=int(W*.93); th=int(H*(.142 if dar else .150)); ty=int(H*(.030 if dar else .028)); tx=(W-tw)//2
-    s=Image.open(f'{S}/{l}_{ek}.jpg').convert('RGB'); pw=int(W*(.80 if dar else .66)); ph=round(pw*s.height/s.width); s=s.resize((pw,ph),Image.LANCZOS); px=(W-pw)//2; py=ty+th+int(W*(.062 if dar else .05)); fr=int(W*.021); rd=int(pw*.085)
+    s=Image.open(f'{S}/{l}_{ek}.jpg').convert('RGB'); pw=int(W*(.80 if dar else .66 if W/H<.6 else .72)); ph=round(pw*s.height/s.width); s=s.resize((pw,ph),Image.LANCZOS); px=(W-pw)//2; py=ty+th+int(W*(.062 if dar else .05)); fr=int(W*.021); rd=int(pw*.085)
     cw,ch=pw+2*fr,ph+2*fr; M=yuv(cw,ch,rd+fr); golge(z,M,(px-fr,py-fr),W//28,W//40,150)
     dk=yuv(cw+2*k,ch+2*k,rd+fr+k); z.paste(Image.new('RGBA',dk.size,KOYU+(255,)),(px-fr-k,py-fr-k+k//2),dk); z.paste(Image.new('RGBA',M.size,(250,252,255,255)),(px-fr,py-fr),M); z.paste(s.convert('RGBA'),(px,py),yuv(pw,ph,rd))
     d=ImageDraw.Draw(z)
@@ -72,5 +72,6 @@ for l in DL:
         if 'ios' in BY: yap(l,i,1206,2622,f'ios_{l}_{i+1}.jpg')
         if 'ios69' in BY: yap(l,i,1320,2868,f'ios69_{l}_{i+1}.jpg')
         if 'play' in BY: yap(l,i,1080,1920,f'play_{l}_{i+1}.jpg')
+        if 'ipad' in BY: yap(l,i,2064,2752,f'ipad_{l}_{i+1}.jpg')      # ekranlar &boyut=1032x1376 turundan
 if 'ek' in BY: Image.open(K+'PatiVapuru/Assets/Pati/Icon/app_icon_1024.png').convert('RGB').resize((512,512),Image.LANCZOS).save(O+'/play_ikon_512.png')
 print('tamam')
