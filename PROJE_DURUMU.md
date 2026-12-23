@@ -20,12 +20,13 @@
 - [x] Play Console kaydı (4974793422289806030), beyanlar, 7 dil mağaza girişi, 5 ürün, kapalı test sürümü 1 (1.0.0)
 - [x] Apple beyanları: yaş, içerik hakları, App Privacy (yayımlandı 22 Ara 23:06)
 - [ ] App Store derlemesi: GitHub Mac makinesi bekleniyor (`dedemindeposu-ios` run 51139374369; `bekci` dalı yeniden sıraya koyuyor) → `yayin` `pati hazirla`
-- [ ] YouTube'a 4 video (günlük sınır doldu, 23 Ara öğleden sonra) → Play mağaza girişine video adresi
+- [x] YouTube'a 4 video + Play mağaza girişine video adresi (23 Ara 22:50)
 - [x] Google Play kapalı testi incelemeye gönderildi (22 Ara 23:10, Serkan onayladı 23:09)
 - [ ] SORULACAK: App Store incelemeye gönderim (derleme gelince; Serkan henüz onaylamadı)
 - [ ] Kapalı test açılınca Testers Community (1 kredi)
 
 ## Değişiklik günlüğü
+- **23 Ara 2026 22:50 (bulut)** — YouTube'a (liste dışı) tanıtım videoları yüklendi: tr yatay ha5RVWkWfwY, en yatay P3-bKtA7Vtc, tr dikey W2gU-_iT00k, en dikey ni0tOBvg904. Play sayfasına tanıtım videosu eklendi (7 dil). iOS 1.1.0 (25) Codemagic sırasında.
 
 - **23 Ara 2026 17:35 (bulut)** — **Android 7 Play kapalı testine yüklendi (17:29).** **Duduk seçimi yenilendi:** "kaldırmak istediğin vapura dokun" sırasında alttaki düğmeler çekilir, sahne yukarı kayar; sıradaki ilk üç vapur sırası görünür (`Game/PVOyun.cs` `KayHedef/Kaydir`, `UI/PVHud.cs` `Secim`). Önce tablette ikinci sıra düğmelerin arkasında kalıyordu. Geniş pencere turu temiz (49 ekran × 3 boy). **Sürüm numarası 1.1.0 oldu** (App Store'da 1.0.0 incelemede; iOS 25 = 1.1.0). **Mağaza görselleri** `magaza-pati11` dalında: telefon + iPad (2064×2752) + Play tablet (1440×2560) + App Store önizlemesi; Play sayfasına yüklendi. Figürler `tools/magaza/figur/`. Ekran turu görüntü alırken oyunu durdurur.
 - **23 Ara 2026 15:10 (bulut)** — **iPad AÇILDI (1.1.0 ile gelecek)** (Serkan 13:51: "iPad içinde hangisi daha iyiyse öyle yapalım"). iOS 27 SDK `UIRequiresFullScreen`'i yok sayıyor, iPhone oyunları da iPad'de serbest boyutlu pencerede açılıyor, katlanan iPhone 4:3 ekranlı. Bu yüzden `UI/PVSutun.cs` eklendi: en/boy 0,76'dan geniş her pencerede oyun ortadaki dikey sütunda kalır, yanları oyunun bulanık manzarası (`Resources/Art/perde.jpg`) doldurur; dikey telefon ve dikey iPad değişmedi. iPad dört yöne döner, iPhone yalnız dikey (`Editor/PVIosPencere.cs`: Info.plist yönleri + ilk açılış ekranı oyunun kendi görseli, gri kare yok). Yatay açılış ve perde görselleri: `tools/art/genis.py`. Bulut ekran turu tek derlemede çok boyut gezer: `&boyut=540x1170,1032x1376,1024x768`. Dünya kamerası ve etiketler sütun genişliğine göre hesaplanır (`PVSutun.W`, `PVSutun.Yer`). Açılıştaki amblem dikey iPad kadrajına alındı.
