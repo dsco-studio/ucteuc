@@ -2,7 +2,7 @@
 import base64,io,json,zipfile,pathlib,subprocess
 from PIL import Image
 K=pathlib.Path(__file__).parent; R=K/'../../Vizir/Assets/Vizir/Resources'; A=R/'Art'; C=K/'cikti'; BOLUM={'tr':6,'en':8}; ATLA=2   # bolum ortasindan baslar: ilk ATLA kelime ucmus, son iki kelime oyuncuda
-IOS='https://apps.apple.com/app/idXXXXXXXXXX'; AND='https://play.google.com/store/apps/details?id=com.dsco.vizir'
+IOS='https://apps.apple.com/app/id6850545342'; AND='https://play.google.com/store/apps/details?id=com.dsco.vizir'
 T={'tr':dict(appName='Vızır',surukle='Harfleri sürükle, arıyı uçur!',kanca='Son 2 kelime! Bitirebilir misin?',basla='“%” ile başlayan kelime',kisa='En az 3 harf',yok='“%” sözlükte yok',indir='İNDİR',oyna='HEMEN OYNA',kazan='Harika uçuş!',kaybet='Az kaldı!',alt='Yüzlerce bölüm seni bekliyor'),
    'en':dict(appName='Beeline',surukle='Drag letters to fly the bee!',kanca='Only 2 words left! Can you finish?',basla='A word starting with “%”',kisa='At least 3 letters',yok='“%” isn’t a word',indir='INSTALL',oyna='PLAY NOW',kazan='Great flight!',kaybet='So close!',alt='Hundreds of levels are waiting')}
 def uri(b,m): return f'data:{m};base64,'+base64.b64encode(b).decode()
