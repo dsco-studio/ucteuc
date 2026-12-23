@@ -24,7 +24,7 @@ kes('ek',3,3,['ic_mektup','ic_mektup2','ic_zambak','ic_ciy','ari_kralice','ic_ni
 def renkle(src,dst,kay,doy=1.0):
     a=np.array(Image.open(f'{O}/{src}.png').convert('RGBA')); h=cv2.cvtColor(a[...,:3],cv2.COLOR_RGB2HSV).astype(np.int32); pem=((h[...,0]>150)|(h[...,0]<12))&(h[...,1]>40)&(h[...,2]>120); h[...,0]=np.where(pem,(h[...,0]+kay)%180,h[...,0]); h[...,1]=np.where(pem,np.minimum(255,h[...,1]*doy),h[...,1]); a[...,:3]=cv2.cvtColor(h.astype(np.uint8),cv2.COLOR_HSV2RGB); Image.fromarray(a).save(f'{O}/{dst}.png')
 renkle('ic_gonca','ic_gece0',-38,1.5)
-for l in 'tr','en':
+for l in ('tr',):   # logo_en: tools/art/logo_bal.py (Winged Words)
     im=Image.open(f'{S}/logo_{l}.png').convert('RGBA'); im=im.crop(im.getchannel('A').point(lambda v:255 if v>16 else 0).getbbox()); im.thumbnail((900,900),Image.LANCZOS); im.save(f'{O}/logo_{l}.png')
 for i in range(1,7):
     im=Image.open(f'{S}/bg{i}.png').convert('RGB'); im.resize((1080,1920),Image.LANCZOS).save(f'{O}/bg_{i}.jpg',quality=90)
@@ -127,8 +127,6 @@ k=np.zeros((160,160),np.uint8); cv2.rectangle(k,(48,48),(112,112),255,-1); k=cv2
 # acilis: ev zemini + logo yok; D&S amblemi
 import shutil
 shutil.copy(H+'/dsco_amblem.png',V+'/Marka/dsco_amblem.png')
-bg=Image.open(f'{O}/bg_ev.jpg').convert('RGBA')
-am=Image.open(V+'/Marka/dsco_amblem.png').convert('RGBA'); print('amblem',am.size)
-for l in ('tr',):
-    b=bg.copy(); lo=Image.open(f'{O}/logo_{l}.png'); lo=lo.resize((800,int(800*lo.height/lo.width)),Image.LANCZOS); b.alpha_composite(lo,(140,260)); a=Image.open(f'{O}/ari_uc.png').resize((520,520),Image.LANCZOS); b.alpha_composite(a,(290,830)); m=am.copy(); m.thumbnail((150,150),Image.LANCZOS); b.alpha_composite(m,((1080-m.width)//2,1700)); b.convert('RGB').save(f'{O}/acilis_tam.png')
+import subprocess; subprocess.run([sys.executable,H+'/genis.py'],check=True)   # acilis_tam, perde, acilis_yatay
+subprocess.run([sys.executable,H+'/logo_bal.py',S,O+'/logo_en.png'],check=True)   # Winged Words logosu
 print(len(os.listdir(O)),'gorsel')

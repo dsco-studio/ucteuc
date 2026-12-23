@@ -14,11 +14,15 @@ namespace Vizir
             var rt = VZUI.Doldur(VZUI.Kutu(ust, "Ev", Vector2.zero, Vector2.zero)); var e = rt.gameObject.AddComponent<VZEv>(); VZUI.Zemin(rt, "bg_ev");
             var s = VZUI.Doldur(VZUI.Kutu(rt, "Guvenli", Vector2.zero, Vector2.zero)); s.gameObject.AddComponent<VZGuvenliAlan>(); e.g = s; e.Ciz(); return e;
         }
+        public static RectTransform Logo(Transform ust)
+        {
+            var l = VZUI.Img(ust, "logo_" + (VZSave.lang == "tr" ? "tr" : "en"), new Vector2(0, -330), new Vector2(760, 400), null, VZUI.Ust); l.name = "Logo"; return l.rectTransform;
+        }
         void Ciz()
         {
             var bal = VZBalHap.Kur(g, new Vector2(180, -90), new Vector2(0, 1)); balT = bal;
             VZUI.Hex(g, "krem", "ic_ayar", 130, new Vector2(-90, -90), () => VZPaneller.Ayarlar(), Vector2.one);
-            var logo = VZUI.Img(g, "logo_" + (VZSave.lang == "tr" ? "tr" : "en"), new Vector2(0, -330), new Vector2(760, 400), null, VZUI.Ust); logo.name = "Logo";
+            Logo(g);
             // masa ustu: kavanoz
             var kv = VZUI.Img(g, "ic_kavanoz", new Vector2(150, 690), new Vector2(300, 300), null, VZUI.Alt, true); kavanoz = kv.rectTransform; VZUI.Tikla(kv.gameObject, KavanozTik);
             var isik = VZUI.Img(g, "fx_isin", new Vector2(150, 700), new Vector2(560, 560), VZRenk.H("FFF3A8", 0.9f), VZUI.Alt); isik.transform.SetSiblingIndex(kv.transform.GetSiblingIndex()); isik.gameObject.AddComponent<VZSpin>(); kavIsik = isik.gameObject;

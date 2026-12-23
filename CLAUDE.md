@@ -11,7 +11,7 @@
 6. Görünen her şey bu oyuna özgüdür; diğer oyunlardan görsel, palet, ekran düzeni alınmaz. Albüm, rozet, hediye takvimi, günlük bulmaca YOK.
 
 ## Oyun
-TR "Vızır: Kelime Uçuşu", EN "Beeline: Word Flight". Maskot: yeşil fularlı arı Vızır. Paket `com.dsco.vizir`, ön ek `VZ`, ad alanı `Vizir`, kayıt öneki `vz1_`. Para: bal.
+TR "Vızır: Kelime Uçuşu", EN/DE/ES "Winged Words" (23 Ara 2026'ya kadar "Beeline"; Bumble'ın oyunları da kapsayan markası olduğu için bırakıldı, bir daha kullanılmaz). Maskot: yeşil fularlı arı Vızır. Paket `com.dsco.vizir`, ön ek `VZ`, ad alanı `Vizir`, kayıt öneki `vz1_`. Para: bal.
 Altıgen harf çayırı: arı bir harfin üstünde durur; kelime O HARFLE başlar, komşu gözlerden geçer, geçilen gözler bal dolar (bir daha kullanılmaz), arı son harfte kalır.
 Amaç: uçuş (kelime) hakkı bitmeden bütün çiçekler. Öğeler: mum (9), gonca (21, 5+ harf), joker polen (36), kovan (56, son kelime kovanda). İkinci mod: Uzun Uçuş (nektar, bitmeyen alan).
 

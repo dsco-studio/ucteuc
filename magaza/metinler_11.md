@@ -52,7 +52,7 @@ Ay ışığında bitmeyen bir çayırda rekorunu kır. Her harfle başlayan fark
 • Almanca ve İspanyolca, büyük yazı seçeneği
 
 ## en
-**Ad:** Beeline: Word Puzzle Game
+**Ad:** Winged Words: Word Puzzle Game
 **Alt başlık:** Connect letters, spell words
 **Anahtar kelimeler:** bee,honey,hexagon,brain,vocabulary,search,daily,offline,relax,chain,hive,link,find,teaser,crossword
 **Kısa açıklama:** Fly letter to letter and visit every flower! A brand-new kind of word puzzle.
@@ -103,9 +103,9 @@ Happy flying!
 • German and Spanish, plus a larger text option
 
 ## de
-**Ad:** Beeline: Wörter & Buchstaben
-**Alt başlık:** Wortspiel mit kleiner Biene
-**Anahtar kelimeler:** wortsuche,rätsel,verbinden,gehirn,denkspiel,offline,kreuzwort,täglich,honig,wabe,suchen,wort,puzzle
+**Ad:** Winged Words: Wörterspiel
+**Alt başlık:** Buchstaben verbinden mit Biene
+**Anahtar kelimeler:** wortsuche,rätsel,wortspiel,gehirn,denkspiel,offline,kreuzwort,täglich,honig,wabe,suchen,puzzle
 **Kısa açıklama:** Flieg von Buchstabe zu Buchstabe und besuche jede Blume! Ein neues Worträtsel.
 **Tanıtım:** Eine kleine Biene, eine Wiese voller Buchstaben: Dein nächstes Wort beginnt dort, wo das letzte endet. Erreichst du alle Blumen?
 
@@ -154,9 +154,9 @@ Guten Flug!
 • Größere Schrift einstellbar
 
 ## es
-**Ad:** Beeline: Juego de palabras
-**Alt başlık:** Une letras con una abeja
-**Anahtar kelimeler:** sopa,crucigrama,puzle,mente,vocabulario,buscar,diario,sin internet,cerebro,panal,miel,conectar,flor
+**Ad:** Winged Words: Juego de letras
+**Alt başlık:** Juego de palabras con abejas
+**Anahtar kelimeler:** sopa,crucigrama,puzle,mente,vocabulario,buscar,diario,sin internet,cerebro,panal,miel,unir,conectar
 **Kısa açıklama:** ¡Vuela de letra en letra y visita todas las flores! Un juego de palabras nuevo.
 **Tanıtım:** Una abejita y una pradera llena de letras: tu próxima palabra empieza donde terminó la anterior. ¿Llegarás a todas las flores?
 

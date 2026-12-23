@@ -8,7 +8,7 @@ namespace Vizir.EditorTools
     public static class VZSplashSetup
     {
         const string Logo = "Assets/Vizir/Marka/dsco_amblem.png";
-        const string Bg = "Assets/Vizir/Resources/Art/acilis_tam.png";
+        const string Bg = "Assets/Vizir/Resources/Art/acilis_tam.png", BgYatay = "Assets/Vizir/Marka/acilis_yatay.png";   // uretim: tools/art/genis.py
         static readonly Color Navy = new Color(0.75f, 0.89f, 0.96f);
 
         static Sprite AsSprite(string path, int max)
@@ -28,14 +28,14 @@ namespace Vizir.EditorTools
         public static void Apply()
         {
             var logo = AsSprite(Logo, 1024);
-            var bg = AsSprite(Bg, 2048);
+            var bg = AsSprite(Bg, 2048); var by = AsSprite(BgYatay, 2048);
             if (logo == null || bg == null) { PlayerSettings.SplashScreen.show = false; Debug.LogWarning("VZSplashSetup: gorsel yok, acilis kapali"); return; }
             PlayerSettings.SplashScreen.show = true;
             PlayerSettings.SplashScreen.showUnityLogo = false;
             PlayerSettings.SplashScreen.drawMode = PlayerSettings.SplashScreen.DrawMode.AllSequential;
             PlayerSettings.SplashScreen.animationMode = PlayerSettings.SplashScreen.AnimationMode.Static;
             PlayerSettings.SplashScreen.backgroundColor = Navy;
-            PlayerSettings.SplashScreen.background = bg;
+            PlayerSettings.SplashScreen.background = by != null ? by : bg;
             PlayerSettings.SplashScreen.backgroundPortrait = bg;
             PlayerSettings.SplashScreen.overlayOpacity = 0f;
             PlayerSettings.SplashScreen.blurBackgroundImage = false;

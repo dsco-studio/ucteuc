@@ -46,7 +46,7 @@ Ay ışığında bitmeyen bir çayırda rekorunu kır. Her harfle başlayan fark
 • İki yeni çiçek: zambak ve akşamsefası
 • Yüzlerce yeni bölüm, 10 yeni çayır
 • Almanca ve İspanyolca, büyük yazı seçeneği'''),
-'en':dict(play=['en-US'],app=['en-US'],ad='Beeline: Word Puzzle Game',alt='Connect letters, spell words',ank='bee,honey,hexagon,brain,vocabulary,search,daily,offline,relax,chain,hive,link,find,teaser,crossword',
+'en':dict(play=['en-US'],app=['en-US'],ad='Winged Words: Word Puzzle Game',alt='Connect letters, spell words',ank='bee,honey,hexagon,brain,vocabulary,search,daily,offline,relax,chain,hive,link,find,teaser,crossword',
  kisa='Fly letter to letter and visit every flower! A brand-new kind of word puzzle.',
  tan='New: the Daily Letter, your own bee village and two new flowers! The bee stays on your last letter, and the next word starts right there.',
  uzun='''Meet a little bee in a green scarf. She flies over a meadow full of letters, and you draw her path with words!
@@ -90,7 +90,7 @@ Happy flying!''',
 • Two new flowers: the lily and the evening bloom
 • Hundreds of new levels in 10 new meadows
 • German and Spanish, plus a larger text option'''),
-'de':dict(play=['de-DE'],app=['de-DE'],ad='Beeline: Wörter & Buchstaben',alt='Wortspiel mit kleiner Biene',ank='wortsuche,rätsel,verbinden,gehirn,denkspiel,offline,kreuzwort,täglich,honig,wabe,suchen,wort,puzzle',
+'de':dict(play=['de-DE'],app=['de-DE'],ad='Winged Words: Wörterspiel',alt='Buchstaben verbinden mit Biene',ank='wortsuche,rätsel,wortspiel,gehirn,denkspiel,offline,kreuzwort,täglich,honig,wabe,suchen,puzzle',
  kisa='Flieg von Buchstabe zu Buchstabe und besuche jede Blume! Ein neues Worträtsel.',
  tan='Eine kleine Biene, eine Wiese voller Buchstaben: Dein nächstes Wort beginnt dort, wo das letzte endet. Erreichst du alle Blumen?',
  uzun='''Das ist unsere kleine Biene mit dem grünen Schal. Sie fliegt über eine Wiese voller Buchstaben, und du zeichnest ihren Weg mit Wörtern!
@@ -134,7 +134,7 @@ Guten Flug!''',
 • Morgentau: jeden Tag ein kleines Geschenk
 • Zwei neue Blumen: Lilie und Abendblüte
 • Größere Schrift einstellbar'''),
-'es':dict(play=['es-ES','es-419'],app=['es-ES','es-MX'],ad='Beeline: Juego de palabras',alt='Une letras con una abeja',ank='sopa,crucigrama,puzle,mente,vocabulario,buscar,diario,sin internet,cerebro,panal,miel,conectar,flor',
+'es':dict(play=['es-ES','es-419'],app=['es-ES','es-MX'],ad='Winged Words: Juego de letras',alt='Juego de palabras con abejas',ank='sopa,crucigrama,puzle,mente,vocabulario,buscar,diario,sin internet,cerebro,panal,miel,unir,conectar',
  kisa='¡Vuela de letra en letra y visita todas las flores! Un juego de palabras nuevo.',
  tan='Una abejita y una pradera llena de letras: tu próxima palabra empieza donde terminó la anterior. ¿Llegarás a todas las flores?',
  uzun='''Esta es nuestra abejita del pañuelo verde. Vuela sobre una pradera llena de letras, ¡y tú dibujas su camino con palabras!

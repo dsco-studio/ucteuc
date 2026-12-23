@@ -142,7 +142,8 @@ namespace Vizir
         void Update()
         {
             var sa = Screen.safeArea; if ((sa == son && ek.x == Screen.width && ek.y == Screen.height) || Screen.width <= 0) return; son = sa; ek = new Vector2Int(Screen.width, Screen.height);
-            var rt = (RectTransform)transform; rt.anchorMin = new Vector2(sa.xMin / Screen.width, sa.yMin / Screen.height); rt.anchorMax = new Vector2(sa.xMax / Screen.width, sa.yMax / Screen.height); rt.offsetMin = rt.offsetMax = Vector2.zero;
+            float x0 = VZSutun.X0, w = Mathf.Max(1, VZSutun.W);   // sutuna gore
+            var rt = (RectTransform)transform; rt.anchorMin = new Vector2(Mathf.Clamp01((sa.xMin - x0) / w), sa.yMin / Screen.height); rt.anchorMax = new Vector2(Mathf.Clamp01((sa.xMax - x0) / w), sa.yMax / Screen.height); rt.offsetMin = rt.offsetMax = Vector2.zero;
         }
     }
 

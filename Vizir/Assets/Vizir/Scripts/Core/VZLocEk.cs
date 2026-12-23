@@ -6,7 +6,7 @@ namespace Vizir
         // { anahtar, Almanca, Ispanyolca }
         public static readonly string[,] M =
         {
-            { "ad", "Beeline", "Beeline" },
+            { "ad", "Winged Words", "Winged Words" },
             { "oyna", "SPIELEN", "JUGAR" },
             { "bolum", "Level {0}", "Nivel {0}" },
             { "bolumB", "LEVEL {0}", "NIVEL {0}" },

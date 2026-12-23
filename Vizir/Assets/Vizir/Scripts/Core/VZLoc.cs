@@ -16,7 +16,7 @@ namespace Vizir
 
         static readonly string[,] M =
         {
-            { "ad", "Vızır", "Beeline" },
+            { "ad", "Vızır", "Winged Words" },
             { "oyna", "OYNA", "PLAY" },
             { "bolum", "Bölüm {0}", "Level {0}" },
             { "bolumB", "BÖLÜM {0}", "LEVEL {0}" },

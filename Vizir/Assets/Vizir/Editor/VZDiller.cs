@@ -18,9 +18,9 @@ namespace Vizir.EditorTools
         public static readonly (string kod, string ad)[] Liste =
         {
             ("tr", "Vızır"),
-            ("en", "Beeline"),
-            ("de", "Beeline"),
-            ("es", "Beeline"),
+            ("en", "Winged Words"),
+            ("de", "Winged Words"),
+            ("es", "Winged Words"),
         };
 
         public static readonly Dictionary<string, string> Izleme = new Dictionary<string, string>
@@ -35,7 +35,7 @@ namespace Vizir.EditorTools
             { "pt-BR", "Para mostrar anúncios mais relevantes para você." },
         };
 
-        public const string Uluslararasi = "Beeline";      // listede olmayan dillerde ana ekrandaki ad
+        public const string Uluslararasi = "Winged Words";      // listede olmayan dillerde ana ekrandaki ad
     }
 
     public class VZDillerAndroid : IPreprocessBuildWithReport

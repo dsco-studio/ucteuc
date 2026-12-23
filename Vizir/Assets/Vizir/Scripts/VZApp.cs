@@ -11,7 +11,7 @@ namespace Vizir
     public class VZApp : MonoBehaviour
     {
         public static VZApp I { get; private set; }
-        public Transform EkranRoot, ModalRoot; public VZEv Ev; public VZOyun Oyun; RectTransform guvenli, tuval; public Canvas Tuval;
+        public Transform EkranRoot, ModalRoot; public VZEv Ev; public VZOyun Oyun; RectTransform guvenli, tuval, sutun; public Canvas Tuval; public RectTransform Sutun => sutun;
         public RectTransform Guvenli => guvenli;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -19,7 +19,7 @@ namespace Vizir
 
         void Kur()
         {
-            Application.targetFrameRate = 60;
+            Application.targetFrameRate = 60; VZSutun.Yonler();
             if (VZDebugTour.VideoMode) { Application.targetFrameRate = -1; Time.captureFramerate = 30; }
             VZSave.Load();
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -32,12 +32,12 @@ namespace Vizir
             var cam = Camera.main; if (cam != null) { cam.backgroundColor = VZRenk.H("BFE3F5"); cam.clearFlags = CameraClearFlags.SolidColor; cam.cullingMask = 0; }
             var cg = new GameObject("Tuval", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster)); cg.transform.SetParent(transform);
             var c = cg.GetComponent<Canvas>(); Tuval = c; c.renderMode = RenderMode.ScreenSpaceOverlay; var sc = cg.GetComponent<CanvasScaler>(); sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; sc.referenceResolution = new Vector2(1080, 1920); sc.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            tuval = (RectTransform)cg.transform;
+            tuval = (RectTransform)cg.transform; sutun = VZSutunAlan.Kur(tuval); VZPerde.Kur(tuval);   // genis pencerede oyun ortadaki sutunda kalir
             var es = new GameObject("OlaySistemi", typeof(EventSystem), typeof(InputSystemUIInputModule)); es.transform.SetParent(transform);
             es.GetComponent<EventSystem>().pixelDragThreshold = 4;
-            EkranRoot = VZUI.Doldur(VZUI.Kutu(tuval, "Ekran", Vector2.zero, Vector2.zero));
-            var g = VZUI.Doldur(VZUI.Kutu(tuval, "Pencereler", Vector2.zero, Vector2.zero)); guvenli = g; ModalRoot = g;
-            var ust = VZUI.Doldur(VZUI.Kutu(tuval, "Bildirimler", Vector2.zero, Vector2.zero)); ust.gameObject.AddComponent<VZGuvenliAlan>(); VZToast.Create(ust);
+            EkranRoot = VZUI.Doldur(VZUI.Kutu(sutun, "Ekran", Vector2.zero, Vector2.zero));
+            var g = VZUI.Doldur(VZUI.Kutu(sutun, "Pencereler", Vector2.zero, Vector2.zero)); guvenli = g; ModalRoot = g;
+            var ust = VZUI.Doldur(VZUI.Kutu(sutun, "Bildirimler", Vector2.zero, Vector2.zero)); ust.gameObject.AddComponent<VZGuvenliAlan>(); VZToast.Create(ust);
             VZAudio.Create(transform);
             StartCoroutine(Acilis());
         }
@@ -45,8 +45,10 @@ namespace Vizir
         IEnumerator Acilis()
         {
             // acilis gorseli (Unity acilis ekraniyla ayni) uzerinden yumusak gecis
-            var ort = VZUI.Doldur(VZUI.Kutu(tuval, "Acilis", Vector2.zero, Vector2.zero)); VZUI.Zemin(ort, "acilis_tam"); var gr = VZUI.Grup(ort.gameObject);
-            yield return null; yield return null;
+            var ort = VZUI.Doldur(VZUI.Kutu(sutun, "Acilis", Vector2.zero, Vector2.zero)); VZUI.Zemin(ort, "acilis_tam"); var gr = VZUI.Grup(ort.gameObject);
+            // logo oyunun dilinde, ana ekrandaki yerinde belirir: gecis bitince ayni yerde kalir
+            var ga = VZUI.Doldur(VZUI.Kutu(ort, "Guvenli", Vector2.zero, Vector2.zero)); ga.gameObject.AddComponent<VZGuvenliAlan>(); var lo = VZEv.Logo(ga); lo.localScale = Vector3.zero;
+            yield return null; yield return null; StartCoroutine(VZAnim.Run(0.45f, t => { if (lo != null) lo.localScale = Vector3.one * (VZSave.reduceMotion ? 1 : Mathf.LerpUnclamped(0.55f, 1f, VZAnim.OutBack(t, 1.6f))); }));
             _ = VZLevels.Count; yield return null; _ = VZLevels.Kabul.Count; yield return null; _ = VZLevels.Yaygin.Count;
             EvGoster();
             yield return VZTime.Wait(0.5f);
