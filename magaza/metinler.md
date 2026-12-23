@@ -4,10 +4,10 @@
 
 ## Türkçe
 **Ad (30):** Pati Vapuru: Kedi Bulmaca
-**Alt başlık (30):** Kedileri vapura bindir!
+**Alt başlık (30):** Renk eşleştirme, zekâ oyunu
 **Kısa açıklama (80, Play):** Doğru vapuru gönder, kedileri karşıya geçir! Yüzlerce bölümlük bulmaca.
 **Tanıtım metni (170):** İskelede kediler, sırada rengârenk vapurlar. Hangisini önce göndereceksin? Yerler dolmadan herkesi karşıya geçir, Kedi Sahili'ni kur!
-**Anahtar kelimeler (100):** kedi,vapur,sıralama,renk,eşleştirme,zeka,iskele,istanbul,boğaz,sevimli,internetsiz,beyin,patiler
+**Anahtar kelimeler (100):** vapur,kediler,sıralama,gemi,iskele,istanbul,boğaz,sevimli,internetsiz,beyin,mantık,zeka,tekne,sıra
 **Açıklama:**
 Boğaz'da sabah: iskeleler kedi dolu, vapurlar sırada. Kaptan sensin!
 
@@ -24,6 +24,11 @@ BOĞAZ'DA SÜRPRİZ BOL
 • Halatla bağlı vapurlar birlikte kalkar
 • İki renkli vapurlar, turnikeler, örtülü vapurlar ve sis
 
+HER GÜN YENİ BİR SEFER
+• Gece Seferi: fenerlerin altında günde tek bir gece bölümü, büyüyen seri ve ödül
+• Balıkçı Sandığı: her gün iskeleye bırakılan küçük bir hediye
+• Seyir Defteri: 15 mührü topla, kaptanlığını göster
+
 KEDİ SAHİLİ'Nİ KUR
 Kazandığın balıklarla Moda, Balat, Emirgan, Galata ve Adalar'ı güzelleştir. Kediler yeni evlerine yerleşsin.
 
@@ -39,10 +44,10 @@ Kaptan Tekir iskelede bekliyor. Tam yol ileri!
 
 ## English
 **Name (30):** Cat Ferry: Color Puzzle
-**Subtitle (30):** All aboard, kitties!
+**Subtitle (30):** Kitty sort & match brain game
 **Short description (80, Play):** Send the right ferry and get every cat across! Hundreds of clever levels.
 **Promotional text (170):** Cats on the piers, colorful ferries in line. Which one sails first? Get everyone across before the moorings fill up, then build Cat Cove!
-**Keywords (100):** kitty,boat,sort,match,brain,cute,logic,seat,cats,harbor,offline,relax,istanbul,ship,passenger
+**Keywords (100):** boat,cats,kitten,logic,seat,harbor,offline,relax,istanbul,ship,passenger,jam,cute,queue,away,dock
 **Description:**
 Morning on the Bosphorus: the piers are packed with cats and the ferries are waiting. You're the captain!
 
@@ -59,6 +64,11 @@ FULL OF SURPRISES
 • Roped ferries sail together
 • Two-color ferries, turnstiles, covered ferries and fog
 
+A NEW TRIP EVERY DAY
+• Night Sailing: one lantern-lit level a day, with a growing streak and reward
+• Fisherman's Crate: a small gift left at the pier every day
+• Captain's Log: earn all 15 stamps
+
 BUILD CAT COVE
 Earn fish and brighten up five Istanbul neighborhoods: Moda, Balat, Emirgan, Galata and the Islands. Watch the cats move in.
 
@@ -74,10 +84,10 @@ Captain Tabby is waiting at the pier. Full steam ahead!
 
 ## Deutsch
 **Name (30):** Cat Ferry: Katzen-Puzzle
-**Subtitle (30):** Alle Katzen an Bord!
+**Subtitle (30):** Farben sortieren, Denkspiel
 **Short description (80, Play):** Schick die richtige Fähre los und bring alle Katzen rüber! Hunderte Level.
 **Promotional text (170):** Katzen am Steg, bunte Fähren in der Reihe. Welche legt zuerst ab? Bring alle hinüber, bevor die Anleger voll sind, und bau die Katzenbucht aus!
-**Keywords (100):** kätzchen,boot,sortieren,farben,logik,süß,hafen,offline,entspannen,knobeln,istanbul,schiff,denkspiel
+**Keywords (100):** kätzchen,katze,boot,fähre,schiff,hafen,logik,süß,offline,entspannen,knobeln,istanbul,rätsel,stau
 **Description:**
 Morgens am Bosporus: Die Stege sind voller Katzen und die Fähren warten. Du bist der Kapitän!
 
@@ -94,6 +104,11 @@ VOLLER ÜBERRASCHUNGEN
 • Vertäute Fähren legen gemeinsam ab
 • Zweifarbige Fähren, Drehkreuze, verhüllte Fähren und Nebel
 
+JEDEN TAG EINE NEUE FAHRT
+• Nachtfahrt: jeden Tag ein Level im Laternenlicht, mit wachsender Serie und Belohnung
+• Fischerkiste: jeden Tag ein kleines Geschenk am Steg
+• Logbuch: Sammle alle 15 Stempel
+
 BAU DIE KATZENBUCHT AUS
 Sammle Fische und verschönere fünf Viertel von Istanbul: Moda, Balat, Emirgan, Galata und die Inseln.
 
@@ -109,10 +124,10 @@ Käpt'n Tabby wartet am Steg. Volle Kraft voraus!
 
 ## Español
 **Name (30):** Cat Ferry: Puzzle de Gatos
-**Subtitle (30):** ¡Gatitos, todos a bordo!
+**Subtitle (30):** Ordena colores, juego mental
 **Short description (80, Play):** ¡Envía el ferri correcto y cruza a todos los gatos! Cientos de niveles.
 **Promotional text (170):** Gatos en los muelles y ferris de colores en fila. ¿Cuál zarpa primero? Crúzalos a todos antes de quedarte sin amarres y construye Cala Gatuna.
-**Keywords (100):** gatitos,barco,ordenar,colores,lógica,mente,bonito,puerto,sin conexión,relajante,estambul,ingenio
+**Keywords (100):** gatitos,gato,barco,ordenar,puerto,lógica,mente,bonito,sin conexión,relajante,estambul,ingenio,fila
 **Description:**
 Amanece en el Bósforo: los muelles están llenos de gatos y los ferris esperan. ¡Tú eres el capitán!
 
@@ -129,6 +144,11 @@ LLENO DE SORPRESAS
 • Los ferris atados zarpan juntos
 • Ferris bicolores, tornos, ferris cubiertos y niebla
 
+UN VIAJE NUEVO CADA DÍA
+• Travesía nocturna: un nivel al día a la luz de los faroles, con racha y premio crecientes
+• Caja del pescador: un pequeño regalo diario en el muelle
+• Bitácora: consigue los 15 sellos
+
 CONSTRUYE CALA GATUNA
 Gana peces y embellece cinco barrios de Estambul: Moda, Balat, Emirgan, Galata y las Islas.
 
@@ -144,10 +164,10 @@ El capitán Tabby te espera en el muelle. ¡A toda máquina!
 
 ## Français
 **Name (30):** Cat Ferry : Puzzle de Chats
-**Subtitle (30):** Tous les chats à bord !
+**Subtitle (30):** Tri de couleurs, jeu logique
 **Short description (80, Play):** Envoie le bon ferry et fais traverser tous les chats ! Des centaines de niveaux.
 **Promotional text (170):** Des chats sur les quais, des ferries colorés en file. Lequel part en premier ? Fais traverser tout le monde, puis construis la Crique aux Chats !
-**Keywords (100):** chaton,bateau,tri,couleur,logique,mignon,port,hors ligne,détente,réflexion,istanbul,cerveau
+**Keywords (100):** chaton,chat,bateau,trier,port,mignon,hors ligne,détente,réflexion,istanbul,cerveau,casse-tête
 **Description:**
 Un matin sur le Bosphore : les quais sont pleins de chats et les ferries attendent. Le capitaine, c'est toi !
 
@@ -164,6 +184,11 @@ PLEIN DE SURPRISES
 • Les ferries attachés partent ensemble
 • Ferries bicolores, tourniquets, ferries bâchés et brouillard
 
+UN NOUVEAU VOYAGE CHAQUE JOUR
+• Traversée de nuit : un niveau par jour à la lueur des lanternes, avec une série et une récompense qui grandissent
+• Caisse du pêcheur : un petit cadeau chaque jour sur le quai
+• Journal de bord : réunis les 15 tampons
+
 CONSTRUIS LA CRIQUE AUX CHATS
 Gagne des poissons et embellis cinq quartiers d'Istanbul : Moda, Balat, Emirgan, Galata et les Îles.
 
@@ -179,10 +204,10 @@ Le capitaine Tabby t'attend au quai. En avant toute !
 
 ## Português
 **Name (30):** Cat Ferry: Puzzle de Gatos
-**Subtitle (30):** Gatinhos, todos a bordo!
+**Subtitle (30):** Ordene cores, jogo de lógica
 **Short description (80, Play):** Mande a balsa certa e leve todos os gatos ao outro lado! Centenas de níveis.
 **Promotional text (170):** Gatos no cais e balsas coloridas na fila. Qual parte primeiro? Leve todos ao outro lado antes que faltem vagas e construa a Enseada dos Gatos!
-**Keywords (100):** gatinho,barco,ordenar,cores,lógica,cérebro,fofo,porto,offline,relaxante,istambul,raciocínio
+**Keywords (100):** gatinho,gato,barco,balsa,ordenar,porto,cérebro,fofo,offline,relaxante,istambul,raciocínio,navio
 **Description:**
 Manhã no Bósforo: o cais está cheio de gatos e as balsas estão esperando. O capitão é você!
 
@@ -199,6 +224,11 @@ CHEIO DE SURPRESAS
 • Balsas amarradas partem juntas
 • Balsas de duas cores, catracas, balsas cobertas e neblina
 
+UMA VIAGEM NOVA POR DIA
+• Travessia noturna: uma fase por dia à luz das lanternas, com sequência e prêmio crescentes
+• Caixa do pescador: um presentinho diário no cais
+• Diário de bordo: junte os 15 carimbos
+
 CONSTRUA A ENSEADA DOS GATOS
 Ganhe peixes e embeleze cinco bairros de Istambul: Moda, Balat, Emirgan, Galata e as Ilhas.
 
@@ -214,10 +244,10 @@ O capitão Tabby espera no cais. A todo vapor!
 
 ## Italiano
 **Name (30):** Cat Ferry: Puzzle di Gatti
-**Subtitle (30):** Gattini, tutti a bordo!
+**Subtitle (30):** Ordina i colori, gioco logico
 **Short description (80, Play):** Fai salpare il traghetto giusto e porta i gatti di là! Centinaia di livelli.
 **Promotional text (170):** Gatti sui moli e traghetti colorati in fila. Quale parte per primo? Porta tutti dall'altra parte prima che finiscano gli ormeggi!
-**Keywords (100):** gattino,barca,ordinare,colori,logica,mente,carino,porto,offline,relax,istanbul,rompicapo,nave
+**Keywords (100):** gattino,gatto,barca,ordinare,porto,mente,carino,offline,relax,istanbul,rompicapo,nave,logica,fila
 **Description:**
 Mattina sul Bosforo: i moli sono pieni di gatti e i traghetti aspettano. Il capitano sei tu!
 
@@ -233,6 +263,11 @@ PIENO DI SORPRESE
 • I dormiglioni si svegliano al suono del corno
 • I traghetti legati partono insieme
 • Traghetti bicolore, tornelli, traghetti coperti e nebbia
+
+OGNI GIORNO UN NUOVO VIAGGIO
+• Traversata notturna: un livello al giorno alla luce delle lanterne, con serie e premio che crescono
+• Cassa del pescatore: un piccolo regalo al giorno sul molo
+• Diario di bordo: raccogli tutti i 15 timbri
 
 COSTRUISCI LA BAIA DEI GATTI
 Guadagna pesci e abbellisci cinque quartieri di Istanbul: Moda, Balat, Emirgan, Galata e le Isole.

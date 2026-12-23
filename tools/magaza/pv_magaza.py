@@ -7,7 +7,7 @@ S,FG,O=sys.argv[1:4]; DL=sys.argv[4].split(',') if len(sys.argv)>4 else ['tr','e
 K=os.path.dirname(os.path.abspath(__file__))+'/../../'; A=K+'PatiVapuru/Assets/Pati/Resources/Art/'; F=K+'PatiVapuru/Assets/Pati/Resources/Fonts/PaytoneOne-Regular.ttf'
 LAC=(20,49,92); KOYU=(11,35,66); KREM=(255,249,236); ALTIN=(255,201,77)
 # sahne, deniz (ust, alt), tabela rengi, figur, taraf (1 sag, -1 sol), figur eni
-SAHNE=[('SAHNE1',(58,190,222),(9,104,176),'lac','vapur',1,.60),('SAHNE2',(255,150,120),(214,62,86),'kir','kap',-1,.42),('ev_1_10',(92,214,190),(14,132,150),'lac','uclu',1,.62),('58_9_0.6',(160,140,240),(74,66,170),'lac','uyku',-1,.50),('kz_149',(255,196,90),(240,120,50),'kir','vapur2',1,.58),('ev_3_18',(70,120,200),(18,36,92),'lac','ikili',-1,.50)]
+SAHNE=[('SAHNE1',(58,190,222),(9,104,176),'lac','vapur',1,.60),('SAHNE2',(255,150,120),(214,62,86),'kir','kap',-1,.42),('ev_1_10',(92,214,190),(14,132,150),'lac','uclu',1,.62),('gs_9_0.6',(70,86,178),(16,22,66),'kir','kapm',1,.46),('58_9_0.6',(160,140,240),(74,66,170),'lac','uyku',-1,.50),('kz_149',(255,196,90),(240,120,50),'kir','vapur2',1,.58),('df',(120,206,150),(24,120,96),'lac','ikili',-1,.50),('ev_3_18',(70,120,200),(18,36,92),'kir','uclu2',1,.62)]
 SAHNE1,SAHNE2=os.environ.get('S1','112_9_0.6'),os.environ.get('S2','47_9_0.6')
 SAHNE=[(dict(SAHNE1=SAHNE1,SAHNE2=SAHNE2).get(s[0],s[0]),)+s[1:] for s in SAHNE]
 YAZI={'tr':[('Vapura dokun,','kedileri topla!'),('Yerler dolmadan','karşıya geçir!'),('Kendi elinle kur:','Kedi Sahili'),('Uykucular, halatlar,','sürpriz vapurlar'),('Yüzlerce bölüm,','gitgide zorlaşır'),('Süre yok, can yok:','keyfine bak')],
@@ -17,6 +17,7 @@ YAZI={'tr':[('Vapura dokun,','kedileri topla!'),('Yerler dolmadan','karşıya ge
 'fr':[('Touche un ferry,','embarque les chats !'),('Fais-les traverser','avant le trop-plein !'),('Construis toi-même','la Crique aux Chats'),('Dormeurs, cordages','et autres surprises'),('Des centaines de niveaux','de plus en plus corsés'),('Ni chrono ni vies :','détends-toi')],
 'pt':[('Toque na balsa,','busque os gatos!'),('Atravesse todos','antes que lote!'),('Construa a sua','Enseada dos Gatos'),('Dorminhocos, cordas','e mais surpresas'),('Centenas de níveis','cada vez mais difíceis'),('Sem tempo, sem vidas:','só relaxe')],
 'it':[('Tocca un traghetto,','raccogli i gatti!'),('Portali di là prima','che finisca il posto!'),('Costruisci la tua','Baia dei Gatti'),('Dormiglioni, funi','e altre sorprese'),('Centinaia di livelli','sempre più tosti'),('Niente tempo né vite:','rilassati')]}
+for _l,_g,_d in [('tr', ('Fenerler yandı:', 'Gece Seferi!'), ('Mühürleri topla,', 'seyir defterini doldur!')), ('en', ('Lanterns are lit:', 'Night Sailing!'), ('Collect the stamps,', "fill the Captain's Log!")), ('de', ('Die Laternen leuchten:', 'Nachtfahrt!'), ('Sammle die Stempel,', 'fülle dein Logbuch!')), ('es', ('Se encienden los faroles:', '¡Travesía nocturna!'), ('Reúne los sellos,', '¡llena la bitácora!')), ('fr', ("Les lanternes s'allument :", 'Traversée de nuit !'), ('Réunis les tampons,', 'remplis le journal de bord !')), ('pt', ('Lanternas acesas:', 'Travessia noturna!'), ('Junte os carimbos,', 'encha o diário de bordo!')), ('it', ('Le lanterne si accendono:', 'Traversata notturna!'), ('Raccogli i timbri,', 'riempi il diario di bordo!'))]: YAZI[_l].insert(3,_g); YAZI[_l].insert(6,_d)   # 23 Ara: gece seferi ve defter sahneleri
 SU=np.asarray(Image.open(A+'su_isik.png').convert('L')).astype(np.float32)/255
 def kapla(im,W,H): r=max(W/im.width,H/im.height); im=im.resize((round(im.width*r)+1,round(im.height*r)+1),Image.LANCZOS); x,y=(im.width-W)//2,(im.height-H)//2; return im.crop((x,y,x+W,y+H))
 def fnt(s,b,w):
@@ -67,7 +68,7 @@ def grafik(l):
     T=emaye(470,74,True,5); z.alpha_composite(T,(33,372)); d=ImageDraw.Draw(z); s={'tr':'Kedileri vapura bindir!','en':'All aboard, kitties!','de':'Alle Katzen an Bord!','es':'¡Todos a bordo!','fr':'Tous les chats à bord !','pt':'Todos a bordo!','it':'Tutti a bordo!'}[l]; yaziz(d,(268,408),s,fnt(s,34,360),(255,255,255),3,(120,18,20)); z.convert('RGB').save(f'{O}/one_cikan_{l}.png')
 for l in DL:
     if 'ek' in BY: grafik(l)
-    for i in range(6):
+    for i in range(8):
         if 'ios' in BY: yap(l,i,1206,2622,f'ios_{l}_{i+1}.jpg')
         if 'ios69' in BY: yap(l,i,1320,2868,f'ios69_{l}_{i+1}.jpg')
         if 'play' in BY: yap(l,i,1080,1920,f'play_{l}_{i+1}.jpg')
