@@ -1,6 +1,6 @@
 # Vızır — proje durumu
 
-**Ad:** TR "Vızır: Kelime Uçuşu", EN "Beeline: Word Flight" · Paket `com.dsco.vizir` · Sürüm 1.0.0
+**Ad:** TR "Vızır: Kelime Uçuşu", EN/DE/ES "Winged Words" (eski: Beeline, bırakıldı) · Paket `com.dsco.vizir` · Sürüm 1.0.0
 **Depo:** şimdilik `dsco-studio/ucteuc` deposunun `vizir` dalı (buluttan yeni depo açılamıyor). iOS imzalama: `dedemindeposu-ios` deposunun `vizir` dalı.
 **Site:** https://dsco-studio.github.io/vizir/ (tarayıcıda oyna: `/oyna/`, iPhone test kurulumu: `/indir/`, gizlilik, destek). Kaynak: `tools/ci/site.py`.
 
@@ -18,13 +18,17 @@
 
 ## Kullanıcıda
 - App Store Connect ve Play Console kaydı, uygulama içi ürünler (`magaza/metinler.md` sonunda), AdMob uygulaması, Firebase/Meta kaydı, Android imza anahtarı.
-- "Beeline" adının ABD'de marka/isim çakışması ayrıca bakılmalı (tek kelime olarak başka uygulamalarda kullanılıyor).
 
 ## Zorluk
 "İnsan botu" (yaygın kelimelerin bir kısmını gören, açgözlü oyuncu) kazanma oranı: ilk 20 bölüm %61, 20–60 %35, 100–200 ~%20, sonrası ~%15. Ayar: `tools/levels/Program.cs` → `AyarOf().hedef`.
 
 ## Değişiklik günlüğü
 
+- **23 Ara 2026 15:10 (bulut)** — **YABANCI AD DEĞİŞTİ: Beeline → "Winged Words"** (Serkan 13:51: "Vızır içinde hangisi uygunsa onu yap"). Neden: "BEELINE" ABD'de Bumble Holding'in canlı markası (Reg. 7410945, sınıf 9, mobil oyun yazılımını sayıyor) ve Bumble bu adı kullananlara düzenli itiraz ediyor; ayrıca Rusya/Kazakistan/Kırgızistan/Özbekistan'da telefon operatörü. Elenen adaylar: Vizzi… (VIZZY oyun markası, VIZBEE), Verbee ve Mellifly (aynı adlı uygulamalar), Hummingword, Syllabee, Word Wings, Waggle Words. "Winged Words" adında oyun ya da oyun markası bulunamadı (resmî avukat taraması değildir).
+  - Oyunda: `VZLoc.cs` + `tools/loc/vz_de_es.txt`, `Editor/VZDiller.cs`, yeni `logo_en.png` (kodla çizilir, kredi yok: `tools/art/logo_bal.py`, yazı tipi Sniglet OFL). Açılış görseli yazısız; logo oyunun dilinde `VZApp.Acilis` içinde belirir (`tools/art/genis.py`).
+  - Mağaza 1.1 metinleri (`tools/magaza/metin.py`): "Winged Words: Word Puzzle Game", "Winged Words: Wörterspiel", "Winged Words: Juego de letras". Site, gizlilik, destek, oynanabilir reklam yenilendi.
+  - App Store'da RUS, KAZ, KGZ, UZB kapatıldı (`yayin.py` → `ulkekapat`, 170 ülke açık). 1.0.0 (eski adla) incelemede; geri çekilmedi. 1.1.0 onaylanınca dört ülke `ulkekapat` + `"acik": true` ile yeniden açılabilir (yeni adın sorunu yok).
+- **23 Ara 2026 15:10 (bulut)** — **iPad AÇILDI (1.1.0 ile gelecek)** (Serkan: "iPad içinde hangisi daha iyiyse öyle yapalım"). Neden: iOS 27 SDK `UIRequiresFullScreen`'i yok sayıyor, iPhone oyunları da iPad'de serbest boyutlu pencerede açılıyor, katlanan iPhone 4:3. Çözüm `UI/VZSutun.cs`: en/boy 0,76'dan geniş her pencerede oyun ortadaki dikey sütunda kalır, yanları bulanık bahçe (`Art/perde.jpg`) doldurur. iPad dört yön (`Editor/VZIosPencere.cs` Info.plist), iPhone yalnız dikey; ilk açılış ekranı artık oyunun görseli (gri kare yok). `derle.yml` ekran turu `&boyut=540x1170,1032x1376,1024x768` ile tek derlemede çok boyut gezer.
 - **23 Ara 2026 12:46 (bulut)** — **1.1.0 (4) Play kapalı testinde.** Kovan Köyü'ndeki eski düşük çözünürlüklü serpme çiçekler kalktı (çiçekler zemin resminde). Bulut derlemesi Gradle ağ hatasında kendiliğinden bir kez daha dener (`derle.yml` → `derle_`). iOS 12 aynı kodla hazır, Mac kuyruğunda.
 - **23 Ara 2026 11:40 (bulut, gece)** — **1.1.0 (3) Play kapalı testine yüklendi (11:35)**; iOS 12 yeni kodla derlendi, Mac kuyruğunda. **İlk bölümler rehberi:** 1. bölümde her kelimenin yolu ışıkla gösterilir, 2-3. bölümde 7 sn duralayınca ipucu çıkar (`Game/VZOyun.cs` `Goster`/`ParmakGoster`; turda `rehber` adımı). **Kovan Köyü zemini** artık dikişsiz çizilmiş çayır: `Resources/Art/bg_koy.jpg`, üretim `tools/art/koy_zemin.py`, yerleşim `UI/VZGunluk.cs`. Ekran turu temiz (köy satırlarındaki BINME, kaydırılan listenin maskelenen kısmı).
 - **23 Ara 2026 10:40 (bulut, gece)** — **1.1.0 (2) Play kapalı testinde** (4 dilde 8'er görsel, yeni metin, simge). iOS 11 TestFlight'ta, 12 Mac kuyruğunda; Apple'da 1.0.0 incelemede. **Oynanabilir reklam** artık bölüm ortasından başlıyor: "Son 2 kelime! Bitirebilir misin?" (`tools/reklam`, App Store id6850545342). Videolar yeniden kurgulandı (mektup, köy, bölüm 320; `cayocagi` deposu `videolar` dalı). Tablet turu temiz.
