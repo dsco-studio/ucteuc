@@ -107,7 +107,7 @@ def ikonlar(g):
         for i in range(6): kedi(RENK[[0,3,2,4,6,1][i]],(.44+i*.40,(.23 if i%2 else -.18),.305),-20,.76)
         ekle(S.bulut(0),yer=(1.50,-.05,.45)); ekle(S.bulut(1),yer=(2.25,.05,.45)); cek('og_sis',s)
     if 'yapi' in g:
-        for m in range(5):
+        for m in (map(int,sys.argv[2].split(',')) if len(sys.argv)>2 else range(6)):
             for i in range(5):
                 s=kur(256,34,-14,24); ekle(S.YAPI[m][i]()); 
                 if (m,i)==(2,4): ekle(S.salincak_ip(),yer=(0,0,1.45))

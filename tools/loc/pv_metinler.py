@@ -91,6 +91,7 @@ mh.1|Balat|Balat|Balat|Balat|Balat|Balat|Balat
 mh.2|Emirgan|Emirgan|Emirgan|Emirgan|Emirgan|Emirgan|Emirgan
 mh.3|Galata|Galata|Galata|Galata|Galata|Galata|Galata
 mh.4|Adalar|The Islands|Die Inseln|Las Islas|Les Îles|As Ilhas|Le Isole
+mh.5|Üsküdar|Üsküdar|Üsküdar|Üsküdar|Üsküdar|Üsküdar|Üsküdar
 mh.once|Önce {0} tamamlanmalı|Finish {0} first|Zuerst {0} fertigstellen|Primero termina {0}|Termine d’abord {0}|Termine {0} primeiro|Prima completa {0}
 mh.bitti|Bu mahalle artık kedilerin en sevdiği yer. Vapur yeni kıyıya kalkıyor!|The cats love this neighborhood now. The ferry sails for a new shore!|Die Katzen lieben dieses Viertel. Die Fähre fährt zu neuen Ufern!|A los gatos les encanta este barrio. ¡El ferri zarpa a otra orilla!|Les chats adorent ce quartier. Le ferry part vers un nouveau rivage !|Os gatos amam este bairro. A balsa parte para uma nova costa!|I gatti adorano questo quartiere. Il traghetto salpa verso una nuova riva!
 mh.hepsi|Bütün Kedi Sahili tamam! Sen gerçek bir kaptansın.|All of Cat Cove is complete! You're a true captain.|Die ganze Katzenbucht ist fertig! Du bist ein echter Kapitän.|¡Toda Cala Gatuna está lista! Eres un verdadero capitán.|Toute la crique est terminée ! Tu es un vrai capitaine.|Toda a enseada está pronta! Você é um verdadeiro capitão.|Tutta la baia è completa! Sei un vero capitano.

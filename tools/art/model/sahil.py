@@ -1,4 +1,4 @@
-# Kedi Sahili modelleri: 5 mahalle x 5 yapi, meydan zeminleri, yamac evleri, bulut, arsa. Olcu: birim ~ bir kedi boyu 0.84
+# Kedi Sahili modelleri: 6 mahalle x 5 yapi (6. uskudar.py), meydan zeminleri, yamac evleri, bulut, arsa. Olcu: birim ~ bir kedi boyu 0.84
 import numpy as np, sys
 from sdf import *
 from kedi import R, rot, kure, tup
@@ -281,11 +281,11 @@ def tas(x,y,z,w,d,ren,pah=.02,h=.05):   # ust yuzu pahli tas
         j=(i+1)%4; k=len(V); n=np.array([(0,-1,1),(1,0,1),(0,1,1),(-1,0,1)][i],float); n/=np.linalg.norm(n); V+=[(x+o[i][0],y+o[i][1],z-h),(x+o[j][0],y+o[j][1],z-h),(x+t[j][0],y+t[j][1],z),(x+t[i][0],y+t[i][1],z)]; N+=[n]*4; F+=[(k,k+1,k+2),(k,k+2,k+3)]
     return (np.array(V,float),np.array(F),np.array(N,float),np.tile(np.append(R(ren),0),(len(V),1)),np.full(len(V),.05))
 def meydan(m):
-    q=rs(m); X=10.5; p=[]; cim=['A6D467','9ACB62','A9DB6C','86B56A','B7D77A'][m]; tasr=['EFE3CC','E9DCC6','F1E8D6','D9D2C6','F2E4C4'][m]
+    q=rs(m); X=10.5; p=[]; cim=['A6D467','9ACB62','A9DB6C','86B56A','B7D77A','9FCF72'][m]; tasr=['EFE3CC','E9DCC6','F1E8D6','D9D2C6','F2E4C4','ECE6DA'][m]
     p.append(K((0,.30,.05),(2*X,9.4,.50),tasr,.08,.05)); p.append(K((0,.55,.09),(2*X-.3,8.9,.48),cim,.06,.03))
     for i in range(int(2*X/.9)): p.append(K((-X+.45+i*.9,-4.24,.31),(.88,.34,.12),['F7EEDC','EDE1CB'][i%2],.03,.05))
-    pal=[['F3DFC1','E9B48F','F7E9D2'],['E0D2BE','CDBBA5','EADFCF','D9A98C'],['F4E6C8','EBD9B4'],['CFC8C4','BDB5B2','DCD6D0'],['E9C48E','DDB074','F0D2A2']][m]
-    p.append(K((0,.05,.20),(10.75 if m!=4 else 10.4,8.12,.30),['D9BFA0','A8957E','D8C39C','9F9896','A87C48'][m],.03,.03)) if m!=2 else None
+    pal=[['F3DFC1','E9B48F','F7E9D2'],['E0D2BE','CDBBA5','EADFCF','D9A98C'],['F4E6C8','EBD9B4'],['CFC8C4','BDB5B2','DCD6D0'],['E9C48E','DDB074','F0D2A2'],['F1ECE2','E2DACB']][m]
+    p.append(K((0,.05,.20),(10.75 if m!=4 else 10.4,8.12,.30),['D9BFA0','A8957E','D8C39C','9F9896','A87C48','B9B0A0'][m],.03,.03)) if m!=2 else None
     if m==4:   # ahsap guverte
         for i in range(17):
             y=-3.86+i*.45
@@ -296,7 +296,7 @@ def meydan(m):
                 x,y=-5.2+i*.45,-3.85+j*.45; r=np.hypot(x,(y+.2)*1.1)
                 if r<2.35 or abs(y+3.6)<.5 or (abs(x)<.75): p.append(tas(x,y,.36,.43,.43,pal[(i+j)%2],.02))
     else:
-        s={0:.62,1:.46,3:.56}[m]; nx=int(10.8/s); ny=int(8.0/s)
+        s={0:.62,1:.46,3:.56,5:.50}[m]; nx=int(10.8/s); ny=int(8.0/s)
         for i in range(nx):
             for j in range(ny):
                 x=-5.4+s*(i+.5)+(s/2 if m==1 and j%2 else 0); y=-3.95+s*(j+.5)
@@ -304,6 +304,7 @@ def meydan(m):
                 r=np.hypot(x,y+.1); c=pal[(i+j)%2] if m==0 else pal[q.randint(len(pal))] if m==1 else pal[0 if (i//2+j//2)%2 else 1]
                 if m==0 and 1.5<r<2.1: c='7FB7C9'
                 if m==3 and (abs(r-1.7)<.32): c='E8B25C'
+                if m==5: c={0:'7FB4C9',1:'A9CFDC'}.get(int(np.floor((y+.55*np.sin(x*1.15))/.50+40))%4,pal[(i+j)%2])   # dalga deseni
                 p.append(tas(x,y,.36,s-.02,s-.02,c))
     for s in (-1,1):
         for y in np.arange(-3.2,4.4,1.5): t=q.randint(3); p+=tasi(D.cali(cicek=['FFFFFF','FF9EC4','FFC933'][t],t=int(q.randint(9))),(s*(6.05+q.uniform(-.1,.2)),y,.33),1.15) if q.rand()<.75 else tasi(D.agac(['cinar','selvi','erguvan'][t],int(q.randint(9))),(s*6.4,y,.33),1.0)
@@ -386,6 +387,8 @@ def degirmen():   # Adalar: yel degirmeni
         Q=[c+u*.24+v*.02,c+u*1.06+v*.02,c+u*1.06+v*.30,c+u*.24+v*.24]; V=np.array(Q); nn=np.cross(V[1]-V[0],V[2]-V[0]); F=np.array([(0,1,2),(0,2,3)]) if nn[1]<0 else np.array([(0,2,1),(0,3,2)]); p.append((V,F,np.tile((0,-1.0,0),(4,1)),np.tile(np.append(R('F4776B' if i%2 else 'FFFFFF'),0),(4,1)),np.full(4,.05)))
     p+=[_dort(0,-.545,1.02,.075,.11,'6E93B8',.6)]; return p
 SIMGE=[(saat_kulesi,.62,2,-2.55),(kirmizi_mektep,1.36,2,2.10),(sari_kosk,1.30,1,-2.35),(kamondo,1.30,1,2.30),(degirmen,1.05,2,2.45)]   # yapi, yarim en, sira, x
+import uskudar as _U, sys as _s
+_y,_ras=_U.kur(_s.modules[__name__]); YAPI.append(_y); SIMGE.append((_ras,1.28,2,-2.35))
 def uzak_agac(c,s,ren,q,ince=False): 
     p=[P.donel([(.05*s,0),(.05*s,.5*s)],c,6,'8A5A3B',0,.03)]; k=[(0,0,.72,.40),(.20,.05,.58,.26),(-.20,-.03,.60,.27),(.02,-.12,.90,.26)]
     for x,y,z,r in k: v=top_((c[0]+x*s,c[1]+y*s,c[2]+z*s),r*s,ren,*((9,6) if ince else (7,5)),.03); p.append(v)
@@ -407,7 +410,7 @@ def bir_(L):   # parcalari tek orguye toplar (koy bukulmesinde ev butun kalsin)
     for v,f,n,c,g in L: V.append(v);F.append(np.asarray(f)+o);N.append(n);C.append(c);G.append(g);o+=len(v)
     return np.concatenate(V),np.concatenate(F),np.concatenate(N),np.concatenate(C),np.concatenate(G)
 def yamac(m):   # y: 0 -> 20 geriye, basamaklar
-    q=rs(m+20); p=[]; X=10.5; evr=[['F6B8A0','FFE0A8','F4F0E6','A8D0E6','F2A6A6'],['F4776B','FFC94A','5FB8D9','8ED08A','F09AC0','B48AE0'],['FFF1DC','F7D9B0','DDEBD0','F4F0E6'],['E9D8BE','DDC3A2','F0E4D0','D9B79A','C9D3DE'],['FFFFFF','FFF4DC','E6F1F7','FDE6D0']][m]; cat=['D9694F','C9583F','B8604A'] if m!=4 else ['8FA9B8','D9694F','6F93A6']; cim=['93C95C','8ABF5A','9AD063','7DAE66','8CBF62'][m]; ag=[['6DB84E','5AA648','F58AC0'],['6DB84E','5AA648'],['6DB84E','F58AC0','7CC75A','E8C04A'],['5F9E55','4E8C4C'],['3F8A4C','4F9A50','2F7445']][m]; evo=[.78,.92,.42,.92,.34][m]
+    q=rs(m+20); p=[]; X=10.5; evr=[['F6B8A0','FFE0A8','F4F0E6','A8D0E6','F2A6A6'],['F4776B','FFC94A','5FB8D9','8ED08A','F09AC0','B48AE0'],['FFF1DC','F7D9B0','DDEBD0','F4F0E6'],['E9D8BE','DDC3A2','F0E4D0','D9B79A','C9D3DE'],['FFFFFF','FFF4DC','E6F1F7','FDE6D0'],['D9705C','F3E3C6','9CC4C9','E8B07A','F6EFE2']][m]; cat=['D9694F','C9583F','B8604A'] if m!=4 else ['8FA9B8','D9694F','6F93A6']; cim=['93C95C','8ABF5A','9AD063','7DAE66','8CBF62','88C064'][m]; ag=[['6DB84E','5AA648','F58AC0'],['6DB84E','5AA648'],['6DB84E','F58AC0','7CC75A','E8C04A'],['5F9E55','4E8C4C'],['3F8A4C','4F9A50','2F7445'],['5DAE4E','4C9A48','F58AC0','6DB84E']][m]; evo=[.78,.92,.42,.92,.34,.66][m]
     for r in range(9):
         y0=.0+r*2.15; h=.55+r*.80; p+=[serit_(X,y0,y0+2.9+(12 if r==8 else 0),h,cim,24),duvar_(X,y0,h,['EADFCB','DCCDB4'][r%2],24)]
         x=-X+.3+q.uniform(0,.6); koyuldu=False

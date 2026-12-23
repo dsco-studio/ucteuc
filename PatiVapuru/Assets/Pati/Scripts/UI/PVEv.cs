@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace PatiVapuru
 {
-    // Ana ekran: Kedi Sahili. Bes mahalle, her birinde balikla kurulan bes yapi; kediler meydanda dolasir.
+    // Ana ekran: Kedi Sahili. Alti mahalle, her birinde balikla kurulan bes yapi; kediler meydanda dolasir.
     public class PVEv : MonoBehaviour, IPointerDownHandler
     {
         int m; Transform kok; Text balikY; RectTransform ust, alt, baslik; Transform etiketler; readonly List<PVTakip> fiyat = new List<PVTakip>(); readonly Transform[] arsa = new Transform[5]; readonly Transform[] yapi = new Transform[5]; readonly List<PVGezgin> kedi = new List<PVGezgin>(); bool mesgul; PVKediG kaptan; Transform vapur; Vector2Int boyut;
@@ -48,7 +48,7 @@ namespace PatiVapuru
             PVModel.Koy(kok, "meydan" + m, Vector3.zero); PVModel.Koy(kok, "yamac" + m, new Vector3(0, 0, 5.0f)); var kiyi = new List<PVDunya.Kutu> { new PVDunya.Kutu(-7.4f, -4.4f, 7.4f, 30), new PVDunya.Kutu(1.7f, -6.7f, 2.9f, -4.4f) }; PVModel.Koy(kok, "iskele", new Vector3(2.3f, .02f, -6.95f), -90);
             var kayalar = new List<Vector3> { new Vector3(-6.4f, -5.0f, .55f), new Vector3(6.7f, -4.9f, .5f), new Vector3(-4.9f, -5.1f, .35f) }; for (int i = 0; i < 3; i++) PVModel.Koy(kok, "kaya" + (1 + i % 2), new Vector3(kayalar[i].x, -.02f, kayalar[i].y), i * 80, 1.25f - i * .15f); PVDunya.I.Kiyi(kiyi, kayalar, Rect.MinMaxRect(-10, -16, 10, 6));
             for (int i = 0; i < 5; i++) { arsa[i] = yapi[i] = null; if (PVSave.YapiVar(m, i)) YapiKoy(i); else ArsaKoy(i); }
-            var g = new GameObject("KaptanVapuru"); vapur = g.transform; vapur.SetParent(kok, false); vapur.localPosition = new Vector3(.55f, 0, -7.6f); vapur.localRotation = Quaternion.Euler(0, 0, 0); var gv = new GameObject("Govde").transform; gv.SetParent(vapur, false); PVModel.Koy(gv, "vapur6", Vector3.zero, 0, 1.25f, PVModel.Malzeme(PVPalet.Renk[m == 0 ? 0 : m == 1 ? 4 : m == 2 ? 6 : m == 3 ? 5 : 3])); gv.gameObject.AddComponent<PVYuz>(); for (int i = 0; i < 4; i++) { var y = PVKediG.Koy(gv, new Vector3((i % 2 == 0 ? -.275f : .275f) * 1.25f, .85f, (-Boy6 / 2 + .61f + i / 2 * .5f) * 1.25f), (i * 2 + m) % 9, 0, 0, .7f); y.bindi = true; }
+            var g = new GameObject("KaptanVapuru"); vapur = g.transform; vapur.SetParent(kok, false); vapur.localPosition = new Vector3(.55f, 0, -7.6f); vapur.localRotation = Quaternion.Euler(0, 0, 0); var gv = new GameObject("Govde").transform; gv.SetParent(vapur, false); PVModel.Koy(gv, "vapur6", Vector3.zero, 0, 1.25f, PVModel.Malzeme(PVPalet.Renk[new[] { 0, 4, 6, 5, 3, 1 }[m]])); gv.gameObject.AddComponent<PVYuz>(); for (int i = 0; i < 4; i++) { var y = PVKediG.Koy(gv, new Vector3((i % 2 == 0 ? -.275f : .275f) * 1.25f, .85f, (-Boy6 / 2 + .61f + i / 2 * .5f) * 1.25f), (i * 2 + m) % 9, 0, 0, .7f); y.bindi = true; }
             PVModel.Koy(kok, "samandira", new Vector3(-3.4f, 0, -7.4f)).gameObject.AddComponent<PVYuz>(); PVMarti.Koy(kok, new Vector3(5.6f, Taban, -4.0f), 1.3f, true, 160); PVMarti.Koy(kok, new Vector3(-9, 3, 4), 1.3f, false); PVMarti.Koy(kok, new Vector3(-9, 3, 2), 1.2f, false);
             // gunluk hediye: iskeleye yanasan balikci sandigi
             if (sandikE != null) Destroy(sandikE.gameObject); sandikE = null; sandik = null; if (PVSave.SandikVar) { sandik = new GameObject("Sandik").transform; sandik.SetParent(kok, false); sandik.localPosition = new Vector3(-2.15f, -.06f, -6.25f); PVModel.Koy(sandik, "sandik", Vector3.zero, -14, 1.12f); sandik.gameObject.AddComponent<PVYuz>().gen = .05f; sandikE = PVTakip.Hediye(etiketler, PVLoc.T("sandik.al"), SandikAc); sandikE.Bagla(new Vector3(-2.15f, 1.02f, -6.25f)); }
@@ -135,7 +135,7 @@ namespace PatiVapuru
         int tur; float t; Transform ek; Vector3 ilk;
         public static void Bagla(Transform y, int m, int i)
         {
-            string a = m + "_" + i; int tur = a == "1_2" ? 1 : a == "2_4" ? 2 : a == "4_0" ? 3 : a == "0_1" || a == "3_0" ? 4 : a == "0_3" || a == "3_3" ? 5 : a == "2_2" || a == "4_1" ? 6 : 0; if (tur == 0) return; var c = y.gameObject.AddComponent<PVCanli>(); c.tur = tur; c.ilk = y.localPosition;
+            string a = m + "_" + i; int tur = a == "1_2" ? 1 : a == "2_4" ? 2 : a == "4_0" ? 3 : a == "0_1" || a == "3_0" ? 4 : a == "0_3" || a == "3_3" ? 5 : a == "2_2" || a == "4_1" ? 6 : a == "5_0" ? 7 : 0; if (tur == 0) return; var c = y.gameObject.AddComponent<PVCanli>(); c.tur = tur; c.ilk = y.localPosition;
             if (tur == 6) y.GetComponent<MeshRenderer>().sharedMaterial = PVModel.Malzeme(Color.white, null, 0, .010f); if (tur == 2) { c.ek = PVModel.Koy(y, "salincak_ip", new Vector3(0, 1.45f, 0)).transform; }
         }
         void Update()
@@ -145,6 +145,7 @@ namespace PatiVapuru
             else if (tur == 3) { t = .7f; PVEfekt.Pirilti(p + new Vector3(0, 2.8f, -.1f), 1, PVRenk.H("FFE88A"), .25f); }
             else if (tur == 4) { t = 1.2f; PVEfekt.Pirilti(p + new Vector3(0, 2.5f, -.2f), 1, PVRenk.H("FFF0A8"), .4f); }
             else if (tur == 5) { t = .55f; PVEfekt.Duman(p + new Vector3(-.4f, .85f, -.2f), .5f); }
+            else if (tur == 7) { t = .8f; PVEfekt.Duman(p + new Vector3(0, .62f, -.73f), .28f); }   // kiyi minderleri: caydanlik buhari
             else t = 9;
         }
     }

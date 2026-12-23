@@ -14,7 +14,7 @@
 
 ## Ekonomi (balık)
 Bölüm 20 / 35 / 60 + seri (en çok +10). Video ×2. Devam 90. Yardımcılar 90 / 120 / 80 / 160 (açılış 6, 8, 12, 15; açılışta 2 hediye).
-Kedi Sahili: 5 mahalle × 5 yapı, fiyat 40 + m·80 + i·(15 + m·14) (toplam ~7.150 balık, ~260. bölümde biter); mahalle bitince 100 + m·50.
+Kedi Sahili: 6 mahalle × 5 yapı (6. Üsküdar), fiyat 40 + m·80 + i·(15 + m·14) (toplam ~10.200 balık, ~370. bölümde biter); mahalle bitince 100 + m·50.
 Mağaza: noads 2,99 · master 4,99 (reklamsız + 3000 + her yardımcıdan 3) · 1000/3500/10000 balık 0,99/2,99/6,99.
 
 ## Reklam

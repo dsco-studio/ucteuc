@@ -26,7 +26,7 @@ HER GÜN YENİ BİR SEFER
 • Seyir Defteri: 15 mührü topla, kaptanlığını göster
 
 KEDİ SAHİLİ'Nİ KUR
-Kazandığın balıklarla Moda, Balat, Emirgan, Galata ve Adalar'ı güzelleştir. Kediler yeni evlerine yerleşsin.
+Kazandığın balıklarla Moda, Balat, Emirgan, Galata, Adalar ve Üsküdar'ı güzelleştir. Kediler yeni evlerine yerleşsin.
 
 ZORLANIRSAN
 Kaptan Düdüğü, Ek İskele, Lodos ve Balık Kovası yanında.
@@ -61,7 +61,7 @@ A NEW TRIP EVERY DAY
 • Captain's Log: earn all 15 stamps
 
 BUILD CAT COVE
-Earn fish and brighten up five Istanbul neighborhoods: Moda, Balat, Emirgan, Galata and the Islands. Watch the cats move in.
+Earn fish and brighten up six Istanbul neighborhoods: Moda, Balat, Emirgan, Galata, the Islands and Üsküdar. Watch the cats move in.
 
 NEED A HAND?
 The Captain's Horn, Extra Mooring, South Wind and Fish Bucket are there to help.
@@ -96,7 +96,7 @@ JEDEN TAG EINE NEUE FAHRT
 • Logbuch: Sammle alle 15 Stempel
 
 BAU DIE KATZENBUCHT AUS
-Sammle Fische und verschönere fünf Viertel von Istanbul: Moda, Balat, Emirgan, Galata und die Inseln.
+Sammle Fische und verschönere sechs Viertel von Istanbul: Moda, Balat, Emirgan, Galata, die Inseln und Üsküdar.
 
 BRAUCHST DU HILFE?
 Kapitänshorn, Extra-Anleger, Südwind und Fischeimer stehen bereit.
@@ -131,7 +131,7 @@ UN VIAJE NUEVO CADA DÍA
 • Bitácora: consigue los 15 sellos
 
 CONSTRUYE CALA GATUNA
-Gana peces y embellece cinco barrios de Estambul: Moda, Balat, Emirgan, Galata y las Islas.
+Gana peces y embellece seis barrios de Estambul: Moda, Balat, Emirgan, Galata, las Islas y Üsküdar.
 
 ¿NECESITAS AYUDA?
 Tienes la Bocina del capitán, el Amarre extra, el Viento del sur y el Cubo de peces.
@@ -166,7 +166,7 @@ UN NOUVEAU VOYAGE CHAQUE JOUR
 • Journal de bord : réunis les 15 tampons
 
 CONSTRUIS LA CRIQUE AUX CHATS
-Gagne des poissons et embellis cinq quartiers d'Istanbul : Moda, Balat, Emirgan, Galata et les Îles.
+Gagne des poissons et embellis six quartiers d'Istanbul : Moda, Balat, Emirgan, Galata, les Îles et Üsküdar.
 
 BESOIN D'UN COUP DE PATTE ?
 La Corne du capitaine, le Ponton en plus, le Vent du sud et le Seau à poissons sont là.
@@ -201,7 +201,7 @@ UMA VIAGEM NOVA POR DIA
 • Diário de bordo: junte os 15 carimbos
 
 CONSTRUA A ENSEADA DOS GATOS
-Ganhe peixes e embeleze cinco bairros de Istambul: Moda, Balat, Emirgan, Galata e as Ilhas.
+Ganhe peixes e embeleze seis bairros de Istambul: Moda, Balat, Emirgan, Galata, as Ilhas e Üsküdar.
 
 PRECISA DE UMA PATINHA?
 A Buzina do capitão, a Vaga extra, o Vento sul e o Balde de peixes ajudam você.
@@ -236,7 +236,7 @@ OGNI GIORNO UN NUOVO VIAGGIO
 • Diario di bordo: raccogli tutti i 15 timbri
 
 COSTRUISCI LA BAIA DEI GATTI
-Guadagna pesci e abbellisci cinque quartieri di Istanbul: Moda, Balat, Emirgan, Galata e le Isole.
+Guadagna pesci e abbellisci sei quartieri di Istanbul: Moda, Balat, Emirgan, Galata, le Isole e Üsküdar.
 
 SERVE UNA ZAMPA?
 Corno del capitano, Ormeggio extra, Scirocco e Secchio di pesci sono pronti.

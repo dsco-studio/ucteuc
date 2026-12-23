@@ -5,7 +5,7 @@ namespace PatiVapuru
     // Kayit (PlayerPrefs, onek pv1_)
     public static class PVSave
     {
-        const string P = "pv1_"; public const int YardimciSay = 4, MahalleSay = 5, YapiSay = 5;
+        const string P = "pv1_"; public const int YardimciSay = 4, MahalleSay = 6, YapiSay = 5;
         public static bool Loaded; public static int level = 1, balik, interCount, ogretici, seri, enSeri, tasinan, mahalle, kazanilan, puan;
         // Balikci Sandigi (gunluk hediye): son alinan gun, ust uste gun. Gece Seferi: son kazanilan gun, seri, en iyi seri, toplam. muhur: Seyir Defteri'nde alinan muhur bitleri
         public static int sandikGun, sandikSeri, geceGun, geceSeri, geceEn, geceToplam, muhur;

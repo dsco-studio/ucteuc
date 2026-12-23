@@ -68,7 +68,7 @@ namespace PatiVapuru
         {
             new Muhur("ic_duduk", 10, 40, () => PVSave.level - 1), new Muhur("ic_iskele", 50, 80, () => PVSave.level - 1), new Muhur("kap_isaret", 150, 150, () => PVSave.level - 1), new Muhur("kap_mutlu", 300, 250, () => PVSave.level - 1), new Muhur("kap_mutlu", 500, 400, () => PVSave.level - 1),
             new Muhur("ic_kedi", 500, 40, () => PVSave.tasinan), new Muhur("ic_kedi", 5000, 120, () => PVSave.tasinan), new Muhur("ic_kedi", 20000, 300, () => PVSave.tasinan), new Muhur("ic_lodos", 5, 60, () => PVSave.enSeri), new Muhur("ic_lodos", 15, 200, () => PVSave.enSeri),
-            new Muhur("yapi_0_0", 1, 60, Mahalle), new Muhur("yapi_4_4", 5, 300, Mahalle), new Muhur("s_ay", 1, 40, () => PVSave.geceToplam), new Muhur("s_ay", 7, 150, () => PVSave.geceEn), new Muhur("s_ay", 30, 300, () => PVSave.geceToplam),
+            new Muhur("yapi_0_0", 1, 60, Mahalle), new Muhur("yapi_5_2", 6, 350, Mahalle), new Muhur("s_ay", 1, 40, () => PVSave.geceToplam), new Muhur("s_ay", 7, 150, () => PVSave.geceEn), new Muhur("s_ay", 30, 300, () => PVSave.geceToplam),
         };
         static bool Alindi(int i) => (PVSave.muhur & (1 << i)) != 0; static bool Hazir(int i) => !Alindi(i) && M[i].al() >= M[i].hedef;
         public static bool MuhurHazir { get { for (int i = 0; i < M.Length; i++) if (Hazir(i)) return true; return false; } }
