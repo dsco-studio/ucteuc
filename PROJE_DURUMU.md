@@ -20,6 +20,13 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-23 07:50 — 1.1.0 (bulut, gece çalışması): engeller, müşteri, 500 bölüm, 16 dükkân, 8 dil
+- **Oyun:** zincir (B16), altın karo (22), vitrin/çuval (30), cam (41), ip (61); bölüm içinde müşteri (B12'den itibaren üç bölümde bir; sipariş = +12 Akçe ve 8. raf gözü); Haftanın Dükkânı (15/40/80 üçlü = 60/120/260 Akçe, videoyla x2); 500 bölüm (ilk 5 yumuşak; bot kazanma oranı eskisiyle aynı ~0,32); 16 dükkânlı yolculuk; bedava Akçe 60 × 3/gün; büyük yazı; iCloud yedeği; 3 kademeli hatırlatma; sayfalı bölüm listesi; 100/250/500 ödülleri.
+- **Görsel:** yeni tezgâh `bg_tezgah`, `ui_raf`, `ui_yuva`, engeller `ob_*`, müşteriler `mus_0..5`, dükkân simgeleri `dk_0..7` (`tools/art/yeni11.py`, kredi ElevenLabs).
+- **Dil:** 8 dil; `Core/UULocEk.cs` ÜRETİLMİŞ (`tools/loc/ek_diller.py/.txt`).
+- **Bölüm üretimi:** `dotnet tools/levels/out/levels.dll <son> <json> <rapor> <ilk>` → `birlestir.py`.
+- Apple'da 1.0.0 incelemede (dokunulmadı); 1.1.0 hazırlanıyor. Ortak (gece, altı oyun): Firebase + Meta kayıtları açıldı, oyun olayları + çökme kaydı kodda; Google Ads duraklatıldı, Apple Ads günlük 2 $ (teklif 0,12 $); "Reklamları kaldır" TR fiyatı ₺99,99; Apple gizlilik beyanı "kimliğe bağlı" olarak düzeltildi; Play robotu (`dedemindeposu-ios` `yayin` dalı, `play/play.py`) kapalı teste AAB + mağaza sayfası + simge yükler. iOS yükleme: Codemagic elle, ya da GitHub Mac (kapasite azsa iş kuyrukta düşer, yeniden sıraya alınır).
+
 ### 2026-12-22 13:45 — Google kapalı testi ONAYLADI, testçiler başladı; Apple'a yeniden gönderildi
 - Google Play: Kapalı test – Alpha ETKİN (1.0.0, kod 1). Testers Community'ye gönderildi (Starter, 15 testçi, 1 kredi; Serkan 5 kredi aldı ve onayladı 13:25). Katılım: https://play.google.com/apps/testing/com.dsco.ucteuc. ~5-7 Ocak: Play'de üretim başvurusu (AEA + Birleşik Krallık hariç).
 - Apple: 1.0.0 derleme 8 (nargilesiz, izleme izni düzeltilmiş) + 5 ürün → WAITING_FOR_REVIEW (13:36). Onaydan sonra otomatik yayın.
