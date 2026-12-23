@@ -27,6 +27,9 @@
 
 ## Değişiklik günlüğü
 
+- **23 Ara 2026 09:05 (bulut, gece)** — **Yeni simge:** kedi kaptanın yüzü açık, patisi selamda (`tools/art/model/afis.py` → `ikon2`, `kaptan.py`); Android katmanlı simge (`Editor/PVSimgeAndroid.cs`, `Icon/simge_*.png`, `tools/art/simge_android.py`); Gece Seferi müziği `mus_gece`; Google yedeği yalnız oyun kaydını alır (`Editor/PVAdsSetup.cs` → `Yedek()`). Derlemeler: iOS 25, Android 4 sürüyor. App Store'a GÖNDERİLMEDİ (Serkan önce telefonda deneyecek).
+
+
 
 - **23 Ara 2026 07:50 (bulut, gece çalışması)** — **Yeni:** Balıkçı Sandığı (günlük hediye), Gece Seferi (90 gece bölümü, fener ışığı), Seyir Defteri (mühürler), 500 bölüm, akıllı bildirimler, iCloud yedeği, puan isteği, olaylar + Crashlytics. Ekran turu temiz. App Store'da derleme 22 ve 23 hazır (TestFlight), 24 Mac kuyruğunda; İNCELEMEYE GÖNDERİLMEDİ (Serkan önce telefonda deneyecek). Play kapalı teste 1.0.0 (3) yüklendi (07:38, `dedemindeposu` → `imzali-pati`). Ortak (gece, altı oyun): Firebase + Meta kayıtları açıldı, oyun olayları + çökme kaydı kodda; Google Ads duraklatıldı, Apple Ads günlük 2 $ (teklif 0,12 $); "Reklamları kaldır" TR fiyatı ₺99,99; Apple gizlilik beyanı "kimliğe bağlı" olarak düzeltildi; Play robotu (`dedemindeposu-ios` `yayin` dalı, `play/play.py`) kapalı teste AAB + mağaza sayfası + simge yükler. iOS yükleme: Codemagic elle, ya da GitHub Mac (kapasite azsa iş kuyrukta düşer, yeniden sıraya alınır).
 - **23 Ara 2026 00:58 (bulut)** — Google **kapalı testi onayladı ve yayınladı** (22 Ara gecesi). Sıradaki: Testers Community'ye 1 kredi. Altı oyunun **karnesi** çıkarıldı (12 kategori, 40 ölçüt; Pati 58/100): https://claude.ai/artifact/W98B27kdzQNRCXrfuBFoeM . Pati'nin eksikleri: gerçek telefonda deneme, günlük hediye/seri, puan isteği, Firebase/Meta, bulut yedeği, oyun içi olaylar, reklam videosuna yazı ve giriş, `CFBundleLocalizations`. Oyun kodu değişmedi.
