@@ -132,7 +132,8 @@ namespace PatiVapuru
                 var b = bag[i]; if (b.a == null || b.b == null || b.a.bindi || b.b.bindi) { BagKes(b); continue; }
                 bool ac = b.a.gameObject.activeSelf && b.b.gameObject.activeSelf && b.a.Gorunuyor && b.b.Gorunuyor; if (b.k.gameObject.activeSelf != ac) b.k.gameObject.SetActive(ac); if (!ac) continue;
                 b.vur = Mathf.Max(0, b.vur - PVTime.Dt); float t = PVTime.T * 2.2f + i, s = b.vur > 0 ? Mathf.Sin(b.vur * 40) * b.vur : 0;
-                b.k.position = (b.a.transform.position + b.b.transform.position) / 2 + new Vector3(s * .16f, (PVSave.renkKoru ? 1.36f : .98f) + .035f * Mathf.Sin(t), 0); b.k.localRotation = Quaternion.Euler(0, Mathf.Sin(t * .6f) * 22, s * 26); b.k.localScale = Vector3.one * (1 + .06f * Mathf.Sin(t * 1.7f) + b.vur * .5f);
+                b.k.position = (b.a.transform.position + b.b.transform.position) / 2 + new Vector3(s * .16f, (PVSave.renkKoru ? 1.36f : .92f) + .03f * Mathf.Sin(t), -.07f); b.k.localRotation = Quaternion.Euler(PVDunya.Egim, 0, s * 26) * Quaternion.Euler(0, Mathf.Sin(t * .6f) * 20, 0);   // yuzu kameraya donuk
+                 b.k.localScale = Vector3.one * (1 + .06f * Mathf.Sin(t * 1.7f) + b.vur * .5f);
             }
         }
         // kendi renklerinden vapur gecti ama tek yer vardi: kalp titrer, kardesler binmez
