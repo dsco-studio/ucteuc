@@ -287,7 +287,7 @@ for l,m in D.items():
         if w in bas or kel.count(w)>1: print('TEKRAR',l,w)
     print(l,{k:len(m[k]) for k in sinir})
 if kotu: sys.exit(1)
-json.dump({'diller':{p:dict(title=m['ad'],shortDescription=m['kisa'],fullDescription=m['uzun']) for m in D.values() for p in m['play']}},open(Y+'/play/sayfa/ucteuc.json','w'),ensure_ascii=False,indent=1)
+json.dump({'diller':{p:dict(title=m['ad'],shortDescription=m['kisa'],fullDescription=m['uzun'],gorsel=[f'play_{l}_{i}.jpg' for i in range(1,9)],kapak=f'one_cikan_{l}.png',ikon='play_ikon_512.png') for l,m in D.items() for p in m['play']}},open(Y+'/play/sayfa/ucteuc.json','w'),ensure_ascii=False,indent=1)
 json.dump({p:m['nt'] for m in D.values() for p in m['play']},open(Y+'/play/sayfa/ucteuc_not.json','w'),ensure_ascii=False,indent=1)
 json.dump({p:dict(ad=m['ad'],alt=m['alt'],ank=m['ank'],tan=m['tan'],ack=m['uzun'],yeni=m['nt']) for m in D.values() for p in m['app']},open(Y+'/metin/ucteuc.json','w'),ensure_ascii=False,indent=1)
 with open(K+'magaza/metinler_11.md','w') as f:
