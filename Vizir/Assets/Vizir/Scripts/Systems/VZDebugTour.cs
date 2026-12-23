@@ -44,7 +44,7 @@ namespace Vizir
                 Step("rehber", () => { VZSave.level = 1; VZSave.OgrendiYaz(0); app.Oyna(1); app.StartCoroutine(IlkKelime()); }),   // en sonda: kayitli bolumu 1 yapar
             };
             var diller = (Param("diller") ?? string.Join(",", VZLoc.Langs)).Split(','); string sz = Param("adim"); if (sz != null) { sz = Uri.UnescapeDataString(sz); adimlar = adimlar.FindAll(x => System.Text.RegularExpressions.Regex.IsMatch(x.Key, sz)); }
-            IEnumerator IlkKelime() { yield return Bekle(2.2f); if (O != null && O.n == 1) yield return O.BotUc(O.S.L.cozum[0], 0); }
+            IEnumerator IlkKelime() { yield return Bekle(2.2f); if (O != null && O.n == 1) O.StartCoroutine(O.BotUc(O.S.L.cozum[0], 0)); }
             foreach (var lang in diller)
             {
                 VZSave.lang = VZDil.Kod = lang; Vitrin(148); app.EvGoster(); yield return Bekle(1f);
