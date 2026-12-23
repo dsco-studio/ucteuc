@@ -34,7 +34,7 @@ namespace Vizir
         public static void Mektup()
         {
             if (!VZSave.MektupAcik) { VZToast.Show(VZLoc.F("mk.kilit", VZSave.MektupBolum)); return; }
-            bool bitti = VZSave.MektupBitti; float h = bitti ? 1010 : 1180, u = h / 2; var p = VZPencere.Ac("Mektup", new Vector2(920, h), L("mk.ad"), true); var ic = p.ic;
+            bool bitti = VZSave.MektupBitti; float h = bitti ? 1010 : 1180, u = h / 2; VZAudio.Play("sfx_mektup", 0.7f, 0.02f); var p = VZPencere.Ac("Mektup", new Vector2(920, h), L("mk.ad"), true); var ic = p.ic;
             VZUI.Img(ic, "fx_isik", new Vector2(0, u - 270), new Vector2(560, 560), VZRenk.H("FFD75A", 0.7f)); VZUI.Ikon(ic, bitti ? "ic_mektup2" : "ic_mektup", 300, new Vector2(-70, u - 265)); VZUI.Ikon(ic, "ari_kralice", 250, new Vector2(190, u - 300)).gameObject.AddComponent<VZSuzul>().Baslat();
             if (bitti)
             {
@@ -80,7 +80,7 @@ namespace Vizir
             bool bitti = false; void Al(int kat)
             {
                 if (bitti) return; bitti = true; VZSave.ciySeri = g; VZSave.ciyGun = VZSave.Bugun; VZSave.ciyToplam++; VZSave.bal += od * kat; if (g == 5) VZSave.Guc(VZSave.ciyToplam / 5 % 3, 1); VZSave.Save(); VZSave.PushCloud(); VZOlay.Gonder("daily_gift", "day", g, "double", kat - 1); VZPush.Reschedule();
-                VZAudio.Odul(); VZHaptics.Play(VZHaptics.Kind.Success); VZParca.Sac(ic, new Vector2(0, 60), "ic_ciy", 12, 760, 60); VZApp.I.Yenile(); p.StartCoroutine(VZAnim.Delay(0.8f, () => p.Kapat()));
+                VZAudio.Play("sfx_ciy", 0.85f, 0.02f); VZHaptics.Play(VZHaptics.Kind.Success); VZParca.Sac(ic, new Vector2(0, 60), "ic_ciy", 12, 760, 60); VZApp.I.Yenile(); p.StartCoroutine(VZAnim.Delay(0.8f, () => p.Kapat()));
             }
             VZUI.Btn(ic, "mavi", "x2", 50, new Vector2(-212, -480), new Vector2(390, 136), () => VZAds.ShowRewarded(ok => { if (ok) Al(2); }, "daily_gift"), "ic_video"); VZUI.Btn(ic, "yesil", L("cy.topla"), 54, new Vector2(212, -480), new Vector2(390, 136), () => Al(1));
         }
@@ -110,7 +110,7 @@ namespace Vizir
                 {
                     if (Hazir(i))
                     {
-                        VZSave.nisan |= 1 << i; VZSave.bal += Ns[i].odul; VZSave.Save(); VZSave.PushCloud(); VZOlay.Gonder("badge", "id", i); VZAudio.Odul(); VZHaptics.Play(VZHaptics.Kind.Success); VZParca.Sac(x, Vector2.zero, "ic_bal", 10, 520, 46); VZApp.I.Yenile(); say2(); ciz(); ab.text = "<b>" + L("ns." + i) + "</b>  +" + Ns[i].odul + " " + VZLoc.F("dk.adet", "").Trim(); return;
+                        VZSave.nisan |= 1 << i; VZSave.bal += Ns[i].odul; VZSave.Save(); VZSave.PushCloud(); VZOlay.Gonder("badge", "id", i); VZAudio.Play("sfx_nisan", 0.8f, 0f); VZHaptics.Play(VZHaptics.Kind.Success); VZParca.Sac(x, Vector2.zero, "ic_bal", 10, 520, 46); VZApp.I.Yenile(); say2(); ciz(); ab.text = "<b>" + L("ns." + i) + "</b>  +" + Ns[i].odul + " " + VZLoc.F("dk.adet", "").Trim(); return;
                     }
                     ab.text = "<color=#B4660A>" + L("ns." + i) + "</color>\n" + VZLoc.F("ns.a" + i, Ns[i].hedef); if (!VZSave.reduceMotion) p.StartCoroutine(VZAnim.Punch(x, 0.1f, 0.3f));
                 }); x.name = "Nisan" + i; var im = x.GetComponent<Image>(); var iko = VZUI.Ikon(x, Ns[i].ikon, 104, new Vector2(0, 30)); var yz = VZUI.Sigdir(VZUI.Txt(x, "", 34, VZRenk.Kahve, new Vector2(0, -52), new Vector2(150, 46)), 20); var hd = VZUI.Ikon(x, "ic_hediye", 74, new Vector2(64, 78)); var tk = VZUI.Ikon(x, "s_tik", 62, new Vector2(64, 74), VZRenk.YesilKoyu);
@@ -153,7 +153,7 @@ namespace Vizir
             VZUI.Tikla(d.gameObject, () =>
             {
                 if (VZSave.bal < f) { VZToast.Show(L("balYok")); return; }
-                VZSave.bal -= f; VZSave.ev[b] = kat + 1; VZSave.Save(); VZSave.PushCloud(); VZOlay.Harcadi(f, "village" + b + "_" + kat); VZAudio.Odul(); VZHaptics.Play(VZHaptics.Kind.Success); VZApp.I.Yenile(); ustYaz(); int sira = h.GetSiblingIndex(); UnityEngine.Object.DestroyImmediate(h.gameObject); Hucre(p, k, b, sat, ustYaz); var yeni = k.GetChild(k.childCount - 1); yeni.SetSiblingIndex(sira);
+                VZSave.bal -= f; VZSave.ev[b] = kat + 1; VZSave.Save(); VZSave.PushCloud(); VZOlay.Harcadi(f, "village" + b + "_" + kat); VZAudio.Play("sfx_insa", 0.85f, 0.02f); VZHaptics.Play(VZHaptics.Kind.Success); VZApp.I.Yenile(); ustYaz(); int sira = h.GetSiblingIndex(); UnityEngine.Object.DestroyImmediate(h.gameObject); Hucre(p, k, b, sat, ustYaz); var yeni = k.GetChild(k.childCount - 1); yeni.SetSiblingIndex(sira);
                 p.StartCoroutine(VZAnim.Punch(yeni, 0.25f, 0.6f)); VZParca.Sac(yeni, new Vector2(0, 40), VZLevels.CicekAdi(b), 12, 640, 50); if (kat == 0) VZToast.Show(VZLoc.F("ky.yeni", L("ky.ev" + b)), 2.2f);
             });
         }

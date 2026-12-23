@@ -62,7 +62,7 @@ namespace Vizir
         public void Oyna(int n) { Temizle(); VZOlay.BolumBasla(n, n < VZSave.level ? "replay" : "normal"); Oyun = VZOyun.Kur(EkranRoot, n, false); VZAudio.SetGameMusic(true); }
         public void MektupOyna() { Temizle(); VZOlay.BolumBasla(0, "daily"); Oyun = VZOyun.Kur(EkranRoot, VZLevels.GunNo(), false); VZAudio.SetGameMusic(true); }
         public void Tekrar(VZOyun o) { if (o.sonsuz) SonsuzOyna(); else if (o.mektup) MektupOyna(); else Oyna(o.n); }
-        public void SonsuzOyna() { Temizle(); VZOlay.BolumBasla(0, "endless"); Oyun = VZOyun.Kur(EkranRoot, 0, true); VZAudio.SetGameMusic(true); }
+        public void SonsuzOyna() { Temizle(); VZOlay.BolumBasla(0, "endless"); Oyun = VZOyun.Kur(EkranRoot, 0, true); VZAudio.SetMusic(2); }
         public void Yenile() { if (Ev != null) Ev.Yenile(); if (Oyun != null) Oyun.Yenile(); VZDukkan.Yenile(); }
         public void DilDegis(string l) { VZSave.lang = l; VZDil.Kod = l; VZSave.Save(); EvGoster(); }
         void OnApplicationPause(bool p) { if (p) { VZSave.Save(); VZSave.PushCloud(); VZPush.Reschedule(); } }

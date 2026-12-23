@@ -41,6 +41,7 @@ def yap(l,i,W,H,ad):
     mk=Image.new('L',(pw*q,ph*q)); ImageDraw.Draw(mk).rounded_rectangle((0,0,pw*q-1,ph*q-1),rd*q,fill=255); mk=mk.resize((pw,ph),Image.LANCZOS)
     kat=Image.new('RGBA',(W,H)); kat.paste(ce,(px-fr,py-fr)); kat.paste(s,(px,py),mk); z.alpha_composite(kat)
     an=int(W*(.36 if dar else .30)); ar=Image.open(A+poz+'.png').resize((an,an),Image.LANCZOS); sag=i%2==0; ay=int(H*.985)-an if W/H<.5 else int(H*.97)-an; ax=W-an-W//60 if sag else W//60
+    if ek=='petek': ay+=int(an*.30); ax-=int(an*.10)   # sayac yazisini kapatmasin
     poz=='ari_selam' or z.alpha_composite(ar,(ax,ay)); z.convert('RGB').save(f'{O}/{ad}',quality=92)
 def grafik(l):
     W,H=1024,500; z=kapla(Image.open(A+'bg_1.jpg').convert('RGB'),W,2000).crop((0,560,W,560+H)).convert('RGBA'); z=kapla(Image.open(A+'bg_1.jpg').convert('RGB').crop((0,150,1080,680)),W,H).convert('RGBA')
