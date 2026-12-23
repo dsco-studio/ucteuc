@@ -52,3 +52,4 @@ ios-ci/
 
 build/
 magaza/v2/out/
+__pycache__/

@@ -7,7 +7,7 @@ namespace UcteUc
     // siradaki yesil cerceveli, ilerisi kilitli. Biten ya da siradaki karoya dokununca o bolum oynanir.
     public class UULevelMap : UUModal
     {
-        int from = 1, to;
+        int from = 1, to; int sayfa = -1;
         string head;
 
         public static void Show() => Show(1, 0, null);
@@ -23,11 +23,13 @@ namespace UcteUc
         {
             if (to < from)
             {
-                int stop = UULevels.ShopOf(UUSave.level);
+                int stop = UUJourney.StopOf(UUSave.level);
                 from = UUJourney.StartOf(stop); to = UUJourney.EndOf(stop);
                 head = UUJourney.Name(stop);
             }
             to = Mathf.Min(to, UULevels.Count);
+            int ilk = from, son = to; bool sayfali = to - from + 1 > 24; const int SB = 20;
+            if (sayfali) { int s0 = sayfa >= 0 ? sayfa : Mathf.Clamp((UUSave.level - from) / SB, 0, (to - from) / SB); sayfa = s0; from = ilk + s0 * SB; to = Mathf.Min(son, from + SB - 1); }
             int n = to - from + 1;
             const int cols = 4; const float cell = 196, gap = 14;
             int rows = (n + cols - 1) / cols;
@@ -43,6 +45,11 @@ namespace UcteUc
             {
                 int num = from + i, c = i % cols, r = i / cols;
                 Cell(num, new Vector2(-w * 0.5f + cell * 0.5f + c * (cell + gap), -210 - cell * 0.5f - r * (cell + gap)), cell);
+            }
+            if (sayfali)
+            {   // iki yanda sayfa oklari
+                void Ok(int yon) { int hedef = sayfa + yon; if (hedef < 0 || ilk + hedef * SB > son) return; var b = UUUI.RoundButton(cardBg.transform, "Ok" + yon, "play", 88, UUColors.Gold, UUColors.Ink, () => { string h0 = head; int a = ilk, z = son; Close(() => { var m = Spawn<UULevelMap>("Bolumler"); m.from = a; m.to = z; m.head = h0; m.sayfa = hedef; m.Build(); }); }); UUUI.Place((RectTransform)b.transform, new Vector2(0.5f, 1), new Vector2(yon * 330, -150), new Vector2(88, 88)); if (yon < 0) b.transform.Find("Yuz").localRotation = Quaternion.Euler(0, 0, 180); }
+                Ok(-1); Ok(1); sub.rectTransform.sizeDelta = new Vector2(520, 44); UUUI.Fit(sub, 20); sub.text = from + " – " + to + "  ·  " + UULoc.F("map.count", Mathf.Clamp(UUSave.level - ilk, 0, son - ilk + 1), son - ilk + 1);
             }
             var hint = UUUI.Txt(cardBg.transform, UULoc.T("map.hint"), 26, UUColors.InkSoft);
             UUUI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(780, 70));

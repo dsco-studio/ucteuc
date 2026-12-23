@@ -369,20 +369,8 @@ namespace UcteUc
                 tutorial = UUTutorial.Run(safe, Board, cam);
                 return;
             }
-            // yeni mekanik: Pamuk anlatir, sonra hali uzerinde gosterir
-            if (d.intro >= 1 && (UUSave.tutorialDone & (1 << d.intro)) == 0)
-            {
-                int m = d.intro;
-                Board.InputLocked = true;
-                UUIntroCard.Show(m, () => { UUSave.tutorialDone |= 1 << m; UUSave.Save(); Board.InputLocked = false; Board.Coach(m); });
-                return;
-            }
-            // su deposu: ilk kez 2. bolumde kisa aciklama
-            if (false)   // (eski su deposu karti kaldirildi)
-            {
-                Board.InputLocked = true;
-                UUIntroCard.Show(UUIntroCard.Water, () => { UUSave.tutorialDone |= 1 << 20; UUSave.Save(); Board.InputLocked = false; });
-            }
+            // yeni oge (musteri, zincir, altin, cuval, vitrin, ip): ilk goruldugunde bir kart anlatir
+            if (UUTanitim.Sirada(Board) >= 0 && !UUDebugTour.VideoMode) { Board.InputLocked = true; UUTanitim.Goster(Board, () => Board.InputLocked = false); }
         }
 
         void OnLevelWon()
@@ -421,7 +409,7 @@ namespace UcteUc
             Wake();
             if (tutorial != null) { Board.TutorialMode = false; Destroy(tutorial.gameObject); }
             var unlocked = replay ? null : UUCollection.UnlockedAt(-1);
-            int mile = !replay && (n == 100 || n == UULevels.Count) && (UUSave.milestones & MileBit(n)) == 0 ? n : 0;
+            int mile = !replay && (n == 100 || n == 250 || n == UULevels.Count) && (UUSave.milestones & MileBit(n)) == 0 ? n : 0;
             int next = replay && n + 1 < UUSave.level ? n + 1 : UUSave.level;
             UUWin.Show(n, hard, reward, bonus, UUSave.streak, stars, () =>
             {
@@ -444,8 +432,8 @@ namespace UcteUc
             });
         }
 
-        public static int MileBit(int n) => n == 100 ? 1 : n == 240 ? 2 : 4;
-        public static int MileReward(int n) => n == 100 ? 400 : 800;
+        public static int MileBit(int n) => n == 100 ? 1 : n == 250 ? 2 : 4;
+        public static int MileReward(int n) => n == 100 ? 400 : n == 250 ? 600 : 1000;
 
         // magaza puan istegi: 20. ve 60. bolumden sonra birer kez (Apple kendi sinirlar; veri toplanmaz)
         void MaybeAskReview(int n, bool replay)

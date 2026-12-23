@@ -13,6 +13,7 @@ namespace UcteUc
         Text dailyBadgeText, colBadgeText, bookBadgeText;
         Text dailyLabel, colLabel, giftLabel, shopLabel, setLabel, troLabel, bookLabel;
         Text ordLabel, ordBadgeText; Image ordBadge;
+        Text hfLabel; Image hfIkon, hfNokta;
         Image dailyCheck;
         Text playText, levelText, coinText, starText;
         CanvasGroup group;
@@ -83,13 +84,15 @@ namespace UcteUc
             var dline = UUUI.Img(dock.transform, "Cizgi", UUArt.CardBorder, UUColors.A(UUColors.Gold, 0.9f));
             dline.pixelsPerUnitMultiplier = 1.4f;
             UUUI.Stretch(dline.rectTransform, 6, 6, 6, 6);
-            float step = 300, x0 = -step * 2f, d = 124;   // uc dugme: Carsi, Siparis Defteri, Gunun Bulmacasi
+            float step = 375, ara = 125, x0 = -step * 2f, d = 124;   // dort dugme: Carsi, Sepetler, Haftanin Dukkani, Gunun Bulmacasi
             RailButton(dock.transform, "Carsi", "shop", -step, d, () => { if (UUApp.I.ModalCount() == 0) UUShop.Show(); }, out shopLabel);
             var book = RailButton(dock.transform, "Album", "book", x0 + step, d, () => UUApp.I.OpenBook(), out bookLabel);
             bookBadgeText = UUUI.Badge(book.transform.Find("Yuz"), UUColors.Tea, UUColors.Cream, out bookBadge);
             book.gameObject.SetActive(false);   // Album bu oyunda yok
-            var ord = RailButton(dock.transform, "Siparis", "book", 0, d, () => { if (UUApp.I.ModalCount() == 0) UUOrdersPanel.Show(); }, out ordLabel);
+            var ord = RailButton(dock.transform, "Siparis", "book", -ara, d, () => { if (UUApp.I.ModalCount() == 0) UUOrdersPanel.Show(); }, out ordLabel);
             ordBadgeText = UUUI.Badge(ord.transform.Find("Yuz"), UUColors.Green, UUColors.Cream, out ordBadge);
+            var hf = RailButton(dock.transform, "Hafta", "medal", ara, d, () => { if (UUApp.I.ModalCount() == 0) UUHaftaPanel.Show(); }, out hfLabel); hfIkon = hf.transform.Find("Yuz").GetComponentInChildren<Image>(); foreach (var q in hf.transform.Find("Yuz").GetComponentsInChildren<Image>()) if (q.name.StartsWith("Ikon") || q.name.StartsWith("ic_") || q.sprite == UUArt.Get("ic_medal")) hfIkon = q;
+            hfNokta = UUUI.Img(hf.transform.Find("Yuz"), "Nokta", UUArt.Circle, UUColors.Tea); UUUI.Place(hfNokta.rectTransform, new Vector2(1, 1), new Vector2(-8, -8), new Vector2(36, 36));
             var col = RailButton(dock.transform, "Dukkanim", "collection", x0 + step * 2, d, () => UUApp.I.OpenCollection(), out colLabel);
             colBadgeText = UUUI.Badge(col.transform.Find("Yuz"), UUColors.Tea, UUColors.Cream, out colBadge);
             col.gameObject.SetActive(false);   // Dukkanim ekrani yeniden tasarlanana kadar gizli (icerigi eski oyuna aitti)
@@ -304,6 +307,7 @@ namespace UcteUc
             RefreshOrder();
             RefreshPre(preA, 0); RefreshPre(preS, 1);
             ordLabel.text = UULoc.T("ord.btn");
+            hfLabel.text = UULoc.T("hf.btn"); hfNokta.gameObject.SetActive(UUHafta.OdulVar); if (hfIkon != null) { hfIkon.sprite = UUArt.Get(UULevels.ItemName(UUHafta.Dukkan, 0)); hfIkon.preserveAspect = true; hfIkon.color = UUHafta.Acik ? Color.white : new Color(1, 1, 1, 0.45f); }
             int no = UUOrders.ReadyCount();
             ordBadge.gameObject.SetActive(no > 0);
             ordBadgeText.text = no.ToString();

@@ -60,6 +60,7 @@ namespace UcteUc
             tx.horizontalOverflow = HorizontalWrapMode.Wrap;
             tx.verticalOverflow = VerticalWrapMode.Overflow;
             tx.lineSpacing = 1.05f;
+            if (UUSave.big && size >= 14 && size <= 44) { tx.fontSize = Mathf.RoundToInt(size * 1.16f); rt.gameObject.AddComponent<UUBuyuk>().en = Mathf.Max(12, size - 6); }
             return tx;
         }
 
@@ -397,7 +398,7 @@ namespace UcteUc
         public static void Create(Transform parent)
         {
             var rt = UUUI.Rect(parent, "Bildirim");
-            UUUI.Place(rt, new Vector2(0.5f, 1f), new Vector2(0, -300), new Vector2(760, 110));
+            UUUI.Place(rt, new Vector2(0.5f, 1f), new Vector2(0, -262), new Vector2(760, 110), new Vector2(0.5f, 1f));
             inst = rt.gameObject.AddComponent<UUToast>();
             inst.card = rt;
             var bg = UUUI.Img(rt, "Zemin", UUArt.Pill, UUColors.A(UUColors.Ink, 0.92f));
@@ -421,14 +422,26 @@ namespace UcteUc
             text.text = msg;
             float w = Mathf.Clamp(text.preferredWidth + 110, 360, 980);
             card.sizeDelta = new Vector2(w, 110);
+            card.sizeDelta = new Vector2(w, Mathf.Max(110, text.preferredHeight + 44));      // iki satir da kutunun icinde kalsin
             yield return UUAnim.Run(0.25f, t =>
             {
                 g.alpha = t;
-                card.anchoredPosition = new Vector2(0, Mathf.Lerp(-250, -300, UUAnim.OutBack(t)));
+                card.anchoredPosition = new Vector2(0, Mathf.Lerp(-212, -262, UUAnim.OutBack(t)));
             });
             yield return UUTime.Wait(seconds);
             yield return UUAnim.Run(0.25f, t => g.alpha = 1f - t);
             co = null;
+        }
+    }
+
+    // Buyuk yazi secenegi: yazi %16 buyur; kutusu yetmezse eski boyuna kadar kuculur (tasma olmaz)
+    public class UUBuyuk : MonoBehaviour
+    {
+        public int en; bool bitti;
+        void LateUpdate()
+        {
+            if (bitti) return; bitti = true; var t = GetComponent<Text>(); if (t == null || t.resizeTextForBestFit) return; var r = t.rectTransform.rect; if (r.width < 24 || r.height < 14) return; if (t.preferredWidth <= r.width && t.preferredHeight <= r.height + 6) return;
+            t.resizeTextForBestFit = true; t.resizeTextMaxSize = t.fontSize; t.resizeTextMinSize = en; if (t.verticalOverflow == VerticalWrapMode.Overflow) t.verticalOverflow = VerticalWrapMode.Truncate;
         }
     }
 }

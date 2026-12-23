@@ -37,6 +37,11 @@ namespace UcteUc
         // guclendiriciler: oyun ici (super firca, buhar bombasi, su +, miknatis), bolum oncesi (bol su, super baslangic)
         public static int bWide, bBomb, bWater, bMagnet, bStartWater, bStartWide;
         public static int giftDay, giftLast;   // 30 gunluk hediye takvimi
+        public static int adDay, adCount;      // Carsi'da reklamla bedava Akce (gunde 3)
+        public const int FreeCoins = 60, FreePerDay = 3;
+        public static int FreeLeft => adDay == Today ? Mathf.Max(0, FreePerDay - adCount) : FreePerDay;
+        public static void TakeFree() { if (adDay != Today) { adDay = Today; adCount = 0; } adCount++; coins += FreeCoins; Save(); }
+        public static bool big;                // buyuk yazi
         public static bool Loaded;
 
         // eski arayuz kodunun beklediği adlar (Carsi/hediye takvimi ortak kod): ayni stoklara yonlenir
@@ -181,7 +186,7 @@ namespace UcteUc
             bookSeen = I("book"); album = I("album"); decor = I("decor"); itemsSeen = I("items");
             v2 = I("v2"); journey = I("jrny");
             bWide = I("bWide"); bBomb = I("bBomb"); bWater = I("bWater"); bMagnet = I("bMag"); bStartWater = I("bSWat"); bStartWide = I("bSWid");
-            giftDay = I("gDay"); giftLast = I("gLast");
+            giftDay = I("gDay"); giftLast = I("gLast"); adDay = I("adDay"); adCount = I("adCount"); big = I("big") == 1;
             FirstRun();
             totalStarsCache = -1;
             Loaded = true;
@@ -212,7 +217,7 @@ namespace UcteUc
             S("book", bookSeen); S("album", album); S("decor", decor); S("items", itemsSeen);
             S("v2", v2); S("jrny", journey);
             S("bWide", bWide); S("bBomb", bBomb); S("bWater", bWater); S("bMag", bMagnet); S("bSWat", bStartWater); S("bSWid", bStartWide);
-            S("gDay", giftDay); S("gLast", giftLast);
+            S("gDay", giftDay); S("gLast", giftLast); S("adDay", adDay); S("adCount", adCount); S("big", big ? 1 : 0);
             PlayerPrefs.Save();
         }
 

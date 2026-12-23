@@ -13,7 +13,7 @@ namespace UcteUc
     {
 #if UNITY_IOS && !UNITY_EDITOR
         [DllImport("__Internal")] static extern void _COPushRequest();
-        [DllImport("__Internal")] static extern void _COPushSchedule(double seconds, string title, string body);
+        [DllImport("__Internal")] static extern void _COPushSchedule(int slot, double seconds, string title, string body);
         [DllImport("__Internal")] static extern void _COPushCancel();
 #elif UNITY_ANDROID && !UNITY_EDITOR
         // v1.2 Android: Unity Mobile Notifications paketi (com.unity.mobile.notifications)
@@ -31,10 +31,10 @@ namespace UcteUc
             // Android 13+: bildirim izni (diger surumlerde hemen "izinli" doner)
             if (AndroidNotificationCenter.UserPermissionToPost != PermissionStatus.Allowed) new PermissionRequest();
         }
-        static void _COPushSchedule(double seconds, string title, string body)
+        static void _COPushSchedule(int slot, double seconds, string title, string body)
         {
             EnsureChannel();
-            AndroidNotificationCenter.CancelAllScheduledNotifications();
+            if (slot == 0) AndroidNotificationCenter.CancelAllScheduledNotifications();
             var n = new AndroidNotification { Title = title, Text = body, FireTime = DateTime.Now.AddSeconds(seconds) };
             AndroidNotificationCenter.SendNotification(n, Channel);
         }
@@ -44,7 +44,7 @@ namespace UcteUc
         }
 #else
         static void _COPushRequest() { }
-        static void _COPushSchedule(double seconds, string title, string body) { Debug.Log("Ucte Uc hatirlatma (editor): " + Mathf.RoundToInt((float)(seconds / 60)) + " dk sonra: " + body); }
+        static void _COPushSchedule(int slot, double seconds, string title, string body) { Debug.Log("Ucte Uc hatirlatma (editor) " + slot + ": " + Mathf.RoundToInt((float)(seconds / 60)) + " dk sonra: " + body); }
         static void _COPushCancel() { }
 #endif
         public const int Hour = 20;
@@ -62,9 +62,20 @@ namespace UcteUc
             var now = DateTime.Now;
             var at = now.Date.AddHours(Hour);
             if (UUSave.DailyDoneToday || at <= now.AddMinutes(5)) at = at.AddDays(1);
+            // v2.1: metin oyuncunun kaldigi yere gore; donmezse 3. ve 7. gun birer kez daha (sonra susar)
             int streak = UUSave.DailyStreakNow;
-            string body = streak > 0 ? UULoc.F("push.bodyStreak", streak) : UULoc.T("push.body");
-            _COPushSchedule((at - now).TotalSeconds, UULoc.T("push.title"), body);
+            _COPushSchedule(0, (at - now).TotalSeconds, UULoc.T("push.title"), streak > 0 ? UULoc.F("push.bodyStreak", streak) : Durum());
+            _COPushSchedule(1, (at.AddDays(2) - now).TotalSeconds, UULoc.T("push.t2"), Durum());
+            _COPushSchedule(2, (at.AddDays(6) - now).TotalSeconds, UULoc.T("push.t3"), UULoc.F("push.b3", UULevels.IsMaster(UUSave.level) ? UUSave.level - UULevels.Count : UUSave.level));
+        }
+
+        // haftanin dukkaninda odul bekliyorsa ya da dukkanin acilmasina az kaldiysa onu, degilse genel metni soyler
+        static string Durum()
+        {
+            int stop = UUJourney.CurrentStop, kalan = UUJourney.EndOf(stop) - UUSave.level + 1;
+            if (UUHafta.OdulVar) return UULoc.T("hf.toast");
+            if (kalan > 0 && kalan <= 10) return UULoc.F("push.b3", UUSave.level);
+            return UULoc.T("push.body");
         }
 
         // ilk gunluk cay bitince bir kez sorulur

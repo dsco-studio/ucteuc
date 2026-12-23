@@ -69,6 +69,32 @@ namespace UcteUc
                 PriceButton(mc.transform, UUStore.Price(UUStore.MasterId), new Vector2(1, 0), new Vector2(-170, 60), () => Buy(UUStore.MasterId));
                 y -= 330;
             }
+            // v2.1: reklamla bedava Akçe (gunde 3)
+            if (UUSave.FreeLeft > 0 && UUAds.RewardedReady)
+            {
+                var fc = UUUI.Card(content, "Bedava", new Vector2(880, 180), UUColors.A(UUColors.CreamDark, 0.9f), 0.15f);
+                var frt = (RectTransform)fc.transform.parent;
+                UUUI.Place(frt, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(880, 180), new Vector2(0.5f, 1));
+                var fi = UUUI.Icon(fc.transform, "video", new Vector2(110, 110), Color.white);
+                UUUI.Place(fi.rectTransform, new Vector2(0, 0.5f), new Vector2(90, 0), new Vector2(110, 110));
+                var ft = UUUI.Txt(fc.transform, UULoc2.T("shop.free"), 38, UUColors.Ink, true, TextAnchor.MiddleLeft);
+                UUUI.Place(ft.rectTransform, new Vector2(0, 1), new Vector2(170, -52), new Vector2(420, 50), new Vector2(0, 0.5f));
+                UUUI.Fit(ft, 24);
+                var fb = UUUI.Txt(fc.transform, UULoc2.F("shop.freeB", UUSave.FreeCoins, UUSave.FreeLeft), 26, UUColors.InkSoft, false, TextAnchor.UpperLeft);
+                UUUI.Place(fb.rectTransform, new Vector2(0, 1), new Vector2(170, -82), new Vector2(430, 80), new Vector2(0, 1));
+                UUUI.Fit(fb, 18);
+                var fbtn = UUUI.Btn(fc.transform, "Izle", new Vector2(230, 100), UUColors.Gold, () => UUAds.ShowRewarded(ok =>
+                {
+                    if (!ok) return;
+                    UUSave.TakeFree();
+                    UUAudio.Play("sfx_coin", 0.9f);
+                    UUApp.I.RefreshHome(); UUApp.I.Hud.Refresh();
+                    Close(() => Show());
+                }, "shop_free"));
+                UUUI.Place((RectTransform)fbtn.transform, new Vector2(1, 0.5f), new Vector2(-140, 0), new Vector2(230, 100));
+                UUUI.IconRow(fbtn.transform.Find("Yuz"), 52, UUColors.Ink, "@coin", "+" + UUSave.FreeCoins);
+                y -= 210;
+            }
             // reklamlari kaldir + seker paketleri (4 kucuk kart, 2 sutun)
             var list = new System.Collections.Generic.List<(string id, string icon, string title)>();
             if (!UUSave.noAds) list.Add((UUStore.NoAdsId, "video", UULoc.T("iap.noads")));

@@ -77,8 +77,41 @@ namespace UcteUc
             Boost("magnet", "magnet", x0 + gap * 2, d, () => Use("magnet", MagnetPrice, () => UUSave.bMagnet, v => UUSave.bMagnet = v, () => board.UseMagnet() > 0));
             Boost("side", "side", x0 + gap * 3, d, () => Use("side", SidePrice, () => UUSave.bGlass, v => UUSave.bGlass = v, () => board.CanSide && board.UseSide()));
 
-            board.Changed += Refresh;
+            board.Changed += Refresh; board.CoinGift += _ => AnimateCoinsTo(UUSave.coins);
             Refresh();
+        }
+
+        // ---------------- bolumun musterisi: portre + istedigi esya + kalan sabir + odul ----------------
+        RectTransform musKart; UUMusteri musSon; UUMusteri.Hal musHal; Text musSabir, musYazi; Image musDolgu; CanvasGroup musGrup; RectTransform musIstek;
+        void MusteriKur(UUMusteri m)
+        {
+            if (musKart != null) Destroy(musKart.gameObject); musKart = null; musSon = m; if (m == null) return; musHal = UUMusteri.Hal.Bekliyor;
+            var k = UUUI.Img(root, "MusteriKarti", UUArt.CardBg, UUColors.Cream); musKart = k.rectTransform; UUUI.Place(musKart, new Vector2(0.5f, 1), new Vector2(40, -264), new Vector2(660, 128)); musGrup = UUUI.Group(k.gameObject);
+            UUUI.Stretch(UUUI.Img(k.transform, "Cerceve", UUArt.CardBorder, UUColors.Gold).rectTransform);
+            var por = UUUI.Img(k.transform, "Portre", UUArt.Get("mus_" + m.yuz), Color.white); por.preserveAspect = true; UUUI.Place(por.rectTransform, new Vector2(0, 0.5f), new Vector2(-4, 16), new Vector2(178, 178));
+            musIstek = UUUI.Rect(k.transform, "Istek"); UUUI.Stretch(musIstek, 92, 0, 0, 0);
+            string esya = board.EsyaAdi(m.kind); var es = UUUI.Img(musIstek, "Esya", esya != null ? UUArt.Get(esya) : UUArt.Circle, Color.white); es.preserveAspect = true; UUUI.Place(es.rectTransform, new Vector2(0, 0.5f), new Vector2(72, 0), new Vector2(104, 104));
+            var uc = UUUI.Txt(musIstek, "x3", 44, UUColors.Ink, true); UUUI.Place(uc.rectTransform, new Vector2(0, 0.5f), new Vector2(160, 0), new Vector2(80, 70));
+            var kum = UUUI.Icon(musIstek, "hourglass", new Vector2(58, 58), Color.white); UUUI.Place(kum.rectTransform, new Vector2(0, 0.5f), new Vector2(244, 0), new Vector2(58, 58));
+            musSabir = UUUI.Txt(musIstek, "", 46, UUColors.TeaDark, true); UUUI.Place(musSabir.rectTransform, new Vector2(0, 0.5f), new Vector2(306, 0), new Vector2(80, 70));
+            var ok = UUUI.Icon(musIstek, "hintarrow", new Vector2(44, 44), UUColors.A(UUColors.InkSoft, 0.8f)); UUUI.Place(ok.rectTransform, new Vector2(0, 0.5f), new Vector2(370, 0), new Vector2(44, 44)); ok.rectTransform.localRotation = Quaternion.Euler(0, 0, 0);
+            var yu = UUUI.Icon(musIstek, "slot", new Vector2(80, 80), Color.white); UUUI.Place(yu.rectTransform, new Vector2(0, 0.5f), new Vector2(440, 0), new Vector2(80, 80)); var ar = UUUI.Txt(musIstek, "+1", 38, UUColors.Green, true); UUUI.Place(ar.rectTransform, new Vector2(0, 0.5f), new Vector2(512, 0), new Vector2(70, 60));
+            musYazi = UUUI.Txt(k.transform, "", 38, UUColors.Ink, true); UUUI.Stretch(musYazi.rectTransform, 170, 8, 24, 8); UUUI.Fit(musYazi, 22); musYazi.gameObject.SetActive(false); StartCoroutine(UUAnim.Punch(musKart, 0.12f, 0.4f));
+        }
+        void MusteriGuncelle()
+        {
+            var m = board.Musteri; if (m != musSon) MusteriKur(m); if (m == null || musKart == null) return;
+            musSabir.text = Mathf.Max(0, m.sabir).ToString(); musSabir.color = m.sabir <= 3 ? UUColors.Tea : UUColors.TeaDark;
+            if (m.hal == musHal) return; musHal = m.hal; musIstek.gameObject.SetActive(false); musYazi.gameObject.SetActive(true); musYazi.text = UULoc.T(m.hal == UUMusteri.Hal.Memnun ? "mus.memnun" : "mus.gitti");
+            if (m.hal == UUMusteri.Hal.Memnun) UUAudio.Play("sfx_found", 0.7f, 0f, 1.2f); bool cagri = m.hal == UUMusteri.Hal.Gitti && !m.cagrildi && UUAds.RewardedReady && board.G != null && KalanVar(m.kind); UUUI.Stretch(musYazi.rectTransform, 170, 8, cagri ? 270 : 24, 8);
+            if (cagri) { var b = UUUI.Btn(musKart, "Cagir", new Vector2(236, 92), UUColors.Gold, () => UUAds.ShowRewarded(ok => { if (!ok || board.Musteri != m || m.hal != UUMusteri.Hal.Gitti) return; m.GeriCagir(); musSon = null; MusteriGuncelle(); }, "customer_back")); UUUI.Place((RectTransform)b.transform, new Vector2(1, 0.5f), new Vector2(-136, 0), new Vector2(236, 92)); var l = UUUI.Label(b, UULoc.T("mus.cagir"), 28, UUColors.Ink); UUUI.Fit(l, 18); var v = UUUI.Icon(b.transform.Find("Yuz"), "adfilm", new Vector2(44, 44), Color.white); UUUI.CenterRow(v, l, 8, 206); }
+            StartCoroutine(MusteriGit(m, m.hal == UUMusteri.Hal.Memnun ? 2.6f : cagri ? 5.5f : 1.8f)); if (m.hal == UUMusteri.Hal.Memnun) StartCoroutine(UUAnim.Punch(musKart, 0.16f, 0.5f));
+        }
+        // istenen esyadan oyunda hala en az uc tane var mi?
+        bool KalanVar(int kind) { int n = board.G.CountInShelf(kind); for (int i = 0; i < board.G.tiles.Length; i++) if (board.G.alive[i] && board.G.tiles[i].kind == kind) n++; return n >= 3; }
+        IEnumerator MusteriGit(UUMusteri m, float bekle)
+        {
+            yield return UUTime.Wait(bekle); if (musSon != m || musKart == null || m.hal == UUMusteri.Hal.Bekliyor) yield break; var k = musKart; var g = musGrup; yield return UUAnim.Run(0.3f, t => { if (g != null) g.alpha = 1 - t; }); if (k != null) k.gameObject.SetActive(false);
         }
 
         void Boost(string key, string icon, float x, float d, System.Action a)
@@ -115,7 +148,7 @@ namespace UcteUc
 
         public void Refresh()
         {
-            if (board.Def == null || board.G == null) return;
+            if (board.Def == null || board.G == null) return; MusteriGuncelle();
             levelText.text = UULevels.Title(board.Def, board.LevelNumber);
             bool hard = UULevels.IsHard(board.Def);
             hardBadge.gameObject.SetActive(hard);

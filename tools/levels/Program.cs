@@ -5,33 +5,39 @@ using System.Linq;
 using System.Text;
 using UcteUc;
 
-// Kullanim: dotnet run -c Release -- <adet> <cikti.json> [rapor.txt]
+// Kullanim: dotnet out/levels.dll <son> <cikti.json> [rapor.txt] [ilk]   (parcalar birlestir.py ile birlesir)
 // Her bolum: geriye dogru uretilir (cozum garantili), bot 3 oyuncu tipiyle 200'er kez oynar, zorluk bandi yazilir.
 class P
 {
     static void Main(string[] a)
     {
         if (a.Length > 0 && a[0] == "test") { Test(); return; }
-        int count = a.Length > 0 ? int.Parse(a[0]) : 150; string outp = a.Length > 1 ? a[1] : "levels.json";
+        int count = a.Length > 0 ? int.Parse(a[0]) : 150; string outp = a.Length > 1 ? a[1] : "levels.json"; int first = a.Length > 3 ? int.Parse(a[3]) : 1;
         var sb = new StringBuilder("["); var rep = new StringBuilder("bolum karo tur katman acik hedef | dikkatli orta dikkatsiz | bant\n");
         int[] bands = new int[4];
-        for (int n = 1; n <= count; n++)
+        for (int n = first; n <= count; n++)
         {
             // dalga: 3 kolay, 2 zor, 1 kolay; her 10. bolum "zor bolum"
             int ph = (n - 1) % 6; bool hardDay = n % 10 == 0;
             // 21 Ara 2026 (kullanici): "oyun cok kolay, 5-10 kat zor olmali; ilk 10 bolum 2 dk surdu". Hedefler ve boyutlar buyutuldu:
             // 1 ogretici, 2-3 isinma, 4'ten itibaren kalabalik ve cok turlu tezgahlar; orta botun kazanma orani %50'nin altinda.
             bool late = n > 60;
-            double want = n == 1 ? 1.0 : n == 2 ? 0.95 : n == 3 ? 0.85 : n <= 6 ? 0.70 : n <= 9 ? 0.60
+            // 23 Ara 2026: ilk 5 bolum yumusatildi (asil zorluk 6. bolumde baslar); 16 kilit, 22 altin karo, 41 vitrin, 61 ip
+            double want = n == 1 ? 1.0 : n == 2 ? 0.98 : n == 3 ? 0.96 : n == 4 ? 0.92 : n == 5 ? 0.86 : n == 6 ? 0.70 : n <= 9 ? 0.60
                         : hardDay ? (late ? 0.10 : 0.15) : (ph == 3 || ph == 4) ? (late ? 0.22 : 0.30) : (late ? 0.40 : 0.50);      // orta oyuncunun hedef kazanma orani
             double prog = Math.Min(1.0, (n - 1) / 140.0);
+            bool cz = n > 90 && hardDay;
+            int kilit = n == 16 ? 1 : n > 16 && n % 4 == 0 ? 1 + (n > 120 ? 1 : 0) + (n > 300 ? 1 : 0) : cz ? 1 : 0;
+            int vitrin = n == 41 ? 1 : n > 41 && n % 4 == 2 ? 1 + (n > 160 ? 1 : 0) + (n > 340 ? 1 : 0) : cz && n % 20 == 0 ? 1 : 0;
+            int ip = n == 61 ? 1 : n > 61 && n % 4 == 1 ? 1 + (n > 200 ? 1 : 0) + (n > 400 ? 1 : 0) : cz && n % 20 == 10 ? 1 : 0;
+            bool altin = n == 22 || n > 22 && n % 3 == 1;
             UULevel best = null; double bestErr = 9, bw = 0; double[] bestW = null; string bestInfo = "";
-            for (int attempt = 0; attempt < 60 && bestErr > 0.05; attempt++)
+            for (int attempt = 0; attempt < 160 && bestErr > 0.05; attempt++)
             {
                 var rng = new Random(n * 1000 + attempt);
                 double hard = Math.Max(0, Math.Min(1, (1 - want) * 1.6 + (attempt % 12) * 0.06 - 0.2));
-                int layers = n == 1 ? 1 : n == 2 ? 2 : n == 3 ? 3 : Math.Min(5, 3 + (int)Math.Round(prog * 1.5 + hard * 1.0));
-                int groups = n == 1 ? 5 : n == 2 ? 8 : n == 3 ? 12 : n < 10 ? 14 + (n - 4) * 2 + rng.Next(2) : (int)Math.Round(24 + prog * 22 + hard * 6 + rng.Next(3));
+                int layers = n == 1 ? 1 : n == 2 ? 2 : n <= 5 ? 3 : Math.Min(5, 3 + (int)Math.Round(prog * 1.5 + hard * 1.0));
+                int groups = n == 1 ? 5 : n == 2 ? 8 : n == 3 ? 10 : n == 4 ? 11 : n == 5 ? 13 : n < 10 ? 14 + (n - 4) * 2 + rng.Next(2) : (int)Math.Round(24 + prog * 22 + hard * 6 + rng.Next(3));
                 int kinds = n <= 2 ? 3 + n : Math.Min(16, Math.Max(6, (int)Math.Round(groups * (0.40 + 0.30 * hard))));
                 int maxOpen = n <= 2 ? 1 : hard < 0.25 ? 2 : 3;
                 double spread = n <= 2 ? 0.15 : 0.25 + 0.6 * hard;
@@ -40,16 +46,18 @@ class P
                 if (Cap(cols, layers) < tiles) { layers++; if (Cap(cols, layers) < tiles) continue; }
                 var lay = UUGen.Layout(tiles, layers, cols, rng); if (lay == null) continue;
                 var lv = UUGen.Assign(lay, kinds, maxOpen, spread, rng); if (lv == null) continue;
-                var w = new[] { Rate(lv, 0.02, n), Rate(lv, 0.08, n + 7), Rate(lv, 0.18, n + 13) };
-                double err = Math.Abs(w[1] - want);
-                if (err < bestErr) { bestErr = err; best = lv; bestW = w; bw = w[1]; bestInfo = $"{tiles} {kinds} {layers} {maxOpen}"; }
+                if (kilit + ip + vitrin > 0 || altin) if (!UUGen.Obstacles(lv, kilit, ip, vitrin, altin, rng)) continue;
+                double kaba = Rate(lv, 0.08, n + 7, 50); if (Math.Abs(kaba - want) > Math.Min(0.22, bestErr + 0.06)) continue;   // hizli eleme
+                double orta = Rate(lv, 0.08, n + 7, 200), err = Math.Abs(orta - want);
+                if (err < bestErr) { bestErr = err; best = lv; bw = orta; bestInfo = $"{tiles} {kinds} {layers} {maxOpen} k{kilit}i{ip}v{vitrin}"; }
             }
             if (best == null) throw new Exception("uretilemedi: " + n);
-            best.number = n; best.band = bw >= 0.60 ? 0 : bw >= 0.40 ? 1 : bw >= 0.22 ? 2 : 3; bands[best.band]++;
+            bestW = new[] { Rate(best, 0.02, n, 200), bw, Rate(best, 0.18, n + 13, 200) }; best.number = n; best.band = bw >= 0.60 ? 0 : bw >= 0.40 ? 1 : bw >= 0.22 ? 2 : 3; bands[best.band]++;
             rep.Append($"{n,3} {bestInfo} {want:0.00} | {bestW[0]:0.00} {bestW[1]:0.00} {bestW[2]:0.00} | {best.band}\n");
-            if (n > 1) sb.Append(',');
+            if (n > first) sb.Append(',');
             sb.Append("{\"n\":").Append(n).Append(",\"c\":").Append(best.capacity).Append(",\"b\":").Append(best.band).Append(",\"t\":[")
-              .Append(string.Join(",", best.tiles.Select(t => $"[{t.x},{t.y},{t.z},{t.kind}]"))).Append("]}\n");
+              .Append(string.Join(",", best.tiles.Select(t => $"[{t.x},{t.y},{t.z},{t.kind}]"))).Append("]");
+            var ob = new List<string>(); for (int i = 0; i < best.tiles.Length; i++) if (best.tiles[i].ob != 0) ob.Add(i + "," + best.tiles[i].ob + "," + best.tiles[i].p); if (ob.Count > 0) sb.Append(",\"o\":[").Append(string.Join(",", ob)).Append("]"); sb.Append("}\n");
         }
         sb.Append("]"); File.WriteAllText(outp, sb.ToString());
         rep.Append($"bantlar: kolay {bands[0]}, orta {bands[1]}, zor {bands[2]}, cok zor {bands[3]}\n");
@@ -89,9 +97,9 @@ class P
         Console.WriteLine($"oz sinama: {ok}/{total} tutarli, {shufWin} kazanildi");
     }
     static int Cap(int cols, int layers) { int s = 0; for (int z = 0; z < layers; z++) s += Math.Max(0, cols - z) * Math.Max(0, cols + 1 - z); return s; }
-    static double Rate(UULevel lv, double careless, int seed)
+    static double Rate(UULevel lv, double careless, int seed, int N)
     {
-        var rng = new Random(seed * 77 + 1); int win = 0; const int N = 200;
+        var rng = new Random(seed * 77 + 1); int win = 0;
         for (int i = 0; i < N; i++) if (UUOyuncuBot.Play(lv, rng, careless)) win++;
         return win / (double)N;
     }

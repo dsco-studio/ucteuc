@@ -7,7 +7,9 @@ namespace UcteUc
     // URETILMIS TABLO: tools/loc/uu_metinler.py (Ucte Uc). Yeni metni oraya 4 dilli ekleyip betigi calistir.
     public static class UULoc
     {
-        public static readonly string[] Langs = { "tr", "en", "de", "az" };
+        public static readonly string[] Langs = { "tr", "en", "de", "az", "es", "fr", "it", "pt" };
+        // dil seciminde gorunen adlar (dilin kendi yaziminda)
+        public static readonly string[] LangNames = { "Türkçe", "English", "Deutsch", "Azərbaycanca", "Español", "Français", "Italiano", "Português" };
 
         static string cachedLang;
         static int cachedIdx;
@@ -42,6 +44,10 @@ namespace UcteUc
             {
                 case SystemLanguage.Turkish: return "tr";
                 case SystemLanguage.German: return "de";
+                case SystemLanguage.Spanish: return "es";
+                case SystemLanguage.French: return "fr";
+                case SystemLanguage.Italian: return "it";
+                case SystemLanguage.Portuguese: return "pt";
             }
             try
             {
@@ -167,7 +173,7 @@ namespace UcteUc
             { "usta.daily", new[] { "Bugünün bulmacası seni bekliyor, hadi başlayalım!", "Today's puzzle is waiting, let's get started!", "Das Tagesrätsel wartet, los geht's!", "Bugünün tapmacası səni gözləyir, gəl başlayaq!" } },
             { "usta.dailyDone", new[] { "Bugünün bulmacası tamam! Yarın yenisi gelecek.", "Today's puzzle is done! A new one comes tomorrow.", "Das Tagesrätsel ist geschafft! Morgen kommt ein neues.", "Bugünün tapmacası tamamdır! Sabah yenisi gələcək." } },
             { "mile.t150", new[] { "Çarşının ustası oldun!", "You're a Bazaar Master!", "Du bist Basarmeister!", "Bazarın ustası oldun!" } },
-            { "mile.b150", new[] { "Sekiz dükkânın hepsini bitirdin! Usta modu açıldı: karışık tezgâhlar ve daha zor dizilişler seni bekliyor.", "You've finished all eight shops! Master mode is open: mixed counters and tougher layouts await.", "Du hast alle acht Läden geschafft! Der Meistermodus ist offen: gemischte Theken und schwierigere Aufbauten warten.", "Səkkiz dükanın hamısını bitirdin! Usta rejimi açıldı: qarışıq piştaxtalar və daha çətin düzülüşlər səni gözləyir." } },
+            { "mile.b150", new[] { "Çarşının bütün dükkânlarını bitirdin! Usta modu açıldı: karışık tezgâhlar ve daha zor dizilişler seni bekliyor.", "You've finished every shop! Master mode is open: mixed counters and tougher layouts await.", "Du hast alle Läden geschafft! Der Meistermodus ist offen: gemischte Theken und schwierigere Aufbauten warten.", "Səkkiz dükanın hamısını bitirdin! Usta rejimi açıldı: qarışıq piştaxtalar və daha çətin düzülüşlər səni gözləyir." } },
             { "map.count", new[] { "{0} / {1} bölüm", "{0} / {1} levels", "{0} / {1} Level", "{0} / {1} bölmə" } },
             { "map.hint", new[] { "Bitirdiğin bölüme dokun, tekrar oyna ve yıldız topla", "Tap a finished level to replay it and collect stars", "Tippe auf ein geschafftes Level, spiele es erneut und sammle Sterne", "Bitirdiyin bölməyə toxun, yenidən oyna və ulduz topla" } },
             { "pre.apprentice", new[] { "Çırak", "Apprentice", "Lehrling", "Şagird" } },
@@ -269,7 +275,7 @@ namespace UcteUc
             { "ach.l240.t", new[] { "Yüz Tezgâh", "A Hundred Counters", "Hundert Theken", "Yüz Piştaxta" } },
             { "ach.l240.d", new[] { "100 bölüm bitir", "Finish 100 levels", "Schaffe 100 Level", "100 bölmə bitir" } },
             { "ach.l480.t", new[] { "Çarşı Ustası", "Bazaar Master", "Basarmeister", "Bazar Ustası" } },
-            { "ach.l480.d", new[] { "150 bölümün hepsini bitir", "Finish all 150 levels", "Schaffe alle 150 Level", "150 bölmənin hamısını bitir" } },
+            { "ach.l480.d", new[] { "150 bölüm bitir", "Finish 150 levels", "Schaffe 150 Level", "150 bölmə bitir" } },
             { "ach.s100.t", new[] { "Yıldız Toplayıcı", "Star Collector", "Sternesammler", "Ulduz Toplayan" } },
             { "ach.s100.d", new[] { "100 yıldız kazan", "Earn 100 stars", "Sammle 100 Sterne", "100 ulduz qazan" } },
             { "ach.s500.t", new[] { "Yıldız Yağmuru", "Star Shower", "Sternenregen", "Ulduz Yağışı" } },
@@ -364,6 +370,41 @@ namespace UcteUc
             { "shop.y_cauldron", new[] { "Bakır kazan", "Copper cauldron", "Kupferkessel", "Mis qazan" } },
             { "shop.y_awning", new[] { "Çizgili tente", "Striped awning", "Gestreifte Markise", "Zolaqlı çardaq" } },
             { "shop.y_wringer", new[] { "Antika halı sıkacağı", "Antique rug wringer", "Antike Teppichmangel", "Antik xalça sıxacağı" } },
+            { "ob.kilit", new[] { "Kilitli! Önce anahtarlı karoyu al.", "Locked! Pick the tile with the key first.", "Verschlossen! Nimm zuerst die Kachel mit dem Schlüssel.", "Kilidlidir! Əvvəl açarlı daşı götür." } },
+            { "ob.vitrin", new[] { "Vitrin kapalı: {0} üçlü daha yap.", "Glass case closed: make {0} more triples.", "Vitrine geschlossen: noch {0} Dreier.", "Vitrin bağlıdır: daha {0} üçlük et." } },
+            { "ob.ip", new[] { "İpin öbür ucu kapalı, önce onun üstünü aç.", "The other end is covered. Clear what's on top of it first.", "Das andere Ende ist verdeckt. Räum erst frei, was darauf liegt.", "İpin o biri ucu örtülüdür, əvvəl onun üstünü aç." } },
+            { "ob.altin", new[] { "Altın karo: +{0} Akçe", "Golden tile: +{0} Akçe", "Goldkachel: +{0} Akçe", "Qızıl daş: +{0} Akçe" } },
+            { "mus.memnun", new[] { "Teşekkürler! Rafına bir yuva ekledim.", "Thank you! I've added a slot to your shelf.", "Danke! Dein Regal hat jetzt ein Fach mehr.", "Sağ ol! Rəfinə bir yuva əlavə etdim." } },
+            { "mus.gitti", new[] { "Müşteri bekleyemedi, gitti.", "The customer couldn't wait and left.", "Der Kunde konnte nicht warten und ging.", "Müştəri gözləyə bilmədi, getdi." } },
+            { "mus.cagir", new[] { "Geri çağır", "Call back", "Zurückrufen", "Geri çağır" } },
+            { "tn.mus.t", new[] { "Müşterin var!", "You have a customer!", "Kundschaft!", "Müştərin var!" } },
+            { "tn.mus.b", new[] { "Müşterinin istediği eşyayı sabrı bitmeden üçle. Bahşişini alırsın, rafın da bu bölümde 8 yuvalı olur!", "Match three of the item the customer wants before their patience runs out. You get a tip, and your shelf has 8 slots for this level!", "Sammle drei vom gewünschten Stück, bevor die Geduld endet. Du bekommst Trinkgeld und in diesem Level 8 Regalfächer!", "Müştərinin istədiyi əşyanı səbri bitmədən üçlə. Bəxşişini alırsan, rəfin də bu bölmədə 8 yuvalı olur!" } },
+            { "tn.kilit.t", new[] { "Zincirli karo", "Chained tile", "Kettenkachel", "Zəncirli daş" } },
+            { "tn.kilit.b", new[] { "Zincirli karo alınamaz. Anahtarlı karoyu rafa koyunca kilidi açılır.", "You can't pick a chained tile. Put the tile with the key on the shelf to unlock it.", "Eine Kettenkachel lässt sich nicht nehmen. Leg die Kachel mit dem Schlüssel ins Regal, um sie zu öffnen.", "Zəncirli daş götürülmür. Açarlı daşı rəfə qoyanda kilidi açılır." } },
+            { "tn.altin.t", new[] { "Altın karo", "Golden tile", "Goldkachel", "Qızıl daş" } },
+            { "tn.altin.b", new[] { "Altın karoyu bir üçlüye kat, keseye +8 Akçe düşsün.", "Use the golden tile in a triple and earn +8 Akçe.", "Nutze die Goldkachel in einem Dreier und kassiere +8 Akçe.", "Qızıl daşı bir üçlüyə qat, kisənə +8 Akçe düşsün." } },
+            { "tn.cuval.t", new[] { "Çuvallı karo", "Sacked tile", "Sackkachel", "Kisəli daş" } },
+            { "tn.cuval.b", new[] { "İçinde ne olduğunu kimse bilmez! Üstündeki karolar kalkınca çuval da açılır.", "Nobody knows what's inside! Clear the tiles on top and the sack opens.", "Niemand weiß, was drin ist! Räum die Kacheln darauf weg, dann öffnet sich der Sack.", "İçində nə olduğunu heç kim bilmir! Üstündəki daşlar qalxanda kisə də açılır." } },
+            { "tn.vitrin.t", new[] { "Vitrin camı", "Glass case", "Vitrine", "Vitrin şüşəsi" } },
+            { "tn.vitrin.b", new[] { "Camın üstündeki altın sayısı kadar üçlü yap, vitrin açılsın.", "Make as many triples as there are coins on the glass to open the case.", "Bilde so viele Dreier, wie Münzen auf dem Glas sind, dann öffnet sie sich.", "Şüşənin üstündəki qızıl sayı qədər üçlük et, vitrin açılsın." } },
+            { "tn.ip.t", new[] { "İple bağlı ikili", "Tied pair", "Verschnürtes Paar", "İplə bağlı cüt" } },
+            { "tn.ip.b", new[] { "Birbirine bağlı iki karo rafa birlikte gider. İki boş yuvan olduğundan emin ol!", "Two tied tiles go to the shelf together. Make sure you have two free slots!", "Zwei verschnürte Kacheln wandern zusammen ins Regal. Achte auf zwei freie Fächer!", "Bir-birinə bağlı iki daş rəfə birlikdə gedir. İki boş yuvan olduğuna əmin ol!" } },
+            { "hf.btn", new[] { "Haftalık", "Weekly", "Woche", "Həftəlik" } },
+            { "hf.title", new[] { "Haftanın Dükkânı", "Shop of the Week", "Laden der Woche", "Həftənin Dükanı" } },
+            { "hf.body", new[] { "Bu hafta çarşının gözdesi: {0}! Onun eşyalarından yaptığın her üçlü pazar tezgâhını doldurur.", "This week's favourite: {0}! Every triple of its items fills the market stall.", "Liebling der Woche: {0}! Jeder Dreier mit seinen Sachen füllt den Marktstand.", "Bu həftə bazarın gözdəsi: {0}! Onun əşyalarından etdiyin hər üçlük piştaxtanı doldurur." } },
+            { "hf.left", new[] { "Yeni dükkâna {0} gün", "New shop in {0} days", "Neuer Laden in {0} Tagen", "Yeni dükana {0} gün" } },
+            { "hf.last", new[] { "Son gün!", "Last day!", "Letzter Tag!", "Son gün!" } },
+            { "hf.full", new[] { "Tezgâh doldu!", "The stall is full!", "Der Stand ist voll!", "Piştaxta doldu!" } },
+            { "hf.toast", new[] { "Haftanın Dükkânı: ödülün hazır!", "Shop of the Week: your reward is ready!", "Laden der Woche: deine Belohnung ist da!", "Həftənin Dükanı: mükafatın hazırdır!" } },
+            { "hf.iki", new[] { "2 kat ilerleme", "Double progress", "Doppelt so schnell", "2 qat irəliləyiş" } },
+            { "hf.ikiAcik", new[] { "2 kat açık: {0} üçlü", "Double on: {0} triples", "Doppelt: noch {0} Dreier", "2 qat açıqdır: {0} üçlük" } },
+            { "set.big", new[] { "Büyük yazı", "Larger text", "Größere Schrift", "Böyük yazı" } },
+            { "push.t2", new[] { "Çarşı seni özledi", "The bazaar misses you", "Der Basar vermisst dich", "Bazar səni darıxdı" } },
+            { "push.b2", new[] { "Müşteriler sepetlerini bekliyor. Bir uğrasan?", "Customers are waiting for their baskets. Drop by?", "Die Kunden warten auf ihre Körbe. Schau vorbei!", "Müştərilər səbətlərini gözləyir. Bir baş çək!" } },
+            { "push.t3", new[] { "Hayri Usta tezgâhı topladı", "Master Hayri tidied your counter", "Meister Hayri hat aufgeräumt", "Hayri Usta piştaxtanı yığışdırdı" } },
+            { "push.b3", new[] { "{0}. bölüm bıraktığın yerde seni bekliyor.", "Level {0} is right where you left it.", "Level {0} wartet genau dort, wo du aufgehört hast.", "{0}. bölmə qoyduğun yerdə səni gözləyir." } },
+            { "shop.free", new[] { "Bedava Akçe", "Free Akçe", "Gratis-Akçe", "Pulsuz Akçe" } },
+            { "shop.freeB", new[] { "Kısa bir reklam izle, +{0} Akçe al. Bugün kalan: {1}", "Watch a short ad, get +{0} Akçe. Left today: {1}", "Kurze Werbung ansehen, +{0} Akçe. Heute übrig: {1}", "Qısa reklama bax, +{0} Akçe al. Bu gün qalan: {1}" } },
         };
 
         static readonly string[][] months =
@@ -372,6 +413,10 @@ namespace UcteUc
             new[] { "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December" },
             new[] { "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember" },
             new[] { "yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr" },
+            new[] { "enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre" },
+            new[] { "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre" },
+            new[] { "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre" },
+            new[] { "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro" },
         };
         static readonly string[][] days =
         {
@@ -379,6 +424,10 @@ namespace UcteUc
             new[] { "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday" },
             new[] { "Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag" },
             new[] { "bazar", "bazar ertəsi", "çərşənbə axşamı", "çərşənbə", "cümə axşamı", "cümə", "şənbə" },
+            new[] { "domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado" },
+            new[] { "dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi" },
+            new[] { "domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato" },
+            new[] { "domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado" },
         };
 
         // kulturden bagimsiz tarih (iOS'ta kultur verisi kirpilabilir)
@@ -390,6 +439,10 @@ namespace UcteUc
                 case 1: return days[1][dw] + ", " + months[1][m] + " " + d.Day;
                 case 2: return days[2][dw] + ", " + d.Day + ". " + months[2][m];
                 case 3: return d.Day + " " + months[3][m] + ", " + days[3][dw];
+                case 4: return days[4][dw] + ", " + d.Day + " de " + months[4][m];
+                case 5: return days[5][dw] + " " + d.Day + " " + months[5][m];
+                case 6: return days[6][dw] + " " + d.Day + " " + months[6][m];
+                case 7: return days[7][dw] + ", " + d.Day + " de " + months[7][m];
                 default: return d.Day + " " + months[0][m] + " " + days[0][dw];
             }
         }
@@ -403,6 +456,10 @@ namespace UcteUc
                 case 1: return months[1][m] + " " + d.Day;
                 case 2: return d.Day + ". " + months[2][m];
                 case 3: return d.Day + " " + months[3][m];
+                case 4: return d.Day + " de " + months[4][m];
+                case 5: return d.Day + " " + months[5][m];
+                case 6: return d.Day + " " + months[6][m];
+                case 7: return d.Day + " de " + months[7][m];
                 default: return d.Day + " " + months[0][m];
             }
         }
@@ -411,6 +468,7 @@ namespace UcteUc
         {
             if (!t.TryGetValue(key, out var v)) return key;
             int i = Idx;
+            if (i >= 4 && UULocEk.T.TryGetValue(key, out var e)) return e[i - 4];
             return i < v.Length && !string.IsNullOrEmpty(v[i]) ? v[i] : v[1];
         }
 

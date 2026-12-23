@@ -19,7 +19,7 @@ namespace UcteUc
     {
         public const int ShopSize = 20;           // dukkan basina bolum
         public const int ItemsPerShop = 12;
-        public static readonly int[] StopEnd = { 20, 40, 60, 80, 100, 120, 140, 150 };   // dukkan (durak) son bolumleri
+        public static readonly int[] StopEnd = { 20, 40, 60, 80, 100, 120, 140, 160, 200, 240, 280, 320, 360, 400, 450, 500 };   // dukkan (durak) son bolumleri
         public static readonly string[] Shops = { "cay", "lokum", "nazar", "bakir", "baharat", "cini", "kahve", "hali" };
 
         static UULevel[] all;
@@ -32,8 +32,9 @@ namespace UcteUc
             var ta = Resources.Load<TextAsset>("Levels/levels");
             if (ta != null)
             {
-                foreach (var part in ta.text.Split('{'))
+                foreach (var ham in ta.text.Split('{'))
                 {
+                    string part = ham; List<int> ob = null; int oi = ham.IndexOf("\"o\""); if (oi >= 0) { ob = Sayilar(ham.Substring(oi + 3)); part = ham.Substring(0, oi); }
                     var nums = new List<int>(); int cur = 0; bool has = false, neg = false;
                     foreach (char ch in part)
                     {
@@ -44,11 +45,14 @@ namespace UcteUc
                     if (nums.Count < 7) continue;
                     var lv = new UULevel { number = nums[0], capacity = nums[1], band = nums[2], tiles = new UUTile[(nums.Count - 3) / 4] };
                     for (int i = 0; i < lv.tiles.Length; i++) lv.tiles[i] = new UUTile(nums[3 + i * 4], nums[4 + i * 4], nums[5 + i * 4], nums[6 + i * 4]);
+                    if (ob != null) for (int i = 0; i + 2 < ob.Count; i += 3) { lv.tiles[ob[i]].ob = (byte)ob[i + 1]; lv.tiles[ob[i]].p = (short)ob[i + 2]; }
                     list.Add(lv);
                 }
             }
             all = list.ToArray();
         }
+
+        static List<int> Sayilar(string s) { var l = new List<int>(); int cur = 0; bool has = false; foreach (char ch in s) { if (ch >= '0' && ch <= '9') { cur = cur * 10 + (ch - '0'); has = true; } else { if (has) l.Add(cur); cur = 0; has = false; } } if (has) l.Add(cur); return l; }
 
         public static int Count { get { EnsureLoaded(); return Mathf.Max(1, all.Length); } }
         public static bool IsMaster(int number) => number > Count;
@@ -111,7 +115,8 @@ namespace UcteUc
         }
 
         // ---- dukkan ve esya gorselleri ----
-        public static int ShopOf(int number) => Mathf.Clamp((Mathf.Max(1, number) - 1) / ShopSize, 0, Shops.Length - 1);
+        public const int IlkTur = 160;            // 8 dukkanin esyalari ilk turda 20'ser bolum; sonra 20'ser bolumle yeniden doner (butun esyalar karisik)
+        public static int ShopOf(int number) => number <= IlkTur ? Mathf.Clamp((Mathf.Max(1, number) - 1) / ShopSize, 0, Shops.Length - 1) : (number - IlkTur - 1) / ShopSize % Shops.Length;
         public static string ItemName(int shop, int index) => "es_" + Shops[shop] + "_" + index.ToString("00");
 
         // baska dukkanlarin esyalariyla karisinca benzesenler (ikinci kara kedi, mavi-beyaz cini kaplar): yalniz kendi dukkaninda cikar
@@ -127,11 +132,12 @@ namespace UcteUc
             for (int i = 0; i < ItemsPerShop; i++) own.Add(ItemName(shop, i));
             Shuffle(own, rng); pool.AddRange(own);
             var older = new List<string>();
-            for (int s = 0; s < Shops.Length; s++) if (s != shop && (s < shop || number <= 0 || IsMaster(number))) for (int i = 0; i < ItemsPerShop; i++) if (!NoMix.Contains(Shops[s] + i)) older.Add(ItemName(s, i));
+            for (int s = 0; s < Shops.Length; s++) if (s != shop && (s < shop || number <= 0 || number > IlkTur)) for (int i = 0; i < ItemsPerShop; i++) if (!NoMix.Contains(Shops[s] + i)) older.Add(ItemName(s, i));
             if (older.Count == 0) for (int i = 0; i < ItemsPerShop; i++) older.Add(ItemName((shop + 1) % Shops.Length, i));   // ilk dukkanda 12'den fazla tur gerekirse
             Shuffle(older, rng); pool.AddRange(older);
             var res = new string[kinds];
             for (int k = 0; k < kinds; k++) res[k] = pool[k % pool.Count];
+            if (number <= 0 || number > 10) UUHafta.Kat(res, NoMix, rng);
             return res;
         }
 

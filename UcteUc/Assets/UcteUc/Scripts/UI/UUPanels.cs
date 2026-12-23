@@ -687,15 +687,11 @@ namespace UcteUc
             y -= step;
             Toggle(UULoc.T("set.motion"), "motion", y, () => UUSave.reduceMotion, v => { UUSave.reduceMotion = v; });
             y -= step;
+            Toggle(UULoc.T("set.big"), "book", y, () => UUSave.big, v => { UUSave.big = v; UUSave.Save(); UUApp.I.OnLanguageChanged(); Close(() => Show(fromGame)); });
+            y -= step;
             Toggle(UULoc.T("set.remind"), "daily", y, () => UUSave.remind, v => { UUSave.remind = v; UUPush.OnSettingChanged(v); });
             y -= step;
-            Row(UULoc.T("set.lang"), "globe", y, UULoc.T("set.langName"), () =>
-            {
-                UUSave.lang = UULoc.NextLang(UUSave.lang);
-                UUSave.Save();
-                UUApp.I.OnLanguageChanged();
-                Close(() => Show(fromGame));
-            });
+            Row(UULoc.T("set.lang"), "globe", y, UULoc.LangNames[UULoc.Idx], () => Close(() => UUDilPanel.Show(fromGame)));
             y -= step;
             Row(UULoc.T("set.stats"), "stats", y, "›", () => Close(() => UUStatsPanel.Show()));
             y -= step;
