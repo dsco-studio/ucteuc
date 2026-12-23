@@ -201,7 +201,7 @@ namespace UcteUc
         // ---- bolum oncesi guclendiriciler (Cirak: basta 2 ucluyu toplar; Bereket: raf 8 yuva) ----
         public const int ApprenticeLevel = 20, SlotLevel = 25, ApprenticePrice = 150, SlotPrice = 200;
         public static bool SelApprentice, SelSlot;
-        class Pre { public RectTransform rt; public Image ring, badge; public Text badgeText, label; public Image icon; }
+        class Pre { public RectTransform rt; public Image ring, badge, zemin; public Text badgeText, label; public Image icon; }
         Pre preA, preS;
 
         Pre PreChip(string name, string icon, float x, int kind)
@@ -214,8 +214,12 @@ namespace UcteUc
             p.ring.raycastTarget = false;
             UUUI.Stretch(p.ring.rectTransform, -12, -12, -12, -12);
             p.badgeText = UUUI.Badge(b.transform.Find("Yuz"), UUColors.Tea, UUColors.Cream, out p.badge);
+            // etiket acik tas zeminde soluk kaliyordu: altina lacivert hap
+            p.zemin = UUUI.Img(p.rt, "EtiketZemin", UUArt.Pill, UUColors.A(UUColors.Night, 0.88f));
+            p.zemin.raycastTarget = false;
+            UUUI.Place(p.zemin.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -28), new Vector2(150, 42));
             p.label = UUUI.Txt(p.rt, "", 26, UUColors.Cream, true);
-            UUUI.Place(p.label.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -26), new Vector2(190, 40));
+            UUUI.Place(p.label.rectTransform, new Vector2(0.5f, 0), new Vector2(0, -27), new Vector2(176, 40));
             p.label.resizeTextForBestFit = true; p.label.resizeTextMinSize = 16; p.label.resizeTextMaxSize = 26;
             var sh = p.label.gameObject.AddComponent<Shadow>(); sh.effectColor = new Color(0, 0, 0, 0.6f); sh.effectDistance = new Vector2(0, -2);
             return p;
@@ -256,6 +260,7 @@ namespace UcteUc
             p.badge.color = stock > 0 ? UUColors.Tea : UUColors.GoldDark;
             p.badgeText.text = stock > 0 ? stock.ToString() : "+";
             p.label.text = locked ? UULoc.F("pre.lockedShort", kind == 0 ? ApprenticeLevel : SlotLevel) : UULoc.T(kind == 0 ? "pre.apprentice" : "pre.slot");
+            p.zemin.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(p.label.preferredWidth + 34, 96, 206), 42);
             UUUI.Group(p.rt.gameObject).alpha = locked ? 0.55f : 1f;
         }
 
