@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 
-SHOPS = ["cay", "lokum", "nazar", "bakir", "baharat", "cini", "kahve", "hali"]
+SHOPS = ["cay", "lokum", "nazar", "bakir", "baharat", "cini", "kahve", "hali", "kuyum", "saat", "sahaf", "cicek", "firin", "antika", "oyuncak", "kervan"]
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "../../UcteUc/Assets/UcteUc/Resources/Art")
 META = os.path.join(OUT, "fx_glow.png.meta")

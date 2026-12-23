@@ -20,7 +20,7 @@ namespace UcteUc
         public const int ShopSize = 20;           // dukkan basina bolum
         public const int ItemsPerShop = 12;
         public static readonly int[] StopEnd = { 20, 40, 60, 80, 100, 120, 140, 160, 200, 240, 280, 320, 360, 400, 450, 500 };   // dukkan (durak) son bolumleri
-        public static readonly string[] Shops = { "cay", "lokum", "nazar", "bakir", "baharat", "cini", "kahve", "hali" };
+        public static readonly string[] Shops = { "cay", "lokum", "nazar", "bakir", "baharat", "cini", "kahve", "hali", "kuyum", "saat", "sahaf", "cicek", "firin", "antika", "oyuncak", "kervan" };   // UUJourney duraklariyla ayni sira
 
         static UULevel[] all;
         static readonly Dictionary<int, LevelDef> cache = new Dictionary<int, LevelDef>();
@@ -115,12 +115,16 @@ namespace UcteUc
         }
 
         // ---- dukkan ve esya gorselleri ----
-        public const int IlkTur = 160;            // 8 dukkanin esyalari ilk turda 20'ser bolum; sonra 20'ser bolumle yeniden doner (butun esyalar karisik)
-        public static int ShopOf(int number) => number <= IlkTur ? Mathf.Clamp((Mathf.Max(1, number) - 1) / ShopSize, 0, Shops.Length - 1) : (number - IlkTur - 1) / ShopSize % Shops.Length;
+        // 16 dukkan, her birinin 12 kendi esyasi; bolumde once o dukkanin esyalari, sonra daha once gezilen dukkanlardan karisim
+        public static int ShopOf(int number)
+        {
+            if (number > Count && Count > 0) return (number - Count - 1) / ShopSize % Shops.Length;   // Usta modu: 20 bolumde bir baska dukkan
+            for (int i = 0; i < StopEnd.Length; i++) if (number <= StopEnd[i]) return Mathf.Min(i, Shops.Length - 1); return Shops.Length - 1;
+        }
         public static string ItemName(int shop, int index) => "es_" + Shops[shop] + "_" + index.ToString("00");
 
         // baska dukkanlarin esyalariyla karisinca benzesenler (ikinci kara kedi, mavi-beyaz cini kaplar): yalniz kendi dukkaninda cikar
-        static readonly HashSet<string> NoMix = new HashSet<string> { "cini10", "baharat11", "kahve11", "bakir8", "lokum8", "cay11" };
+        static readonly HashSet<string> NoMix = new HashSet<string> { "cini10", "baharat11", "kahve11", "bakir8", "lokum8", "cay11", "kahve10", "saat0", "saat5", "sahaf10", "kuyum6", "kervan10" };
 
         // Bolumdeki tur numaralarini esya gorsellerine esler: once o dukkanin 12 esyasi, sonra onceki dukkanlardan.
         public static string[] ItemsFor(int number, int kinds)
@@ -132,7 +136,7 @@ namespace UcteUc
             for (int i = 0; i < ItemsPerShop; i++) own.Add(ItemName(shop, i));
             Shuffle(own, rng); pool.AddRange(own);
             var older = new List<string>();
-            for (int s = 0; s < Shops.Length; s++) if (s != shop && (s < shop || number <= 0 || number > IlkTur)) for (int i = 0; i < ItemsPerShop; i++) if (!NoMix.Contains(Shops[s] + i)) older.Add(ItemName(s, i));
+            for (int s = 0; s < Shops.Length; s++) if (s != shop && (s < shop || number <= 0 || number > Count)) for (int i = 0; i < ItemsPerShop; i++) if (!NoMix.Contains(Shops[s] + i)) older.Add(ItemName(s, i));
             if (older.Count == 0) for (int i = 0; i < ItemsPerShop; i++) older.Add(ItemName((shop + 1) % Shops.Length, i));   // ilk dukkanda 12'den fazla tur gerekirse
             Shuffle(older, rng); pool.AddRange(older);
             var res = new string[kinds];
