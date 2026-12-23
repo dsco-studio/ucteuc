@@ -1,0 +1,11 @@
+Siteden kurulum (kayitli iPhone'a dogrudan, TestFlight'siz)
+Sayfa: https://dsco-studio.github.io/<oyun>/indir/  -> manifest.plist -> dedemindeposu-ios surumu (release) adhoc-<oyun>/<Oyun>.ipa
+
+1. GitHub Mac makinesi varsa: dedemindeposu-ios dali kur-<oyun> (oyun.env: OYUN, DEPO, DAL, APP_VERSION, BN, ETIKET, DOSYA). Push edince derler ve
+   surume kendisi koyar. Makine bulunamazsa 15 dakikada iptal olur; "rerun" ile yeniden siraya girer.
+2. Mac makinesi yoksa: lokumustasi-ios dali kur-<oyun>; Codemagic'te elle "Start new build" (is akisi "Siteden kurulum (ad-hoc)", ~11 dk).
+   IPA "Artifacts" altinda. Serkan'in izniyle bilgisayarina indirilir (Downloads), buluta alinir, sonra dedemindeposu-ios'a
+   koy-<oyun> dalinda IPA + koy.env (ETIKET, DOSYA, BASLIK, SHA) + .github/workflows/koy.yml olarak push edilir; is akisi surume koyar.
+   (Bulut oturumu surume dogrudan dosya yukleyemiyor, dal da silemiyor.)
+3. Sayfada surum yazisi ve manifest.plist icindeki bundle-version degisir: dsco-studio.github.io/<oyun>/indir + bu depo tools/ci/indir.
+4. Dogrulama: IPA'nin SHA-256'si yayindaki baglantidan indirilenle ayni mi, embedded.mobileprovision'da cihaz 1 mi, bitis tarihi ne.

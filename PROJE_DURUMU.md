@@ -11,7 +11,7 @@
 - [x] İlk ekran turu ve düzeltmeler
 - [x] Bot turu (kural = görüntü), yardımcılar, devam akışı
 - [x] Uygulama ikonu, açılış görseli, logo
-- [ ] iPhone test kurulumu (site), Android AAB
+- [x] iPhone test kurulumu (site, 1.1.0), Android AAB
 - [x] AdMob kayıtları ve gerçek kimlikler, AB onay mesajı
 - [x] Mağaza metinleri (7 dil), oynanabilir reklam (TR/EN)
 - [x] Mağaza görselleri (7 dil), App Store üst başlık + arama görseli
@@ -19,13 +19,14 @@
 - [x] Tanıtım videoları (`magaza/video`, TR/EN × appstore/dikey/yatay)
 - [x] Play Console kaydı (4974793422289806030), beyanlar, 7 dil mağaza girişi, 5 ürün, kapalı test sürümü 1 (1.0.0)
 - [x] Apple beyanları: yaş, içerik hakları, App Privacy (yayımlandı 22 Ara 23:06)
-- [ ] App Store derlemesi: GitHub Mac makinesi bekleniyor (`dedemindeposu-ios` run 51139374369; `bekci` dalı yeniden sıraya koyuyor) → `yayin` `pati hazirla`
+- [x] App Store: 1.0.0 (24) incelemede (23 Ara 14:14); 1.1.0 (25) TestFlight'ta ve sitede hazır
 - [x] YouTube'a 4 video + Play mağaza girişine video adresi (23 Ara 22:50)
 - [x] Google Play kapalı testi incelemeye gönderildi (22 Ara 23:10, Serkan onayladı 23:09)
-- [ ] SORULACAK: App Store incelemeye gönderim (derleme gelince; Serkan henüz onaylamadı)
+- [ ] 1.0.0 onaylanınca: `/tmp/yayin.sh pati guncelle` → `onizdurum` → Serkan'a sor → `gonder` (1.1.0)
 - [ ] Kapalı test açılınca Testers Community (1 kredi)
 
 ## Değişiklik günlüğü
+- **24 Ara 2026 02:30 (bulut)** — **Site kurulum sayfası 1.1.0 (25) oldu** (Serkan 01:45: "siteye ekle öyle indirip kurayım"): https://dsco-studio.github.io/pativapuru/indir/ → TestFlight'takiyle aynı sürüm (Üsküdar, Ayrılmaz Kardeşler, sefer bileti, iPad). İmza yalnız kayıtlı iPhone için, 9 Ara 2027'ye kadar geçerli. GitHub iki kez Mac makinesi vermedi; Codemagic'te derlendi, dosya Serkan'ın onayıyla bilgisayarından siteye taşındı, yayındaki dosya SHA-256 ile doğrulandı. App Store'a bir şey gönderilmedi (1.0.0 hâlâ incelemede). Yöntem: `tools/ci/siteden_kurulum/OKU.txt`. Dosyalar: `tools/ci/indir/index.html`, `manifest.plist`.
 - **24 Ara 2026 01:45 (bulut)** — **1.1.0 App Store dosyaları tek komutluk hazır:** 9 dil metin (`metin/pati.json`, en-GB ve es-MX eklendi), görsel dalı `magaza-pati11`, Apple notu `metin/not/pati_1.1.0.txt`. Sürüm notu düzeltildi: Gece Seferi, Balıkçı Sandığı ve Seyir Defteri 1.0.0'da zaten var; yenilikler Ayrılmaz Kardeşler, Üsküdar, sefer bileti, ikinci müzik, iPad. 1.0.0 onaylanınca: `/tmp/yayin.sh pati guncelle` → `onizdurum` → Serkan'ın onayıyla `gonder`.
 - **23 Ara 2026 23:35 (bulut)** — iOS **1.1.0 (25) App Store Connect'te VALID**, TestFlight'ta denenebilir. 1.0.0 hâlâ incelemede.
 - **23 Ara 2026 22:50 (bulut)** — YouTube'a (liste dışı) tanıtım videoları yüklendi: tr yatay ha5RVWkWfwY, en yatay P3-bKtA7Vtc, tr dikey W2gU-_iT00k, en dikey ni0tOBvg904. Play sayfasına tanıtım videosu eklendi (7 dil). iOS 1.1.0 (25) Codemagic sırasında.
