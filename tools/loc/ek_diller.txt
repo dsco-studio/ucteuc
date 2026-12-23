@@ -41,14 +41,14 @@ tool.6 | Peine | Peigne | Pettine | Pente
 tool.7 | Aguja | Aiguille | Ago | Agulha
 b.wide | Deshacer | Annuler | Annulla | Desfazer
 b.bomb | Mezclar | Mélanger | Mescola | Embaralhar
-b.water | Mesa auxiliar | Comptoir annexe | Banco laterale | Balcão extra
+b.water | Mesa auxiliar | Annexe | Banco laterale | Balcão extra
 b.magnet | Imán | Aimant | Calamita | Ímã
 howto.1 | Busca tres objetos iguales y tócalos para llevarlos al estante. Los tres juntos desaparecen. | Trouvez trois objets identiques et touchez-les pour les poser sur l'étagère. Réunis, ils disparaissent. | Trova tre oggetti uguali e toccali per metterli sullo scaffale. Insieme spariscono. | Encontre três itens iguais e toque para levá-los à prateleira. Juntos, eles somem.
 howto.2 | Las fichas oscuras están tapadas. Retira primero las que tienen encima. | Les tuiles sombres sont couvertes. Prenez d'abord celles du dessus. | Le tessere scure sono coperte. Prendi prima quelle sopra. | As peças escuras estão cobertas. Tire primeiro as de cima.
 howto.3 | En el estante caben 7 objetos; si se llena, el nivel termina. Usa ayudas cuando te atasques. | L'étagère contient 7 objets ; si elle se remplit, le niveau s'arrête. Utilisez les bonus en cas de blocage. | Lo scaffale contiene 7 oggetti; se si riempie, il livello finisce. Usa gli aiuti quando sei bloccato. | A prateleira guarda 7 itens; se encher, o nível acaba. Use ajudas quando travar.
 b.undo | Deshacer | Annuler | Annulla | Desfazer
 b.shuffle | Mezclar | Mélanger | Mescola | Embaralhar
-b.side | Mesa auxiliar | Comptoir annexe | Banco laterale | Balcão extra
+b.side | Mesa auxiliar | Annexe | Banco laterale | Balcão extra
 b.startWater | Más agua | Plus d'eau | Più acqua | Mais água
 b.startWide | Superinicio | Super départ | Super inizio | Super início
 b.wide.t | Deshacer | Annuler | Annulla | Desfazer

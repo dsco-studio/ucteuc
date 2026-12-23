@@ -78,8 +78,8 @@ namespace UcteUc
             UUUI.Place(name.rectTransform, new Vector2(0, 1), new Vector2(270, -56), new Vector2(560, 54), new Vector2(0, 1));
             UUUI.Fit(name, 28);
             var ord = UUUI.Txt(paper.transform, UUJourney.Order(stop), 30, UUColors.InkSoft, true, TextAnchor.MiddleLeft);
-            UUUI.Place(ord.rectTransform, new Vector2(0, 1), new Vector2(270, -110), new Vector2(560, 42), new Vector2(0, 1));
-            UUUI.Fit(ord, 22);
+            UUUI.Place(ord.rectTransform, new Vector2(0, 1), new Vector2(270, -110), new Vector2(440, 42), new Vector2(0, 1));   // sagda damga/kilit var
+            UUUI.Fit(ord, 20);
             if (current)
             {
                 var story = UUUI.Txt(paper.transform, UUJourney.Fact(stop), 24, UUColors.InkSoft, false, TextAnchor.UpperLeft);
