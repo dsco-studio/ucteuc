@@ -73,7 +73,7 @@ namespace PatiVapuru
     public class PVFener : MonoBehaviour
     {
         float t; public static void Koy(Transform ust, Vector3 yer) { PVModel.Koy(ust, "fener", yer, 0, .92f).gameObject.AddComponent<PVFener>().t = Random.value * .6f; }
-        void Update() { t -= PVTime.Dt; if (t > 0) return; t = .7f; var p = transform.position; PVEfekt.Hava(p + new Vector3(0, 1.12f, -.05f), Vector3.zero, PVEfekt.Goz.Duman, 1.25f, 1.45f, 1.5f, new Color(1, .86f, .48f, .30f)); PVEfekt.Hava(p + new Vector3(0, 1.12f, -.08f), Vector3.zero, PVEfekt.Goz.Nokta, .34f, .36f, 1.5f, new Color(1, .95f, .72f, .75f)); }
+        void Update() { t -= PVTime.Dt; if (t > 0) return; t = .7f; var p = transform.position; PVEfekt.Hava(p + new Vector3(0, 1.12f, -.05f), Vector3.zero, PVEfekt.Goz.Nokta, 1.7f, 1.9f, 1.5f, new Color(1, .84f, .45f, .5f)); PVEfekt.Hava(p + new Vector3(0, 1.12f, -.08f), Vector3.zero, PVEfekt.Goz.Nokta, .34f, .36f, 1.5f, new Color(1, .95f, .72f, .75f)); }
     }
 
     // suda hafif yuzme
