@@ -41,8 +41,10 @@ namespace Vizir
                 Step("koy_alt", () => { VZKoy.Ac(); var ic = (RectTransform)VZApp.I.ModalRoot.Find("Koy").GetComponentInChildren<ScrollRect>().content; app.StartCoroutine(VZAnim.Delay(0.5f, () => ic.anchoredPosition = new Vector2(0, 9999))); }), Step("mektup_kazan", () => { app.MektupOyna(); O.GizliBulundu = true; VZGunluk.MektupKazandin(O); }), Step("mektup_tamam", () => { app.EvGoster(); VZGunluk.Mektup(); }), Step("ciy_tamam", () => { VZSave.ciyGun = VZSave.Bugun; VZGunluk.Ciy(); }), Step("nasil", () => VZPaneller.Nasil()),
                 Step("ogretici81", () => VZPaneller.Ogretici("ic_zambak", VZLoc.T("og.81"), null)), Step("ogretici141", () => VZPaneller.Ogretici("c_unutmabeni", VZLoc.T("og.141"), null)), Step("buyuk_ayar", () => { VZSave.buyuk = true; app.EvGoster(); VZPaneller.Ayarlar(); }), Step("buyuk_balci", () => VZDukkan.Ac()), Step("buyuk_petek", () => VZHarfPetegi.Ac()), Step("buyuk_harita", () => VZHarita.Ac()), Step("buyuk_nisan", () => VZGunluk.Nisanlar()), Step("buyuk_mektup", () => VZGunluk.Mektup()), Step("buyuk_oyun", () => app.Oyna(97)), Step("buyuk_son", () => { VZSave.buyuk = false; app.EvGoster(); }),
                 Step("ogretici", () => VZPaneller.Ogretici("ic_gonca", VZLoc.T("og.1"), null)), Step("ogretici56", () => VZPaneller.Ogretici("ic_kovan", VZLoc.T("og.56"), null)),
+                Step("rehber", () => { VZSave.level = 1; VZSave.OgrendiYaz(0); app.Oyna(1); app.StartCoroutine(IlkKelime()); }),   // en sonda: kayitli bolumu 1 yapar
             };
             var diller = (Param("diller") ?? string.Join(",", VZLoc.Langs)).Split(','); string sz = Param("adim"); if (sz != null) { sz = Uri.UnescapeDataString(sz); adimlar = adimlar.FindAll(x => System.Text.RegularExpressions.Regex.IsMatch(x.Key, sz)); }
+            IEnumerator IlkKelime() { yield return Bekle(2.2f); if (O != null && O.n == 1) yield return O.BotUc(O.S.L.cozum[0], 0); }
             foreach (var lang in diller)
             {
                 VZSave.lang = VZDil.Kod = lang; Vitrin(148); app.EvGoster(); yield return Bekle(1f);
