@@ -2,7 +2,7 @@
 import base64,io,json,zipfile,pathlib,subprocess
 from PIL import Image
 K=pathlib.Path(__file__).parent; R=K/'../../UcteUc/Assets/UcteUc/Resources'; A=R/'Art'; C=K/'cikti'
-IOS='https://apps.apple.com/app/idXXXXXXXXXX'; AND='https://play.google.com/store/apps/details?id=com.dsco.ucteuc'
+IOS='https://apps.apple.com/app/id6850544866'; AND='https://play.google.com/store/apps/details?id=com.dsco.ucteuc'
 T={'tr':dict(appName='Üçte Üç',bul='Raf doluyor! Hangisi kurtarır?',yanlis='Rafta ikisi olanı seç!',sira='Şimdi tezgâhı bitir!',harika='Harika!',super='Kurtardın!',kombo='Kombo',indir='İNDİR',oyna='HEMEN OYNA',kazan='Tezgâh tertemiz!',kaybet='Az kaldı, raf doldu!',alt='Yüzlerce tezgâh seni bekliyor'),
    'en':dict(appName='Triple Bazaar',bul='Almost full! Which one saves it?',yanlis='Pick one that already has two!',sira='Now clear the counter!',harika='Great!',super='You saved it!',kombo='Combo',indir='INSTALL',oyna='PLAY NOW',kazan='All tidied up!',kaybet='So close, the shelf is full!',alt='Hundreds of counters are waiting')}
 E=['es_cay_00','es_nazar_00','es_lokum_01','es_cini_01','es_kahve_00','es_bakir_02','es_baharat_02','es_hali_00','es_lokum_04']
