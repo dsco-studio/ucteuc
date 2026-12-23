@@ -27,6 +27,7 @@
 
 ## Değişiklik günlüğü
 
+- **23 Ara 2026 10:40 (bulut, gece)** — **1.0.0 (4) Play kapalı testinde** (10:01). **Yamaçlar zenginleşti** (`tools/art/model/sahil.py`: teras, cumba, kepenk, baca; her semtte bir simge yapı: saat kulesi, kırmızı okul, köşk, merdiven, değirmen), az şeritli bölümlerde kamera ~%11 yaklaşıyor (`Game/PVOyun.cs` `genis`), öğretici balonu tablette üstte. **Oynanabilir reklam** "Sadece 1 yer kaldı!" ile başlıyor (16 kedi, 6 hamle). **Mağaza:** alt başlıklar aranan kelimelerle, açıklamaya Gece Seferi/Balıkçı Sandığı/Seyir Defteri bölümü, 8 sahneli görsel düzeni (`tools/magaza/pv_magaza.py`, çekim `?sahne=...&vlang=tr,en`). TestFlight'ta 24 hazır, 25 kuyrukta. **App Store'a GÖNDERİLMEDİ** (Serkan önce telefonda deneyecek).
 - **23 Ara 2026 09:05 (bulut, gece)** — **Yeni simge:** kedi kaptanın yüzü açık, patisi selamda (`tools/art/model/afis.py` → `ikon2`, `kaptan.py`); Android katmanlı simge (`Editor/PVSimgeAndroid.cs`, `Icon/simge_*.png`, `tools/art/simge_android.py`); Gece Seferi müziği `mus_gece`; Google yedeği yalnız oyun kaydını alır (`Editor/PVAdsSetup.cs` → `Yedek()`). Derlemeler: iOS 25, Android 4 sürüyor. App Store'a GÖNDERİLMEDİ (Serkan önce telefonda deneyecek).
 
 
