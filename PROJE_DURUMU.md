@@ -25,6 +25,7 @@
 
 ## Değişiklik günlüğü
 
+- **23 Ara 2026 10:40 (bulut, gece)** — **1.1.0 (2) Play kapalı testinde** (4 dilde 8'er görsel, yeni metin, simge). iOS 11 TestFlight'ta, 12 Mac kuyruğunda; Apple'da 1.0.0 incelemede. **Oynanabilir reklam** artık bölüm ortasından başlıyor: "Son 2 kelime! Bitirebilir misin?" (`tools/reklam`, App Store id6850545342). Videolar yeniden kurgulandı (mektup, köy, bölüm 320; `cayocagi` deposu `videolar` dalı). Tablet turu temiz.
 - **23 Ara 2026 09:05 (bulut, gece)** — 1.1.0 cilası: Uzun Uçuş gece müziği `mus_gece`; mektup, köy, çiy ve nişan sesleri; Android katmanlı simge (`Editor/VZSimgeAndroid.cs`); Google yedeği yalnız oyun kaydını alır (`Editor/VZAdsSetup.cs` → `Yedek()`); 4 dilde 8'er mağaza görseli (`tools/magaza/vz_magaza.py` → `magaza-vz11` dalı) ve metinler (`tools/magaza/metin.py`); video kayıt senaryosu mektup + bölüm 320 + köy sahneleriyle genişledi. Derlemeler: iOS 12 hazır, Android 2 sürüyor. Apple'da 1.0.0 incelemede; 1.1.0 kaydı ancak o onaylanınca açılabilir.
 
 
