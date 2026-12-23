@@ -179,13 +179,25 @@ namespace Vizir
         {
             if (mektup) { if (!VZSave.Ogrendi(20)) { mesgul = true; VZPaneller.Ogretici("ic_mektup", VZLoc.T("og.mektup"), () => { VZSave.OgrendiYaz(20); mesgul = false; }); } return; }
             int[] b = { 1, 2, 3, 9, 21, 36, 56, 81, 141 }; string[] ik = { "ari_selam", "ic_kanat", "ari_dusun", "hex_mum", "ic_gonca", "ic_joker", "ic_kovan", "ic_zambak", "c_unutmabeni" };
-            for (int i = 0; i < b.Length; i++) if (n == b[i] && !VZSave.Ogrendi(i)) { int j = i; mesgul = true; VZPaneller.Ogretici(ik[i], VZLoc.T("og." + b[i]), () => { VZSave.OgrendiYaz(j); mesgul = false; if (n == 1) StartCoroutine(ParmakGoster()); }); return; }
+            for (int i = 0; i < b.Length; i++) if (n == b[i] && !VZSave.Ogrendi(i)) { int j = i; mesgul = true; VZPaneller.Ogretici(ik[i], VZLoc.T("og." + b[i]), () => { VZSave.OgrendiYaz(j); mesgul = false; Goster(); }); return; }
+            Goster();
         }
-        // ilk bolum: ilk kelimenin yolunu gosteren hayalet cizgi
-        IEnumerator ParmakGoster()
+        // zincir kurali gorerek ogrenilir: 1. bolumde her kelimenin yolu, 2. ve 3. bolumde oyuncu duralarsa
+        void Goster() { if (!mektup && n <= 3 && VZSave.level <= n) StartCoroutine(ParmakGoster(n == 1 ? 1.4f : 7f)); }
+        // ilk bolumler: siradaki kelimenin yolunda gezen isik (simdiki durumdan hesaplanir, ipucu hakki harcamaz)
+        IEnumerator ParmakGoster(float bekle)
         {
-            var y = S.L.cozum[0]; var isik = VZUI.Img(efektK, "fx_isik", goz[y[0]].yer, Vector2.one * hucre * 1.1f, VZRenk.H("5FAF26", 0.85f)).rectTransform;
-            while (S.ucus == 0 && !Bitti) { if (!suruk) { isik.gameObject.SetActive(true); for (int k = 0; k < y.Length - 1 && !suruk && S.ucus == 0; k++) { Vector2 a = goz[y[k]].yer, b = goz[y[k + 1]].yer; yield return VZAnim.Run(0.34f, t => isik.anchoredPosition = Vector2.Lerp(a, b, VZAnim.InOutCubic(t))); } } isik.gameObject.SetActive(false); yield return VZTime.Wait(0.6f); }
+            var isik = VZUI.Img(efektK, "fx_isik", Vector2.zero, Vector2.one * hucre * 1.1f, VZRenk.H("5FAF26", 0.85f)).rectTransform; isik.gameObject.SetActive(false);
+            int son = -1; float bos = 0; int[] y = null;
+            while (!Bitti && S.kalanCicek > 0)
+            {
+                if (S.ucus != son) { son = S.ucus; bos = 0; y = son == 0 ? S.L.cozum[0] : IpucuBul(out _); }
+                if (suruk || mesgul || y == null) { bos = 0; yield return null; continue; }
+                bos += VZTime.Dt; if (bos < (n == 1 && son == 0 ? 0 : bekle)) { yield return null; continue; }
+                isik.anchoredPosition = goz[y[0]].yer; isik.gameObject.SetActive(true);
+                for (int k = 0; k < y.Length - 1 && !suruk && !mesgul && S.ucus == son; k++) { Vector2 a = goz[y[k]].yer, b = goz[y[k + 1]].yer; yield return VZAnim.Run(0.34f, t => isik.anchoredPosition = Vector2.Lerp(a, b, VZAnim.InOutCubic(t))); }
+                isik.gameObject.SetActive(false); yield return VZTime.Wait(0.6f);
+            }
             Destroy(isik.gameObject);
         }
 
