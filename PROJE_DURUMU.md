@@ -20,6 +20,12 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-23 10:40 — 1.1.0 Play kapalı testinde (bulut, gece)
+- **Play:** 1.1.0 (2) + 9 dilde yeni sayfa (8'er görsel, öne çıkan, simge) yüklendi (10:09). Görseller `magaza-uu11` dalında; metin `tools/magaza/metin.py`.
+- **Apple:** 1.0.0 hâlâ incelemede; 1.1.0 kaydı ancak onaydan sonra açılabilir. iOS 13 Mac kuyruğunda (TestFlight).
+- **Düzeltme:** Hayri Usta dükkân levhasının arkasında duruyor, alt menüde kısa "Günlük" etiketi, büyük yazıda gizlenen başlık (`UUBuyuk`), kurdele payı. Tablet turu temiz.
+- **Reklam:** oynanabilir reklama App Store adresi (id6850544866), 40 reklam görseli yeni ekranlarla yenilendi.
+
 ### 2026-12-23 09:05 — 1.1.0 cilası (bulut, gece)
 - **Simge:** nazarlı karo tutan Hayri Usta (`Icon/app_icon_1024.png`), Android katmanlı simge (`Editor/UUSimgeAndroid.cs`, `Icon/simge_*.png`, `tools/art/simge_android.py`).
 - **Arayüz:** 8 dilde 360 ekran gözden geçirildi; portre çerçevesi, Haftanın Dükkânı levhası (`ui_levha`), hap çubuklar (`UUHap`), kurdele ortası, uzun dükkân adları, büyük yazı anında (`UUBuyuk`).
