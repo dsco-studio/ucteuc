@@ -26,6 +26,7 @@
 - [ ] Kapalı test açılınca Testers Community (1 kredi)
 
 ## Değişiklik günlüğü
+- **24 Ara 2026 01:45 (bulut)** — **1.1.0 App Store dosyaları tek komutluk hazır:** 9 dil metin (`metin/pati.json`, en-GB ve es-MX eklendi), görsel dalı `magaza-pati11`, Apple notu `metin/not/pati_1.1.0.txt`. Sürüm notu düzeltildi: Gece Seferi, Balıkçı Sandığı ve Seyir Defteri 1.0.0'da zaten var; yenilikler Ayrılmaz Kardeşler, Üsküdar, sefer bileti, ikinci müzik, iPad. 1.0.0 onaylanınca: `/tmp/yayin.sh pati guncelle` → `onizdurum` → Serkan'ın onayıyla `gonder`.
 - **23 Ara 2026 23:35 (bulut)** — iOS **1.1.0 (25) App Store Connect'te VALID**, TestFlight'ta denenebilir. 1.0.0 hâlâ incelemede.
 - **23 Ara 2026 22:50 (bulut)** — YouTube'a (liste dışı) tanıtım videoları yüklendi: tr yatay ha5RVWkWfwY, en yatay P3-bKtA7Vtc, tr dikey W2gU-_iT00k, en dikey ni0tOBvg904. Play sayfasına tanıtım videosu eklendi (7 dil). iOS 1.1.0 (25) Codemagic sırasında.
 
