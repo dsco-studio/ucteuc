@@ -57,8 +57,9 @@ namespace Vizir
                     VZUI.Sil(app.ModalRoot); yield return Bekle(0.2f);
                 }
                 // yarim oynanmis + kazandin
-                if (sz == null) foreach (int b in new[] { 34, 74, 131, 140 })
+                foreach (int b in new[] { 34, 74, 131, 140 })
                 {
+                    if (sz != null && !System.Text.RegularExpressions.Regex.IsMatch("yarim" + b, sz)) continue;
                     app.Oyna(b); yield return Bekle(1f); var c = O.S.L.cozum; int m = b == 34 || b == 140 ? c.Count : c.Count / 2 + 1; for (int i = 0; i < m; i++) yield return O.BotUc(c[i], 0); yield return Bekle(Slow ? 6f : 3f);
                     Audit(lang, "yarim" + b); AuditOverlap(lang, "yarim" + b); AuditCenter(lang, "yarim" + b); if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_yarim" + b); yield return Bekle(Slow ? 9f : 2.5f); } VZUI.Sil(app.ModalRoot);
                 }
