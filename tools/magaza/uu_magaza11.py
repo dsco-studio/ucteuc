@@ -38,7 +38,7 @@ def golge(im, p, a=120):
 def yaz(z, im, x, y): z.alpha_composite(im.crop((max(0, -x), max(0, -y), min(im.width, z.width - x), min(im.height, z.height - y))), (max(0, x), max(0, y)))
 def yap(l, i, W, H, ad):
     ek, renk, ikili, usta = SAHNE[i]; dar = W / H < .5; zem = kapla(Image.open(A + 'bg_home.png').convert('RGB'), W // 6, H // 6, .3).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC); z = Image.blend(zem, Image.new('RGB', (W, H), tuple(int(a * .35 + b * .65) for a, b in zip(renk, LAC))), .5).convert('RGBA')
-    pw = int(W * (.80 if dar else .66)); p = next(q for q in (f'{S}/{l}_{ek}.jpg', f'{S}/{l}_{ek}.png') if os.path.exists(q)); s = Image.open(p).convert('RGB'); ph = round(pw * s.height / s.width); s = s.resize((pw, ph), Image.LANCZOS); px = (W - pw) // 2; py = int(H * (.238 if dar else .262)); rd = pw // 11; fr = W // 62
+    pw = int(W * (.80 if dar else .66 if W / H < .6 else .70)); p = next(q for q in (f'{S}/{l}_{ek}.jpg', f'{S}/{l}_{ek}.png') if os.path.exists(q)); s = Image.open(p).convert('RGB'); ph = round(pw * s.height / s.width); s = s.resize((pw, ph), Image.LANCZOS); px = (W - pw) // 2; py = int(H * (.238 if dar else .262)); rd = pw // 11; fr = W // 62
     g = Image.new('RGBA', (W, H)); ImageDraw.Draw(g).rounded_rectangle((px - fr, py - fr + W // 36, px + pw + fr, py + ph + fr + W // 36), rd + fr, fill=(5, 5, 24, 170)); z.alpha_composite(g.filter(ImageFilter.GaussianBlur(W // 34))); q = 2
     ce = Image.new('RGBA', ((pw + 2 * fr) * q, (ph + 2 * fr) * q)); cd = ImageDraw.Draw(ce); cd.rounded_rectangle((0, 0, ce.width - 1, ce.height - 1), (rd + fr) * q, fill=ALTIN2 + (255,)); e = fr * q // 5; cd.rounded_rectangle((e, e, ce.width - 1 - e, ce.height - 1 - e), (rd + fr) * q - e, fill=ALTIN + (255,)); cd.rounded_rectangle((e * 4, e * 4, ce.width - 1 - e * 4, ce.height - 1 - e * 4), (rd + fr) * q - e * 4, fill=LAC + (255,)); ce = ce.resize((pw + 2 * fr, ph + 2 * fr), Image.LANCZOS)
     mk = Image.new('L', (pw * q, ph * q)); ImageDraw.Draw(mk).rounded_rectangle((0, 0, pw * q - 1, ph * q - 1), rd * q, fill=255); mk = mk.resize((pw, ph), Image.LANCZOS); kat = Image.new('RGBA', (W, H)); kat.paste(ce, (px - fr, py - fr)); kat.paste(s, (px, py), mk); z.alpha_composite(kat)
@@ -59,5 +59,7 @@ def one(l):
     hu = Image.open(A + 'pamuk_cheer.png').convert('RGBA'); hu = hu.crop(hu.getbbox()); hh = 400; hu = hu.resize((round(hu.width * hh / hu.height), hh), Image.LANCZOS); yaz(z, golge(hu, 9, 130), W - hu.width - 8, H - hh - 12); z.convert('RGB').save(f'{O}/one_cikan_{l}.png')
 for l in (sys.argv[3].split(',') if len(sys.argv) > 3 else Y):
     one(l)
-    for i in range(len(SAHNE)): yap(l, i, 1320, 2868, f'ios69_{l}_{i+1}.jpg'); yap(l, i, 1080, 1920, f'play_{l}_{i+1}.jpg')
+    for i in range(len(SAHNE)):
+        if 'ipad' in sys.argv: yap(l, i, 2064, 2752, f'ipad_{l}_{i+1}.jpg'); continue      # ekranlar &boyut=1032x1376 turundan
+        yap(l, i, 1320, 2868, f'ios69_{l}_{i+1}.jpg'); yap(l, i, 1080, 1920, f'play_{l}_{i+1}.jpg')
 Image.open(K + '../Icon/app_icon_1024.png').convert('RGB').resize((512, 512), Image.LANCZOS).save(O + '/play_ikon_512.png'); print('tamam')

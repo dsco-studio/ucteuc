@@ -20,6 +20,10 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-23 15:10 — iPad açıldı (bulut)
+- **1.1.0 ile gelecek** (Serkan 13:51: "iPad içinde hangisi daha iyiyse öyle yapalım"). iOS 27 SDK `UIRequiresFullScreen`'i yok sayıyor, iPhone oyunları da iPad'de serbest boyutlu pencerede açılıyor, katlanan iPhone 4:3 ekranlı. Bu yüzden `UI/UUSutun.cs` eklendi: en/boy 0,76'dan geniş her pencerede oyun ortadaki dikey sütunda kalır, yanları oyunun bulanık manzarası (`Resources/Art/perde.jpg`) doldurur; dikey telefon ve dikey iPad değişmedi. iPad dört yöne döner, iPhone yalnız dikey (`Editor/UUIosPencere.cs`: Info.plist yönleri + ilk açılış ekranı oyunun kendi görseli, gri kare yok). Yatay açılış ve perde görselleri: `tools/art/genis.py`. Bulut ekran turu tek derlemede çok boyut gezer: `&boyut=540x1170,1032x1376,1024x768`.
+- **Açılış görseli eklendi** (hiç yoktu): Hayri Usta + üç aynı karo + D&S amblemi.
+
 ### 2026-12-23 11:45 — Reklam görselleri (bulut, gece)
 - 40 reklam görseli (5 fikir × 4 boy × tr/en) `cayocagi` deposunun `reklam-gorselleri` dalında `uu/`; videolar `videolar` dalında `uu_*`. Araçlar `cayocagi/tools/reklam_tum/`.
 - Not: bu oyunda rozetler (`UUAchievements.Enabled=false`) ve hediye takvimi BİLEREK kapalı ("her oyunda aynı şey olmasın"). Karnedeki eski "11 rozet" satırı yanlıştı, düzeltildi.
