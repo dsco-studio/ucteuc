@@ -20,6 +20,10 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-23 11:45 — Reklam görselleri (bulut, gece)
+- 40 reklam görseli (5 fikir × 4 boy × tr/en) `cayocagi` deposunun `reklam-gorselleri` dalında `uu/`; videolar `videolar` dalında `uu_*`. Araçlar `cayocagi/tools/reklam_tum/`.
+- Not: bu oyunda rozetler (`UUAchievements.Enabled=false`) ve hediye takvimi BİLEREK kapalı ("her oyunda aynı şey olmasın"). Karnedeki eski "11 rozet" satırı yanlıştı, düzeltildi.
+
 ### 2026-12-23 10:40 — 1.1.0 Play kapalı testinde (bulut, gece)
 - **Play:** 1.1.0 (2) + 9 dilde yeni sayfa (8'er görsel, öne çıkan, simge) yüklendi (10:09). Görseller `magaza-uu11` dalında; metin `tools/magaza/metin.py`.
 - **Apple:** 1.0.0 hâlâ incelemede; 1.1.0 kaydı ancak onaydan sonra açılabilir. iOS 13 Mac kuyruğunda (TestFlight).
