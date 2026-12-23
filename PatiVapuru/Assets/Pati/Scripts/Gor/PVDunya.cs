@@ -36,7 +36,7 @@ namespace PatiVapuru
             Shader.SetGlobalColor(gGun, aksam ? new Color(.80f, .49f, .34f) : new Color(.75f, .70f, .61f)); Shader.SetGlobalColor(gGok, aksam ? new Color(.36f, .34f, .54f) : new Color(.40f, .45f, .54f)); Shader.SetGlobalColor(gYer, aksam ? new Color(.27f, .20f, .30f) : new Color(.27f, .29f, .31f));
         }
         // Gece Seferi: ay isigi (kedi renkleri ayirt edilecek kadar aydinlik)
-        public void Gece() { Shader.SetGlobalColor(gGun, new Color(.52f, .56f, .74f)); Shader.SetGlobalColor(gGok, new Color(.30f, .34f, .58f)); Shader.SetGlobalColor(gYer, new Color(.18f, .20f, .36f)); }
+        public void Gece() { Shader.SetGlobalColor(gGun, new Color(.40f, .43f, .66f)); Shader.SetGlobalColor(gGok, new Color(.27f, .29f, .54f)); Shader.SetGlobalColor(gYer, new Color(.20f, .19f, .38f)); }
         void Update() { Shader.SetGlobalFloat(gZaman, PVTime.T % 3600f); }
         public Transform Temizle() { PVEfekt.Temizle(); if (Kok != null) { Kok.gameObject.SetActive(false); Destroy(Kok.gameObject); } var kk = new GameObject("Sahne"); kk.transform.SetParent(transform, false); return Kok = kk.transform; }
 

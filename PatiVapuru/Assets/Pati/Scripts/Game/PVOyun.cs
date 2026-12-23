@@ -56,7 +56,7 @@ namespace PatiVapuru
             else if (H2 == 2) { PVModel.Koy(kok, "kaya1", new Vector3(0, -.03f, ILK + 1.5f), 20, .8f); daire.Add(new Vector3(0, ILK + 1.5f, .3f)); PVMarti.Koy(kok, new Vector3(0, .10f, ILK + 1.5f), 1.15f, true, 200); }
             var sm = PVModel.Koy(kok, "samandira", new Vector3(0, 0, .95f), 0, .85f); sm.gameObject.AddComponent<PVYuz>(); if (H2 >= 2) { var s2 = PVModel.Koy(kok, "samandira", new Vector3(0, 0, SonZ + .55f), 0, .7f); s2.gameObject.AddComponent<PVYuz>(); }
             foreach (var q in isk) kiyi.Add(new PVDunya.Kutu(q.yan > 0 ? ONX + .1f : -KiyiX, q.z - .5f, q.yan > 0 ? KiyiX : -ONX - .1f, q.z + .5f)); PVDunya.I.Kiyi(kiyi, daire, Rect.MinMaxRect(-9, -14, 9, UstZ + 8));
-            if (Gece) foreach (float s in new[] { 1f, -1f }) { for (int i = 0; i <= H2; i++) PVFener.Koy(kok, new Vector3(s * (KiyiX + .30f), .28f, ILK - .86f + i * ADIM)); PVFener.Koy(kok, new Vector3(s * (KiyiX + .5f), .28f, UstZ + 1.3f)); }
+            if (Gece) { foreach (var q in isk) PVFener.Koy(kok, new Vector3(q.yan * (ONX + .13f), .28f, q.z + .44f)); foreach (float s in new[] { 1f, -1f }) PVFener.Koy(kok, new Vector3(s * (KiyiX - .28f), .28f, UstZ + .5f)); }
             PVMarti.Koy(kok, new Vector3(-9, 3, 4), 1.1f, false); if (H2 > 2) PVMarti.Koy(kok, new Vector3(-9, 3, 2), 1.0f, false);
         }
         static readonly string[] agac = { "cinar", "cinar2", "erguvan", "selvi", "cinar" };

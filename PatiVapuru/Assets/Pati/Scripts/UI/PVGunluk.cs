@@ -88,7 +88,7 @@ namespace PatiVapuru
             }
             else
             {
-                PVUI.Img(k.transform, "ui_bar", new Vector2(0, -92), new Vector2(228, 40)); float o = Mathf.Clamp01((float)m.al() / m.hedef); if (o > 0) { var f = PVUI.Img(k.transform, al ? "ui_dolgu_yesil" : "ui_dolgu", new Vector2(-109, -92), new Vector2(Mathf.Max(32, 218 * o), 30)); f.rectTransform.pivot = new Vector2(0, .5f); } PVUI.Txt(k.transform, PVPaneller.Sayi(Mathf.Min(m.al(), m.hedef)) + " / " + PVPaneller.Sayi(m.hedef), 24, La, new Vector2(0, -91), new Vector2(220, 36));
+                PVUI.Img(k.transform, "ui_bar", new Vector2(0, -92), new Vector2(228, 40)); int var = al ? m.hedef : Mathf.Min(m.al(), m.hedef); float o = Mathf.Clamp01((float)var / m.hedef); if (o > 0) { var f = PVUI.Img(k.transform, al ? "ui_dolgu_yesil" : "ui_dolgu", new Vector2(-109, -92), new Vector2(Mathf.Max(32, 218 * o), 30)); f.rectTransform.pivot = new Vector2(0, .5f); } PVUI.Txt(k.transform, PVPaneller.Sayi(var) + " / " + PVPaneller.Sayi(m.hedef), 24, La, new Vector2(0, -91), new Vector2(220, 36));
             }
         }
         static IEnumerator Nabiz(Transform t) { while (t != null) { yield return PVAnim.Punch(t, .10f, .4f); yield return PVTime.Wait(.8f); } }
