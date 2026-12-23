@@ -121,9 +121,11 @@ namespace UcteUc
                 var ic = UUUI.Icon(circ.transform, a.icon, new Vector2(66, 66), UUColors.Night);
                 ic.rectTransform.anchoredPosition = Vector2.zero;
                 var t = UUUI.Txt(rt, UULoc.F("ach.new", a.Title), 38, UUColors.Cream, true, TextAnchor.MiddleLeft);
-                UUUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(160, 20), new Vector2(560, 56), new Vector2(0, 0.5f));
+                UUUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(160, 20), new Vector2(540, 56), new Vector2(0, 0.5f));
+                t.resizeTextForBestFit = true; t.resizeTextMinSize = 20; t.resizeTextMaxSize = 38; t.verticalOverflow = VerticalWrapMode.Truncate;   // uzun rozet adi ikinci satira tasip aciklamaya binmesin
                 var d = UUUI.Txt(rt, a.Desc, 28, UUColors.A(UUColors.Cream, 0.8f), false, TextAnchor.MiddleLeft);
                 UUUI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(160, -26), new Vector2(520, 44), new Vector2(0, 0.5f));
+                d.resizeTextForBestFit = true; d.resizeTextMinSize = 17; d.resizeTextMaxSize = 28; d.verticalOverflow = VerticalWrapMode.Truncate;
                 var sg = UUUI.Icon(rt, "coin", new Vector2(52, 52), Color.white);
                 UUUI.Place(sg.rectTransform, new Vector2(1, 0.5f), new Vector2(-122, 0), new Vector2(52, 52));
                 var rw = UUUI.Txt(rt, "+" + a.reward, 36, UUColors.Gold, true, TextAnchor.MiddleLeft);
