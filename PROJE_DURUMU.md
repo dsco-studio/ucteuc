@@ -19,6 +19,7 @@
 - Kullanıcıda: TÜRKPATENT 9./41. sınıf kontrolü; `ucteuc-ios` deposu; GitHub secret'ları; Apple/Play/AdMob/Firebase/Meta kayıtları.
 
 ## Değişiklik günlüğü
+- **23 Ara 2026 22:50 (bulut)** — YouTube'a (liste dışı) tanıtım videoları yüklendi: tr yatay Qk4LWVstlyo, en yatay cdBTEWl21RU, tr dikey A0Xmd-mkuxc, en dikey U4rgcRkKVfY. Dikey videoda son yazı artık panelin üstüne binmiyor. Play sayfasına tanıtım videosu eklendi (9 dil). iOS 1.1.0 (13) Codemagic'te derlendi/derleniyor. Mağazada yayına girince videolar "herkese açık" yapılacak.
 
 ### 2026-12-23 17:40 — Mağaza seti: iPad ve tablet (bulut)
 - `magaza-uu11` dalı yenilendi: telefon + iPad 2064×2752 + Play tablet 1440×2560 (8 dil) + App Store önizlemesi (yazılar rafın altındaki boş şeritte). Play sayfasına yüklendi.
