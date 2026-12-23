@@ -35,7 +35,7 @@ def yap(l,i,W,H,ad,S=S):
             if cy+r<hb*.96: altigen(d,cx,cy,r*.9,outline=(255,255,255,46),width=max(2,W//300))
     a,c=YAZI[l][i]; fa=font(a,int(W*.082),W*.88); fc=font(c,int(W*.108),W*.9); ya=hb*.50 if W/H<.5 else hb*.42; k=max(3,W//170)
     d.text((W/2,ya-fa.size*.42),a,font=fa,fill=KAHVE,anchor='mm'); d.text((W/2,ya+fc.size*.60),c,font=fc,fill=(255,255,255),anchor='mm',stroke_width=k*2,stroke_fill=KAHVE)
-    s=Image.open(next(q for q in (f'{S}/{l}_{ek}.png',f'{S}/{l}_{ek}.jpg') if os.path.exists(q))).convert('RGB'); py=hb+int(W*.12); pw=int(W*(.76 if dar else .64 if W/H<.6 else .70)); ph=round(pw*s.height/s.width); s=s.resize((pw,ph),Image.LANCZOS); px=(W-pw)//2; rd=pw//10; fr=W//46
+    s=Image.open(next(q for q in (f'{S}/{l}_{ek}.png',f'{S}/{l}_{ek}.jpg') if os.path.exists(q))).convert('RGB'); py=hb+int(W*.12); pw=int(W*(.76 if dar else (.84 if s.width/s.height>.6 else .64) if W/H<.6 else .70)); ph=round(pw*s.height/s.width); s=s.resize((pw,ph),Image.LANCZOS); px=(W-pw)//2; rd=pw//10; fr=W//46
     g=Image.new('RGBA',(W,H)); ImageDraw.Draw(g).rounded_rectangle((px-fr,py-fr+W//40,px+pw+fr,py+ph+fr+W//40),rd+fr,fill=(30,20,5,130)); z.alpha_composite(g.filter(ImageFilter.GaussianBlur(W//50))); q=2
     ce=Image.new('RGBA',((pw+2*fr)*q,(ph+2*fr)*q)); cd=ImageDraw.Draw(ce); cd.rounded_rectangle((0,0,ce.width-1,ce.height-1),(rd+fr)*q,fill=KAHVE+(255,)); e=fr*q//4; cd.rounded_rectangle((e,e,ce.width-1-e,ce.height-1-e),(rd+fr)*q-e,outline=BAL+(255,),width=e); ce=ce.resize((pw+2*fr,ph+2*fr),Image.LANCZOS)
     mk=Image.new('L',(pw*q,ph*q)); ImageDraw.Draw(mk).rounded_rectangle((0,0,pw*q-1,ph*q-1),rd*q,fill=255); mk=mk.resize((pw,ph),Image.LANCZOS)
@@ -51,5 +51,5 @@ def grafik(l):
     a=Image.open(A+'ari_uc.png').resize((400,400),Image.LANCZOS); z.alpha_composite(a,(610,52)); z.convert('RGB').save(f'{O}/one_cikan_{l}.png')
 for l in YAZI:
     grafik(l)
-    for i in range(len(SAHNE)): yap(l,i,1320,2868,f'ios69_{l}_{i+1}.jpg'); yap(l,i,1080,1920,f'play_{l}_{i+1}.jpg'); IP and yap(l,i,2064,2752,f'ipad_{l}_{i+1}.jpg',IP)
+    for i in range(len(SAHNE)): yap(l,i,1320,2868,f'ios69_{l}_{i+1}.jpg'); yap(l,i,1080,1920,f'play_{l}_{i+1}.jpg'); IP and (yap(l,i,2064,2752,f'ipad_{l}_{i+1}.jpg',IP),yap(l,i,1440,2560,f'tab_{l}_{i+1}.jpg',IP))
 Image.open(R+'../Icon/app_icon_1024.png').resize((512,512),Image.LANCZOS).save(O+'/play_ikon_512.png'); print('tamam')
