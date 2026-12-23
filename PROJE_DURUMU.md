@@ -20,6 +20,11 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-23 16:05 — 1.1.0 (3) Play'de, ana sayfa etiketleri (bulut)
+- **1.1.0 (Android 3) Play kapalı testine yüklendi (15:52)**; iOS 13 yeni kodla derlendi, Mac kuyruğunda. Geniş pencere turu temiz (65 ekran × 3 boy, taşma 0).
+- Ana sayfadaki "Çırak" ve "Bereket" etiketleri açık taş zeminde soluktu: altlarına lacivert hap (`UI/UUHome.cs` `PreChip`).
+- Ekran turu: görüntü alınırken oyun durur (`tools/ci/ekran_turu.js`). `uu_magaza11.py … ipad` iPad + Play tablet görseli üretir.
+
 ### 2026-12-23 15:10 — iPad açıldı (bulut)
 - **1.1.0 ile gelecek** (Serkan 13:51: "iPad içinde hangisi daha iyiyse öyle yapalım"). iOS 27 SDK `UIRequiresFullScreen`'i yok sayıyor, iPhone oyunları da iPad'de serbest boyutlu pencerede açılıyor, katlanan iPhone 4:3 ekranlı. Bu yüzden `UI/UUSutun.cs` eklendi: en/boy 0,76'dan geniş her pencerede oyun ortadaki dikey sütunda kalır, yanları oyunun bulanık manzarası (`Resources/Art/perde.jpg`) doldurur; dikey telefon ve dikey iPad değişmedi. iPad dört yöne döner, iPhone yalnız dikey (`Editor/UUIosPencere.cs`: Info.plist yönleri + ilk açılış ekranı oyunun kendi görseli, gri kare yok). Yatay açılış ve perde görselleri: `tools/art/genis.py`. Bulut ekran turu tek derlemede çok boyut gezer: `&boyut=540x1170,1032x1376,1024x768`.
 - **Açılış görseli eklendi** (hiç yoktu): Hayri Usta + üç aynı karo + D&S amblemi.
