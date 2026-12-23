@@ -133,10 +133,10 @@ namespace UcteUc
                 Step("gunun_kazan", () => UUDailyWin.Show(40, 10, 3, null)),
                 Step("kazandin", () => UUWin.Show(12, true, 50, 14, 5, 3, null)),
                 Step("kutlama", () => UUMilestone.Show(150, null)),
-                Step("hafta", () => { UUHafta.DebugSet(52); UUHaftaPanel.Show(); }), Step("diller", () => UUDilPanel.Show(false)), Step("tanitim0", () => UUTanitim.Show(0, null)), Step("tanitim1", () => UUTanitim.Show(1, null)), Step("tanitim2", () => UUTanitim.Show(2, null)), Step("tanitim3", () => UUTanitim.Show(3, null)), Step("tanitim4", () => UUTanitim.Show(4, null)), Step("tanitim5", () => UUTanitim.Show(5, null)),
+                Step("hafta", () => HaftaAc()), Step("diller", () => UUDilPanel.Show(false)), Step("tanitim0", () => UUTanitim.Show(0, null)), Step("tanitim1", () => UUTanitim.Show(1, null)), Step("tanitim2", () => UUTanitim.Show(2, null)), Step("tanitim3", () => UUTanitim.Show(3, null)), Step("tanitim4", () => UUTanitim.Show(4, null)), Step("tanitim5", () => UUTanitim.Show(5, null)),
                 Step("bolum_haritasi2", () => UULevelMap.Show(161, 200, UUJourney.Name(8))), Step("dukkan_karti2", () => UUStopCard.Show(9, null)),
                 Step("oyun12_musteri", () => { Clean(); app.PlayLevel(12); }), Step("oyun12_memnun", () => app.Board.DebugMusteri(true)), Step("oyun15_gitti", () => { Clean(); app.PlayLevel(15); app.Board.DebugMusteri(false); }), Step("oyun16_kilit", () => { Clean(); app.PlayLevel(16); }), Step("oyun22_altin", () => { Clean(); app.PlayLevel(22); }), Step("oyun41_vitrin", () => { Clean(); app.PlayLevel(41); }), Step("oyun61_ip", () => { Clean(); app.PlayLevel(61); }), Step("oyun340", () => { Clean(); app.PlayLevel(340); app.Board.DebugShowcase(0.3f); }), Step("oyun420", () => { Clean(); app.PlayLevel(420); app.Board.DebugShowcase(0.15f); }),
-                Step("buyuk_ayarlar", () => { UUSave.big = true; app.OnLanguageChanged(); app.ShowHome(); UUSettings.Show(false); }), Step("buyuk_carsi", () => UUShop.Show()), Step("buyuk_siparis", () => UUOrdersPanel.Show()), Step("buyuk_hafta", () => UUHaftaPanel.Show()), Step("buyuk_nasil", () => UUHowTo.Show()), Step("buyuk_ana", () => app.ShowHome()), Step("buyuk_son", () => { UUSave.big = false; app.OnLanguageChanged(); }),
+                Step("buyuk_ayarlar", () => { UUSave.big = true; UUBuyuk.Yenile(); app.OnLanguageChanged(); app.ShowHome(); UUSettings.Show(false); }), Step("buyuk_carsi", () => UUShop.Show()), Step("buyuk_siparis", () => UUOrdersPanel.Show()), Step("buyuk_hafta", () => HaftaAc()), Step("buyuk_nasil", () => UUHowTo.Show()), Step("buyuk_ana", () => app.ShowHome()), Step("buyuk_son", () => { UUSave.big = false; UUBuyuk.Yenile(); app.OnLanguageChanged(); }),
                 Step("oyun5", () => { Clean(); app.PlayLevel(5); }),
                 Step("oyun10", () => { Clean(); app.PlayLevel(10); }),
                 Step("oyun20", () => { Clean(); app.PlayLevel(20); }),
@@ -280,6 +280,9 @@ namespace UcteUc
             if (UUSave.stars.Length < 195) { var sb = new System.Text.StringBuilder(); for (int i = 0; i < 195; i++) sb.Append(i % 5 == 3 ? '2' : '3'); UUSave.stars = sb.ToString(); }
             UUSave.bookSeen = UUSave.album; UUSave.InvalidateStars(); UUSave.Save(); UUApp.I.RefreshHome();
         }
+
+        // Haftanin Dukkani 10. bolumde acilir: turda gecici olarak acik say
+        static void HaftaAc() { int lv = UUSave.level; UUSave.level = Mathf.Max(lv, 30); UUHafta.DebugSet(52); UUHaftaPanel.Show(); UUSave.level = lv; }
 
         static void Clean() { UUSave.tutorialDone = 0x7FFFFFFF; UUSave.bStartWater = 0; UUSave.bStartWide = 0; }
 

@@ -687,7 +687,7 @@ namespace UcteUc
             y -= step;
             Toggle(UULoc.T("set.motion"), "motion", y, () => UUSave.reduceMotion, v => { UUSave.reduceMotion = v; });
             y -= step;
-            Toggle(UULoc.T("set.big"), "book", y, () => UUSave.big, v => { UUSave.big = v; UUSave.Save(); UUApp.I.OnLanguageChanged(); Close(() => Show(fromGame)); });
+            Toggle(UULoc.T("set.big"), "book", y, () => UUSave.big, v => { UUSave.big = v; UUSave.Save(); UUBuyuk.Yenile(); UUApp.I.OnLanguageChanged(); Close(() => Show(fromGame)); });
             y -= step;
             Toggle(UULoc.T("set.remind"), "daily", y, () => UUSave.remind, v => { UUSave.remind = v; UUPush.OnSettingChanged(v); });
             y -= step;
@@ -738,12 +738,12 @@ namespace UcteUc
             UUUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(760, 110));
             var ic = UUUI.Icon(row.transform, icon, new Vector2(58, 58), UUColors.InkSoft);
             UUUI.Place(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(60, 0), new Vector2(58, 58));
-            var t = UUUI.Fit(UUUI.Txt(row.transform, label, 36, UUColors.Ink, true, TextAnchor.MiddleLeft), 24);
+            var t = UUUI.Txt(row.transform, label, 36, UUColors.Ink, true, TextAnchor.MiddleLeft);
             UUUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(110, 2), new Vector2(labelW, 70), new Vector2(0, 0.5f));
             // uzun etiket (DE/AZ): tek satirda kalsin, gerekirse yazi kuculsun
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             float pw = t.preferredWidth;
-            if (pw > labelW) t.fontSize = Mathf.Max(22, Mathf.FloorToInt(36 * labelW / pw));
+            if (pw > labelW) t.fontSize = Mathf.Max(20, Mathf.FloorToInt(t.fontSize * labelW / pw));   // buyuk yazi acikken de ayni kutu
             return row.rectTransform;
         }
 

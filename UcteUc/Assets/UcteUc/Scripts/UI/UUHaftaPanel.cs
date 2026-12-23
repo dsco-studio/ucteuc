@@ -18,7 +18,7 @@ namespace UcteUc
             var kal = UUUI.Txt(cardBg.transform, UUHafta.KalanGun <= 1 ? UULoc.T("hf.last") : UULoc.F("hf.left", UUHafta.KalanGun), 30, UUColors.TeaDark, true); UUUI.Place(kal.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -292), new Vector2(760, 44)); UUUI.Fit(kal, 20);
             // tezgah: ahsap raf + levha + 3x4 esya
             var raf = UUUI.Img(cardBg.transform, "Tezgah", UUArt.Get("ui_raf", 70f), Color.white); UUUI.Place(raf.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -652), new Vector2(820, 610));
-            var lev = UUUI.Img(cardBg.transform, "Levha", UUArt.Get("ui_tabela"), Color.white); lev.preserveAspect = true; UUUI.Place(lev.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -372), new Vector2(430, 430)); var lt = UUUI.Txt(lev.transform, ad, 36, UUColors.Gold, true); UUUI.Place(lt.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -40), new Vector2(330, 90)); UUUI.Fit(lt, 20);
+            var lev = UUUI.Img(cardBg.transform, "Levha", UUArt.Get("ui_levha", 42f), Color.white); UUUI.Place(lev.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -407), new Vector2(560, 112)); var lt = UUUI.Txt(lev.transform, ad, 42, UUColors.Gold, true); UUUI.Place(lt.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 1), new Vector2(470, 70)); UUUI.Fit(lt, 22);
             int say = UUHafta.Say, dolu = Mathf.FloorToInt(say * 12f / UUHafta.Esik[2]);
             for (int i = 0; i < 12; i++)
             {

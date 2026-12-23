@@ -43,6 +43,7 @@ namespace UcteUc
             img.color = c;
             img.raycastTarget = raycast;
             if (s != null && s.border.sqrMagnitude > 0) img.type = UnityEngine.UI.Image.Type.Sliced;
+            if (s != null && (s.name == "ui_pill" || s.name == "ui_pill_border")) rt.gameObject.AddComponent<UUHap>();
             return img;
         }
 
@@ -60,7 +61,7 @@ namespace UcteUc
             tx.horizontalOverflow = HorizontalWrapMode.Wrap;
             tx.verticalOverflow = VerticalWrapMode.Overflow;
             tx.lineSpacing = 1.05f;
-            if (UUSave.big && size >= 14 && size <= 44) { tx.fontSize = Mathf.RoundToInt(size * 1.16f); rt.gameObject.AddComponent<UUBuyuk>().en = Mathf.Max(12, size - 6); }
+            if (size >= 14 && size <= 44) { rt.gameObject.AddComponent<UUBuyuk>().taban = size; if (UUSave.big) tx.fontSize = Mathf.RoundToInt(size * 1.16f); }
             return tx;
         }
 
@@ -181,8 +182,8 @@ namespace UcteUc
             float w = Mathf.Clamp(title.preferredWidth + 260, 520, 820);
             r.rectTransform.sizeDelta = new Vector2(w, Mathf.Min(w * 0.27f, 150f));
             trt.sizeDelta = new Vector2(w - 200, trt.sizeDelta.y);   // yazi seridin duz bandindan tasmasin (uclar kuyruk)
-            // seridin kumas bandi gorselin ust yarisinda (merkezi gorsel merkezinin %18 yukarisi): yazi bandin ortasina gelsin
-            r.rectTransform.anchoredPosition = trt.anchoredPosition + new Vector2(0, -r.rectTransform.sizeDelta.y * 0.18f);
+            // seridin kumas bandinin merkezi gorsel merkezinin biraz ustunde (gorselden olculdu): yazi bandin ortasina gelsin
+            r.rectTransform.anchoredPosition = trt.anchoredPosition + new Vector2(0, -r.rectTransform.sizeDelta.y * 0.041f);
             r.transform.SetSiblingIndex(title.transform.GetSiblingIndex());
             title.color = UUColors.Cream;
             var o = title.GetComponent<Outline>();
@@ -434,14 +435,44 @@ namespace UcteUc
         }
     }
 
-    // Buyuk yazi secenegi: yazi %16 buyur; kutusu yetmezse eski boyuna kadar kuculur (tasma olmaz)
+    // Buyuk yazi secenegi: kucuk yazilar %16 buyur; kutusu yetmezse eski boyuna kadar kuculur (tasma olmaz).
+    // Ayar degisince acik ekrandaki yazilar da hemen yenilenir (Yenile).
     public class UUBuyuk : MonoBehaviour
     {
-        public int en; bool bitti;
+        const float Kat = 1.16f;
+        static readonly System.Collections.Generic.HashSet<UUBuyuk> hepsi = new System.Collections.Generic.HashSet<UUBuyuk>();
+        public int taban; bool buyudu, sigdirdi;
+        public static void Yenile() { foreach (var b in hepsi) if (b != null) b.enabled = true; }
+        void Awake() { hepsi.Add(this); buyudu = UUSave.big; }
+        void OnDestroy() => hepsi.Remove(this);
+
         void LateUpdate()
         {
-            if (bitti) return; bitti = true; var t = GetComponent<Text>(); if (t == null || t.resizeTextForBestFit) return; var r = t.rectTransform.rect; if (r.width < 24 || r.height < 14) return; if (t.preferredWidth <= r.width && t.preferredHeight <= r.height + 6) return;
-            t.resizeTextForBestFit = true; t.resizeTextMaxSize = t.fontSize; t.resizeTextMinSize = en; if (t.verticalOverflow == VerticalWrapMode.Overflow) t.verticalOverflow = VerticalWrapMode.Truncate;
+            enabled = false; var t = GetComponent<Text>(); if (t == null) return;
+            if (buyudu != UUSave.big)
+            {
+                buyudu = UUSave.big; float k = buyudu ? Kat : 1f / Kat;
+                if (sigdirdi) { t.resizeTextForBestFit = false; t.verticalOverflow = VerticalWrapMode.Overflow; sigdirdi = false; }
+                if (t.resizeTextForBestFit) t.resizeTextMaxSize = Mathf.RoundToInt(t.resizeTextMaxSize * k); else t.fontSize = Mathf.RoundToInt(t.fontSize * k);
+            }
+            if (!buyudu || t.resizeTextForBestFit) return;
+            var r = t.rectTransform.rect; if (r.width < 24 || r.height < 14) return; if (t.preferredWidth <= r.width && t.preferredHeight <= r.height + 6) return;
+            t.resizeTextForBestFit = true; t.resizeTextMaxSize = t.fontSize; t.resizeTextMinSize = Mathf.Max(12, taban - 6);
+            if (t.verticalOverflow == VerticalWrapMode.Overflow) { t.verticalOverflow = VerticalWrapMode.Truncate; sigdirdi = true; }
+        }
+    }
+
+    // Hap bicimli cubuk ve rozet: kose yaricapi her boyda yuksekligin yarisi olur.
+    // (Dilimli gorselin kenari 63 px; daha alcak cubuklarda kose yalniz dikeyde ezilip elips gibi gorunuyordu.)
+    public class UUHap : MonoBehaviour
+    {
+        void Start() => Ayarla();
+        void OnRectTransformDimensionsChange() => Ayarla();
+        void Ayarla()
+        {
+            var i = GetComponent<Image>(); if (i == null || i.sprite == null) return;
+            float h = ((RectTransform)transform).rect.height, b = i.sprite.border.y + i.sprite.border.w; if (h < 4f || b <= 0f) return;
+            float m = b / (h * Mathf.Max(0.01f, i.pixelsPerUnit)); if (m > 1.001f && Mathf.Abs(m - i.pixelsPerUnitMultiplier) > 0.01f) i.pixelsPerUnitMultiplier = m;
         }
     }
 }
