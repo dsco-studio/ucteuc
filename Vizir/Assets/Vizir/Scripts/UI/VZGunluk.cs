@@ -132,10 +132,9 @@ namespace Vizir
             VZOlay.Gonder("village_open", "level", VZSave.level, "homes", VZSave.EvSayisi); var p = VZPencere.Ac("Koy", new Vector2(1000, 1640), L("ky.ad"), true); var ic = p.ic; VZUI.Sigdir(VZUI.Txt(ic, VZLoc.F("ky.metin", VZGunluk.EvBonus), 36, VZRenk.KahveAcik, new Vector2(0, 660), new Vector2(880, 110), false), 24);
             var bal = VZUI.Kutu(ic, "BalSatiri", new Vector2(0, 555), new Vector2(700, 80)); Action ustYaz = null; var bi = VZUI.Ikon(bal, "ic_bal", 72); var bt = VZUI.Txt(bal, VZSave.bal.ToString(), 50, VZRenk.Kahve, Vector2.zero, new Vector2(240, 74)); var ei = VZUI.Ikon(bal, "ic_koy", 84); var et = VZUI.Txt(bal, "", 50, VZRenk.Kahve, Vector2.zero, new Vector2(240, 74)); ustYaz = () => { bt.text = VZSave.bal.ToString(); et.text = VZSave.EvSayisi + "/" + VZSave.ev.Length; VZUI.Sira(bal, 14, 0, 0, bi, bt, ei, et); }; ustYaz();
             float sat = 420; int satir = 8; var k = VZHarita.Kaydir(ic, new Vector2(0, -145), new Vector2(930, 1290), satir * sat + 40); // zemin: cayir
-            for (int j = 0; j < 3; j++) VZUI.Img(k, "bg_koy", new Vector2(0, -(j + 0.5f) * 1444), new Vector2(920, 1445), null, VZUI.Ust).name = "Cayir"; var r = new System.Random(7);   // dikeyde kusursuz tekrar eden cayir (tools/art/koy_zemin.py)
-            // toprak yol + serpme cicekler
+            for (int j = 0; j < 3; j++) VZUI.Img(k, "bg_koy", new Vector2(0, -(j + 0.5f) * 1444), new Vector2(920, 1445), null, VZUI.Ust).name = "Cayir";   // dikeyde kusursuz tekrar eden cayir (tools/art/koy_zemin.py)
+            // evleri birlestiren acik renk iz (cicekler zemin resminde)
             for (int b = 0; b < VZSave.ev.Length - 1; b++) { Vector2 a = Yer(b, sat), c = Yer(b + 1, sat); for (int j = 1; j < 7; j++) { var q = Vector2.Lerp(a, c, j / 7f) + new Vector2(Mathf.Sin(j * 0.9f + b) * 26, -96); VZUI.Img(k, "fx_nokta", q, new Vector2(74, 40), VZRenk.H("E9CF93", 0.95f), VZUI.Ust); } }
-            string[] cic = { "c_papatya", "c_yonca", "c_menekse", "c_gelincik", "c_peygamber" }; for (int j = 0; j < 14; j++) { var im = VZUI.Img(k, cic[r.Next(cic.Length)], new Vector2(r.Next(-440, 440), -r.Next(20, (int)(satir * sat))), Vector2.one * r.Next(24, 40), new Color(1, 1, 1, 0.85f), VZUI.Ust); im.name = "Serpme"; }
             for (int b = 0; b < VZSave.ev.Length; b++) Hucre(p, k, b, sat, ustYaz);
             int son = 0; for (int b = 0; b < VZSave.ev.Length; b++) if (VZSave.ev[b] > 0) son = b; k.anchoredPosition = new Vector2(0, Mathf.Clamp(-Yer(son, sat).y - 500, 0, satir * sat + 40 - 1264));
         }
