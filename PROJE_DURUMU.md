@@ -26,6 +26,7 @@
 - [ ] Kapalı test açılınca Testers Community (1 kredi)
 
 ## Değişiklik günlüğü
+- **23 Ara 2026 23:35 (bulut)** — iOS **1.1.0 (25) App Store Connect'te VALID**, TestFlight'ta denenebilir. 1.0.0 hâlâ incelemede.
 - **23 Ara 2026 22:50 (bulut)** — YouTube'a (liste dışı) tanıtım videoları yüklendi: tr yatay ha5RVWkWfwY, en yatay P3-bKtA7Vtc, tr dikey W2gU-_iT00k, en dikey ni0tOBvg904. Play sayfasına tanıtım videosu eklendi (7 dil). iOS 1.1.0 (25) Codemagic sırasında.
 
 - **23 Ara 2026 17:35 (bulut)** — **Android 7 Play kapalı testine yüklendi (17:29).** **Duduk seçimi yenilendi:** "kaldırmak istediğin vapura dokun" sırasında alttaki düğmeler çekilir, sahne yukarı kayar; sıradaki ilk üç vapur sırası görünür (`Game/PVOyun.cs` `KayHedef/Kaydir`, `UI/PVHud.cs` `Secim`). Önce tablette ikinci sıra düğmelerin arkasında kalıyordu. Geniş pencere turu temiz (49 ekran × 3 boy). **Sürüm numarası 1.1.0 oldu** (App Store'da 1.0.0 incelemede; iOS 25 = 1.1.0). **Mağaza görselleri** `magaza-pati11` dalında: telefon + iPad (2064×2752) + Play tablet (1440×2560) + App Store önizlemesi; Play sayfasına yüklendi. Figürler `tools/magaza/figur/`. Ekran turu görüntü alırken oyunu durdurur.
