@@ -111,25 +111,29 @@ namespace UcteUc
             while (queue.Count > 0)
             {
                 var a = queue.Dequeue();
-                var card = UUUI.Img(transform, "Bant", UUArt.Pill, UUColors.A(UUColors.Night, 0.96f));
+                var card = UUUI.Img(transform, "Bant", UUArt.Pill, new Color(0, 0, 0, 0));
                 var rt = card.rectTransform;
                 UUUI.Place(rt, new Vector2(0.5f, 1f), new Vector2(0, 140), new Vector2(860, 150));
+                var zemin = UUUI.Img(rt, "Zemin", UUArt.Pill, UUColors.A(UUColors.Night, 0.96f));
+                UUUI.Stretch(zemin.rectTransform, 11, 11, 11, 11);               // koseler cercevenin altinda kalsin (disari tasiyordu)
                 var br = UUUI.Img(rt, "Cerceve", UUArt.PillBorder, UUColors.Gold);
                 UUUI.Stretch(br.rectTransform);
                 var circ = UUUI.Img(rt, "Ikon", UUArt.Circle, UUColors.Gold);
-                UUUI.Place(circ.rectTransform, new Vector2(0, 0.5f), new Vector2(82, 0), new Vector2(112, 112));
-                var ic = UUUI.Icon(circ.transform, a.icon, new Vector2(66, 66), UUColors.Night);
+                UUUI.Place(circ.rectTransform, new Vector2(0, 0.5f), new Vector2(82, 0), new Vector2(104, 104));
+                var ic = UUUI.Icon(circ.transform, a.icon, new Vector2(64, 64), UUColors.Night);
                 ic.rectTransform.anchoredPosition = Vector2.zero;
+                // sagda odul: yazi saga dayali, para simgesi yazinin hemen solunda; ad ve aciklama kalan yere sigar
+                var rw = UUUI.Txt(rt, "+" + a.reward, 36, UUColors.Gold, true, TextAnchor.MiddleRight);
+                UUUI.Place(rw.rectTransform, new Vector2(1, 0.5f), new Vector2(-46, 0), new Vector2(150, 50), new Vector2(1, 0.5f));
+                float odul = Mathf.Min(150, rw.preferredWidth), yer = 860 - 156 - (46 + odul + 74);
+                var sg = UUUI.Icon(rt, "coin", new Vector2(52, 52), Color.white);
+                UUUI.Place(sg.rectTransform, new Vector2(1, 0.5f), new Vector2(-46 - odul - 34, 0), new Vector2(52, 52));
                 var t = UUUI.Txt(rt, UULoc.F("ach.new", a.Title), 38, UUColors.Cream, true, TextAnchor.MiddleLeft);
-                UUUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(160, 20), new Vector2(540, 56), new Vector2(0, 0.5f));
+                UUUI.Place(t.rectTransform, new Vector2(0, 0.5f), new Vector2(156, 20), new Vector2(yer, 56), new Vector2(0, 0.5f));
                 t.resizeTextForBestFit = true; t.resizeTextMinSize = 20; t.resizeTextMaxSize = 38; t.verticalOverflow = VerticalWrapMode.Truncate;   // uzun rozet adi ikinci satira tasip aciklamaya binmesin
                 var d = UUUI.Txt(rt, a.Desc, 28, UUColors.A(UUColors.Cream, 0.8f), false, TextAnchor.MiddleLeft);
-                UUUI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(160, -26), new Vector2(520, 44), new Vector2(0, 0.5f));
+                UUUI.Place(d.rectTransform, new Vector2(0, 0.5f), new Vector2(156, -26), new Vector2(yer, 44), new Vector2(0, 0.5f));
                 d.resizeTextForBestFit = true; d.resizeTextMinSize = 17; d.resizeTextMaxSize = 28; d.verticalOverflow = VerticalWrapMode.Truncate;
-                var sg = UUUI.Icon(rt, "coin", new Vector2(52, 52), Color.white);
-                UUUI.Place(sg.rectTransform, new Vector2(1, 0.5f), new Vector2(-122, 0), new Vector2(52, 52));
-                var rw = UUUI.Txt(rt, "+" + a.reward, 36, UUColors.Gold, true, TextAnchor.MiddleLeft);
-                UUUI.Place(rw.rectTransform, new Vector2(1, 0.5f), new Vector2(-48, 0), new Vector2(90, 50));
                 UUAudio.Play("sfx_star", 0.75f, 0f, 1.25f);
                 UUHaptics.Play(UUHaptics.Kind.Success);
                 // guvenli alan: centik altina insin
