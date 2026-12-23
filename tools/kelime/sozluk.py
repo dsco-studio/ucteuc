@@ -62,12 +62,27 @@ def en():
         if z<1.6: continue
         acc[w.upper()]=z
     return acc
-for lang,fn in (('tr',tr),('en',en)):
+def genel(lang,yol,harf,donustur,es):   # Almanca, Ispanyolca: an-array-of-*-words (MIT); siklik wordfreq
+    acc={}; low=set()
+    for w in json.load(open(yol)):
+        if not w or not w[0].isalpha(): continue
+        u=donustur(w)
+        if not 3<=len(u)<=10 or not all(c in harf for c in u): continue
+        z=zipf_frequency(w,lang)
+        if z<es: continue
+        acc[u]=max(acc.get(u,0),z)
+    for w in open(f'{HERE}/{lang}_secme.txt').read().split():
+        if 3<=len(w)<=10: acc[w]=max(acc.get(w,0),3.4)
+    return acc
+def de(): return genel('de',f'{S}/an-array-of-german-words-1.2.0/package/words.json','ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ',lambda w:w.replace('ß','ss').upper(),1.8)
+def es(): return genel('es',f'{S}/an-array-of-spanish-words-2.0.0/package/index.json','ABCDEFGHIJKLMNÑOPQRSTUVWXYZÜ',lambda w:''.join({'Á':'A','É':'E','Í':'I','Ó':'O','Ú':'U'}.get(c,c) for c in w.upper()),2.0)
+DILLER=sys.argv[1].split(',') if len(sys.argv)>1 else ['tr','en','de','es']
+for lang,fn in [x for x in (('tr',tr),('en',en),('de',de),('es',es)) if x[0] in DILLER]:
     a=fn(); bad=KUFUR[lang]; soft=UYGUNSUZ[lang]
     a={w:z for w,z in a.items() if w not in bad and not any(w.startswith(k) for k in KUFUR_ON[lang])}
     words=sorted(a, key=lambda w:[ord(c) for c in w])
     open(f'{OUT}/{lang}.txt','w').write('\n'.join(words))
-    lim=3.35 if lang=='tr' else 4.0
+    lim={'tr':3.35,'en':4.0,'de':4.05,'es':4.05}[lang]
     com=[w for w in words if a[w]>=lim and w not in soft and not any(k in w for k in UYGUNSUZ_IC[lang]) and len(w)<=8]
     if lang=='en':   # uretimde ozel ad/kisaltma/cekim gurultusunu azalt: yalniz hunspell kucuk harf kokleri
         roots={l.split('/')[0].strip() for l in open(f'{S}/dictionary-en-4.0.0/package/index.dic')}

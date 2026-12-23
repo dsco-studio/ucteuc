@@ -331,6 +331,8 @@ namespace Vizir
         public const string TR = "AEİKLRNIMTSUYDÜOBŞÇZGHPCVÖFĞJ";
         public const string EN = "EARIOTNSLCUDPMHGBFYWKVXZJQ";
         public static string Kod = "tr";
-        public static string Harfler => Kod == "tr" ? TR : EN;
+        public const string DE = "ENIRSTAHDULCGMOBWFKZPVÜÄÖJYXQ";
+        public const string ES = "AEOSRNIDLCTUMPBGVYQHFZJÑXKWÜ";
+        public static string Harfler => Kod == "tr" ? TR : Kod == "de" ? DE : Kod == "es" ? ES : EN;
     }
 }

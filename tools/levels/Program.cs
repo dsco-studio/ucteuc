@@ -152,7 +152,7 @@ static class Program
             if (n <= 3) { lim = L.par + 3; while (lim < L.par + 7 && ucuslar.Count(u => u <= lim) < D * 0.9) lim++; if (ucuslar.Count(u => u <= lim) < D * 0.85) continue; oran = ucuslar.Count(u => u <= lim) / (double)D; }
             L.limit = lim;
             foreach (var p in L.cozum) yakin[new string(p.Select((c, i) => harf[c]).ToArray())] = n;
-            if (gun) { var g = L.cozum.Where(p => p.All(c => harf[c] != '*') && gizliler.Contains(new string(p.Select((c, i) => i == 0 ? VZHarf.Bas(harf[c]) : harf[c]).ToArray()))).OrderByDescending(p => p.Length).First(); yakin["#" + new string(g.Select(c => harf[c]).ToArray())] = n; L.gizli = new string(g.Select((c, i) => i == 0 ? VZHarf.Bas(harf[c]) : harf[c]).ToArray()); }
+            if (gun) { var g = L.cozum.Where(p => p.All(c => harf[c] != '*') && gizliler.Contains(new string(p.Select((c, i) => i == 0 ? VZHarf.Bas(harf[c]) : harf[c]).ToArray())) && !yakin.ContainsKey("#" + new string(p.Select(c => harf[c]).ToArray()))).OrderByDescending(p => p.Length).First(); yakin["#" + new string(g.Select(c => harf[c]).ToArray())] = n; L.gizli = new string(g.Select((c, i) => i == 0 ? VZHarf.Bas(harf[c]) : harf[c]).ToArray()); }
             L.oran = oran; return L;
         }
         return null;
@@ -242,7 +242,7 @@ static class Program
         bas = secme.GroupBy(w => w[0]).ToDictionary(g => g.Key, g => g.ToList());
         kotu = File.ReadAllLines(kok + "tools/kelime/" + dil + "_kotu.txt").Where(w => w.Length >= 3).ToList();
         // dolgu harfleri: secme kelimelerin harf sikligi
-        torba = string.Concat(secme).ToCharArray(); gizliler = new HashSet<string>(secme.Where(w => w.Length >= 6)); foreach (var yk in new[] { "GOOGLE", "TWITTER", "YOUTUBE", "NETFLIX", "DISNEY", "MICROSOFT", "SAMSUNG", "RUSSIAN", "AMERICAN", "BRITISH", "ENGLISH", "GERMAN", "FRENCH", "CHINESE", "ISRAEL", "CHICAGO", "FLORIDA", "TEXAS", "MICHAEL", "GEORGE", "SOLDIER", "KILLER", "MURDER", "TERROR", "WEAPON", "AMERICA", "LONDON", "ENGLAND", "FRANCE", "GERMANY", "FACEBOOK", "CANADA", "EUROPE", "AFRICA" }) { gizliler.Remove(yk); secme.Remove(yk); if (bas.TryGetValue(yk[0], out var bl)) bl.Remove(yk); }
+        torba = string.Concat(secme).ToCharArray(); gizliler = new HashSet<string>(File.ReadAllText(kok + "tools/kelime/" + dil + "_secme.txt").Split((char[])null, StringSplitOptions.RemoveEmptyEntries).Where(w => w.Length >= 6 && w.Length <= 8 && kabul.Has(w))); foreach (var yk in new[] { "GOOGLE", "TWITTER", "YOUTUBE", "NETFLIX", "DISNEY", "MICROSOFT", "SAMSUNG", "RUSSIAN", "AMERICAN", "BRITISH", "ENGLISH", "GERMAN", "FRENCH", "CHINESE", "ISRAEL", "CHICAGO", "FLORIDA", "TEXAS", "MICHAEL", "GEORGE", "SOLDIER", "KILLER", "MURDER", "TERROR", "WEAPON", "AMERICA", "LONDON", "ENGLAND", "FRANCE", "GERMANY", "FACEBOOK", "CANADA", "EUROPE", "AFRICA" }) { gizliler.Remove(yk); secme.Remove(yk); if (bas.TryGetValue(yk[0], out var bl)) bl.Remove(yk); }
         gun = a.Length > 4 && a[4] == "gun"; int kay = gun ? 1 : 0, ilk = a.Length > 4 + kay ? int.Parse(a[4 + kay]) : 1, son = a.Length > 5 + kay ? int.Parse(a[5 + kay]) : kac;
         var sonuc = new List<VZLevel>(); var rapor = new StringBuilder(); var yakin = new Dictionary<string, int>();
         var saat = System.Diagnostics.Stopwatch.StartNew();

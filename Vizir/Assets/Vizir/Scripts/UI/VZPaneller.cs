@@ -176,7 +176,7 @@ namespace Vizir
     public static class VZHarfPetegi
     {
         static readonly int[] Hedef = { 5, 20, 60 }, OdulB = { 15, 40, 100 }; static Dictionary<char, int> sozluk; static string sozDil;
-        static string Harfler { get { string s = VZSave.lang == "tr" ? "ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; return s; } }
+        static string Harfler { get { switch (VZSave.lang) { case "tr": return "ABCÇDEFGHIİJKLMNOÖPRSŞTUÜVYZ"; case "de": return "ABCDEFGHIJKLMNOPQRSTUVWZÄÖÜ"; case "es": return "ABCDEFGHIJLMNOPQRSTUVYZ"; default: return "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; } } }
         static int HedefOf(char c, int k) { if (sozluk == null || sozDil != VZSave.lang) { sozDil = VZSave.lang; sozluk = new Dictionary<char, int>(); var d = VZLevels.Yaygin; for (int i = 0; i < d.Count; i++) { sozluk.TryGetValue(d[i][0], out int n); sozluk[d[i][0]] = n + 1; } } sozluk.TryGetValue(c, out int az); return Mathf.Min(Hedef[k], Mathf.Max(k + 1, az * (k + 1) / 4)); }
         static Dictionary<char, int> Say() { var d = new Dictionary<char, int>(); foreach (var w in VZSave.Kelimeler()) { d.TryGetValue(w[0], out int n); d[w[0]] = n + 1; } return d; }
         public static bool OdulVar() { var s = Say(); foreach (char c in Harfler) { int o = VZSave.HarfOdul(c); s.TryGetValue(c, out int n); if (o < 3 && n >= HedefOf(c, o)) return true; } return false; }
@@ -184,7 +184,7 @@ namespace Vizir
         {
             var p = VZPencere.Ac("HarfPetegi", new Vector2(1000, 1500), VZLoc.T("hp.baslik"), true); int top = VZSave.Kelimeler().Count; VZUI.Sigdir(VZUI.Txt(p.ic, VZLoc.T("hp.metin"), 38, VZRenk.KahveAcik, new Vector2(0, 595), new Vector2(840, 110), false), 24);
             string enU = ""; foreach (var w in VZSave.Kelimeler()) if (w.Length > enU.Length) enU = w; var alt = VZUI.Img(p.ic, "ui_kart", new Vector2(0, -630), new Vector2(880, 120)); var altT = VZUI.Sigdir(VZUI.Txt(alt.transform, top == 0 ? VZLoc.T("hp.toplam0") : VZLoc.F("hp.toplam", top, enU), 40, VZRenk.Kahve, new Vector2(0, 1), new Vector2(820, 90)), 24);
-            string hs = Harfler; int[] sira = hs.Length == 28 ? new[] { 5, 4, 5, 4, 5, 5 } : new[] { 5, 4, 5, 4, 5, 3 }; float h = 182, w0 = h * 0.875f + 6, y0 = 440; int i = 0; var say = Say();
+            string hs = Harfler; int[] sira = hs.Length == 28 ? new[] { 5, 4, 5, 4, 5, 5 } : hs.Length == 27 ? new[] { 5, 4, 5, 4, 5, 4 } : hs.Length == 23 ? new[] { 5, 4, 5, 4, 5 } : new[] { 5, 4, 5, 4, 5, 3 }; float h = 182, w0 = h * 0.875f + 6, y0 = 440; int i = 0; var say = Say();
             for (int r = 0; r < sira.Length; r++) for (int k = 0; k < sira[r]; k++, i++)
             {
                 char c = hs[i]; int o = VZSave.HarfOdul(c); say.TryGetValue(c, out int n); int hd = o < 3 ? HedefOf(c, o) : 0; bool al = o < 3 && n >= hd; float ek = r == sira.Length - 1 && sira[r] == 5 ? h * 0.24f : 0; string[] renk = { "krem", "yesil", "amber", "amber" };

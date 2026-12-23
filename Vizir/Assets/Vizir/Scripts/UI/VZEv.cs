@@ -18,7 +18,7 @@ namespace Vizir
         {
             var bal = VZBalHap.Kur(g, new Vector2(180, -90), new Vector2(0, 1)); balT = bal;
             VZUI.Hex(g, "krem", "ic_ayar", 130, new Vector2(-90, -90), () => VZPaneller.Ayarlar(), Vector2.one);
-            var logo = VZUI.Img(g, "logo_" + VZSave.lang, new Vector2(0, -330), new Vector2(760, 400), null, VZUI.Ust); logo.name = "Logo";
+            var logo = VZUI.Img(g, "logo_" + (VZSave.lang == "tr" ? "tr" : "en"), new Vector2(0, -330), new Vector2(760, 400), null, VZUI.Ust); logo.name = "Logo";
             // masa ustu: kavanoz
             var kv = VZUI.Img(g, "ic_kavanoz", new Vector2(150, 690), new Vector2(300, 300), null, VZUI.Alt, true); kavanoz = kv.rectTransform; VZUI.Tikla(kv.gameObject, KavanozTik);
             var isik = VZUI.Img(g, "fx_isin", new Vector2(150, 700), new Vector2(560, 560), VZRenk.H("FFF3A8", 0.9f), VZUI.Alt); isik.transform.SetSiblingIndex(kv.transform.GetSiblingIndex()); isik.gameObject.AddComponent<VZSpin>(); kavIsik = isik.gameObject;

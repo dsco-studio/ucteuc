@@ -19,6 +19,8 @@ namespace Vizir.EditorTools
         {
             ("tr", "Vızır"),
             ("en", "Beeline"),
+            ("de", "Beeline"),
+            ("es", "Beeline"),
         };
 
         public static readonly Dictionary<string, string> Izleme = new Dictionary<string, string>

@@ -5,12 +5,12 @@ namespace Vizir
     // Arayuz metinleri: { anahtar, Turkce, Ingilizce }
     public static class VZLoc
     {
-        public static readonly string[] Langs = { "tr", "en" }, Adlar = { "Türkçe", "English" };
+        public static readonly string[] Langs = { "tr", "en", "de", "es" }, Adlar = { "Türkçe", "English", "Deutsch", "Español" };   // de, es: VZLocEk.cs (uretilmis, tools/loc)
         static Dictionary<string, string[]> d;
         public static string T(string k)
         {
-            if (d == null) { d = new Dictionary<string, string[]>(); for (int i = 0; i < M.GetLength(0); i++) d[M[i, 0]] = new[] { M[i, 1], M[i, 2] }; }
-            return d.TryGetValue(k, out var v) ? v[VZSave.lang == "tr" ? 0 : 1] : "#" + k;
+            if (d == null) { d = new Dictionary<string, string[]>(); for (int i = 0; i < M.GetLength(0); i++) d[M[i, 0]] = new[] { M[i, 1], M[i, 2], M[i, 2], M[i, 2] }; var e = VZLocEk.M; for (int i = 0; i < e.GetLength(0); i++) if (d.TryGetValue(e[i, 0], out var x)) { x[2] = e[i, 1]; x[3] = e[i, 2]; } }
+            return d.TryGetValue(k, out var v) ? v[VZSave.lang == "tr" ? 0 : VZSave.lang == "de" ? 2 : VZSave.lang == "es" ? 3 : 1] : "#" + k;
         }
         public static string F(string k, params object[] a) => string.Format(T(k), a);
 
