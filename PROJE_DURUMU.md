@@ -23,6 +23,7 @@
 "İnsan botu" (yaygın kelimelerin bir kısmını gören, açgözlü oyuncu) kazanma oranı: ilk 20 bölüm %61, 20–60 %35, 100–200 ~%20, sonrası ~%15. Ayar: `tools/levels/Program.cs` → `AyarOf().hedef`.
 
 ## Değişiklik günlüğü
+- **23 Ara 2026 23:20 (bulut)** — **App Store'da yalnız TÜRKİYE açık bırakıldı** (Serkan 23:06: "Vızır için hangisi doğruysa onu yap"): 1.0.0 hâlâ incelemede ve İngilizce adı eski (Beeline); yurt dışında eski adla yayına girmesin diye 169 ülke kapatıldı (`yayin` deposu, `ulkekapat` + `"ulkeler":"TUR_HARIC"`). Doğrulama: 1/175 açık. **1.1.0 (Winged Words) onaylanınca hepsi geri açılacak:** istek.json `"ulkeler":"CAY_GIBI","acik":true` → `/tmp/yayin.sh vizir ulkekapat` (Çay Ocağı'nın listesine getirir; RUS/KAZ/KGZ/UZB dahil).
 - **23 Ara 2026 22:50 (bulut)** — YouTube'a (liste dışı) yeni adlı tanıtım videoları yüklendi: tr yatay dkfNeF1znqE, en yatay KYq9QXa4gMU, tr dikey ILmBYJJxXz4, en dikey DUA5Fl5TKhI. Play sayfasına tanıtım videosu eklendi (5 dil; İngilizce ad Winged Words). iOS 1.1.0 (12) Codemagic sırasında.
 
 - **23 Ara 2026 17:40 (bulut)** — **Play sayfası yeni adla yenilendi** ("Winged Words: Word Puzzle Game / Wörterspiel / Juego de letras"), telefon + tablet görselleri ve öne çıkan görsel; eski adlı İngilizce YouTube videosu sayfadan kaldırıldı (yenisi yüklenince eklenecek). **Mağaza seti** `magaza-vz11` dalında: telefon + iPad + Play tablet (4 dil) + App Store önizlemesi. İngilizce reklam görselleri yeni logoyla (cayocagi `reklam-gorselleri`). Ekran turu: `adim` süzgeci `yarimNN` sahnelerini de tanır.
