@@ -249,6 +249,7 @@ namespace UcteUc
                     if (!ok) { b.interactable = true; return; }
                     UUSave.coins += amount;
                     UUSave.Save();
+                    OrtalaOdul(amount * 2);
                     rewardText.text = "+" + (amount * 2);
                     StartCoroutine(UUAnim.Punch(rewardText.transform.parent, 0.18f, 0.35f));
                     UUAudio.Play("sfx_buy", 0.8f);
@@ -360,8 +361,19 @@ namespace UcteUc
             rto.effectColor = new Color(0, 0, 0, 0.55f); rto.effectDistance = new Vector2(0, -3);
         }
 
+        // para + sayi birlikte kutunun ortasinda durur (sayi kac haneli olursa olsun)
+        protected void OrtalaOdul(int total)
+        {
+            if (rewardText == null || rewardIcon == null) return;
+            var rt = rewardText.rectTransform; string eski = rewardText.text;
+            rewardText.text = "+" + total; float w = Mathf.Min(rewardText.preferredWidth, rt.sizeDelta.x), ik = rewardIcon.sizeDelta.x, sol = -(ik + w) * 0.5f; rewardText.text = eski;
+            rewardIcon.anchoredPosition = new Vector2(sol + ik * 0.5f, rewardIcon.anchoredPosition.y);
+            rt.anchoredPosition = new Vector2(sol + ik + rt.sizeDelta.x * 0.5f, rt.anchoredPosition.y);
+        }
+
         protected IEnumerator CountUp(int total)
         {
+            OrtalaOdul(total);
             yield return UUTime.Wait(0.35f);
             int last = 0;
             yield return UUAnim.Run(0.6f, t =>
