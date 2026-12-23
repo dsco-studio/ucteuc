@@ -235,7 +235,7 @@ namespace UcteUc
                 if (v.obSR == null) continue; var t = G.tiles[v.idx]; bool kapali = t.ob == UUOb.Ip ? G.alive[v.idx] && G.alive[t.p] : G.Blocked(v.idx);
                 if (t.ob == UUOb.Vitrin) { int kalan = Mathf.Max(0, t.p - G.matches); for (int k = 0; k < v.pip.Count; k++) v.pip[k].enabled = kapali && k < kalan; if (kapali && kalan < v.pip.Count) for (int k = 0; k < kalan; k++) v.pip[k].transform.localPosition = new Vector3((k - (kalan - 1) * 0.5f) * tileSize * 0.17f, -tileSize * 0.33f, 0); }
                 if (kapali == v.obSR.enabled && !(instant && !kapali)) continue;
-                if (!kapali && !instant && v.obSR.enabled) { StartCoroutine(EngelAc(v)); if (UUFx.I != null) UUFx.I.Sparkles(v.tr.position, new Color(1f, 0.88f, 0.5f), 10, tileSize * 0.7f); UUAudio.Play(t.ob == UUOb.Ip ? "sfx_select" : "sfx_found", 0.5f, 0.02f, 1.25f); v.scale = 1.15f; }
+                if (!kapali && !instant && v.obSR.enabled) { StartCoroutine(EngelAc(v)); if (UUFx.I != null) UUFx.I.Sparkles(v.tr.position, new Color(1f, 0.88f, 0.5f), 10, tileSize * 0.7f); UUAudio.Play(t.ob == UUOb.Ip ? "sfx_select" : t.ob == UUOb.Vitrin ? "sfx_cam" : "sfx_zincir", 0.6f, 0.03f, t.ob == UUOb.Ip ? 1.25f : 1f); v.scale = 1.15f; }
                 else v.obSR.enabled = kapali;
             }
         }
@@ -320,7 +320,7 @@ namespace UcteUc
                 if (v.hidden && v.free)
                 {   // ustu acildi: cuval acilir, esya gorunur
                     v.hidden = false; SetItem(v);
-                    if (!instant) { v.scale = 1.18f; UUAudio.Play("sfx_select", 0.35f, 0.05f); }
+                    if (!instant) { v.scale = 1.18f; UUAudio.Play("sfx_cuval", 0.45f, 0.06f); }
                 }
                 float want = v.free ? 1f : !G.Covered(v.idx) ? 0.92f : Derinlik(v.idx) == 1 ? 0.70f : 0.50f;
                 if (Mathf.Abs(want - v.shade) > 0.001f) { v.shade = want; Shade(v); }

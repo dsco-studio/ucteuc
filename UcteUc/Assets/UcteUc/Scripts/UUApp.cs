@@ -311,7 +311,7 @@ namespace UcteUc
 
         public void Play()
         {
-            UUAudio.SetGameMusic(true);
+            UUAudio.SetMusic(1 + UUSave.level % 2);   // iki oyun parcasi bolum bolum degisir
             home.Hide();
             Hud.SetVisible(true);
             Board.LoadLevel(UUSave.level);       // hali dusme animasyonuyla gelir
@@ -415,6 +415,7 @@ namespace UcteUc
             {
                 System.Action go0 = () => Board.NextLevel(next, () =>
                 {
+                    UUAudio.SetMusic(1 + next % 2);
                     Board.InputLocked = false;
                     Hud.Refresh();
                     OnLevelStarted();
@@ -449,7 +450,7 @@ namespace UcteUc
         // bolum haritasindan secilen bolum (bitmis bolum = tekrar oynama)
         public void PlayLevel(int n)
         {
-            UUAudio.SetGameMusic(true);
+            UUAudio.SetMusic(1 + n % 2);
             home.Hide();
             Hud.SetVisible(true);
             Board.LoadLevel(n);
