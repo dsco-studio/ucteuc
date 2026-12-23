@@ -68,7 +68,7 @@ namespace Vizir
             if (VZSave.EnBolum < VZSave.CiyBolum) { VZToast.Show(VZLoc.F("cy.kilit", VZSave.CiyBolum)); return; }
             bool var = VZSave.CiyVar; int g = VZSave.CiyGunu, ek = VZSave.EvSayisi * EvBonus, od = CiyOdul[g - 1] + ek; var p = VZPencere.Ac("Ciy", new Vector2(920, 1200), L("cy.ad"), true); var ic = p.ic; Yazi(ic, L("cy.metin"), 38, new Vector2(0, 425), new Vector2(790, 160), null, false);
             // bes yapraklı cicek: her yaprak bir gun
-            var orta = VZUI.Kutu(ic, "Cicek", new Vector2(0, 60), new Vector2(620, 560)); float R = 205;
+            var orta = VZUI.Kutu(ic, "Cicek", new Vector2(0, 42), new Vector2(620, 560)); float R = 205;
             for (int i = 0; i < 5; i++)
             {
                 float a = Mathf.PI / 2 - i * Mathf.PI * 2 / 5; bool al = i < g - 1 || (i == g - 1 && !var), bugun = i == g - 1 && var; var h = VZUI.Img(orta, al ? "hb_amber" : bugun ? "hb_yesil" : "hb_krem", new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * R, new Vector2(i == 4 ? 200 : 178, i == 4 ? 228 : 204)); h.name = "Yaprak" + i;
@@ -149,7 +149,7 @@ namespace Vizir
             var et = VZUI.Img(h, "ui_hap", new Vector2(0, -134), new Vector2(330, 62)); VZUI.Sigdir(VZUI.Txt(et.transform, L("ky.ev" + b), 34, VZRenk.Kahve, new Vector2(0, 2), new Vector2(300, 52)), 20);
             if (!acik) { VZUI.Ikon(h, "ic_kilit", 84, new Vector2(0, 40)); VZUI.Sigdir(VZUI.Txt(h, VZLoc.F("hr.kilit", b * VZLevels.BolgeBoy + 1), 30, VZRenk.Kahve, new Vector2(0, -184), new Vector2(380, 44)), 20); return; }
             if (kat >= 2) return; int f = Fiyat(b, kat); var d = VZUI.Img(h, kat == 0 ? "ui_btn_yesil" : "ui_btn_amber", new Vector2(0, -204), new Vector2(330, 96), null, null, true); d.name = "Dugme:" + L(kat == 0 ? "ky.kur" : "ky.susle");
-            var t = VZUI.Txt(d.transform, L(kat == 0 ? "ky.kur" : "ky.susle"), 40, kat == 0 ? Color.white : VZRenk.Kahve, Vector2.zero, new Vector2(200, 70)); if (kat == 0) VZUI.Kontur(t, VZRenk.A(VZRenk.Kahve, 0.75f), 2.5f); var bi = VZUI.Ikon(d.transform, "ic_bal", 54); var ft = VZUI.Txt(d.transform, f.ToString(), 40, kat == 0 ? Color.white : VZRenk.Kahve, Vector2.zero, new Vector2(120, 70)); if (kat == 0) VZUI.Kontur(ft, VZRenk.A(VZRenk.Kahve, 0.75f), 2.5f); VZUI.Sira(d.transform, 8, 5, 300, t, bi, ft);
+            var t = VZUI.Txt(d.transform, L(kat == 0 ? "ky.kur" : "ky.susle"), 40, kat == 0 ? Color.white : VZRenk.Kahve, Vector2.zero, new Vector2(200, 70)); if (t.preferredWidth > 148) t.fontSize = Mathf.FloorToInt(t.fontSize * 148 / t.preferredWidth); if (kat == 0) VZUI.Kontur(t, VZRenk.A(VZRenk.Kahve, 0.75f), 2.5f); var bi = VZUI.Ikon(d.transform, "ic_bal", 54); var ft = VZUI.Txt(d.transform, f.ToString(), 40, kat == 0 ? Color.white : VZRenk.Kahve, Vector2.zero, new Vector2(120, 70)); if (kat == 0) VZUI.Kontur(ft, VZRenk.A(VZRenk.Kahve, 0.75f), 2.5f); VZUI.Sira(d.transform, 8, 5, 300, t, bi, ft);
             VZUI.Tikla(d.gameObject, () =>
             {
                 if (VZSave.bal < f) { VZToast.Show(L("balYok")); return; }
