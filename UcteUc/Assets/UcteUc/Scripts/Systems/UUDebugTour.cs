@@ -242,32 +242,39 @@ namespace UcteUc
 
             Debug.Log("VIDEO_BASLA");
             yield return new WaitForSeconds(1.4f);
-            // A: ilk dukkandan rahat bir bolum, bastan sona + kazandin karti
+            // A: kisa bir bolum, bastan sona + kazandin karti
             Clean(); app.PlayLevel(4);
             yield return new WaitForSeconds(1.0f);
             yield return app.Board.VideoPlay(12, 0.34f);
             yield return app.Board.VideoPlay(999, 0.15f);
             if (!app.Board.Won) app.Board.DebugWin();
             yield return new WaitForSeconds(3.0f);
-            // B: cok katli, dolu bir tezgah
+            // B: raf dolmak uzere (kanca): iki cift + bir tek, sonra kurtaran hamleler
+            ClearModals(); yield return null; Clean(); app.PlayLevel(36);
+            yield return new WaitForSeconds(1.0f);
+            app.Board.DebugRaf();
+            yield return new WaitForSeconds(2.2f);
+            yield return app.Board.VideoPlay(10, 0.42f);
+            yield return new WaitForSeconds(0.6f);
+            // C: zincir, cuval, ip + miknatis
             ClearModals(); yield return null; Clean(); app.PlayLevel(75);
             yield return new WaitForSeconds(1.2f);
-            yield return app.Board.VideoPlay(12, 0.30f);
+            yield return app.Board.VideoPlay(12, 0.28f);
             app.Board.UseMagnet();
             yield return new WaitForSeconds(1.4f);
-            // C: cuvalli karolar
-            ClearModals(); yield return null; Clean(); app.PlayLevel(46);
-            yield return new WaitForSeconds(1.0f);
-            yield return app.Board.VideoPlay(12, 0.28f);
+            // D: yeni dukkanlardan zor bir tezgah
+            ClearModals(); yield return null; Clean(); app.PlayLevel(225);
+            yield return new WaitForSeconds(1.1f);
+            yield return app.Board.VideoPlay(12, 0.26f);
             yield return new WaitForSeconds(0.5f);
-            // D: dukkanlar
-            ClearModals(); yield return null; app.ShowHome(); yield return null; ClearModals(); yield return null;
+            // E: dukkanlar
+            Showcase(); UUSave.level = 212; ClearModals(); yield return null; app.ShowHome(); yield return null; ClearModals(); yield return null;
             UUJourneyMap.Show();
-            yield return new WaitForSeconds(2.0f);
-            // E: musteri sepetleri
-            ClearModals(); yield return null; UUOrdersPanel.Show();
-            yield return new WaitForSeconds(2.0f);
-            // F: ana sayfa
+            yield return new WaitForSeconds(2.2f);
+            // F: Haftanin Dukkani
+            ClearModals(); yield return null; HaftaAc();
+            yield return new WaitForSeconds(2.4f);
+            // G: ana sayfa
             ClearModals(); yield return null;
             yield return new WaitForSeconds(1.8f);
             Debug.Log("VIDEO_BITTI");
