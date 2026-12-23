@@ -296,7 +296,7 @@ namespace UcteUc
         static KeyValuePair<string, Action> Step(string n, Action a) => new KeyValuePair<string, Action>(n, a);
 
         // cekim artik tam bu surenin sonunda donar: yildiz dolmasi gibi uzun canlandirmalar bitmis olsun
-        static float Bekleme(string ad) => ad.Contains("kazan") || ad.Contains("kutla") ? 4.4f : 1.7f;
+        static float Bekleme(string ad) => ad.Contains("raf") ? 6f : ad.Contains("kazan") || ad.Contains("kutla") ? 4.4f : 1.7f;   // raf: taslar rafa insin
 
         static HashSet<Transform> Children(Transform t)
         {
