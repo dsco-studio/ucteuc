@@ -100,21 +100,21 @@ namespace Vizir
         public static bool NisanHazir { get { for (int i = 0; i < Ns.Length; i++) if (Hazir(i)) return true; return false; } }
         public static void Nisanlar()
         {
-            var p = VZPencere.Ac("Nisanlar", new Vector2(1000, 1500), L("ns.ad"), true); var ic = p.ic; int say = 0; for (int i = 0; i < Ns.Length; i++) if (Alindi(i)) say++;
-            VZUI.Ikon(ic, "ic_nisan", 150, new Vector2(-90, 585)); var us = Yazi(ic, say + " / " + Ns.Length, 52, new Vector2(70, 580), new Vector2(240, 80)); us.alignment = TextAnchor.MiddleLeft;
+            var p = VZPencere.Ac("Nisanlar", new Vector2(1000, 1500), L("ns.ad"), true); var ic = p.ic;
+            var ust = VZUI.Kutu(ic, "Sayac", new Vector2(0, 565), new Vector2(500, 150)); var ui = VZUI.Ikon(ust, "ic_nisan", 140); var us = VZUI.Txt(ust, "", 54, VZRenk.Kahve, Vector2.zero, new Vector2(240, 80)); Action say2 = () => { int s2 = 0; for (int j = 0; j < Ns.Length; j++) if (Alindi(j)) s2++; us.text = s2 + " / " + Ns.Length; VZUI.Sira(ust, 18, 0, 0, ui, us); }; say2();
             var alt = VZUI.Img(ic, "ui_kart", new Vector2(0, -592), new Vector2(880, 190)); alt.name = "Aciklama"; var ab = Yazi(alt.transform, L("ns.dokun"), 40, new Vector2(0, 0), new Vector2(820, 150), VZRenk.Kahve);
             int[] sira = { 4, 3, 4, 3 }; float hb = 238, w0 = hb * 0.875f + 6; int k = 0;
             for (int r = 0; r < sira.Length; r++) for (int c = 0; c < sira[r]; c++, k++)
             {
-                int i = k; RectTransform x = null; Action ciz = null; x = VZUI.Hex(ic, "krem", null, hb, new Vector2((c - (sira[r] - 1) / 2f) * w0, 372 - r * hb * 0.86f), () =>
+                int i = k; RectTransform x = null; Action ciz = null; x = VZUI.Hex(ic, "krem", null, hb, new Vector2((c - (sira[r] - 1) / 2f) * w0, 325 - r * hb * 0.86f), () =>
                 {
                     if (Hazir(i))
                     {
-                        VZSave.nisan |= 1 << i; VZSave.bal += Ns[i].odul; VZSave.Save(); VZSave.PushCloud(); VZOlay.Gonder("badge", "id", i); VZAudio.Odul(); VZHaptics.Play(VZHaptics.Kind.Success); VZParca.Sac(x, Vector2.zero, "ic_bal", 10, 520, 46); VZApp.I.Yenile(); int s2 = 0; for (int j = 0; j < Ns.Length; j++) if (Alindi(j)) s2++; us.text = s2 + " / " + Ns.Length; ciz(); ab.text = "<b>" + L("ns." + i) + "</b>  +" + Ns[i].odul + " " + VZLoc.F("dk.adet", "").Trim(); return;
+                        VZSave.nisan |= 1 << i; VZSave.bal += Ns[i].odul; VZSave.Save(); VZSave.PushCloud(); VZOlay.Gonder("badge", "id", i); VZAudio.Odul(); VZHaptics.Play(VZHaptics.Kind.Success); VZParca.Sac(x, Vector2.zero, "ic_bal", 10, 520, 46); VZApp.I.Yenile(); say2(); ciz(); ab.text = "<b>" + L("ns." + i) + "</b>  +" + Ns[i].odul + " " + VZLoc.F("dk.adet", "").Trim(); return;
                     }
                     ab.text = "<color=#B4660A>" + L("ns." + i) + "</color>\n" + VZLoc.F("ns.a" + i, Ns[i].hedef); if (!VZSave.reduceMotion) p.StartCoroutine(VZAnim.Punch(x, 0.1f, 0.3f));
                 }); x.name = "Nisan" + i; var im = x.GetComponent<Image>(); var iko = VZUI.Ikon(x, Ns[i].ikon, 104, new Vector2(0, 30)); var yz = VZUI.Sigdir(VZUI.Txt(x, "", 34, VZRenk.Kahve, new Vector2(0, -52), new Vector2(150, 46)), 20); var hd = VZUI.Ikon(x, "ic_hediye", 74, new Vector2(64, 78)); var tk = VZUI.Ikon(x, "s_tik", 62, new Vector2(64, 74), VZRenk.YesilKoyu);
-                ciz = () => { bool al = Alindi(i), hz = Hazir(i); im.sprite = VZArt.Get(al ? "hb_amber" : hz ? "hb_yesil" : "hb_krem"); iko.color = al || hz ? Color.white : new Color(1, 1, 1, 0.5f); int v = Mathf.Min(Ns[i].al(), Ns[i].hedef); yz.text = al ? "+" + Ns[i].odul : v + "/" + Ns[i].hedef; yz.color = hz ? Color.white : VZRenk.Kahve; hd.gameObject.SetActive(hz); tk.gameObject.SetActive(al); }; ciz();
+                ciz = () => { bool al = Alindi(i), hz = Hazir(i); im.sprite = VZArt.Get(al ? "hb_amber" : hz ? "hb_yesil" : "hb_krem"); iko.color = al || hz ? Color.white : new Color(1, 1, 1, 0.5f); int v = Mathf.Min(Ns[i].al(), Ns[i].hedef); yz.text = al || hz ? "+" + Ns[i].odul : v + "/" + Ns[i].hedef; yz.color = hz ? Color.white : VZRenk.Kahve; hd.gameObject.SetActive(hz); tk.gameObject.SetActive(al); }; ciz();
                 if (Hazir(i) && !VZSave.reduceMotion) p.StartCoroutine(Nabiz(hd.transform));
             }
         }
@@ -129,18 +129,17 @@ namespace Vizir
         public static void Ac()
         {
             if (VZSave.EnBolum < VZSave.KoyBolum) { VZToast.Show(VZLoc.F("ky.kilitli", VZSave.KoyBolum)); return; }
-            VZOlay.Gonder("village_open", "level", VZSave.level, "homes", VZSave.EvSayisi); var p = VZPencere.Ac("Koy", new Vector2(1040, 1640), L("ky.ad"), true); var ic = p.ic; VZUI.Sigdir(VZUI.Txt(ic, VZLoc.F("ky.metin", VZGunluk.EvBonus), 36, VZRenk.KahveAcik, new Vector2(0, 660), new Vector2(880, 110), false), 24);
+            VZOlay.Gonder("village_open", "level", VZSave.level, "homes", VZSave.EvSayisi); var p = VZPencere.Ac("Koy", new Vector2(1000, 1640), L("ky.ad"), true); var ic = p.ic; VZUI.Sigdir(VZUI.Txt(ic, VZLoc.F("ky.metin", VZGunluk.EvBonus), 36, VZRenk.KahveAcik, new Vector2(0, 660), new Vector2(880, 110), false), 24);
             var bal = VZUI.Kutu(ic, "BalSatiri", new Vector2(0, 555), new Vector2(700, 80)); Action ustYaz = null; var bi = VZUI.Ikon(bal, "ic_bal", 72); var bt = VZUI.Txt(bal, VZSave.bal.ToString(), 50, VZRenk.Kahve, Vector2.zero, new Vector2(240, 74)); var ei = VZUI.Ikon(bal, "ic_koy", 84); var et = VZUI.Txt(bal, "", 50, VZRenk.Kahve, Vector2.zero, new Vector2(240, 74)); ustYaz = () => { bt.text = VZSave.bal.ToString(); et.text = VZSave.EvSayisi + "/" + VZSave.ev.Length; VZUI.Sira(bal, 14, 0, 0, bi, bt, ei, et); }; ustYaz();
-            float sat = 420; int satir = 8; var k = VZHarita.Kaydir(ic, new Vector2(0, -145), new Vector2(970, 1290), satir * sat + 40); // zemin: cayir
-            for (int i = 0; i * 900 < satir * sat + 40; i++) { }
-            var zem = VZUI.Img(k, "px", new Vector2(0, -(satir * sat + 40) / 2), new Vector2(960, satir * sat + 40), VZRenk.H("A9D86E"), VZUI.Ust); zem.name = "Cayir"; var r = new System.Random(7);
+            float sat = 420; int satir = 8; var k = VZHarita.Kaydir(ic, new Vector2(0, -145), new Vector2(930, 1290), satir * sat + 40); // zemin: cayir
+            var zem = VZUI.Img(k, "px", new Vector2(0, -(satir * sat + 40) / 2), new Vector2(920, satir * sat + 40), VZRenk.H("A9D86E"), VZUI.Ust); zem.name = "Cayir"; var r = new System.Random(7);
             // toprak yol + serpme cicekler
             for (int b = 0; b < VZSave.ev.Length - 1; b++) { Vector2 a = Yer(b, sat), c = Yer(b + 1, sat); for (int j = 1; j < 7; j++) { var q = Vector2.Lerp(a, c, j / 7f) + new Vector2(Mathf.Sin(j * 0.9f + b) * 26, -96); VZUI.Img(k, "fx_nokta", q, new Vector2(74, 40), VZRenk.H("E9CF93", 0.95f), VZUI.Ust); } }
-            string[] cic = { "c_papatya", "c_yonca", "c_menekse", "c_gelincik", "c_peygamber" }; for (int j = 0; j < 46; j++) { var im = VZUI.Img(k, cic[r.Next(cic.Length)], new Vector2(r.Next(-460, 460), -r.Next(20, (int)(satir * sat))), Vector2.one * r.Next(24, 40), new Color(1, 1, 1, 0.85f), VZUI.Ust); im.name = "Serpme"; }
+            string[] cic = { "c_papatya", "c_yonca", "c_menekse", "c_gelincik", "c_peygamber" }; for (int j = 0; j < 46; j++) { var im = VZUI.Img(k, cic[r.Next(cic.Length)], new Vector2(r.Next(-440, 440), -r.Next(20, (int)(satir * sat))), Vector2.one * r.Next(24, 40), new Color(1, 1, 1, 0.85f), VZUI.Ust); im.name = "Serpme"; }
             for (int b = 0; b < VZSave.ev.Length; b++) Hucre(p, k, b, sat, ustYaz);
             int son = 0; for (int b = 0; b < VZSave.ev.Length; b++) if (VZSave.ev[b] > 0) son = b; k.anchoredPosition = new Vector2(0, Mathf.Clamp(-Yer(son, sat).y - 500, 0, satir * sat + 40 - 1264));
         }
-        static Vector2 Yer(int b, float sat) => new Vector2(b % 2 == 0 ? -235 : 235, -210 - b / 2 * sat - (b % 2) * sat * 0.5f + 0);
+        static Vector2 Yer(int b, float sat) => new Vector2(b % 2 == 0 ? -226 : 226, -210 - b / 2 * sat - (b % 2) * sat * 0.5f + 0);
         static void Hucre(VZPencere p, Transform k, int b, float sat, Action ustYaz)
         {
             var y = Yer(b, sat); var h = VZUI.Kutu(k, "Ev" + b, VZUI.Ust, y, new Vector2(420, 400)); bool acik = Acik(b); int kat = VZSave.ev[b];
