@@ -1,10 +1,10 @@
 """Vizir oynanabilir reklam: sablon.html + oyun varliklari -> cikti/<dil>/<ag>/index.html (+ Google zip). python3 yap.py"""
 import base64,io,json,zipfile,pathlib,subprocess
 from PIL import Image
-K=pathlib.Path(__file__).parent; R=K/'../../Vizir/Assets/Vizir/Resources'; A=R/'Art'; C=K/'cikti'; BOLUM={'tr':4,'en':4}
+K=pathlib.Path(__file__).parent; R=K/'../../Vizir/Assets/Vizir/Resources'; A=R/'Art'; C=K/'cikti'; BOLUM={'tr':6,'en':8}; ATLA=2   # bolum ortasindan baslar: ilk ATLA kelime ucmus, son iki kelime oyuncuda
 IOS='https://apps.apple.com/app/idXXXXXXXXXX'; AND='https://play.google.com/store/apps/details?id=com.dsco.vizir'
-T={'tr':dict(appName='Vızır',surukle='Harfleri sürükle, arıyı uçur!',basla='“%” ile başlayan kelime',kisa='En az 3 harf',yok='“%” sözlükte yok',indir='İNDİR',oyna='HEMEN OYNA',kazan='Harika uçuş!',kaybet='Az kaldı!',alt='Yüzlerce bölüm seni bekliyor'),
-   'en':dict(appName='Beeline',surukle='Drag letters to fly the bee!',basla='A word starting with “%”',kisa='At least 3 letters',yok='“%” isn’t a word',indir='INSTALL',oyna='PLAY NOW',kazan='Great flight!',kaybet='So close!',alt='Hundreds of levels are waiting')}
+T={'tr':dict(appName='Vızır',surukle='Harfleri sürükle, arıyı uçur!',kanca='Son 2 kelime! Bitirebilir misin?',basla='“%” ile başlayan kelime',kisa='En az 3 harf',yok='“%” sözlükte yok',indir='İNDİR',oyna='HEMEN OYNA',kazan='Harika uçuş!',kaybet='Az kaldı!',alt='Yüzlerce bölüm seni bekliyor'),
+   'en':dict(appName='Beeline',surukle='Drag letters to fly the bee!',kanca='Only 2 words left! Can you finish?',basla='A word starting with “%”',kisa='At least 3 letters',yok='“%” isn’t a word',indir='INSTALL',oyna='PLAY NOW',kazan='Great flight!',kaybet='So close!',alt='Hundreds of levels are waiting')}
 def uri(b,m): return f'data:{m};base64,'+base64.b64encode(b).decode()
 def webp(f,n,q=86):
     im=Image.open(A/f).convert('RGBA'); im.thumbnail((n,n),Image.LANCZOS); b=io.BytesIO(); im.save(b,'WEBP',quality=q); return uri(b.getvalue(),'image/webp')
@@ -24,7 +24,8 @@ def level(l):
                 if j not in yol: git(j,p+H[j],yol|{j})
     for i in range(w*h):
         if H[i]!='.': git(i,'G' if H[i]=='Ğ' else H[i],{i})
-    return dict(w=w,h=h,h_=H,start=int(s[5]),limit=int(s[6])+1,f=[i for i,c in enumerate(s[4]) if c in 'fbx'],cozum=[[B.index(c) for c in p] for p in s[8].split(',')],words=sorted(bul),on={p:1 for p in onb},ipucu=T[l]['basla'].replace('%','G' if H[int(s[5])]=='Ğ' else H[int(s[5])]))
+    coz=[[B.index(c) for c in p] for p in s[8].split(',')]; bal=sorted({i for p in coz[:ATLA] for i in p}); bas=coz[ATLA][0]; kal=coz[ATLA:]; print(' ',l,[''.join(H[i] for i in p) for p in coz])
+    return dict(w=w,h=h,h_=H,start=bas,limit=len(kal)+1,d=bal,f=[i for i,c in enumerate(s[4]) if c in 'fbx' and i not in bal],cozum=kal,words=sorted(bul),on={p:1 for p in onb},ipucu=T[l]['basla'].replace('%','G' if H[bas]=='Ğ' else H[bas]))
 def ses(f,ek=()):
     return uri(subprocess.run(['ffmpeg','-loglevel','error','-i',str(R/f'Audio/{f}.ogg'),*ek,'-ac','1','-ar','32000','-b:a','56k','-f','mp3','-'],capture_output=True).stdout,'audio/mpeg')
 def main():
