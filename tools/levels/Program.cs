@@ -4,7 +4,7 @@ using System; using System.Collections.Generic; using System.IO; using System.Li
 static class Program
 {
     public class Ayar { public int P, C, T, L; public double hedef; public int zor; public HashSet<string> oge = new HashSet<string>(); public int[] kap; public double pay; }
-    static readonly (string ad, int bas)[] OGE = { ("semsiye", 10), ("ortu", 18), ("turnike", 28), ("halat", 40), ("uyku", 55), ("cift", 75), ("sis", 95) };
+    static readonly (string ad, int bas)[] OGE = { ("semsiye", 10), ("ortu", 18), ("turnike", 28), ("halat", 40), ("uyku", 55), ("cift", 75), ("sis", 95), ("kardes", 130) };
     static double Ara(int n, params double[] nk) { for (int i = 0; i + 3 < nk.Length; i += 2) if (n <= nk[i + 2]) { double t = (n - nk[i]) / (nk[i + 2] - nk[i]); return nk[i + 1] + (nk[i + 3] - nk[i + 1]) * Math.Clamp(t, 0, 1); } return nk[nk.Length - 1]; }
     static Ayar AyarOf(int n, Random r)
     {
@@ -62,6 +62,8 @@ static class Program
         b.serit = ser.Select(x => x.ToArray()).ToArray();
         if (a.oge.Contains("semsiye")) for (int i = 0; i < a.P; i++) for (int j = 1; j < q[i].Count; j++) if (r.Next(100) < 24) q[i][j] = new Kedi(q[i][j].renk, 1);
         if (a.oge.Contains("uyku")) for (int i = 0; i < a.P; i++) for (int j = 0; j < q[i].Count; j++) if (q[i][j].tur == 0 && r.Next(100) < (j == 0 ? 25 : 9)) q[i][j] = new Kedi(q[i][j].renk, 2);
+        if (a.oge.Contains("kardes"))   // ayni renkten, yan yana iki siradan kedi: birlikte biner
+            for (int i = 0; i < a.P; i++) for (int j = 0; j + 1 < q[i].Count; j++) if (q[i][j].tur == 0 && q[i][j + 1].tur == 0 && q[i][j].renk == q[i][j + 1].renk && r.Next(100) < 38) { q[i][j] = new Kedi(q[i][j].renk, 3); q[i][j + 1] = new Kedi(q[i][j + 1].renk, 4); j++; }
         b.iskele = q.Select(x => new Iskele { kuyruk = x.ToArray() }).ToArray();
         if (a.oge.Contains("turnike")) { int m = 1 + r.Next(Math.Max(1, a.P / 4)) + (a.P > 6 ? 1 : 0); foreach (int i in Enumerable.Range(0, a.P).OrderBy(_ => r.Next()).Take(m)) b.iskele[i].turnike = 1 + r.Next(Math.Max(2, vs.Count / 3)); }
         if (a.oge.Contains("sis")) { int m = 1 + r.Next(Math.Max(1, a.P / 3)); foreach (int i in Enumerable.Range(0, a.P).OrderBy(_ => r.Next()).Take(m)) if (b.iskele[i].kuyruk.Length > 3) b.iskele[i].sis = true; }
@@ -71,6 +73,7 @@ static class Program
     {
         if (b.iskele.Any(i => i.kuyruk.Length < 2 || i.kuyruk.Length > 16)) return false; if (b.serit.Any(s => s.Length == 0)) return false;
         foreach (var i in b.iskele) { int u = 1; for (int j = 1; j < i.kuyruk.Length; j++) { u = i.kuyruk[j].renk == i.kuyruk[j - 1].renk ? u + 1 : 1; if (u > 6) return false; } }
+        if (a.oge.Contains("kardes") && b.iskele.Sum(i => i.kuyruk.Count(k => k.tur == 3)) < 3) return false;
         return true;
     }
     static void Main(string[] ar)

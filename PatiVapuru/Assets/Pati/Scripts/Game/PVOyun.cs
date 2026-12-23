@@ -15,6 +15,8 @@ namespace PatiVapuru
         class Olay { public Sefer s; public bool korna, hazir; }
         class IsG { public int no; public float yan, z; public List<PVKediG> kuyruk = new List<PVKediG>(); public Transform turnike; public PVEtiket turnikeY, fazla; public List<Transform> bulut = new List<Transform>(); public List<Olay> olay = new List<Olay>(); public bool sis; public int turnikeN; }
         class Halat { public PVVapurG a, b; public Transform[] t; }
+        class Bag { public PVKediG a, b; public Transform k; public int isk; public float vur; }   // kardes kediler: aralarinda kalp
+        readonly List<Bag> bag = new List<Bag>();
         readonly List<IsG> isk = new List<IsG>(); List<PVVapurG>[] serit, gor;   // gor: seritte fiziksel olarak duranlar (kalkis sirasi bekleyenler dahil)
         PVVapurG[] yuva; readonly List<Transform> ponton = new List<Transform>(); readonly List<Halat> halat = new List<Halat>(); readonly List<PVEtiket> seritY = new List<PVEtiket>();
         int bilet, siraBilet, aktif; PVVapurG sonKalkan; PVVapurG.Yol halka; Sefer batan; PVVapurG batanG; bool kilit; public int secim;   // secim: 0 yok, 1 duduk, 4 balik kovasi
@@ -67,6 +69,7 @@ namespace PatiVapuru
         {
             PVModel.Koy(kok, "iskele", new Vector3(q.yan * ONX, 0, q.z), q.yan > 0 ? 0 : 180); var k = B.iskele[q.no].kuyruk;
             for (int j = 0; j < k.Length; j++) { var g = PVKediG.Koy(kok, KediYer(q, j, j), k[j].renk, k[j].tur, 28 * q.yan + UnityEngine.Random.Range(-9f, 9f)); g.mutlak = j; q.kuyruk.Add(g); }
+            for (int j = 0; j + 1 < k.Length; j++) if (k[j].tur == 3) bag.Add(new Bag { a = q.kuyruk[j], b = q.kuyruk[j + 1], isk = q.no, k = PVModel.Koy(kok, "kalp", q.kuyruk[j].transform.localPosition, 0, 1).transform });
             if (q.turnikeN > 0) { q.turnike = PVModel.Koy(kok, "turnike", new Vector3(q.yan * (ONX + .06f), .30f, q.z)).transform; q.turnikeY = PVEtiket.Yap(Hud.Etiket, "ui_can", PVRenk.Lacivert, .62f, 40); q.turnikeY.Yaz(q.turnikeN.ToString()); q.turnikeY.Bagla(q.turnike, new Vector3(0, .55f, 0)); }
             q.fazla = PVEtiket.Yap(Hud.Etiket, "ui_hap", PVRenk.Lacivert, .46f, 30, 1.7f); KuyrukGor(q); if (q.kuyruk.Count > 0 && q.kuyruk[0].gizli) StartCoroutine(PVAnim.Delay(.5f, () => { if (q.kuyruk.Count > 0) q.kuyruk[0].Ac(); }));
         }
@@ -121,6 +124,23 @@ namespace PatiVapuru
             }
         }
         void HalatKur(PVVapurG a, PVVapurG b) { var h = new Halat { a = a, b = b, t = new Transform[13] }; for (int i = 0; i < 13; i++) h.t[i] = PVModel.Koy(kok, i % 2 == 0 ? "topcuk2" : "topcuk", Vector3.zero, 0, 1.15f, null, false).transform; halat.Add(h); }
+        void BagKes(Bag b) { bag.Remove(b); if (b.k == null) return; var p = b.k.position; PVEfekt.Kalp(p, PVRenk.H("FF6B9A")); PVEfekt.Pirilti(p, 4, PVRenk.H("FFD0DE"), .4f); Destroy(b.k.gameObject); }
+        void BagKare()
+        {   // kalp iki kardesin ortasinda, baslarinin ustunde suzulur; biri binince ya da ayrilinca patlar
+            for (int i = bag.Count - 1; i >= 0; i--)
+            {
+                var b = bag[i]; if (b.a == null || b.b == null || b.a.bindi || b.b.bindi) { BagKes(b); continue; }
+                bool ac = b.a.gameObject.activeSelf && b.b.gameObject.activeSelf && b.a.Gorunuyor && b.b.Gorunuyor; if (b.k.gameObject.activeSelf != ac) b.k.gameObject.SetActive(ac); if (!ac) continue;
+                b.vur = Mathf.Max(0, b.vur - PVTime.Dt); float t = PVTime.T * 2.2f + i, s = b.vur > 0 ? Mathf.Sin(b.vur * 40) * b.vur : 0;
+                b.k.position = (b.a.transform.position + b.b.transform.position) / 2 + new Vector3(s * .16f, (PVSave.renkKoru ? 1.36f : .98f) + .035f * Mathf.Sin(t), 0); b.k.localRotation = Quaternion.Euler(0, Mathf.Sin(t * .6f) * 22, s * 26); b.k.localScale = Vector3.one * (1 + .06f * Mathf.Sin(t * 1.7f) + b.vur * .5f);
+            }
+        }
+        // kendi renklerinden vapur gecti ama tek yer vardi: kalp titrer, kardesler binmez
+        IEnumerator DarC(PVVapurG g, PVVapurG.Yol y, int i)
+        {
+            var q = isk[i]; float h = UYeri(y, q); while (g != null && g.yolda && g.u < h - .3f) yield return null; if (q.kuyruk.Count == 0) yield break;
+            foreach (var b in bag) if (b.a == q.kuyruk[0]) { b.vur = .7f; b.a.Hopla(.12f); b.b.Hopla(.12f); PVAudio.Play("sfx_kilit", .35f); }
+        }
         void HalatKes(PVVapurG g) { for (int i = halat.Count - 1; i >= 0; i--) if (halat[i].a == g || halat[i].b == g) { foreach (var t in halat[i].t) { PVEfekt.Hava(t.position, new Vector3(UnityEngine.Random.Range(-1f, 1f), 2, 0), PVEfekt.Goz.Nokta, .14f, .02f, .4f, Color.white, 1); Destroy(t.gameObject); } halat.RemoveAt(i); } }
 
         public void Kadraj()
@@ -133,6 +153,7 @@ namespace PatiVapuru
         Vector2Int boyut; void Update() { if (boyut.x != Screen.width || boyut.y != Screen.height) { Hud.Yerles(); Kadraj(); } else if (genis > 0 && Mathf.Abs(genis - Genislik) > .002f) { genis = Mathf.MoveTowards(genis, Genislik, PVTime.Dt * 2.6f); Kadraj(); } }
         void LateUpdate()
         {
+            BagKare();
             foreach (var h in halat)
             {
                 if (h.a == null || h.b == null) continue; Vector3 a = h.a.transform.position, b = h.b.transform.position; if (a.x > b.x) { var c = a; a = b; b = c; } a += new Vector3(.70f, .42f, .25f); b += new Vector3(-.70f, .42f, .25f);
@@ -184,7 +205,7 @@ namespace PatiVapuru
             while (siraBilet != b || say() >= 5 || (sonKalkan != null && (sonKalkan.kalkista || (sonKalkan.yolda && sonKalkan.u < (sonKalkan.Boy + g.Boy) / 2 + .35f)))) yield return null;
             var on = sonKalkan; sonKalkan = g; g.kalkista = g.ziplayan = true; siraBilet++; if (r.yuvaNo >= 0 && yuva[r.yuvaNo] == g) yuva[r.yuvaNo] = null; if (r.seritNo >= 0) { gor[r.seritNo].Remove(g); SeritIlerle(r.seritNo); }
             PVVapurG.Yol y = halka; g.ayrik = 1e9f; if (r.doldu) { var son = r.ugrak.Count > 0 ? isk[r.ugrak[r.ugrak.Count - 1].iskele] : null; if (son == null || son.yan > 0) g.ayrik = UstZ + .7f; y = son == null || son.yan > 0 ? PVVapurG.Yol.Yap(1.12f, new Vector3(SER, 0, 0), new Vector3(SER, 0, UstZ + 1), new Vector3(SER, 0, UstZ + 13)) : PVVapurG.Yol.Yap(1.12f, new Vector3(SER, 0, 0), new Vector3(SER, 0, UstZ), new Vector3(-SER, 0, UstZ), new Vector3(-SER, 0, 0), new Vector3(-12.5f, 0, 0)); }
-            yield return g.Zipla(new Vector3(SER, 0, 0), 0); g.YolaKoy(y, on); g.kalkista = false; yolda.Add(g);
+            yield return g.Zipla(new Vector3(SER, 0, 0), 0); g.YolaKoy(y, on); g.kalkista = false; yolda.Add(g); foreach (int d in r.dar) StartCoroutine(DarC(g, y, d));
             foreach (var u in r.ugrak)
             {
                 var q = isk[u.iskele]; g.dur = UYeri(y, q); while (g.u < g.dur - .12f) yield return null; while (!(q.olay.Count > 0 && q.olay[0].s == r && !q.olay[0].korna)) yield return null;
@@ -236,6 +257,7 @@ namespace PatiVapuru
                     if (q.turnikeN <= 0) { var t = q.turnike; q.turnike = null; Destroy(q.turnikeY.gameObject); StartCoroutine(TurnikeUc(t)); }
                 }
                 if (r.uyanan.Contains(q.no) && q.kuyruk.Count > 0) q.kuyruk[0].Uyandir();
+                if (r.ayrilan.Contains(q.no) && q.kuyruk.Count > 0) for (int i = bag.Count - 1; i >= 0; i--) if (bag[i].a == q.kuyruk[0]) BagKes(bag[i]);
             }
         }
         IEnumerator TurnikeUc(Transform t) { PVAudio.Tin(1.2f); Vector3 a = t.position; PVEfekt.Pirilti(a + Vector3.up * .4f, 8, PVRenk.H("FFE066"), .5f); yield return PVAnim.Run(.45f, k => { t.position = a + new Vector3(0, k * 1.6f, 0); t.Rotate(0, 620 * PVTime.Dt, 0); t.localScale = Vector3.one * (1 - k * k); }); Destroy(t.gameObject); }

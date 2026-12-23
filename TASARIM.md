@@ -6,7 +6,7 @@
 - Ferry: 4/6/8 koltuk. 9 kedi rengi.
 
 ## Öğeler (ilk bölüm)
-şemsiye 10 (renk gizli) · örtülü vapur 18 · turnike 28 (N düdük) · halat 40 (ikisi birden) · uykucu 55 (düdükle uyanır) · iki renkli 75 · sis 95 (ilk 2 kedi görünür).
+şemsiye 10 (renk gizli) · örtülü vapur 18 · turnike 28 (N düdük) · halat 40 (ikisi birden) · uykucu 55 (düdükle uyanır) · iki renkli 75 · sis 95 (ilk 2 kedi görünür) · **ayrılmaz kardeşler 130** (aynı ponponlu bereli iki kedi, aralarında kalp; vapurda ikisine birden yer yoksa binmezler; başka hamle kalmazsa kaptan düdüğüyle ayrı otururlar; bölüm metninde `yXX`).
 Çıkmaz (sıra bitti, önler uykuda/turnikede) olursa Kaptan düdük çalar, kilitler bir açılır.
 
 ## Zorluk

@@ -147,7 +147,7 @@ namespace PatiVapuru
         // Gece Seferi'nde henuz tanitilmamis bir oge varsa karti gosterilir
         static bool OgeVar(Bolum b, string a)
         {
-            foreach (var i in b.iskele) { if (a == "turnike" && i.turnike > 0 || a == "sis" && i.sis) return true; foreach (var k in i.kuyruk) if (a == "semsiye" && k.tur == 1 || a == "uyku" && k.tur == 2) return true; }
+            foreach (var i in b.iskele) { if (a == "turnike" && i.turnike > 0 || a == "sis" && i.sis) return true; foreach (var k in i.kuyruk) if (a == "semsiye" && k.tur == 1 || a == "uyku" && k.tur == 2 || a == "kardes" && k.tur == 3) return true; }
             foreach (var s in b.serit) foreach (var v in s) if (a == "ortu" && v.ortulu || a == "halat" && v.halat > 0 || a == "cift" && v.cift) return true; return false;
         }
         public static void MahalleBitti(int m, Action a)

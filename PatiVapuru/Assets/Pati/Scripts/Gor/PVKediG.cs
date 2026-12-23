@@ -4,21 +4,23 @@ using UnityEngine;
 
 namespace PatiVapuru
 {
-    // Tek kedi gorseli. tur: 0 normal, 1 semsiyeli (rengi gizli), 2 uykucu
+    // Tek kedi gorseli. tur: 0 normal, 1 semsiyeli (rengi gizli), 2 uykucu, 3-4 kardes (ayni ponponlu bere)
     public class PVKediG : MonoBehaviour
     {
-        public int renk, tur, mutlak; public bool gizli, uyuyor, bindi; MeshRenderer g; Transform sems; float zz; Coroutine hareket; public float taban; public float olcek = .76f; bool gorunur = true;
+        public int renk, tur, mutlak; public bool gizli, uyuyor, bindi; MeshRenderer g, bere; Transform sems; float zz; Coroutine hareket; public float taban; public float olcek = .76f; bool gorunur = true;
         public static PVKediG Koy(Transform ust, Vector3 yer, int renk, int tur, float aci, float olcek = .76f)
         {
             var go = new GameObject("Kedi"); var t = go.transform; t.SetParent(ust, false); t.localPosition = yer; t.localRotation = Quaternion.Euler(0, aci, 0); var k = go.AddComponent<PVKediG>(); k.renk = renk; k.tur = tur; k.taban = aci; k.olcek = olcek; t.localScale = Vector3.one * olcek;
             k.gizli = tur == 1; k.uyuyor = tur == 2; k.g = PVModel.Koy(t, k.uyuyor ? "kedi_uyku" : "kedi", Vector3.zero, 0, 1, k.Mal()); if (k.uyuyor) k.g.transform.localRotation = Quaternion.Euler(0, -aci, 0);
             if (k.gizli) { k.sems = PVModel.Koy(t, "semsiye", new Vector3(.16f, .20f, -.02f), UnityEngine.Random.Range(0, 45), .80f).transform; k.sems.localRotation = Quaternion.Euler(6, UnityEngine.Random.Range(0, 45), -8); }
+            if (tur >= 3) { k.bere = PVModel.Koy(t, "bere", new Vector3(0, .985f, -.03f), 0, 1.12f); k.bere.transform.localRotation = Quaternion.Euler(-8, 0, 0); }
             return k;
         }
         // Kaptan Tekir: ince model + sapka
         public void KaptanYap() { Destroy(g.gameObject); g = PVModel.Koy(transform, "kedi_hd", Vector3.zero, 0, 1, PVModel.Malzeme(PVPalet.Tekir, null, .022f, 0, 0, true)); PVModel.Koy(transform, "sapka", new Vector3(0, .93f, -.03f), 0, 1.25f).transform.localRotation = Quaternion.Euler(-6, 0, 7); }
         Material Mal() => PVModel.Malzeme(gizli ? PVPalet.Gizli : PVPalet.Renk[renk], null, uyuyor ? .02f : .022f, 0, 0, !uyuyor);
-        public void Gorun(bool v) { if (gorunur == v) return; gorunur = v; g.enabled = v; if (sems != null) sems.GetComponent<Renderer>().enabled = v; }
+        public bool Gorunuyor => gorunur;
+        public void Gorun(bool v) { if (gorunur == v) return; gorunur = v; g.enabled = v; if (sems != null) sems.GetComponent<Renderer>().enabled = v; if (bere != null) bere.enabled = v; }
         void Update()
         {
             if (bindi || !gorunur) return; var p = transform.position; PVEfekt.Izle(new Vector3(p.x, taban0 + .012f, p.z), .66f * olcek / .76f, .52f * olcek / .76f, 0, new Color(.16f, .10f, .22f, .30f), PVEfekt.Goz.Nokta);

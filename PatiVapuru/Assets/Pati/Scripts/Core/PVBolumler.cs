@@ -21,6 +21,6 @@ namespace PatiVapuru
         }
         public static int Zorluk(int n) => GeceMi(n) ? Al(n).zorluk : n <= Sat.Length ? Sat[n - 1][0] - '0' : Al(n).zorluk;
         // ilk kez gorulen oge (tanitim karti): bolum -> oge anahtari
-        public static readonly KeyValuePair<int, string>[] Oge = { new KeyValuePair<int, string>(10, "semsiye"), new KeyValuePair<int, string>(18, "ortu"), new KeyValuePair<int, string>(28, "turnike"), new KeyValuePair<int, string>(40, "halat"), new KeyValuePair<int, string>(55, "uyku"), new KeyValuePair<int, string>(75, "cift"), new KeyValuePair<int, string>(95, "sis") };
+        public static readonly KeyValuePair<int, string>[] Oge = { new KeyValuePair<int, string>(10, "semsiye"), new KeyValuePair<int, string>(18, "ortu"), new KeyValuePair<int, string>(28, "turnike"), new KeyValuePair<int, string>(40, "halat"), new KeyValuePair<int, string>(55, "uyku"), new KeyValuePair<int, string>(75, "cift"), new KeyValuePair<int, string>(95, "sis"), new KeyValuePair<int, string>(130, "kardes") };
     }
 }

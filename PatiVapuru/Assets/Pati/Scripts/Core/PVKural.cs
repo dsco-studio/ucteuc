@@ -10,7 +10,7 @@ namespace PatiVapuru
     // Her hamle aninda ve kesin cozulur (gercek zamanli bir etken yok); goruntu bu sonucu oynatir.
     public struct Kedi
     {
-        public byte renk; public byte tur;      // tur: 0 normal, 1 semsiyeli (rengi one gelince gorunur), 2 uykucu (one geldiyse duduk sesiyle uyanir)
+        public byte renk; public byte tur;      // tur: 0 normal, 1 semsiyeli (rengi one gelince gorunur), 2 uykucu (one geldiyse duduk sesiyle uyanir), 3 kardes (ilk) + 4 kardes (ikinci): ayrilmazlar, vapurda ikisine birden yer yoksa binmezler
         public Kedi(int r, int t = 0) { renk = (byte)r; tur = (byte)t; }
     }
     public class Vapur
@@ -30,14 +30,14 @@ namespace PatiVapuru
         public int KediSayisi { get { int t = 0; foreach (var i in iskele) t += i.kuyruk.Length; return t; } }
         public int VapurSayisi { get { int t = 0; foreach (var s in serit) t += s.Length; return t; } }
 
-        // metin: zorluk;yuva;iskele,iskele..;serit/serit..   kedi: a-j normal, A-J semsiyeli, zX uykucu. iskele oneki: #3: turnike, ~ sis. vapur: a6  ortulu A6  cift ab6  halat a6!1
+        // metin: zorluk;yuva;iskele,iskele..;serit/serit..   kedi: a-j normal, A-J semsiyeli, zX uykucu, yXX kardes cifti. iskele oneki: #3: turnike, ~ sis. vapur: a6  ortulu A6  cift ab6  halat a6!1
         public string Yaz()
         {
             var s = new StringBuilder(); s.Append(zorluk).Append(';').Append(yuva).Append(';');
             for (int i = 0; i < iskele.Length; i++)
             {
                 if (i > 0) s.Append(','); var k = iskele[i]; if (k.turnike > 0) s.Append('#').Append(k.turnike).Append(':'); if (k.sis) s.Append('~');
-                foreach (var c in k.kuyruk) { if (c.tur == 2) s.Append('z'); s.Append((char)((c.tur == 1 ? 'A' : 'a') + c.renk)); }
+                foreach (var c in k.kuyruk) { if (c.tur == 2) s.Append('z'); if (c.tur == 3) s.Append('y'); s.Append((char)((c.tur == 1 ? 'A' : 'a') + c.renk)); }
             }
             s.Append(';');
             for (int i = 0; i < serit.Length; i++)
@@ -53,7 +53,7 @@ namespace PatiVapuru
             for (int i = 0; i < ik.Length; i++)
             {
                 var k = new Iskele(); string s = ik[i]; int o = 0; if (s.Length > 0 && s[0] == '#') { int c = s.IndexOf(':'); k.turnike = int.Parse(s.Substring(1, c - 1)); o = c + 1; } if (o < s.Length && s[o] == '~') { k.sis = true; o++; }
-                var l = new List<Kedi>(); for (; o < s.Length; o++) { if (s[o] == 'z') { o++; l.Add(new Kedi(s[o] - 'a', 2)); } else if (s[o] < 'a') l.Add(new Kedi(s[o] - 'A', 1)); else l.Add(new Kedi(s[o] - 'a')); }
+                var l = new List<Kedi>(); for (; o < s.Length; o++) { if (s[o] == 'z') { o++; l.Add(new Kedi(s[o] - 'a', 2)); } else if (s[o] == 'y') { o++; l.Add(new Kedi(s[o] - 'a', 3)); o++; l.Add(new Kedi(s[o] - 'a', 4)); } else if (s[o] < 'a') l.Add(new Kedi(s[o] - 'A', 1)); else l.Add(new Kedi(s[o] - 'a')); }
                 k.kuyruk = l.ToArray(); b.iskele[i] = k;
             }
             var sr = p[3].Split('/'); b.serit = new Vapur[sr.Length][]; short id = 0;
@@ -76,7 +76,7 @@ namespace PatiVapuru
     {
         public Vapur vapur; public int seritNo = -1, yuvaNo = -1; public List<Ugrak> ugrak = new List<Ugrak>(); public bool doldu, battiMi; public int donusYuva = -1;
         public int Toplam { get { int t = 0; foreach (var u in ugrak) t += u.alinan; return t; } }
-        public List<int> uyanan = new List<int>(), acilan = new List<int>(), etki = new List<int>();   // bu seferin dudugunden etkilenen iskeleler
+        public List<int> uyanan = new List<int>(), acilan = new List<int>(), etki = new List<int>(), dar = new List<int>(), ayrilan = new List<int>();   // etki: bu seferin dudugunden etkilenen iskeleler; dar: tek yer kaldigi icin binmeyen kardesler; ayrilan: kaptan duduguyle ayri oturmaya razi olanlar
     }
 
     public class Durum
@@ -131,7 +131,11 @@ namespace PatiVapuru
             var r = new Sefer { vapur = v, seritNo = s, yuvaNo = y };
             for (int i = 0; i < bas.Length && !r.doldu; i++)
             {
-                int n = 0; while (!v.Tam && OnVar(i, out var k) && v.Yer(k.renk) > 0 && Binebilir(i, k.renk)) { v.Bindir(k.renk); bas[i]++; uyanik[i] = false; n++; }
+                int n = 0; while (!v.Tam && OnVar(i, out var k) && v.Yer(k.renk) > 0 && Binebilir(i, k.renk))
+                {
+                    int a = k.tur == 3 ? 2 : 1; if (v.Yer(k.renk) < a) { r.dar.Add(i); break; }   // kardesler: ikisine birden yer yok
+                    for (int q = 0; q < a; q++) v.Bindir(k.renk); bas[i] += a; uyanik[i] = false; n += a;
+                }
                 if (n > 0) { if (v.Tam) { r.doldu = true; } r.ugrak.Add(new Ugrak { iskele = i, alinan = n, doldu = r.doldu }); }
             }
             if (r.doldu) Kalkis(r);
@@ -154,7 +158,14 @@ namespace PatiVapuru
             }
         }
 
-        public Sefer KaptanDuduk() { var r = new Sefer(); Kalkis(r); kalkan--; return r; }
+        public Sefer KaptanDuduk()
+        {
+            var r = new Sefer(); Kalkis(r); kalkan--;
+            for (int i = 0; i < bas.Length; i++) if (turnike[i] == 0 && OnVar(i, out var k) && k.tur == 3) { KuyruklariAyir(); Ayir(i, bas[i]); r.ayrilan.Add(i); if (!r.etki.Contains(i)) r.etki.Add(i); }   // baska hamle yok: ondeki kardesler ayri oturur
+            return r;
+        }
+        // kardes ciftini cozer (mut: ciftten biri)
+        void Ayir(int i, int mut) { var q = (Kedi[])B.iskele[i].kuyruk.Clone(); B.iskele[i].kuyruk = q; int a = q[mut].tur == 4 ? mut - 1 : mut; q[a].tur = 0; if (a + 1 < q.Length) q[a + 1].tur = 0; }
         // ---- yardimcilar ----
         public void Devam(Sefer batan) { if (!kaybetti) return; YuvaEkle(); yuva[yuva.Length - 1] = batan.vapur; batan.donusYuva = yuva.Length - 1; batan.battiMi = false; kaybetti = false; }
         void KuyruklariAyir() { if (kuyrukKopya) return; kuyrukKopya = true; var b = new Bolum { serit = B.serit, yuva = B.yuva, zorluk = B.zorluk, iskele = new Iskele[B.iskele.Length] }; for (int i = 0; i < b.iskele.Length; i++) b.iskele[i] = new Iskele { kuyruk = B.iskele[i].kuyruk, sis = B.iskele[i].sis, turnike = B.iskele[i].turnike }; B = b; }
@@ -167,7 +178,7 @@ namespace PatiVapuru
             for (int d = 0; d < 64 && !v.Tam; d++) for (int i = 0; i < bas.Length && !v.Tam; i++)
                 {
                     int mut = bas[i] + d - cikanSay(cikan, i); if (mut < bas[i]) continue; var q = B.iskele[i].kuyruk; if (mut >= q.Length) continue; var k = q[mut]; if (v.Yer(k.renk) <= 0) continue;
-                    v.Bindir(k.renk); cikan.Add(new KeyValuePair<int, int>(i, mut - bas[i])); var y = new Kedi[q.Length - 1]; Array.Copy(q, y, mut); Array.Copy(q, mut + 1, y, mut, q.Length - mut - 1); B.iskele[i].kuyruk = y; if (mut == bas[i]) uyanik[i] = false;
+                    if (k.tur >= 3) { Ayir(i, mut); q = B.iskele[i].kuyruk; } v.Bindir(k.renk); cikan.Add(new KeyValuePair<int, int>(i, mut - bas[i])); var y = new Kedi[q.Length - 1]; Array.Copy(q, y, mut); Array.Copy(q, mut + 1, y, mut, q.Length - mut - 1); B.iskele[i].kuyruk = y; if (mut == bas[i]) uyanik[i] = false;
                 }
             Kalkis(r); return r;
         }
