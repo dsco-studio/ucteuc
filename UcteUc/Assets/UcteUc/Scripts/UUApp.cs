@@ -139,6 +139,7 @@ namespace UcteUc
 
         void BuildCanvas()
         {
+            UUSutun.Yonler();                                         // iPad: dort yon
             var go = new GameObject("Arayuz", typeof(RectTransform));
             go.transform.SetParent(transform, false);
             canvas = go.AddComponent<Canvas>();
@@ -150,7 +151,7 @@ namespace UcteUc
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             UpdateScalerMatch();
             go.AddComponent<GraphicRaycaster>();
-            canvasRt = (RectTransform)go.transform;
+            canvasRt = UUSutun.Kur((RectTransform)go.transform);      // genis pencerede butun arayuz ortadaki sutunda kalir
 
             // (v2.0: tahta parmagi kendisi okur; arayuz ustundeyse surtme baslamaz)
             safe = UUUI.Rect(canvasRt, "GuvenliAlan");

@@ -99,7 +99,7 @@ namespace UcteUc
         }
 
         public float ViewH => cam.orthographicSize * 2f;
-        public float ViewW => ViewH * cam.aspect;
+        public float ViewW => ViewH * UUSutun.Oran;
         public float ViewTop => cam.transform.position.y + cam.orthographicSize;
 
         public void FitCamera()

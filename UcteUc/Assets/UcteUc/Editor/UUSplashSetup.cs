@@ -8,7 +8,7 @@ namespace UcteUc.EditorTools
     public static class UUSplashSetup
     {
         const string Logo = "Assets/UcteUc/Marka/dsco_amblem.png";
-        const string Bg = "Assets/UcteUc/Resources/Art/Acilis/acilis_tam.png";
+        const string Bg = "Assets/UcteUc/Resources/Art/Acilis/acilis_tam.png", BgYatay = "Assets/UcteUc/Marka/acilis_yatay.png";   // uretim: genis.py
         static readonly Color Navy = new Color(0.07f, 0.09f, 0.20f);
 
         static Sprite AsSprite(string path, int max)
@@ -28,14 +28,14 @@ namespace UcteUc.EditorTools
         public static void Apply()
         {
             var logo = AsSprite(Logo, 1024);
-            var bg = AsSprite(Bg, 2048);
+            var bg = AsSprite(Bg, 2048); var by = AsSprite(BgYatay, 2048);
             if (logo == null || bg == null) { PlayerSettings.SplashScreen.show = false; Debug.LogWarning("UUSplashSetup: gorsel yok, acilis kapali"); return; }
             PlayerSettings.SplashScreen.show = true;
             PlayerSettings.SplashScreen.showUnityLogo = false;
             PlayerSettings.SplashScreen.drawMode = PlayerSettings.SplashScreen.DrawMode.AllSequential;
             PlayerSettings.SplashScreen.animationMode = PlayerSettings.SplashScreen.AnimationMode.Static;
             PlayerSettings.SplashScreen.backgroundColor = Navy;
-            PlayerSettings.SplashScreen.background = bg;
+            PlayerSettings.SplashScreen.background = by != null ? by : bg;
             PlayerSettings.SplashScreen.backgroundPortrait = bg;
             PlayerSettings.SplashScreen.overlayOpacity = 0f;
             PlayerSettings.SplashScreen.blurBackgroundImage = false;
