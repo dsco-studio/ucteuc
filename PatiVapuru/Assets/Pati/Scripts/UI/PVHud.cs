@@ -74,8 +74,12 @@ namespace PatiVapuru
         void Yap()
         {
             balon = PVUI.Kutu(transform, "Balon", PVUI.Alt, new Vector2(0, 210), new Vector2(980, 230)); PVUI.Img(balon, "ui_kart", new Vector2(60, 0), new Vector2(860, 190)).name = "Zemin"; PVUI.Img(balon, "kap_isaret", new Vector2(-370, 34), new Vector2(290, 290)); t = PVUI.Txt(balon, "", 40, PVRenk.Lacivert, new Vector2(120, 0), new Vector2(660, 160), false); PVUI.Sigdir(t, 26);
+            Yer();
             el = PVUI.Kutu(transform, "El", Vector2.zero, Vector2.zero, new Vector2(170, 170)); PVUI.Img(el, "ic_el", new Vector2(36, -70), new Vector2(170, 170)); Adim(0);
         }
+        // tablette vapurlar ekranin altina iner: balon ustteki bos denize gecer, el ve vapur kapanmasin
+        bool genis; static bool Genis => Screen.width > Screen.height * .62f;
+        void Yer() { genis = Genis; balon.anchorMin = balon.anchorMax = genis ? PVUI.Ust : PVUI.Alt; balon.anchoredPosition = genis ? new Vector2(0, -300 - (Screen.height - Screen.safeArea.yMax) / PVApp.I.Tuval.scaleFactor) : new Vector2(0, 210); }
         void Adim(int a)
         {
             adim = a; string k = O.n == 1 ? (a == 0 ? "og.1" : "og.2") : a == 0 ? "og.3" : "og.4"; t.text = PVLoc.T(k); StartCoroutine(PVAnim.Pop(balon, .3f, .9f));
@@ -85,6 +89,7 @@ namespace PatiVapuru
         public static void Kapat() { if (I != null) Destroy(I.gameObject); I = null; }
         void Update()
         {
+            if (genis != Genis) Yer();
             gor += PVTime.Dt; bool v = O.Hazir && O.Bos && gor > 0; el.gameObject.SetActive(v); if (!v) return; var p = nokta(); if (p.y < -50) { el.gameObject.SetActive(false); return; } Vector2 e = PVDunya.I.Kam.WorldToScreenPoint(p + Vector3.up * .6f); float b = Mathf.Abs(Mathf.Sin(PVTime.T * 3.2f)); el.anchoredPosition = e / PVApp.I.Tuval.scaleFactor + new Vector2(18 + b * 20, -10 - b * 26); el.localScale = Vector3.one * (1 + .08f * b);
         }
     }
