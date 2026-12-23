@@ -21,7 +21,7 @@ namespace PatiVapuru
         {
             Application.targetFrameRate = 60;
             if (PVDebugTour.VideoMode) { Application.targetFrameRate = -1; Time.captureFramerate = 30; }
-            PVSave.Load();
+            PVSave.Load(); PVSutun.Yonler();
 #if UNITY_WEBGL && !UNITY_EDITOR
             {   // onizleme: ?bolum=37 o bolumden baslar; ?dil=en
                 var url = Application.absoluteURL ?? ""; var m = System.Text.RegularExpressions.Regex.Match(url, "bolum=([0-9]+)");
@@ -32,7 +32,7 @@ namespace PatiVapuru
             PVDunya.Kur(transform);
             var cg = new GameObject("Tuval", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster)); cg.transform.SetParent(transform);
             var c = cg.GetComponent<Canvas>(); Tuval = c; c.renderMode = RenderMode.ScreenSpaceOverlay; var sc = cg.GetComponent<CanvasScaler>(); sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; sc.referenceResolution = new Vector2(1080, 1920); sc.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            tuval = (RectTransform)cg.transform;
+            tuval = PVSutun.Kur((RectTransform)cg.transform);      // genis pencerede butun arayuz ortadaki sutunda kalir
             var es = new GameObject("OlaySistemi", typeof(EventSystem), typeof(InputSystemUIInputModule)); es.transform.SetParent(transform);
             es.GetComponent<EventSystem>().pixelDragThreshold = 4;
             EkranRoot = PVUI.Doldur(PVUI.Kutu(tuval, "Ekran", Vector2.zero, Vector2.zero));

@@ -60,7 +60,7 @@ namespace PatiVapuru
         public float EvPpu = 90; public const float EvEgim = 40;
         public void EvKadraj(float onPx, float sf)
         {
-            EvPpu = Mathf.Min(Screen.width / 11.3f, Screen.height / 19.5f); Kam.orthographic = true; Kam.orthographicSize = Screen.height / (2 * EvPpu); Kam.transform.rotation = Quaternion.Euler(EvEgim, 0, 0); var t = Kam.transform; float f = (onPx - Screen.height / 2f) / EvPpu; t.position = new Vector3(0, .36f, -4.4f) - t.up * f - t.forward * 34;
+            EvPpu = Mathf.Min(PVSutun.W / 11.3f, Screen.height / 19.5f); Kam.orthographic = true; Kam.orthographicSize = Screen.height / (2 * EvPpu); Kam.transform.rotation = Quaternion.Euler(EvEgim, 0, 0); var t = Kam.transform; float f = (onPx - Screen.height / 2f) / EvPpu; t.position = new Vector3(0, .36f, -4.4f) - t.up * f - t.forward * 34;
         }
         // kamera: verilen zemin noktasi ekranin (px) noktasina gelsin; olcek px/birim
         public void Yerlestir(float pxBirim, Vector2 ekranPx, Vector3 zeminNokta)

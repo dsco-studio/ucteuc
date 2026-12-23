@@ -105,7 +105,7 @@ namespace PatiVapuru
         }
         public void Yeter(int balik) { bool v = balik >= fiyat; zemin.sprite = PVArt.Get(v ? "ui_fiyat_yesil" : "ui_fiyat"); yazi.color = v ? Color.white : PVRenk.Lacivert; var a = yazi; yeter = v; } bool yeter;
         public void Bagla(Vector3 p) { nokta = p; Koy(); }
-        void Koy() { var sf = PVApp.I.Tuval.scaleFactor; if (sf <= 0) return; Vector2 p = PVDunya.I.Kam.WorldToScreenPoint(nokta); rt.anchoredPosition = p / sf + new Vector2(0, yeter && !PVSave.reduceMotion ? Mathf.Abs(Mathf.Sin(PVTime.T * 2.6f + f)) * 12 : 0); }
+        void Koy() { var sf = PVApp.I.Tuval.scaleFactor; if (sf <= 0) return; Vector2 p = PVDunya.I.Kam.WorldToScreenPoint(nokta); rt.anchoredPosition = PVSutun.Yer(p, sf) + new Vector2(0, yeter && !PVSave.reduceMotion ? Mathf.Abs(Mathf.Sin(PVTime.T * 2.6f + f)) * 12 : 0); }
         void LateUpdate() => Koy();
     }
 

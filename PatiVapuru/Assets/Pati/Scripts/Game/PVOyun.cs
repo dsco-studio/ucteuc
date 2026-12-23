@@ -86,7 +86,7 @@ namespace PatiVapuru
         }
         void FazlaYaz(IsG q)
         {
-            if (q.fazla == null || ppu <= 0) return; float yarim = Screen.width / 2f / ppu; int gor = Mathf.Max(0, Mathf.FloorToInt((yarim - .05f - (ONX + .44f)) / .40f + .55f)); int f = q.kuyruk.Count - gor; q.fazla.gameObject.SetActive(f > 0 && !q.sis); if (f > 0) q.fazla.Yaz("+" + f); q.fazla.Bagla(null, new Vector3(q.yan * (yarim - .46f), .30f, q.z - .62f));
+            if (q.fazla == null || ppu <= 0) return; float yarim = PVSutun.W / 2f / ppu; int gor = Mathf.Max(0, Mathf.FloorToInt((yarim - .05f - (ONX + .44f)) / .40f + .55f)); int f = q.kuyruk.Count - gor; q.fazla.gameObject.SetActive(f > 0 && !q.sis); if (f > 0) q.fazla.Yaz("+" + f); q.fazla.Bagla(null, new Vector3(q.yan * (yarim - .46f), .30f, q.z - .62f));
         }
         float YuvaPay => Mathf.Min(1.74f, 9.45f / S.yuva.Length); float YuvaOlcek => Mathf.Min(1, YuvaPay / 1.58f);
         Vector3 YuvaYer(int y, float boy) => new Vector3((y - (S.yuva.Length - 1) / 2f) * YuvaPay, 0, YUVAZ - boy / 2 * YuvaOlcek);
@@ -146,8 +146,8 @@ namespace PatiVapuru
 
         public void Kadraj()
         {
-            float W = Screen.width, H = Screen.height, sin = Mathf.Sin(PVDunya.Egim * Mathf.Deg2Rad); float ust = UstZ + .95f, enBoy = 0; for (int s = 0; s < serit.Length; s++) if (serit[s].Count > 0) enBoy = Mathf.Max(enBoy, serit[s][0].Boy); float alt = SiraZ - Mathf.Max(3.1f, enBoy) - .15f;
-            float bosPx = H - Hud.UstPx - Hud.AltPx; if (genis <= 0) genis = Genislik; ppu = Mathf.Min(W / genis, bosPx / ((ust - alt) * sin)); float artan = bosPx - (ust - alt) * sin * ppu; PVDunya.I.Yerlestir(ppu, new Vector2(W / 2, H - Hud.UstPx - Mathf.Min(artan * .34f, 190 * Hud.Olcek)), new Vector3(0, 0, ust)); PVEtiket.Ppu = ppu; foreach (var q in isk) FazlaYaz(q); SeritYaz(); boyut = new Vector2Int(Screen.width, Screen.height);
+            float W = PVSutun.W, H = Screen.height, sin = Mathf.Sin(PVDunya.Egim * Mathf.Deg2Rad); float ust = UstZ + .95f, enBoy = 0; for (int s = 0; s < serit.Length; s++) if (serit[s].Count > 0) enBoy = Mathf.Max(enBoy, serit[s][0].Boy); float alt = SiraZ - Mathf.Max(3.1f, enBoy) - .15f;
+            float bosPx = H - Hud.UstPx - Hud.AltPx; if (genis <= 0) genis = Genislik; ppu = Mathf.Min(W / genis, bosPx / ((ust - alt) * sin)); float artan = bosPx - (ust - alt) * sin * ppu; PVDunya.I.Yerlestir(ppu, new Vector2(Screen.width / 2f, H - Hud.UstPx - Mathf.Min(artan * .34f, 190 * Hud.Olcek)), new Vector3(0, 0, ust)); PVEtiket.Ppu = ppu; foreach (var q in isk) FazlaYaz(q); SeritYaz(); boyut = new Vector2Int(Screen.width, Screen.height);
         }
         // sahne eni: vapur seritleri ve baglama yerleri sigacak kadar; az seritli bolumde kamera yaklasir (kediler buyur), yer eklenince yumusakca acilir
         float genis; float Genislik => Mathf.Clamp(2 * Mathf.Max((S.serit.Length - 1) / 2f * SiraPay + .95f, (S.yuva.Length - 1) / 2f * YuvaPay + .92f), 8.8f, 9.75f);

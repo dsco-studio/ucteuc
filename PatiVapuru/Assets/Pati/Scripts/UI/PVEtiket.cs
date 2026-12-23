@@ -20,7 +20,7 @@ namespace PatiVapuru
         void LateUpdate()
         {
             float h = goster ? 1 : 0, dt = PVTime.Dt; g.alpha = Mathf.MoveTowards(g.alpha, h, dt * 7); vurgu = Mathf.MoveTowards(vurgu, 0, dt * 4.5f); var c = PVApp.I.Tuval; float sf = c.scaleFactor; if (sf <= 0) return;
-            Vector3 p = PVDunya.I.Kam.WorldToScreenPoint(hedef != null ? hedef.TransformPoint(nokta) : nokta); rt.anchoredPosition = new Vector2(p.x, p.y) / sf + kayma; rt.localScale = Vector3.one * (boy * Ppu / sf / 100 * (1 + .28f * Mathf.Sin(Mathf.Clamp01(vurgu) * Mathf.PI)));
+            Vector3 p = PVDunya.I.Kam.WorldToScreenPoint(hedef != null ? hedef.TransformPoint(nokta) : nokta); rt.anchoredPosition = PVSutun.Yer(p, sf) + kayma; rt.localScale = Vector3.one * (boy * Ppu / sf / 100 * (1 + .28f * Mathf.Sin(Mathf.Clamp01(vurgu) * Mathf.PI)));
         }
     }
 }

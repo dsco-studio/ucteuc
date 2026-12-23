@@ -92,8 +92,8 @@ namespace PatiVapuru.EditorTools
             PlayerSettings.allowedAutorotateToLandscapeLeft = false;
             PlayerSettings.allowedAutorotateToLandscapeRight = false;
             PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
-            PlayerSettings.iOS.requiresFullScreen = true;                 // iPad coklu gorev olmadan dikey
-            PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneOnly;
+            PlayerSettings.iOS.requiresFullScreen = false;                // iPad pencere kipleri: UI/PVSutun.cs
+            PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad;
             PlayerSettings.statusBarHidden = true;
             PVSplashSetup.Apply();                                         // v2.0: D&S Co. logolu acilis (Unity logosu yok)
             PlayerSettings.runInBackground = false;
