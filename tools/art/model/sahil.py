@@ -309,16 +309,83 @@ def meydan(m):
         for y in np.arange(-3.2,4.4,1.5): t=q.randint(3); p+=tasi(D.cali(cicek=['FFFFFF','FF9EC4','FFC933'][t],t=int(q.randint(9))),(s*(6.05+q.uniform(-.1,.2)),y,.33),1.15) if q.rand()<.75 else tasi(D.agac(['cinar','selvi','erguvan'][t],int(q.randint(9))),(s*6.4,y,.33),1.0)
         for y in (-3.95,): p.append(P.donel([(.09,.30),(.09,.62),(.13,.65),(.13,.72),(.001,.74)],(s*4.2,y-.05,0),12,'33405C',0,.4)); p.append(P.donel([(.09,.30),(.09,.62),(.13,.65),(.13,.72),(.001,.74)],(s*1.2-.2,y-.05,0),12,'33405C',0,.4))
     return p
-def uzak_ev(en,der,H,ren,cati,q):
-    p=[K((0,0,H/2),(en,der,H),ren,.02),]; ex,ey=(en+.14)/2,(der+.14)/2; z0=H-.01; z1=H+.30+.1*en; rg=max(.05,ex-ey); V=[];N=[];F=[]
-    T=[np.array([-rg,0,z1]),np.array([rg,0,z1])]; Q=[np.array([x*ex,y*ey,z0]) for x,y in ((-1,-1),(1,-1),(1,1),(-1,1))]
-    for poly in ([Q[0],Q[1],T[1],T[0]],[Q[1],Q[2],T[1]],[Q[3],Q[0],T[0]]):
+def _dort(x,y,z,a,b,ren,parlak=.05): return (np.array([(x-a,y,z-b),(x+a,y,z-b),(x+a,y,z+b),(x-a,y,z+b)],float),np.array([(0,1,2),(0,2,3)]),np.tile((0,-1.0,0),(4,1)),np.tile(np.append(R(ren),0),(4,1)),np.full(4,parlak))
+def _kirma(ex,ey,z0,z1,cati,rg=None):   # kirma cati (dort egim)
+    V=[];N=[];F=[]; rg=max(.05,ex-ey) if rg is None else rg; T=[np.array([-rg,0,z1]),np.array([rg,0,z1])]; Q=[np.array([x*ex,y*ey,z0]) for x,y in ((-1,-1),(1,-1),(1,1),(-1,1))]
+    for poly in ([Q[0],Q[1],T[1],T[0]],[Q[1],Q[2],T[1]],[Q[3],Q[0],T[0]],[Q[2],Q[3],T[0],T[1]]):
         nn=np.cross(poly[1]-poly[0],poly[2]-poly[0]); nn/=np.linalg.norm(nn); o=len(V); V+=poly; N+=[nn]*len(poly); F+=[(o,o+i,o+i+1) for i in range(1,len(poly)-1)]
-    p.append((np.array(V),np.array(F),np.array(N),np.tile(np.append(R(cati),0),(len(V),1)),np.full(len(V),.05))); n=max(2,int(en/.42)); kat=max(1,int(H/.55))
+    return (np.array(V),np.array(F),np.array(N),np.tile(np.append(R(cati),0),(len(V),1)),np.full(len(V),.05))
+def _besik(ex,ey,z0,z1,cati,duvar):   # besik cati: ucgen alin one bakar
+    A=[np.array([-ex,-ey,z0]),np.array([ex,-ey,z0]),np.array([0,-ey,z1]),np.array([-ex,ey,z0]),np.array([ex,ey,z0]),np.array([0,ey,z1])]; V=[];N=[];F=[];C=[]
+    for poly,r in (([A[0],A[2],A[5],A[3]],cati),([A[1],A[4],A[5],A[2]],cati),([A[0]*[.93,.96,1],A[1]*[.93,.96,1],A[2]-[0,-.03*ey,.05]],duvar)):
+        nn=np.cross(poly[1]-poly[0],poly[2]-poly[0]); nn/=np.linalg.norm(nn); nn=nn if nn[2]>=0 and r==cati or r==duvar and nn[1]<0 else -nn; o=len(V); V+=poly; N+=[nn]*len(poly); C+=[np.append(R(r),0)]*len(poly); t=[(o,o+i,o+i+1) for i in range(1,len(poly)-1)]
+        if np.dot(np.cross(poly[1]-poly[0],poly[2]-poly[0]),nn)<0: t=[(a,c,b) for a,b,c in t]
+        F+=t
+    return (np.array(V),np.array(F),np.array(N),np.array(C),np.full(len(V),.05))
+KEP=['4E8F8A','5B7FB5','C8643C','6E9A55','B5566B','8A6A4A']
+def uzak_ev(en,der,H,ren,cati,q,tip=None):
+    """yamac evi: kirma / besik cati, teras, cumba; kapi, kepenk, sove, baca, saksi. tip None = rastgele"""
+    tip=['kirma','kirma','besik','teras','cumba','cumba'][q.randint(6)] if tip is None else tip; kat=max(1,int(H/.55)); n=max(2,int(en/.42)); y=-der/2-.006; z1=H+.30+.1*en
+    if tip=='cumba' and kat<2: tip='kirma'
+    p=[K((0,0,H/2),(en,der,H),ren,.02),_dort(0,y-.002,.055,en/2,.055,'D9CDB8')]
+    if tip=='teras':
+        p+=[K((0,0,H+.03),(en+.10,der+.10,.06),'FFF6E8',.015),K((0,-der/2-.02,H+.13),(en+.08,.05,.16),ren,.012),K((-en/2-.02,0,H+.13),(.05,der+.06,.16),ren,.012),K((en/2+.02,0,H+.13),(.05,der+.06,.16),ren,.012)]
+        k=q.randint(3)
+        if k==0: p+=[cub((0,.05,H),(0,.05,H+.62),.018,'EDE4D3',5),P.donel([(.36,.44,['E8483F','FFC928','4E8F8A'][q.randint(3)],0),(.20,.56,'FFFFFF',0),(.001,.64,'E8483F',0)],(0,.05,H),8,parlak=.1)]
+        elif k==1: p+=[cub((-en*.38,.1,H),(-en*.38,.1,H+.52),.016,'8A6A4A',4),cub((en*.38,.1,H),(en*.38,.1,H+.52),.016,'8A6A4A',4)]+[_dort(-en*.38+en*.76*(i+.5)/5,.1,H+.37,.055,.11,['FFFFFF','F4776B','5FB8D9','FFC94A','FFFFFF'][i]) for i in range(5)]
+        else: p+=[top_((sx*en*.30,-.05,H+.22),(.15,.13,.15),['5DAE4B','F58AC0','6DB84E'][q.randint(3)],6,4,.03) for sx in (-1,1)]
+    elif tip=='besik': p+=[_besik((en+.16)/2,(der+.14)/2,H-.01,H+.34+.16*en,cati,ren),_dort(0,y-.03,H+.14,.075,.09,'6E93B8',.6)]
+    else: p+=[K((0,0,H-.005),(en+.10,der+.10,.045),'FFF6E8',.01),_kirma((en+.16)/2,(der+.16)/2,H+.012,z1,cati)]
+    if tip!='teras' and q.rand()<.55: s=1 if q.rand()<.5 else -1; p+=[K((s*en*.24,.12,H+.30),(.11,.11,.42),'D9C6A6',.012),K((s*en*.24,.12,H+.52),(.15,.15,.045),'B8604A',.01)]
+    kep=KEP[q.randint(len(KEP))] if q.rand()<.45 else None; kp=q.randint(n); cum=n//2 if n%2 else None
     for k in range(kat):
+        z=.34+k*(H-.12)/kat
+        if tip=='cumba' and k>=1: continue
         for i in range(n):
-            x=-en/2+en*(i+.5)/n; z=.34+k*(H-.12)/kat; a,b=.085,.125; y=-der/2-.006; V=np.array([(x-a,y,z-b),(x+a,y,z-b),(x+a,y,z+b),(x-a,y,z+b)]); p.append((V,np.array([(0,1,2),(0,2,3)]),np.tile((0,-1.0,0),(4,1)),np.tile(np.append(R('6E93B8' if q.rand()<.8 else 'FFE2A0'),0),(4,1)),np.full(4,.6)))
+            x=-en/2+en*(i+.5)/n
+            if k==0 and i==kp: p+=[_dort(x,y-.003,.235,.115,.20,'FFF6E8'),_dort(x,y-.007,.225,.085,.175,['7A4A2E','4E6E8F','5C8A5A','A8483C'][q.randint(4)],.2)]; continue
+            p+=[_dort(x,y-.002,z,.108,.148,'FFFBF0'),_dort(x,y-.005,z,.080,.120,'6E93B8' if q.rand()<.8 else 'FFE2A0',.6)]
+            if kep: p+=[_dort(x+s*.135,y-.004,z,.030,.135,kep) for s in (-1,1)]
+    if tip=='cumba':   # ust katlar one cikar
+        z0=.34+(H-.12)/kat-.24; h=H-z0-.02; cw=en*(.62 if n>2 else .72); yc=-der/2-.09; p+=[K((0,yc,z0+h/2),(cw,.20,h),ren,.018),K((0,yc,z0-.01),(cw+.05,.24,.045),'FFF6E8',.01)]; yw=(en-cw)/4-.025
+        if yw>.035: p+=[_dort(s*(cw+en)/4,y-.003,.34+k*(H-.12)/kat,min(yw,.06),.11,'6E93B8',.6) for s in (-1,1) for k in range(1,kat)]
+        for k in range(1,kat):
+            z=.34+k*(H-.12)/kat; m=max(2,int(cw/.30))
+            for i in range(m): x=-cw/2+cw*(i+.5)/m; p+=[_dort(x,yc-.103,z,.095,.145,'FFFBF0'),_dort(x,yc-.106,z,.068,.118,'6E93B8' if q.rand()<.8 else 'FFE2A0',.6)]
+    if q.rand()<.25 and kat>1: x=en*q.uniform(-.25,.25); p+=[K((x,y-.06,.26+(H-.12)/kat-.03),(.34,.14,.03),'B98350',.006)]+[top_((x+d,y-.07,.30+(H-.12)/kat),(.07,.06,.06),['F0525F','FF7DB4','FFC928'][q.randint(3)],5,4,.05) for d in (-.10,.02,.13)]
     return p
+# ---- semtlerin yamactaki simge yapilari ----
+def saat_kulesi():   # Moda
+    p=[K((0,0,.10),(1.0,1.0,.20),'D9CDB8',.03),K((0,0,1.15),(.62,.62,1.95),'F4E3C4',.03),K((0,0,.62),(.70,.70,.06),'FFF6E8',.01),K((0,0,1.30),(.70,.70,.06),'FFF6E8',.01),K((0,0,2.14),(.78,.78,.10),'FFF6E8',.02),K((0,0,2.42),(.60,.60,.52),'F4E3C4',.02),K((0,0,2.70),(.74,.74,.07),'FFF6E8',.015),_kirma(.38,.38,2.73,3.30,'4E8F8A',.02),cub((0,0,3.28),(0,0,3.52),.02,'FFD23F',5),top_((0,0,3.54),.05,'FFD23F',6,4)]
+    D_=[(P.donel([(.001,0),(.21,0),(.21,.03),(.001,.03)],(0,0,0),18,c,0,.2),r) for c,r in (('8A5A3B',1),)]
+    for ren,r,dy in (('8A5A3B',.235,0),('FFFDF4',.20,.012)): V,F,N,C,G=P.donel([(r,0),(r,.02),(.001,.021)],(0,0,0),18,ren,0,.25); M=np.array([[1,0,0],[0,0,-1],[0,1,0]],float); p.append((V@M.T+np.array([0,-.305-dy,2.43]),F,N@M.T,C,G))
+    p+=[_dort(0,-.345,2.49,.013,.075,'33405C'),_dort(.045,-.345,2.43,.055,.012,'33405C')]+[_dort(0,-.316,z,.09,.16,'6E93B8',.6) for z in (.98,1.72)]+[_dort(0,-.317,.42,.13,.22,'7A4A2E',.2)]; return p
+def kirmizi_mektep():   # Balat: tepedeki kirmizi tugla okul
+    T,B='B8483C','F2DEC2'; p=[K((0,0,.80),(2.35,.80,1.60),T,.02),K((0,0,1.62),(2.45,.90,.07),B,.012),K((0,-.05,1.15),(.66,.95,2.30),'C2503F',.02),K((0,-.05,2.32),(.76,1.05,.08),B,.012),P.donel([(.30,0,'C2503F',0),(.30,.34,'C2503F',0),(.35,.35,B,0),(.35,.40,B,0),(.31,.41,'8FA9B8',0),(.27,.60,'8FA9B8',0),(.15,.76,'8FA9B8',0),(.02,.82,'8FA9B8',0),(.018,1.0,'FFD23F',0),(.001,1.02,'FFD23F',0)],(0,-.05,2.34),16,parlak=.2)]
+    for s in (-1,1): p+=[K((s*1.02,-.02,.98),(.40,.90,1.96),'C2503F',.02),K((s*1.02,-.02,1.98),(.48,.98,.07),B,.012),_kirma(.23,.48,2.01,2.34,'8FA9B8',.02)]
+    for z in (.42,.92,1.36):
+        for x in (-.66,-.47,.47,.66): p+=[_dort(x,-.408,z,.062,.145,B),_dort(x,-.412,z,.042,.12,'6E93B8',.6)]
+        for s in (-1,1): p+=[_dort(s*1.02,-.476,z,.085,.15,B),_dort(s*1.02,-.480,z,.058,.12,'FFE2A0' if z>.9 and z<1 else '6E93B8',.6)]
+    p+=[_dort(0,-.532,.30,.15,.28,B),_dort(0,-.536,.28,.11,.24,'7A4A2E',.2)]+[_dort(x,-.532,z,.07,.15,B) for x in (-.18,.18) for z in (1.05,1.62)]+[_dort(x,-.536,z,.048,.12,'6E93B8',.6) for x in (-.18,.18) for z in (1.05,1.62)]; return p
+def sari_kosk():   # Emirgan: korudaki sari kosk
+    D1,B,Ct='FFD873','FFFDF4','A85F45'; p=[K((0,0,.08),(2.3,1.15,.16),'E3D6C0',.02),K((0,0,.86),(1.90,.85,1.42),D1,.02),K((0,-.06,.98),(.72,1.02,1.66),D1,.02),K((0,0,.86),(1.96,.91,.05),B,.01),K((0,0,1.58),(2.10,1.02,.06),B,.012),_kirma(1.12,.60,1.61,2.05,Ct),K((0,-.10,1.84),(.86,1.14,.06),B,.012),_kirma(.50,.62,1.87,2.32,Ct,.02),cub((0,-.10,2.28),(0,-.10,2.56),.016,'FFD23F',5)]
+    for s in (-1,1):
+        for x in (.50,.78):
+            for z in (.48,1.22): p+=[_dort(s*x,-.434,z,.085,.17,B),_dort(s*x,-.438,z,.058,.14,'6E93B8',.6)]
+    p+=[_dort(x,-.578,1.34,.085,.20,B) for x in (-.2,.02,.24)]+[_dort(x,-.582,1.34,.058,.17,'6E93B8',.6) for x in (-.2,.02,.24)]+[_dort(0,-.578,.42,.14,.26,B),_dort(0,-.582,.40,.10,.23,'8A5A3B',.2)]+[cub((s*.42,-.74,.14),(s*.42,-.74,.86),.028,B,6) for s in (-1,1)]+[K((0,-.66,.90),(1.0,.30,.06),B,.012)]+[top_((s*1.02,-.55,.24),(.17,.15,.17),'F58AC0' if s>0 else '6DB84E',7,5,.03) for s in (-1,1)]; return p
+def kamondo():   # Galata: kivrimli merdiven
+    p=[K((0,.55,.62),(2.3,.30,1.24),'DCCDB4',.02),K((0,.40,1.27),(2.36,.12,.07),'F2E6CF',.012)]
+    for s in (-1,1):
+        for i in range(1,9): a=i/8; x=s*(.16+.72*np.sin(a*np.pi*.94)); yy=-.62+1.05*a; h=.10+1.05*a; p.append(K((x,yy,h/2),(.50,.15,h),['EFE3CD','E3D4B8'][i%2],.01)); p.append(top_((x+s*.27,yy,h+.12),(.05,.05,.12),'F7EEDC',6,4,.05))
+        p+=[cub((s*1.0,.34,1.28),(s*1.0,.34,1.78),.022,'33405C',5),top_((s*1.0,.34,1.84),.075,'FFE88A',7,5,.9)]
+    p+=[K((0,-.62,.05),(.98,.15,.10),'EFE3CD',.01),K((0,-.10,.30),(.40,.40,.60),'E3D4B8',.03),P.donel([(.17,.60,'C8643C',0),(.21,.76,'C8643C',0),(.001,.76,'C8643C',0)],(0,-.10,0),10),top_((0,-.10,.90),(.22,.22,.19),'F0525F',8,5,.05)]; return p
+def degirmen():   # Adalar: yel degirmeni
+    p=[P.donel([(.74,0,'D3CABB',0),(.72,.14,'D3CABB',0),(.60,.15,'FFFDF6',0),(.47,1.52,'FFFDF6',0),(.50,1.56,'E8DCC4',0),(.50,1.62,'E8DCC4',0),(.52,1.63,'5B7FB5',0),(.34,1.92,'5B7FB5',0),(.08,2.16,'5B7FB5',0),(.001,2.18,'FFD23F',0)],(0,0,0),18,parlak=.1),_dort(0,-.625,.36,.13,.24,'5B7FB5',.2),cub((0,-.30,1.72),(0,-.80,1.72),.045,'8A5A3B',6),top_((0,-.82,1.72),.075,'FFD23F',7,5,.3)]
+    for i in range(4):
+        a=np.pi/4+i*np.pi/2+.18; u=np.array([np.cos(a),0,np.sin(a)]); v=np.array([-np.sin(a),0,np.cos(a)]); c=np.array([0,-.80,1.72]); p.append(cub(c,c+u*1.10,.018,'8A5A3B',4))
+        Q=[c+u*.24+v*.02,c+u*1.06+v*.02,c+u*1.06+v*.30,c+u*.24+v*.24]; V=np.array(Q); nn=np.cross(V[1]-V[0],V[2]-V[0]); F=np.array([(0,1,2),(0,2,3)]) if nn[1]<0 else np.array([(0,2,1),(0,3,2)]); p.append((V,F,np.tile((0,-1.0,0),(4,1)),np.tile(np.append(R('F4776B' if i%2 else 'FFFFFF'),0),(4,1)),np.full(4,.05)))
+    p+=[_dort(0,-.545,1.02,.075,.11,'6E93B8',.6)]; return p
+SIMGE=[(saat_kulesi,.62,2,-2.55),(kirmizi_mektep,1.36,2,2.10),(sari_kosk,1.30,1,-2.35),(kamondo,1.30,1,2.30),(degirmen,1.05,2,2.45)]   # yapi, yarim en, sira, x
 def uzak_agac(c,s,ren,q,ince=False): 
     p=[P.donel([(.05*s,0),(.05*s,.5*s)],c,6,'8A5A3B',0,.03)]; k=[(0,0,.72,.40),(.20,.05,.58,.26),(-.20,-.03,.60,.27),(.02,-.12,.90,.26)]
     for x,y,z,r in k: v=top_((c[0]+x*s,c[1]+y*s,c[2]+z*s),r*s,ren,*((9,6) if ince else (7,5)),.03); p.append(v)
@@ -343,8 +410,9 @@ def yamac(m):   # y: 0 -> 20 geriye, basamaklar
     q=rs(m+20); p=[]; X=10.5; evr=[['F6B8A0','FFE0A8','F4F0E6','A8D0E6','F2A6A6'],['F4776B','FFC94A','5FB8D9','8ED08A','F09AC0','B48AE0'],['FFF1DC','F7D9B0','DDEBD0','F4F0E6'],['E9D8BE','DDC3A2','F0E4D0','D9B79A','C9D3DE'],['FFFFFF','FFF4DC','E6F1F7','FDE6D0']][m]; cat=['D9694F','C9583F','B8604A'] if m!=4 else ['8FA9B8','D9694F','6F93A6']; cim=['93C95C','8ABF5A','9AD063','7DAE66','8CBF62'][m]; ag=[['6DB84E','5AA648','F58AC0'],['6DB84E','5AA648'],['6DB84E','F58AC0','7CC75A','E8C04A'],['5F9E55','4E8C4C'],['3F8A4C','4F9A50','2F7445']][m]; evo=[.78,.92,.42,.92,.34][m]
     for r in range(9):
         y0=.0+r*2.15; h=.55+r*.80; p+=[serit_(X,y0,y0+2.9+(12 if r==8 else 0),h,cim,24),duvar_(X,y0,h,['EADFCB','DCCDB4'][r%2],24)]
-        x=-X+.3+q.uniform(0,.6)
+        x=-X+.3+q.uniform(0,.6); koyuldu=False
         while x<X-.4:
+            if r==SIMGE[m][2] and not koyuldu and x+1.3>SIMGE[m][3]-SIMGE[m][1]: koyuldu=True; p.append(bir_(tasi(SIMGE[m][0](),(SIMGE[m][3],y0+1.35,h-.02),1.0))); x=SIMGE[m][3]+SIMGE[m][1]+.08; continue   # semtin simge yapisi
             if q.rand()<evo*(1 if r<7 else .5) and r<8: w=q.uniform(.95,1.55); H=[.62,1.18,1.18,1.72][q.randint(4)]; ey=y0+1.18+q.uniform(-.28,.22); p+=[bir_(tasi(uzak_ev(w,.95,H,evr[q.randint(len(evr))],cat[q.randint(3)],q),(x+w/2,ey,h-.02)))]; x+=w+q.uniform(.06,.40)
             else: s=q.uniform(.85,1.35); p+=uzak_agac((x+.35,y0+1.1+q.uniform(-.35,.5),h-.03),s,ag[q.randint(len(ag))],q,r<2); x+=.72*s+q.uniform(0,.12)
             if q.rand()<.60: p+=uzak_agac((x+q.uniform(-.2,.2),y0+q.uniform(.38,.62),h-.03),q.uniform(.5,.95),ag[q.randint(len(ag))],q)

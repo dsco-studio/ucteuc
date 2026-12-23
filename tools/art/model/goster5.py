@@ -16,5 +16,5 @@ def ev(m,yol,boy=(1080,2340),dolu=5,orn=14):
     koy('kap',kd,(-.9,-3.35,.36),-14,1.28,'F2A65A'); koy('sapka',D.sapka(),(-.9,-3.35+.03,.36+.93*1.28),0,1.6)
     for i in range(12): koy('k',kd,(r.uniform(-1.9,1.9),r.uniform(-2.4,1),.36),r.uniform(-60,60),.84,RENK[i%9])
     ciz(s,yol)
-if __name__=='__main__':
+if __name__=="__main__":
     for m in map(int,sys.argv[1].split(',')): ev(m,f'/tmp/ev{m}.png',boy=(540*1,1170) if len(sys.argv)>2 else (1080,2340),dolu=5 if m!=1 else 3)
