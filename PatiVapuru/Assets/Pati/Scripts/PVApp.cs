@@ -53,7 +53,7 @@ namespace PatiVapuru
             yield return PVAnim.Run(0.35f, t => gr.alpha = 1 - t); Destroy(ort.gameObject);
             PVAds.Init(); PVStore.Init(); PVPush.Reschedule();
             if (PVDebugTour.VideoMode) StartCoroutine(PVDebugTour.VideoRun());
-            else if (PVDebugTour.Wanted) StartCoroutine(PVDebugTour.Run()); else if (PVDebugTour.MagazaWanted) StartCoroutine(PVDebugTour.MagazaRun());
+            else if (PVDebugTour.MagazaWanted) StartCoroutine(PVDebugTour.MagazaRun()); else if (PVDebugTour.Wanted) StartCoroutine(PVDebugTour.Run());
             else if (PVDebugTour.BotWanted) StartCoroutine(PVDebugTour.BotRun());
         }
 

@@ -90,18 +90,21 @@ namespace PatiVapuru
             Debug.Log("BOT_BITTI|" + ok + "|kotu " + kotu);
         }
 
-        // Magaza goruntuleri: ?sahne=58:9:0.6,ev:1:10,kz:149&vlang=tr   bolum:hamle:bekleme | ev:mahalle:toplam yapi | kz:bolum. Goruntu alinirken oyun saati durur.
+        // Magaza goruntuleri: ?sahne=58:9:0.6,ev:1:10,kz:149&vlang=tr   bolum:hamle:bekleme | ev:mahalle:toplam yapi | kz:bolum | gs:hamle:bekleme (gece seferi) | df (seyir defteri) | sd (sandik). vlang birden cok olabilir (tr,en). Goruntu alinirken oyun saati durur.
         public static IEnumerator MagazaRun()
         {
-            var app = PVApp.I; string l = Param("vlang") ?? "tr"; PVSave.lang = l; PVDunya.I.Kam.enabled = false; PVSave.reduceMotion = false; yield return Bekle(1f);
-            foreach (var sh in Param("sahne").Split(','))
+            var app = PVApp.I; PVDunya.I.Kam.enabled = false; PVSave.reduceMotion = false; yield return Bekle(1f);
+            foreach (var l in (Param("vlang") ?? "tr").Split(',')) foreach (var sh in Param("sahne").Split(','))
             {
+                PVSave.lang = l;
                 var q = sh.Split(':'); UnityEngine.Random.InitState(7); PVUI.Sil(app.ModalRoot); string ad = l + "_" + sh.Replace(':', '_');
                 if (q[0] == "ev") { Vitrin(38, int.Parse(q[2])); PVSave.balik = 860; PVSave.mahalle = int.Parse(q[1]); app.EvGoster(); yield return Bekle(5f); }
                 else if (q[0] == "kz") { Vitrin(int.Parse(q[1]), 13); app.Oyna(int.Parse(q[1])); yield return Bekle(1.5f); PVPaneller.Kazandin(O); yield return Bekle(2.4f); }
+                else if (q[0] == "df") { Vitrin(149); app.EvGoster(); yield return Bekle(2f); PVSave.tasinan = 1280; PVSave.enSeri = 6; PVSave.muhur = 0x1021; PVGunluk.Defter(); yield return Bekle(1.6f); }
+                else if (q[0] == "sd") { Vitrin(149); app.EvGoster(); yield return Bekle(2f); PVSave.sandikGun = PVSave.Bugun - 1; PVSave.sandikSeri = 4; PVGunluk.Sandik(); yield return Bekle(1.6f); }
                 else
                 {
-                    int n = int.Parse(q[0]), m = int.Parse(q[1]); Vitrin(n); app.Oyna(n); yield return Bekle(1.2f); var c = Cozucu.Coz(new Durum(O.B), 60000); for (int i = 0; i < m && i < c.Count; i++) { yield return O.BotHamle(c[i]); if (i < m - 5) while (O.S != null && !O.Bos) yield return null; else yield return Bekle(.42f); }
+                    bool gs = q[0] == "gs"; int n = gs ? PVBolumler.GeceTaban + 34 : int.Parse(q[0]), m = int.Parse(q[1]); Vitrin(gs ? 149 : n); app.Oyna(n); yield return Bekle(1.2f); var c = Cozucu.Coz(new Durum(O.B), 60000); for (int i = 0; i < m && i < c.Count; i++) { yield return O.BotHamle(c[i]); if (i < m - 5) while (O.S != null && !O.Bos) yield return null; else yield return Bekle(.42f); }
                     yield return Bekle(float.Parse(q[2], System.Globalization.CultureInfo.InvariantCulture));
                 }
                 PVTime.Kat = .0001f; yield return Resim(ad); PVTime.Kat = 1;
