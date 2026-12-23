@@ -12,6 +12,17 @@ def ikon():
     ciz(s,CIK+'/_ikon_on.png')
     from PIL import Image; n=1024; yy,xx=np.mgrid[0:n,0:n]; r=np.hypot((xx-512)/724,(yy-430)/724)[...,None]; z=np.array([140,236,244])*(1-np.clip(r,0,1))+np.array([10,140,196])*np.clip(r,0,1); t=np.arctan2(yy-430,xx-512); z=z+(np.clip(np.cos(t*14)*8,-1,1)*9*np.clip(r[...,0]*2,0,1))[...,None]
     zem=Image.fromarray(z.clip(0,255).astype(np.uint8)).convert('RGBA'); on=Image.open(CIK+'/_ikon_on.png').convert('RGBA'); g=np.array(on)[...,3]; import cv2; gg=cv2.GaussianBlur(g,(0,0),22); go=np.zeros((n,n,4),np.uint8); go[...,:3]=(4,50,95); gg=np.roll(gg,16,0); gg[:16]=0; go[...,3]=(gg*.45).astype(np.uint8); zem.alpha_composite(Image.fromarray(go)); zem.save(CIK+'/_ikon_zemin.png'); zem.alpha_composite(on); zem.convert('RGB').save(CIK+'/_ikon.png')
+def ikon2(n=1024,ornek=96):   # 1.1 ikonu: kaptan daha buyuk, sapka geride (alin acik), renkler canli
+    s=sahne((n,n),9,0,ornek,2.42,(0,0,1.19)); s.render.film_transparent=True
+    l=bpy.data.lights.new('on','AREA'); l.energy=48; l.size=5; l.color=(1,.97,.93); o=bpy.data.objects.new('on',l); o.location=(0,-6,2.4); o.rotation_euler=(math.radians(76),0,0); s.collection.objects.link(o); o.visible_glossy=False
+    for q in bpy.data.lights:
+        if q.type=='SUN': q.energy=1.45
+    ekle(vapur(2),'F0382F',(0,.70,-.52),180,1.72); ekle(KP.poz('selam',(1.12,1.005,-17)),'FF9A35',(-.04,-.75,-.02),4,1.86,ham=True)
+    for (x,y,z,c,o,d) in ((-1.08,1.15,.66,4,.98,14),(1.13,1.25,.78,2,.98,-16)): ekle(kd(),RENK[c],(x,y,z),d,o,ham=True)
+    ciz(s,CIK+'/_ikon2_on.png')
+    from PIL import Image,ImageEnhance; import cv2; yy,xx=np.mgrid[0:n,0:n]/n*1024; r=np.hypot((xx-512)/724,(yy-470)/724)[...,None]; z=np.array([255,240,150])*(1-np.clip(r*1.5,0,1))+np.array([0,170,214])*np.clip(r*1.5,0,1); t=np.arctan2(yy-470,xx-512); z=z+(np.clip(np.cos(t*12)*8,-1,1)*12*np.clip(r[...,0]*2,0,1))[...,None]
+    zem=Image.fromarray(z.clip(0,255).astype(np.uint8)).convert('RGBA'); on=Image.open(CIK+'/_ikon2_on.png').convert('RGBA'); g=np.array(on)[...,3]; gg=cv2.GaussianBlur(g,(0,0),22*n/1024); go=np.zeros((n,n,4),np.uint8); go[...,:3]=(4,50,95); k=int(14*n/1024); gg=np.roll(gg,k,0); gg[:k]=gg[k]; go[...,3]=(gg*.42).astype(np.uint8); zem.alpha_composite(Image.fromarray(go)); zem.alpha_composite(on)
+    q=ImageEnhance.Color(zem.convert('RGB')).enhance(1.16); ImageEnhance.Contrast(q).enhance(1.05).save(CIK+'/_ikon2.png')
 def acilis():
     s=sahne((1080,1920),34,0,80,13.2,(0,1.0,.6)); su()
     ekle(vapur(4),'E8483F',(0,-1.2,0),180,2.1); 
@@ -26,4 +37,4 @@ def acilis():
     for i in range(7): ekle(D.agac(['cinar','erguvan','selvi'][i%3],i),yer=(r.choice((-1,1))*r.uniform(4.2,5.2),5+i*1.6,.32),ol=1.5)
     ekle([kopuk(sx*(1.75+k*.35),-4.9+k*1.2,.18+.1*k) for sx in (-1,1) for k in range(3)]); ekle(D.samandira(),yer=(-3.9,-4.2,0),ol=1.4); ekle(D.samandira('FFC933'),yer=(4.0,-6.3,0),ol=1.2); ciz(s,CIK+'/_acilis.png')
     from PIL import Image; import cv2; a=Image.open(CIK+'/_acilis.png').convert('RGBA'); l=Image.open('/home/claude/pati/tools/art/dsco_amblem.png').convert('RGBA').resize((230,230),Image.LANCZOS); g=np.zeros((1920,1080),np.uint8); g[1640:1870,425:655]=np.array(l)[...,3]; g=cv2.GaussianBlur(np.roll(g,8,0),(0,0),10); go=np.zeros((1920,1080,4),np.uint8); go[...,:3]=(4,50,95); go[...,3]=(g*.5).astype(np.uint8); a.alpha_composite(Image.fromarray(go)); a.alpha_composite(l,(425,1640)); a.convert('RGB').save(CIK+'/_acilis_tam.png')
-if __name__=='__main__': {'ikon':ikon,'acilis':acilis}[sys.argv[1]]()
+if __name__=='__main__': {'ikon':ikon,'ikon2':ikon2,'acilis':acilis}[sys.argv[1]](*map(int,sys.argv[2:]))
