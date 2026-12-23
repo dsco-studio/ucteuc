@@ -20,6 +20,15 @@
 
 ## Değişiklik günlüğü
 
+### 2026-12-23 09:05 — 1.1.0 cilası (bulut, gece)
+- **Simge:** nazarlı karo tutan Hayri Usta (`Icon/app_icon_1024.png`), Android katmanlı simge (`Editor/UUSimgeAndroid.cs`, `Icon/simge_*.png`, `tools/art/simge_android.py`).
+- **Arayüz:** 8 dilde 360 ekran gözden geçirildi; portre çerçevesi, Haftanın Dükkânı levhası (`ui_levha`), hap çubuklar (`UUHap`), kurdele ortası, uzun dükkân adları, büyük yazı anında (`UUBuyuk`).
+- **Ses:** ikinci oyun müziği `mus_game2` (bölümlere göre dönüşümlü), zincir/cam/çuval/müşteri sesleri.
+- **Reklam:** oynanabilir reklam 6/7 dolu rafla başlar (`tools/reklam/`); yeni kare/dikey/yatay görseller; video kayıt senaryosu genişledi (`UUDebugTour.VideoRun`).
+- **Mağaza:** `tools/magaza/uu_magaza11.py` (8 sahne × 8 dil), Play görsel alanları `tools/magaza/metin.py`. Ekranlar `main-mag` yan dalından çekilir (`&adim=mag_`).
+- **Android:** Google yedeği yalnız oyun kaydını alır (`Editor/UUAdsSetup.cs` → `Yedek()`). Derlemeler: iOS 13, Android 2.
+
+
 ### 2026-12-23 07:50 — 1.1.0 (bulut, gece çalışması): engeller, müşteri, 500 bölüm, 16 dükkân, 8 dil
 - **Oyun:** zincir (B16), altın karo (22), vitrin/çuval (30), cam (41), ip (61); bölüm içinde müşteri (B12'den itibaren üç bölümde bir; sipariş = +12 Akçe ve 8. raf gözü); Haftanın Dükkânı (15/40/80 üçlü = 60/120/260 Akçe, videoyla x2); 500 bölüm (ilk 5 yumuşak; bot kazanma oranı eskisiyle aynı ~0,32); 16 dükkânlı yolculuk; bedava Akçe 60 × 3/gün; büyük yazı; iCloud yedeği; 3 kademeli hatırlatma; sayfalı bölüm listesi; 100/250/500 ödülleri.
 - **Görsel:** yeni tezgâh `bg_tezgah`, `ui_raf`, `ui_yuva`, engeller `ob_*`, müşteriler `mus_0..5`, dükkân simgeleri `dk_0..7` (`tools/art/yeni11.py`, kredi ElevenLabs).
