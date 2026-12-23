@@ -103,6 +103,11 @@ namespace Vizir
             app.Oyna(95); yield return new WaitForSeconds(1.2f); yield return O.BotIpucu(); yield return new WaitForSeconds(1.1f); { var c = O.S.L.cozum; for (int i = 0; i < 2; i++) { yield return O.BotUc(c[i], 0.1f); yield return new WaitForSeconds(0.2f); } } yield return new WaitForSeconds(0.5f);
             // 4: Uzun Ucus
             app.SonsuzOyna(); yield return new WaitForSeconds(1.2f); for (int i = 0; i < 3; i++) { while (!O.Hazir) yield return null; yield return O.BotUc(O.BotSonsuzYol(), 0.09f); yield return new WaitForSeconds(0.25f); } yield return new WaitForSeconds(0.4f);
+            // 4b: Gunun Mektubu: gizli kelimeli gunluk bolum, bastan sona
+            app.MektupOyna(); yield return new WaitForSeconds(1.3f); foreach (var y in O.S.L.cozum.ToArray()) { yield return O.BotUc(y, 0.1f); yield return new WaitForSeconds(0.2f); } yield return new WaitForSeconds(3.0f);
+            // 4c: yeni cicekler (320. bolum) ve Kovan Koyu
+            VZUI.Sil(app.ModalRoot); app.Oyna(320); yield return new WaitForSeconds(1.2f); { var c = O.S.L.cozum; for (int i = 0; i < 2 && i < c.Count; i++) { yield return O.BotUc(c[i], 0.1f); yield return new WaitForSeconds(0.2f); } } yield return new WaitForSeconds(0.5f);
+            Vitrin(148); app.EvGoster(); VZKoy.Ac(); yield return new WaitForSeconds(2.4f); VZUI.Sil(app.ModalRoot);
             // 5: cayirlar + harf petegi + ana ekran
             Vitrin(148); app.EvGoster(); VZHarita.Ac(); yield return new WaitForSeconds(1.8f); VZUI.Sil(app.ModalRoot); VZHarfPetegi.Ac(); yield return new WaitForSeconds(1.8f); VZUI.Sil(app.ModalRoot); yield return new WaitForSeconds(1.6f);
             Debug.Log("VIDEO_BITTI");
