@@ -166,7 +166,7 @@ namespace UcteUc
                 {
                     var before = Children(app.ModalRoot);
                     try { st.Value(); } catch (Exception e) { Debug.Log("TASMA_HATA|" + lang + "|" + st.Key + "|" + e.Message); }
-                    yield return new WaitForSecondsRealtime(Slow ? 6f : 1.3f);
+                    yield return new WaitForSecondsRealtime(Slow ? 6f : Bekleme(st.Key));
                     Audit(lang, st.Key);
                     AuditOverlap(lang, st.Key);
                     AuditCenter(lang, st.Key);
@@ -294,6 +294,9 @@ namespace UcteUc
         static void Clean() { UUSave.tutorialDone = 0x7FFFFFFF; UUSave.bStartWater = 0; UUSave.bStartWide = 0; }
 
         static KeyValuePair<string, Action> Step(string n, Action a) => new KeyValuePair<string, Action>(n, a);
+
+        // cekim artik tam bu surenin sonunda donar: yildiz dolmasi gibi uzun canlandirmalar bitmis olsun
+        static float Bekleme(string ad) => ad.Contains("kazan") || ad.Contains("kutla") ? 4.4f : 1.7f;
 
         static HashSet<Transform> Children(Transform t)
         {
