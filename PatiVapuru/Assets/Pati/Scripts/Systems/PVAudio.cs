@@ -13,7 +13,7 @@ namespace PatiVapuru
         // muzik: ekrana gore parca, aralarinda capraz gecis
         readonly AudioSource[] mus = new AudioSource[2];
         readonly float[] musW = { 1f, 0f };
-        static readonly string[] Tracks = { "mus_menu", "mus_game", "mus_gece" };   // 0 menu, 1 oyun, 2 ek parca
+        static readonly string[] Tracks = { "mus_menu", "mus_game", "mus_gece", "mus_game2" };   // 0 menu, 1 ve 3 oyun (sefer sefer degisir), 2 gece
         const float XFade = 1.6f;
         int cur;                             // calan kaynak
         readonly int[] parca = { 0, 1 };     // kaynaklara yuklu parcalar
