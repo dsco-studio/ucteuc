@@ -141,7 +141,7 @@ T = {
 "mile.b480": ["Sekiz siparişin hepsini teslim ettin, müzenin halıları bile sana emanet! Usta modu açıldı: yeni halılar ve daha zor karışımlar seni bekliyor.", "You've delivered all eight orders, even the museum trusts you with its carpets! Master mode is open: new rugs and tougher mixes await.", "Du hast alle acht Aufträge geliefert, sogar das Museum vertraut dir seine Teppiche an! Der Meistermodus ist offen: neue Teppiche und schwerere Mischungen warten.", "Səkkiz sifarişin hamısını təhvil verdin, hətta muzey xalçalarını sənə etibar edir! Usta rejimi açıldı: yeni xalçalar və daha çətin qarışıqlar səni gözləyir."],
 # --- gunluk ---
 "daily.title": ["Günün Bulmacası", "Daily Puzzle", "Tagesrätsel", "Günün Tapmacası"],
-"daily.btn": ["Günün Bulmacası", "Daily Puzzle", "Tagesrätsel", "Günün Tapmacası"],
+"daily.btn": ["Günlük", "Daily", "Tagesrätsel", "Günlük"],
 "daily.ready": ["Hazır", "Ready", "Bereit", "Hazır"],
 "daily.play": ["Oyna", "Play", "Spielen", "Oyna"],
 "daily.reward": ["Ödül", "Reward", "Belohnung", "Mükafat"],

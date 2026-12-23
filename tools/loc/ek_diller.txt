@@ -130,7 +130,7 @@ mile.b240 | Has recorrido medio bazar. ¡El maestro Hayri te da una bolsa de Ak�
 mile.t480 | ¡Eres maestro de alfombras! | Tu es maître des tapis ! | Sei un maestro dei tappeti! | Você é mestre dos tapetes!
 mile.b480 | Entregaste los ocho pedidos; ¡hasta el museo te confía sus alfombras! Se abre el modo Maestro: alfombras nuevas y mezclas más difíciles. | Tu as livré les huit commandes, même le musée te confie ses tapis ! Le mode Maître s'ouvre : nouveaux tapis et mélanges plus corsés. | Hai consegnato tutti e otto gli ordini, perfino il museo ti affida i suoi tappeti! Si apre la modalità Maestro: nuovi tappeti e miscele più dure. | Você entregou os oito pedidos; até o museu confia seus tapetes a você! O modo Mestre abriu: tapetes novos e misturas mais difíceis.
 daily.title | Puzle diario | Puzzle du jour | Puzzle del giorno | Desafio diário
-daily.btn | Puzle diario | Puzzle du jour | Puzzle del giorno | Desafio diário
+daily.btn | Diario | Du jour | Del giorno | Diário
 daily.ready | Lista | Prêt | Pronto | Pronto
 daily.play | Jugar | Jouer | Gioca | Jogar
 daily.reward | Premio | Récompense | Premio | Prêmio

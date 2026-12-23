@@ -71,7 +71,7 @@ namespace UcteUc
             var pam = UUUI.Img(inner, "Usta", UUArt.Get("pamuk_cheer"), Color.white);
             pam.preserveAspect = true;
             heroRt = pam.rectTransform;
-            UUUI.Place(heroRt, new Vector2(0.5f, 0), new Vector2(0, 760), new Vector2(470, 470), new Vector2(0.5f, 0));
+            UUUI.Place(heroRt, new Vector2(0.5f, 0), new Vector2(0, 706), new Vector2(490, 490), new Vector2(0.5f, 0));   // beli dukkan levhasinin arkasinda kalsin (kesik kenar gorunmesin)
             heroRt.gameObject.AddComponent<UUBob>().Amp = 8f;
 
             BuildOrderCard();
@@ -164,8 +164,8 @@ namespace UcteUc
             orderTitle = UUUI.Txt(bg.transform, "", 26, UUColors.CreamDark, false, TextAnchor.MiddleLeft);
             UUUI.Place(orderTitle.rectTransform, new Vector2(0, 1), new Vector2(214, -118), new Vector2(380, 38), new Vector2(0, 1));
             UUUI.Fit(orderTitle, 18);
-            var bar = UUUI.Img(bg.transform, "Cubuk", UUArt.Pill, UUColors.A(UUColors.Night, 0.9f));
-            UUUI.Place(bar.rectTransform, new Vector2(1, 0.5f), new Vector2(-150, 6), new Vector2(230, 54));
+            var bar = UUUI.Img(bg.transform, "Cubuk", UUArt.Pill, UUColors.A(UUColors.Night, 1f));
+            UUUI.Place(bar.rectTransform, new Vector2(1, 0.5f), new Vector2(-152, 6), new Vector2(246, 56));
             var fill = UUUI.Img(bar.transform, "Dolu", UUArt.Pill, UUColors.Gold);
             orderFill = fill.rectTransform;
             orderFill.anchorMin = Vector2.zero; orderFill.anchorMax = new Vector2(0.1f, 1);

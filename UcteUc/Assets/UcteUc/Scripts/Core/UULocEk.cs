@@ -138,7 +138,7 @@ namespace UcteUc
             { "mile.t480", new[] { "¡Eres maestro de alfombras!", "Tu es maître des tapis !", "Sei un maestro dei tappeti!", "Você é mestre dos tapetes!" } },
             { "mile.b480", new[] { "Entregaste los ocho pedidos; ¡hasta el museo te confía sus alfombras! Se abre el modo Maestro: alfombras nuevas y mezclas más difíciles.", "Tu as livré les huit commandes, même le musée te confie ses tapis ! Le mode Maître s'ouvre : nouveaux tapis et mélanges plus corsés.", "Hai consegnato tutti e otto gli ordini, perfino il museo ti affida i suoi tappeti! Si apre la modalità Maestro: nuovi tappeti e miscele più dure.", "Você entregou os oito pedidos; até o museu confia seus tapetes a você! O modo Mestre abriu: tapetes novos e misturas mais difíceis." } },
             { "daily.title", new[] { "Puzle diario", "Puzzle du jour", "Puzzle del giorno", "Desafio diário" } },
-            { "daily.btn", new[] { "Puzle diario", "Puzzle du jour", "Puzzle del giorno", "Desafio diário" } },
+            { "daily.btn", new[] { "Diario", "Du jour", "Del giorno", "Diário" } },
             { "daily.ready", new[] { "Lista", "Prêt", "Pronto", "Pronto" } },
             { "daily.play", new[] { "Jugar", "Jouer", "Gioca", "Jogar" } },
             { "daily.reward", new[] { "Premio", "Récompense", "Premio", "Prêmio" } },

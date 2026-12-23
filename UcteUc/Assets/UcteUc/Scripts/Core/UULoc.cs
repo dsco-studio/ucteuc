@@ -191,7 +191,7 @@ namespace UcteUc
             { "mile.t480", new[] { "Halı Ustası oldun!", "You're a Rug Master!", "Du bist Teppichmeister!", "Xalça ustası oldun!" } },
             { "mile.b480", new[] { "Sekiz siparişin hepsini teslim ettin, müzenin halıları bile sana emanet! Usta modu açıldı: yeni halılar ve daha zor karışımlar seni bekliyor.", "You've delivered all eight orders, even the museum trusts you with its carpets! Master mode is open: new rugs and tougher mixes await.", "Du hast alle acht Aufträge geliefert, sogar das Museum vertraut dir seine Teppiche an! Der Meistermodus ist offen: neue Teppiche und schwerere Mischungen warten.", "Səkkiz sifarişin hamısını təhvil verdin, hətta muzey xalçalarını sənə etibar edir! Usta rejimi açıldı: yeni xalçalar və daha çətin qarışıqlar səni gözləyir." } },
             { "daily.title", new[] { "Günün Bulmacası", "Daily Puzzle", "Tagesrätsel", "Günün Tapmacası" } },
-            { "daily.btn", new[] { "Günün Bulmacası", "Daily Puzzle", "Tagesrätsel", "Günün Tapmacası" } },
+            { "daily.btn", new[] { "Günlük", "Daily", "Tagesrätsel", "Günlük" } },
             { "daily.ready", new[] { "Hazır", "Ready", "Bereit", "Hazır" } },
             { "daily.play", new[] { "Oyna", "Play", "Spielen", "Oyna" } },
             { "daily.reward", new[] { "Ödül", "Reward", "Belohnung", "Mükafat" } },
