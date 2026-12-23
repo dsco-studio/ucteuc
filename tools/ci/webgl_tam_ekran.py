@@ -23,6 +23,8 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#2fc4da}
 #unity-footer{display:none!important}
 </style>
 """
+if len(sys.argv) > 2 and sys.argv[2] == "--tur":   # onceki adim telefon oranli stili eklemis olabilir
+    s = __import__('re').sub(r'<style id="co-tam-ekran">.*?</style>\n?', '', s, flags=__import__('re').S)
 if "co-tam-ekran" not in s:
     s = s.replace("</head>", CSS + "</head>", 1)
 s = __import__('re').sub(r'<title>.*?</title>', '<title>Pati Vapuru</title>', s)
