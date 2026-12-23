@@ -51,7 +51,8 @@ namespace PatiVapuru
         }
         public void Secim(string s, int i)
         {
-            if (bant != null) { Destroy(bant.gameObject); bant = null; } if (s == null) return; var im = PVUI.Img(alt, "ui_hap", new Vector2(0, 268), new Vector2(940, 118), null, null, true); bant = im.rectTransform; im.name = "Bant"; PVUI.Ikon(bant, Ikon[i], 118, new Vector2(-402, 6));
+            if (bant != null) { Destroy(bant.gameObject); bant = null; } foreach (var y in yard) if (y != null) y.gameObject.SetActive(s == null);   // secim surerken dugmeler cekilir: arkadaki vapurlar gorunsun
+            if (s == null) return; var im = PVUI.Img(alt, "ui_hap", new Vector2(0, 100), new Vector2(940, 118), null, null, true); bant = im.rectTransform; im.name = "Bant"; PVUI.Ikon(bant, Ikon[i], 118, new Vector2(-402, 6));
             PVUI.Sigdir(PVUI.Txt(bant, s, 36, PVRenk.Lacivert, new Vector2(0, 2), new Vector2(660, 84), false), 22); PVUI.Yuv(bant, "kirmizi", "s_x", 84, new Vector2(404, 0), () => O.SecimBitir(false)); StartCoroutine(PVAnim.Pop(bant, .25f, .8f));
         }
         public void Uyar(bool v) => uyar = v; bool uyar; float uy;

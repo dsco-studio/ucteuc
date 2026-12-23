@@ -147,11 +147,19 @@ namespace PatiVapuru
         public void Kadraj()
         {
             float W = PVSutun.W, H = Screen.height, sin = Mathf.Sin(PVDunya.Egim * Mathf.Deg2Rad); float ust = UstZ + .95f, enBoy = 0; for (int s = 0; s < serit.Length; s++) if (serit[s].Count > 0) enBoy = Mathf.Max(enBoy, serit[s][0].Boy); float alt = SiraZ - Mathf.Max(3.1f, enBoy) - .15f;
-            float bosPx = H - Hud.UstPx - Hud.AltPx; if (genis <= 0) genis = Genislik; ppu = Mathf.Min(W / genis, bosPx / ((ust - alt) * sin)); float artan = bosPx - (ust - alt) * sin * ppu; PVDunya.I.Yerlestir(ppu, new Vector2(Screen.width / 2f, H - Hud.UstPx - Mathf.Min(artan * .34f, 190 * Hud.Olcek)), new Vector3(0, 0, ust)); PVEtiket.Ppu = ppu; foreach (var q in isk) FazlaYaz(q); SeritYaz(); boyut = new Vector2Int(Screen.width, Screen.height);
+            float bosPx = H - Hud.UstPx - Hud.AltPx; if (genis <= 0) genis = Genislik; ppu = Mathf.Min(W / genis, bosPx / ((ust - alt) * sin)); float artan = bosPx - (ust - alt) * sin * ppu; ustBos = Mathf.Min(artan * .34f, 190 * Hud.Olcek); PVDunya.I.Yerlestir(ppu, new Vector2(Screen.width / 2f, H - Hud.UstPx - ustBos + kay), new Vector3(0, 0, ust)); PVEtiket.Ppu = ppu; foreach (var q in isk) FazlaYaz(q); SeritYaz(); boyut = new Vector2Int(Screen.width, Screen.height);
         }
         // sahne eni: vapur seritleri ve baglama yerleri sigacak kadar; az seritli bolumde kamera yaklasir (kediler buyur), yer eklenince yumusakca acilir
         float genis; float Genislik => Mathf.Clamp(2 * Mathf.Max((S.serit.Length - 1) / 2f * SiraPay + .95f, (S.yuva.Length - 1) / 2f * YuvaPay + .92f), 8.8f, 9.75f);
-        Vector2Int boyut; void Update() { if (boyut.x != Screen.width || boyut.y != Screen.height) { Hud.Yerles(); Kadraj(); } else if (genis > 0 && Mathf.Abs(genis - Genislik) > .002f) { genis = Mathf.MoveTowards(genis, Genislik, PVTime.Dt * 2.6f); Kadraj(); } }
+        // duduk (herhangi bir vapuru kaldir) seciminde sahne yukari kayar: siradaki ilk uc sira gorunsun, dugmelerin altinda kalmasin
+        float kay, ustBos;
+        float KayHedef()
+        {
+            if (secim != 1 || ppu <= 0) return 0; float en = 0; foreach (var l in serit) { float t = 0; for (int j = 0; j < l.Count && j < 3; j++) t += l[j].Boy + .24f; en = Mathf.Max(en, t); }
+            float k = Mathf.Sin(PVDunya.Egim * Mathf.Deg2Rad) * ppu, ust = UstZ + .95f; return Mathf.Clamp((ust - SiraZ + en + .1f) * k + ustBos - (Screen.height - Hud.UstPx - Hud.AltPx + 34 * Hud.Olcek), 0, ((ust - SiraZ) * k + ustBos) * .86f);
+        }
+        void Kaydir() { float h = KayHedef(); if (Mathf.Abs(kay - h) < .5f) { if (kay == h) return; kay = h; } else kay = Mathf.Lerp(kay, h, 1 - Mathf.Exp(-11 * PVTime.Dt)); Kadraj(); }
+        Vector2Int boyut; void Update() { Kaydir(); if (boyut.x != Screen.width || boyut.y != Screen.height) { Hud.Yerles(); Kadraj(); } else if (genis > 0 && Mathf.Abs(genis - Genislik) > .002f) { genis = Mathf.MoveTowards(genis, Genislik, PVTime.Dt * 2.6f); Kadraj(); } }
         void LateUpdate()
         {
             BagKare();
