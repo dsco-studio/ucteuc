@@ -19,6 +19,7 @@
 - Kullanıcıda: TÜRKPATENT 9./41. sınıf kontrolü; `ucteuc-ios` deposu; GitHub secret'ları; Apple/Play/AdMob/Firebase/Meta kayıtları.
 
 ## Değişiklik günlüğü
+- **23 Ara 2026 23:35 (bulut)** — iOS **1.1.0 (13) App Store Connect'te VALID**, TestFlight'ta denenebilir. Mağazada 1.0.0 hâlâ incelemede; 1.1.0, 1.0.0 onaylandıktan sonra Serkan'ın onayıyla gönderilecek.
 - **23 Ara 2026 22:50 (bulut)** — YouTube'a (liste dışı) tanıtım videoları yüklendi: tr yatay Qk4LWVstlyo, en yatay cdBTEWl21RU, tr dikey A0Xmd-mkuxc, en dikey U4rgcRkKVfY. Dikey videoda son yazı artık panelin üstüne binmiyor. Play sayfasına tanıtım videosu eklendi (9 dil). iOS 1.1.0 (13) Codemagic'te derlendi/derleniyor. Mağazada yayına girince videolar "herkese açık" yapılacak.
 
 ### 2026-12-23 17:40 — Mağaza seti: iPad ve tablet (bulut)
