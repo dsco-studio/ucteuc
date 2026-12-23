@@ -13,7 +13,7 @@ def ses(f,ek=()): return uri(subprocess.run(['ffmpeg','-loglevel','error','-i',s
 im={f'e{i}':webp(f+'.png',150) for i,f in enumerate(E)}; im.update(karo=webp('karo.png',200),usta=webp('pamuk_cheer.png',420),usta2=webp('pamuk_think.png',420))
 b=Image.open(A/'bg_tezgah.png').convert('RGB'); b.thumbnail((720,1400),Image.LANCZOS); o=io.BytesIO(); b.save(o,'JPEG',quality=76); im['bg']=uri(o.getvalue(),'image/jpeg')
 sn=dict(sec=ses('sfx_select'),esle=ses('sfx_found'),hata=ses('sfx_error'),kazan=ses('sfx_win'),kaybet=ses('sfx_fail'),mus=ses('mus_game',('-t','28','-af','afade=t=out:st=27:d=1')))
-hrf=''.join(sorted(set(''.join(v for t in T.values() for v in t.values())))); subprocess.run(['pyftsubset',str(R/'Fonts/Nunito-Black.ttf'),'--text='+hrf,'--flavor=woff2','--output-file=/tmp/uu.woff2','--layout-features='],check=True); fnt=uri(open('/tmp/uu.woff2','rb').read(),'font/woff2')
+hrf=''.join(sorted(set(''.join(v for t in T.values() for v in t.values())))); subprocess.run(['pyftsubset',str(R/'Fonts/Rowdies-Bold.ttf'),'--text='+hrf,'--flavor=woff2','--output-file=/tmp/uu.woff2','--layout-features='],check=True); fnt=uri(open('/tmp/uu.woff2','rb').read(),'font/woff2')
 for l in T:
     g=dict(im,logo=webp(f'logo_{l}.png',640))
     for ag in ('genel','mraid','google','meta'):

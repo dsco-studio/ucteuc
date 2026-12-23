@@ -94,7 +94,7 @@ namespace UcteUc
             var uc = UUUI.Txt(musIstek, "x3", 44, UUColors.Ink, true); UUUI.Place(uc.rectTransform, new Vector2(0, 0.5f), new Vector2(160, 0), new Vector2(80, 70));
             var kum = UUUI.Icon(musIstek, "hourglass", new Vector2(58, 58), Color.white); UUUI.Place(kum.rectTransform, new Vector2(0, 0.5f), new Vector2(244, 0), new Vector2(58, 58));
             musSabir = UUUI.Txt(musIstek, "", 46, UUColors.TeaDark, true); UUUI.Place(musSabir.rectTransform, new Vector2(0, 0.5f), new Vector2(306, 0), new Vector2(80, 70));
-            var ok = UUUI.Icon(musIstek, "hintarrow", new Vector2(44, 44), UUColors.A(UUColors.InkSoft, 0.8f)); UUUI.Place(ok.rectTransform, new Vector2(0, 0.5f), new Vector2(370, 0), new Vector2(44, 44)); ok.rectTransform.localRotation = Quaternion.Euler(0, 0, 0);
+            var ok = UUUI.Txt(musIstek, "›", 64, UUColors.InkSoft, true); UUUI.Place(ok.rectTransform, new Vector2(0, 0.5f), new Vector2(374, 6), new Vector2(50, 80));
             var yu = UUUI.Icon(musIstek, "slot", new Vector2(80, 80), Color.white); UUUI.Place(yu.rectTransform, new Vector2(0, 0.5f), new Vector2(440, 0), new Vector2(80, 80)); var ar = UUUI.Txt(musIstek, "+1", 38, UUColors.Green, true); UUUI.Place(ar.rectTransform, new Vector2(0, 0.5f), new Vector2(512, 0), new Vector2(70, 60));
             musYazi = UUUI.Txt(k.transform, "", 38, UUColors.Ink, true); UUUI.Stretch(musYazi.rectTransform, 170, 8, 24, 8); UUUI.Fit(musYazi, 22); musYazi.gameObject.SetActive(false); StartCoroutine(UUAnim.Punch(musKart, 0.12f, 0.4f));
         }

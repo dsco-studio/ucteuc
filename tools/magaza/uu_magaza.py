@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 SHOT, OUT = sys.argv[1], sys.argv[2]
 ROOT = os.path.dirname(os.path.abspath(__file__)) + "/../../UcteUc/Assets/UcteUc/Resources/"
 ART = ROOT + "Art/"
-FONT = [f for f in (ROOT + "Fonts/Nunito-Black.ttf", ROOT + "Fonts/Nunito-ExtraBold.ttf") if os.path.exists(f)]
+FONT = [f for f in (ROOT + "Fonts/Rowdies-Bold.ttf", ROOT + "Fonts/Signika-SemiBold.ttf") if os.path.exists(f)]
 if not FONT:
     import glob; FONT = glob.glob(ROOT + "Fonts/*.ttf")
 FONT = FONT[0]

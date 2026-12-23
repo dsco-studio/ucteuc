@@ -88,7 +88,7 @@ namespace UcteUc
         {
             get
             {
-                if (uiFont == null) uiFont = Resources.Load<Font>("Fonts/Nunito-Bold") ?? Builtin();
+                if (uiFont == null) uiFont = Resources.Load<Font>("Fonts/Signika-SemiBold") ?? Builtin();
                 return uiFont;
             }
         }
@@ -97,7 +97,7 @@ namespace UcteUc
         {
             get
             {
-                if (boldFont == null) boldFont = Resources.Load<Font>("Fonts/Nunito-Black") ?? Builtin();
+                if (boldFont == null) boldFont = Resources.Load<Font>("Fonts/Rowdies-Bold") ?? Builtin();
                 return boldFont;
             }
         }

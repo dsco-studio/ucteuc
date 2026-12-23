@@ -61,9 +61,9 @@ namespace UcteUc
                 var usta = UUUsta.Portrait(mc.transform, UUUsta.Mood.Proud, 230);
                 UUUI.Place(usta, new Vector2(0, 0.5f), new Vector2(140, 0), new Vector2(230, 230));
                 var mt = UUUI.Txt(mc.transform, UULoc2.T("shop.master"), 44, UUColors.Gold, true, TextAnchor.MiddleLeft);
-                UUUI.Place(mt.rectTransform, new Vector2(0, 1), new Vector2(270, -30), new Vector2(580, 60), new Vector2(0, 1));
+                UUUI.Place(mt.rectTransform, new Vector2(0, 1), new Vector2(294, -30), new Vector2(556, 60), new Vector2(0, 1));
                 var mb = UUUI.Txt(mc.transform, UULoc2.F("shop.masterB", UUStore.MasterCoins, UUStore.MasterBoosters), 28, UUColors.Cream, false, TextAnchor.UpperLeft);
-                UUUI.Place(mb.rectTransform, new Vector2(0, 1), new Vector2(270, -92), new Vector2(580, 92), new Vector2(0, 1));
+                UUUI.Place(mb.rectTransform, new Vector2(0, 1), new Vector2(294, -92), new Vector2(556, 92), new Vector2(0, 1));
                 mb.resizeTextForBestFit = true; mb.resizeTextMinSize = 18; mb.resizeTextMaxSize = 28; mb.verticalOverflow = VerticalWrapMode.Truncate;
                 mt.resizeTextForBestFit = true; mt.resizeTextMinSize = 26; mt.resizeTextMaxSize = 44;
                 PriceButton(mc.transform, UUStore.Price(UUStore.MasterId), new Vector2(1, 0), new Vector2(-170, 60), () => Buy(UUStore.MasterId));
