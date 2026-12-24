@@ -84,7 +84,7 @@ def isaret(): Y('isaret',[tasi(birles([donel_([(0,0),(.05,.10),(.20,.34),(.24,.4
 isaret()
 # Hayri Usta: torna bebek, beyaz biyik, bordo takke, yesil yelek. Boy ~2.1. Kol ayri (omuz ekseninde doner)
 TEN='F2C296'
-def usta():
+def usta(ad='usta',sev=False):
     z=1.32;R0=.44
     L=[donel_([(0,0),(.46,0),(.50,.06),(.495,.14,'4A3322'),(.48,.22,'FFF3DC'),(.47,.50,'FFF3DC'),(.43,.74,'FFF3DC'),(.34,.90,'FFF3DC'),(.18,.98,TEN),(.16,1.04)],n=32,sert=30,renk='4A3322',mal=5,par=.42)]
     # yelek: onde acik kabuk
@@ -103,7 +103,8 @@ def usta():
         L.append(kure_((s*R0*.99,.02,z-.01),(.055,.075,.10),12,8,renk='EDB286',mal=9,par=.3))
         L.append(tup_(egri([(s*.012,-R0*1.03,z-.135),(s*.13,-R0*1.02,z-.150),(s*.25,-R0*.90,z-.175),(s*.335,-R0*.70,z-.130),(s*.345,-R0*.66,z-.085)],14),np.array([.050,.060,.068,.073,.075,.075,.072,.067,.060,.051,.041,.031,.021,.012]),9,renk='F8F6F1',mal=9,par=.15))
     # agiz (biyigin altinda gulus)
-    L.append(tasi(kure_((0,0,0),(.105,.03,.050),14,8,renk='8E2F2A',mal=5,par=.4),(0,-R0*.905,z-.232),rot('x',-24))); L.append(tasi(kure_((0,0,0),(.082,.02,.016),12,5,renk='FFFFFF',mal=5,par=.5),(0,-R0*.95,z-.207),rot('x',-24)))
+    if not sev: L.append(tasi(kure_((0,0,0),(.105,.03,.050),14,8,renk='8E2F2A',mal=5,par=.4),(0,-R0*.905,z-.232),rot('x',-24))); L.append(tasi(kure_((0,0,0),(.082,.02,.016),12,5,renk='FFFFFF',mal=5,par=.5),(0,-R0*.95,z-.207),rot('x',-24)))
+    else: L+=[tasi(kure_((0,0,0),(.150,.040,.095),20,12,renk='7E2622',mal=5,par=.4),(0,-R0*.850,z-.262),rot('x',-30)),tasi(kure_((0,0,0),(.118,.03,.026),16,7,renk='FFFFFF',mal=5,par=.5),(0,-R0*.925,z-.208),rot('x',-26)),tasi(kure_((0,0,0),(.090,.03,.040),14,8,renk='E8605A',mal=9,par=.3),(0,-R0*.835,z-.322),rot('x',-36))]
     # saclar: yanlarda ve arkada beyaz
     g=lambda p: np.maximum(np.maximum(elips(p,(0,.03,z),(R0*1.075,R0*1.07,R0*1.03)),-(p[...,1]+.02+(p[...,2]-z)*.10)),np.maximum(z-.24-p[...,2],p[...,2]-z-.25)); L.append(govde(g,(-.56,-.56,z-.5),(.56,.56,z+.5),.028,renk='EFEDE8',mal=9,par=.15,hedef=1600))
     # orme takke
@@ -112,11 +113,16 @@ def usta():
     for i in range(36): a=2*np.pi*i/36; L.append(tup_([(R0*1.005*np.cos(a),R0*1.005*np.sin(a),z+.212),(R0*1.008*np.cos(a),R0*1.008*np.sin(a),z+.280)],.012,5,renk='A62B41',mal=4,par=.1))
     for k in range(2,9,2): L.append(simit_((0,0,kd[k][1]),kd[k][0]*.965,.010,32,5,renk='A62B41',mal=4,par=.1))
     # sol kol (karnina dayali)
+    if sev: return Y(ad,L,0,.7)
     K=egri([(-.43,-.03,.80),(-.60,-.14,.60),(-.52,-.40,.50),(-.32,-.50,.52)],12); L+=[tup_(K,np.linspace(.115,.092,12),11,renk='FFF3DC',mal=5,par=.35),kure_(tuple(K[-1]),(.095,.085,.095),12,8,renk=TEN,mal=9,par=.3)]
     for t in (-.03,.02,.07): L.append(tasi(kure_((0,0,0),(.030,.062,.028),8,6,renk=TEN,mal=9,par=.3),(-.235,-.52,.50+t),rot('z',70)))
-    Y('usta',L,0,.7)
+    Y(ad,L,0,.7)
     # sag kol: omuzdan yukari, acik el. Donme noktasi (0,0,0) = omuz
     K=egri([(0,0,0),(.16,-.06,-.02),(.27,-.10,.18),(.30,-.12,.46)],12); A=[tup_(K,np.linspace(.118,.092,12),11,renk='FFF3DC',mal=5,par=.35),donel_([(.096,0),(.108,.02),(.108,.07),(.096,.09)],(.30,-.12,.40),14,renk='F3D9A8',mal=5,par=.35),kure_((.305,-.12,.59),(.100,.055,.105),14,10,renk=TEN,mal=9,par=.3)]
     for i,(x,z_,ac,b) in enumerate(((-.082,.69,18,.075),(-.030,.725,6,.088),(.028,.728,-5,.088),(.082,.700,-17,.076))): A.append(tasi(kure_((0,0,0),(.029,.030,b),8,7,renk=TEN,mal=9,par=.3),(.305+x,-.12,z_),rot('y',-ac)))
     A.append(tasi(kure_((0,0,0),(.031,.032,.075),8,7,renk=TEN,mal=9,par=.3),(.305-.115,-.13,.60),rot('y',-58))); Y('usta_kol',A,None,.5)
-usta()
+    if CIK_EK:   # acilis resmi icin ayna kol
+        M=birles(A); V=M[0]*np.array([-1,1,1]); N=M[2]*np.array([-1,1,1]); Y('usta_kol_s',(V,M[1][:,[0,2,1]],N)+tuple(M[3:]),None,.5)
+CIK_EK=os.environ.get('ACILIS')
+if CIK_EK: CIK=CIK_EK; SEC=[]; usta(); usta('usta_sev',True)
+else: usta()

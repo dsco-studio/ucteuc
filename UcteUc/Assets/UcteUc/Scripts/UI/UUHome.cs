@@ -58,7 +58,7 @@ namespace UcteUc
             var title = UUUI.Img(inner, "Baslik", UUArt.Get("logo_tr"), Color.white);
             title.preserveAspect = true;
             titleRt = title.rectTransform;
-            UUUI.Place(titleRt, new Vector2(0.5f, 1), new Vector2(0, -400), new Vector2(620, 470));
+            UUUI.Place(titleRt, new Vector2(0.5f, 1), new Vector2(0, -LogoY), LogoBoyu);
 
             // Hayri Usta dunyada durur (UUEv); burada yalniz dokunma alani: dokununca ziplar, el sallar
             heroRt = UUUI.Rect(inner, "Usta"); UUUI.Place(heroRt, new Vector2(0.5f, 0), new Vector2(0, 760), new Vector2(460, 480), new Vector2(0.5f, 0)); var hi = heroRt.gameObject.AddComponent<Image>(); hi.color = new Color(1, 1, 1, 0); var hb = heroRt.gameObject.AddComponent<Button>(); hb.targetGraphic = hi; hb.transition = Selectable.Transition.None; hb.onClick.AddListener(() => { UUAudio.Play("sfx_found", .5f, .04f, 1.25f); UUHaptics.Play(UUHaptics.Kind.Light); if (UUDunya.I != null) UUDunya.I.Ev.Selam(); });
@@ -100,6 +100,12 @@ namespace UcteUc
             RailButton(dock.transform, "Rozetler", "trophy", x0 + step * 4, d, () => UUApp.I.OpenAchievements(), out troLabel).gameObject.SetActive(false);   // rozetler bu oyunda yok
             Refresh();
         }
+
+        // acilis perdesi logoyu ayni resimle, ayni yere tasir (UUApp.BootCover)
+        public Sprite LogoResmi => UUArt.Get(UULoc.Idx == 0 ? "logo_tr" : "logo_en");
+        public Vector2 LogoBoyu => new Vector2(620, 470);
+        public float LogoY => 400;
+        public void LogoGoster(bool g) => titleRt.GetComponent<Image>().enabled = g;
 
         // ust bilgi cipi (Akce / yildiz)
         RectTransform Chip(string name, string icon, Vector2 pos, out Text label)
@@ -286,7 +292,7 @@ namespace UcteUc
 
         public void Refresh()
         {
-            ((Image)titleRt.GetComponent<Image>()).sprite = UUArt.Get(UULoc.Idx == 0 ? "logo_tr" : "logo_en");
+            ((Image)titleRt.GetComponent<Image>()).sprite = LogoResmi;
             RefreshOrder();
             RefreshPre(preA, 0); RefreshPre(preS, 1);
             ordLabel.text = UULoc.T("ord.btn");

@@ -92,29 +92,35 @@ namespace UcteUc
             if (UUDebugTour.VideoMode) StartCoroutine(UUDebugTour.VideoRun());       // v2.0: ?video=1 tanitim videosu            // v2.0 test: ?tasma=1 yazi tasmasi turu
         }
 
-        // Acilis ekraninin (Unity splash) aynisi: logolu cini zemin. Oyun ilk karede bununla baslar, sonra ana sayfaya
-        // yumusakca gecer; boylece splash bitince siyah kare ya da logosuz zemin gorunmez. (Lokum Ustasi ile ayni.)
+        // Acilis standardi (alti oyunda ayni, 24 Ara 2026): sistemin acilis resmi (Resources/Art/Acilis/acilis_tam) oyunun ilk karesinde aynen surer;
+        // ustunde oyunun logosu 0,45 sn'de belirir, 0,5 sn beklenir, sonra resim 0,45 sn'de solarken hafifce yaklasir ve logo ana sayfadaki yerine suzulur.
+        // Bu sirada arkada ana sayfa ve bolum sahnesi birer kez cizilir: golgelendiriciler burada derlenir, ilk bolum takilmadan acilir.
         System.Collections.IEnumerator BootCover()
         {
             var tex = Resources.Load<Sprite>("Art/Acilis/acilis_tam");
             if (tex == null) yield break;
             var rt = UUUI.Rect(canvasRt, "AcilisKapak");
             UUUI.Stretch(rt);
-            var img = rt.gameObject.AddComponent<RawImage>();
-            img.texture = tex.texture;
-            img.raycastTarget = true;                                                // gecis bitene kadar dokunma yok
-            var grp = rt.gameObject.AddComponent<CanvasGroup>();
-            rt.SetAsLastSibling();
+            var tus = rt.gameObject.AddComponent<Image>(); tus.color = new Color(0, 0, 0, 0); tus.raycastTarget = true;      // gecis bitene kadar dokunma yok
+            var ir = UUUI.Rect(rt, "Resim"); UUUI.Stretch(ir); var img = ir.gameObject.AddComponent<RawImage>(); img.texture = tex.texture; img.raycastTarget = false; var grp = ir.gameObject.AddComponent<CanvasGroup>();
+            var logo = UUUI.Img(rt, "Logo", home.LogoResmi, Color.white); logo.preserveAspect = true; var lr = logo.rectTransform; var lg = UUUI.Group(lr.gameObject); lg.alpha = 0;
+            rt.SetAsLastSibling(); home.LogoGoster(false);
             yield return null;
-            float a = canvasRt.rect.width / Mathf.Max(1f, canvasRt.rect.height), ta = (float)tex.texture.width / tex.texture.height;
+            bool az = UUSave.reduceMotion; float W = canvasRt.rect.width, H = canvasRt.rect.height, a = W / Mathf.Max(1f, H), ta = (float)tex.texture.width / tex.texture.height;
             img.uvRect = a < ta ? new Rect(0.5f - a / ta * 0.5f, 0, a / ta, 1) : new Rect(0, 0.5f - ta / a * 0.5f, 1, ta / a);
-            yield return UUTime.Wait(0.45f);
-            for (float t = 0; t < 0.6f; t += UUTime.Dt)
+            // logo: ust ortada (%17), Usta'nin takkesine (resimde y 579) binmeyecek kadar buyuk
+            float k = a < ta ? H / 1920f : W / 1080f, kes = a < ta ? 0 : (1920f - H / k) * .5f, tepe = (579f - kes) * k - 12f, ust = UUKenar.Ust * H + 26f; var boy = home.LogoBoyu; float ol = Mathf.Clamp((tepe - ust) / boy.y, .5f, W * .66f / boy.x), y0 = Mathf.Clamp(H * .17f, ust + boy.y * ol * .5f, Mathf.Max(ust + boy.y * ol * .5f, tepe - boy.y * ol * .5f));
+            UUUI.Place(lr, new Vector2(.5f, 1), new Vector2(0, -y0), boy); lr.localScale = Vector3.one * ol;
+            Board.SetVisible(true); yield return null; yield return null; Board.SetVisible(HomeOpen == false); if (HomeOpen) UUDunya.I.Git(UUDunya.Bakis.Ev); yield return null;
+            yield return UUAnim.Run(.45f, t => { lg.alpha = Mathf.Clamp01(t * 4); lr.localScale = Vector3.one * (ol * (az ? 1 : Mathf.LerpUnclamped(.55f, 1f, UUAnim.OutBack(t, 1.6f)))); });
+            yield return UUTime.Wait(.5f);
+            float y1 = UUKenar.Ust * H + home.LogoY;
+            yield return UUAnim.Run(.45f, t =>
             {
-                grp.alpha = 1f - Mathf.SmoothStep(0f, 1f, t / 0.6f);
-                yield return null;
-            }
-            Destroy(rt.gameObject);
+                float e = UUAnim.InOutCubic(t); grp.alpha = 1f - e; if (az) { lg.alpha = 1 - e; return; }
+                ir.localScale = Vector3.one * (1 + .05f * e); lr.anchoredPosition = new Vector2(0, -Mathf.Lerp(y0, y1, e)); lr.localScale = Vector3.one * Mathf.Lerp(ol, 1, e);
+            });
+            home.LogoGoster(true); Destroy(rt.gameObject);
         }
 
         void SetupCamera()

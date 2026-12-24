@@ -1,4 +1,4 @@
-# 2.0 pencere takimi: pencere = dev karo (fildisi yuz, altta bambu kenar), taci = dukkan tentesi. Cikti Resources/Art/ui_panel.png, ui_tente.png
+# 2.0 pencere takimi: pencere = dev karo (fildisi yuz, altta bambu kenar), taci = dukkan tentesi. Cikti Resources/Art/ui_panel.png, ui_balon.png, karo.png, ui_tente.png
 import numpy as np, cv2, os
 from scipy.ndimage import gaussian_filter as gf
 A=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','UcteUc/Assets/UcteUc/Resources/Art/'); r=np.random.RandomState(3); hx=lambda h:np.array([int(h[i:i+2],16) for i in (0,2,4)],np.float32)/255
@@ -7,8 +7,8 @@ def yuv(W,H,x0,y0,x1,y1,q):   # yuvarlak dikdortgen isaretli uzaklik (ic -)
 def ort(im,c,a): a=np.clip(a,0,1)[...,None]; o=im[...,3:]; na=a+o*(1-a); im[...,:3]=np.where(na>1e-4,(c*a+im[...,:3]*o*(1-a))/np.maximum(na,1e-4),im[...,:3]); im[...,3:]=na
 def yaz(ad,im,k): im=cv2.resize(np.dstack([im[...,:3]*im[...,3:],im[...,3:]]),None,fx=1/k,fy=1/k,interpolation=cv2.INTER_AREA); a=im[...,3:]; c=np.where(a>1e-3,im[...,:3]/np.maximum(a,1e-3),1); cv2.imwrite(A+ad+'.png',(np.clip(np.dstack([c[...,::-1],a]),0,1)*255+.5).astype(np.uint8),[cv2.IMWRITE_PNG_COMPRESSION,9])
 def ahsap(W,H,c,sx=1/160.,sy=1/2.2): n=gf(r.normal(size=(H//2+1,W//2+1)),(1.6,60)); n=cv2.resize(n.astype(np.float32),(W,H)); n/=n.std(); m=gf(r.normal(size=(H,W)),(1.,26)); m/=m.std(); return hx(c)*(1+.055*n+.035*m)[...,None]
-def panel(k=3,ad='ui_panel',sade=False):
-    W,H=448*k,541*k; im=np.zeros((H,W,4),np.float32); lip=22*k; q=50*k
+def panel(k=3,ad='ui_panel',sade=False,W0=448,H0=541,dudak=22,kose=50):
+    W,H=W0*k,H0*k; im=np.zeros((H,W,4),np.float32); lip=dudak*k; q=kose*k
     d=yuv(W,H,2*k,2*k,W-2*k,H-2*k,q); ort(im,ahsap(W,H,'C98A45')*(1-.25*np.clip((np.mgrid[0:H,0:W][0]-(H-lip*1.3))/(lip*1.3),0,1))[...,None],.5-d); ort(im,hx('8A5426'),np.clip(1-np.abs(d+1.2*k)/(1.4*k),0,1)*.55)
     e=yuv(W,H,2*k,2*k,W-2*k,H-2*k-lip,q); ort(im,hx('7A4A20'),np.clip(1-np.abs(e-1.0*k)/(2.2*k),0,1)*.75)
     n=gf(r.normal(size=(H,W)),14*k); n/=n.std(); f=hx('FFF7E6')*(1+.006*n)[...,None]; ort(im,f,.5-(e+1.5*k)); 
@@ -32,4 +32,4 @@ def tente(k=3,W0=1000,H0=176,n=11):
     cx,cy=W0/2,ust+50; R=np.hypot(X-cx,Y-cy); ort(im,hx('3A1E0A'),np.clip(1-np.abs(np.hypot(X-cx,Y-cy-4)-40)/9,0,1)*.0+np.clip(44-np.hypot(X-cx,Y-cy-5),0,1)*.28)
     for q,c in ((40,'8A5A14'),(38.4,'F2C14E'),(33,'1C49B4'),(23.5,'F6FAFF'),(16,'5CC4EE'),(8.5,'14203F')): ort(im,hx(c),q-R+.5)
     ort(im,hx('FFFFFF'),np.clip(1-np.hypot((X-cx+13)/11,(Y-cy+17)/6),0,1)*.8); yaz('ui_tente',im,k)
-panel(); panel(ad='ui_balon',sade=True); tente()
+panel(); panel(ad='ui_balon',sade=True); panel(ad='karo',sade=True,W0=256,H0=280,dudak=26,kose=34); tente()

@@ -1,0 +1,1 @@
+1.x surumunun 2B gorselleri (arka planlar, eski musteri portreleri, kullanilmayan parcalar). 2.0'da uygulamaya girmez; eski magaza/tanitim betikleri icin saklanir.
