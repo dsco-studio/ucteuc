@@ -19,6 +19,15 @@
 - Kullanıcıda: TÜRKPATENT 9./41. sınıf kontrolü; `ucteuc-ios` deposu; GitHub secret'ları; Apple/Play/AdMob/Firebase/Meta kayıtları.
 
 ## Değişiklik günlüğü
+- **24 Ara 2026 22:30 (bulut, dal `uu3`)** — **2.0.0 ikinci dilim: ana sayfa, pencereler, açılış, ölçü.**
+  - **Ana sayfa** (`Gor/UUEv.cs`): 16 dükkânlı oyuncak çarşı sokağı; açılan dükkânlar tenteli ve mallı, açılmayanlar kepenkli + kilitli; kemerler, ışık dizileri, gezinen insanlar, önde el sallayan 3B Hayri Usta (dokununca sevinir). Kaynak `tools/art3/uu_ev.py`.
+  - **Pencereler**: gövde dev karo (`ui_panel`), üstte tente (`ui_tente`), baloncuk `ui_balon` (üretici `tools/art/uu2_arayuz.py`). Bölüm ↔ ana sayfa geçişi çizgili tente perdesi (`UI/UUGecis.cs`).
+  - **Açılış standardı** (tüm D&S oyunlarında ortak): `Resources/Acilis/acilis_tam.png` 3B Hayri Usta + üç vazolu karo + D&S amblemi; logo 0,45 sn'de belirir, 0,5 sn bekler, resim solarken ana sayfadaki yerine süzülür (`UUApp.BootCover`). Ölçüler HER KAREDE yeniden okunur, adım 1/30 sn ile sınırlı. Üretici `tools/art3/uu_acilis.py`; aynı betiğin `perde` komutu geniş pencerenin yan resmini (`perde.jpg`) sokaktan üretir.
+  - **Sokak kuralı**: kimse kimsenin içinden geçmez; yürüyenler tek sıra, aralık sabit (`UUSokak.Aralik`, `UUEv.Aralik`). Müşteri varken yalnız sağda duran seyirciler olur.
+  - **Dikey paylaşım** (`Gor/UUDuzen.cs`): önce karolar, sonra insanların boyu sığana dek sokak, artan yer ikisine. Çentikli telefonda sokak şeridi %5–6'dan %9'a çıktı; dar ekranda karolar en çok %4 küçülür.
+  - **Ölçüm** (gerçek oyun, WebGL): bölüm 51–55 çizim / 70–108 bin üçgen, ana sayfa 97 çizim / 124 bin üçgen. Ağır telefonda `Systems/UUAkici.cs` çizim çözünürlüğünü kademeli düşürür.
+  - **Deneme**: `?test=1` ile `UUTest` komutları (`SendMessage('Sinama','Komut','bolum 34 1')`: temiz, seviye, jeton, stok, ev, bolum, oyna, raf, doldur, geri, karistir, miknatis, yan, yuva, musteri, kazan, kenar üst alt (binde), dil, sakin, buyuk, perde, durum). `UUDenetim` ekran turunda (`?tasma=1`) yazı taşması + üst üste binmeyi sayar.
+  - **Eski görseller** `tools/art/eski_1x/`'e taşındı (bg_home, bg_tezgah, mus_1–5, ui_card, ui_kemer…): uygulamada artık kullanılmıyor. Eski mağaza/reklam betikleri hâlâ eski yerlerini okur; 2.0 mağaza görselleri zaten yeniden çekilecek.
 - **24 Ara 2026 20:40 (bulut, dal `uu3`)** — **2.0.0 başladı: "ahşap oyuncak çarşı" (3B).** Karolar gerçek blok (fildişi + bambu), eşyalar 192 resimden otomatik kabartma, raf/yan tezgâh/engeller 3B, sokak + torna insanlar + güvercinler, 16 dükkân teması, müşteri baloncuğu sokaktaki bebekten çıkar.
   - Yeni: `Scripts/Gor/{UUModel,UUDunya,UUKaroG,UUSokak,UUEfekt,UUDuzen,UUEv}.cs`, `UI/{UUGecis,UUKenar}.cs`, `Systems/{UUTest,UUAkici,UUDenetim}.cs`; `Game/UUBoard.cs` ve `UI/UUHud.cs` baştan yazıldı (dışa açık yüz, kurallar, kayıt aynı).
   - Üretilmiş dosyalar: `Resources/Model/*.bytes`, `Resources/Kabart/*.png`, `Resources/Doku/*.png`, `Resources/Shader/UU{Ortak,Nesne,Ortu}.*` — kaynak `tools/art3` (`uu_oyun.py`, `uu_kisi.py`, `uu_esya.py`, `kabart.py`, `doku_uu.py`, `cevir_uu.py`). Elle düzenleme.

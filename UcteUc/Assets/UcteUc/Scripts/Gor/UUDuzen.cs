@@ -21,9 +21,12 @@ namespace UcteUc
         public static void Hesapla(int cap, bool musteri, float sutun, float satir)
         {
             float oran = UUSutun.Oran; CH = oran > .6f ? 1920f : 1080f / Mathf.Max(.2f, oran); PX = 20f / CH; VW = 20f * oran; CW = VW / PX; float u = UUKenar.Ust * CH, a = UUKenar.Alt * CH;
-            HudY = u + (u > 36 ? 70 : 84); float etek = HudY + 78; Slot = Mathf.Min(VW * .94f / (cap + .35f), CH < 2050 ? 1.34f : 1.5f); float sl = Slot / PX; GucBoy = Mathf.Min(176, CW * .165f); GucAlt = a + 18;
+            bool dar = u > 36, kisa = CH < 2050; HudY = u + (dar ? 66 : kisa ? 74 : 84); float etek = HudY + (dar || kisa ? 64 : 78); Slot = Mathf.Min(VW * .94f / (cap + .35f), kisa ? 1.30f : 1.5f); float sl = Slot / PX; GucBoy = Mathf.Min(kisa ? 164 : 176, CW * .165f); GucAlt = a * .8f + 18;
             float guc = GucAlt + GucBoy * 1.13f, raf = sl * 1.46f, yan = sl * .92f, pay = 66; float gerek = VW * .905f / Mathf.Max(1, sutun) * satir / PX;
-            float bos = CH - etek - pay - yan - raf - guc - gerek; float skA = musteri ? 158 : 118, esA = 50, skU = musteri ? 330 : 300, esU = 178, sk = skA, es = esA; if (bos > skA + esA) { float f = bos - skA - esA; sk = Mathf.Min(skU, skA + f * .60f); es = Mathf.Min(esU, esA + f * .40f); }
+            // once karolar; sonra insanlarin boyu sigana dek sokak; artan yer sokaga ve rafin altindaki esyalara. Yer darsa karolar en cok %4 kuculup sokaga yer acar.
+            float bos = CH - etek - pay - yan - raf - guc - gerek; float skA = musteri ? 158 : kisa ? 108 : 118, esA = kisa ? 34 : 50, skO = musteri ? 236 : 204, skU = musteri ? 330 : 300, esU = 178, sk = skA, es = esA;
+            float eksik = skO + esA - bos; if (eksik > 0) bos += Mathf.Min(gerek * .04f, eksik);
+            if (bos > skA + esA) { float f = bos - skA - esA, once = Mathf.Min(f, skO - skA); sk += once; f -= once; sk = Mathf.Min(skU, sk + f * .55f); es = Mathf.Min(esU, esA + f * .45f); }
             EtekY = 10 - etek * PX; OrtuUst = 10 - (etek + sk) * PX; KaroUst = OrtuUst - pay * PX; RafY = -10 + (guc + es + raf * .5f) * PX; YanY = RafY + (raf * .5f + yan * .5f) * PX; KaroAlt = RafY + (raf * .5f + yan) * PX; OrtuAlt = RafY + raf * .40f * PX; EsyaY = -10 + (guc + es * .5f) * PX; EsyaBoy = es * PX;
             int im = (CH, CW, u, a, cap, musteri, sutun, satir).GetHashCode(); if (im != imza) { imza = im; Surum++; }
         }

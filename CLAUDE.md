@@ -38,3 +38,12 @@ Bölümler: `tools/levels/derle.sh` → `dotnet tools/levels/out/levels.dll 150 
 - Play açıkken dosya yazma/derleme yapma. Android Resolver elle çağrılmaz. WebGL'de reklam SDK'sı kapalı.
 - iOS: izleme beyanı varsa ATT oyun içinden açıkça istenir; Meta SDK çerçeveleri `Unity-iPhone` hedefine de gömülür.
 - Toplu ad değişiminde `find`/`mv` komutlarını HER ZAMAN mutlak yol ve `set -e` ile çalıştır (yanlış klasörde çalışırsa başka depoyu bozar).
+
+## 2.0 notları (dal `uu3`, 3B "ahşap oyuncak çarşı")
+- Oyun 3B: `Scripts/Gor` (UUModel, UUDunya, UUKaroG, UUSokak, UUEv, UUEfekt, UUDuzen) + `Game/UUBoard.cs` + `UI/UUHud.cs`. SpriteMask / 1 px sprite tuzakları 1.x içindir.
+- `Resources/Shader/UU{Ortak.hlsl,Nesne,Ortu}`, `Resources/Model/*.bytes`, `Resources/Kabart/*.png`, `Resources/Doku/*.png` ÜRETİLMİŞ dosyalardır: kaynak `tools/art3` (`gl/*.glsl`, `uu_*.py`, `kabart.py`, `doku_uu.py`), çevirici `cevir_uu.py`. Elle düzenleme. `UUKaro`, `UUEsya`, `UUEfekt`, `UUCam` gölgelendiricileri elle yazılır.
+- Gölgelendiricide dizi, döngü ve taşabilecek dinamik indeks YOK (iPhone'da ekran donar). Karo/eşya/raf/engel `Graphics.RenderMeshInstanced` ile çizilir (`UUKaroG`); örnek başına veri `_Ek`.
+- Kamera yatayın 60° altı; dünya z'si 1/sin60 gerilir. Ekran ↔ dünya yalnız `UUDunya.Ekr / Ekrana` ile. HUD ve dünya dikey yerleri aynı `UUDuzen` sayılarından alır; HUD'a ayrı sabit yazma.
+- Yeni eşya resmi eklenince `tools/art3/kabart.py` ile kabartması da üretilir (yoksa karoda koyu kare çıkar).
+- Açılış resmi: `python3 tools/art3/uu_acilis.py` (standart ölçüler betiğin başında); `perde` komutu geniş pencerenin yan resmi.
+- Deneme: `?test=1` + `UUTest` komutları; ekran turu `?tasma=1`. Bölüm verisine (`levels.json`) bu dalda dokunma, zorluk ayrı dalda ölçülür (`uu3-zorluk`).
