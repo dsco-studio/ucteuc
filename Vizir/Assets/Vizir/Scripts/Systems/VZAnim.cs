@@ -35,7 +35,7 @@ namespace Vizir
             {
                 step(e / duration);
                 yield return null;
-                e += Mathf.Min(unscaled ? VZTime.Dt : Time.deltaTime, 0.05f);   // tek karelik takilma animasyonu atlatmaz
+                e += Mathf.Min(unscaled ? VZTime.Dt : Time.deltaTime, 0.066f);   // tek karelik takilma animasyonu atlatmaz
             }
             step(1f);
         }
