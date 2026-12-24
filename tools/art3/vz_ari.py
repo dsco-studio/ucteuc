@@ -21,7 +21,7 @@ def yuz(q):
     A=[];G=[];S=[];U=[]; n=lambda x:max(6,int(x*q))
     for s in (1,-1):
         x=s*.42; A+=[leke(el(x,2.08,.262,.305,n(18)),'FFFFFF',.010,.75,2,.05),leke(el(x+.02,2.06,.188,.226,n(16)),'5B3219',.064,.8),leke(el(x+.02,2.05,.118,.152,n(14)),'1C0D06',.073,.85,1),leke(el(x-.055,2.155,.066,.076,n(10)),'FFFFFF',.086,.8,1),leke(el(x+.085,1.965,.030,.036,8),'FFFFFF',.086,.8,1)]
-        A.append(cizgi(lambda t:(x+.14*t,2.475+.035*(1-t*t)),np.array([.012,.024,.026,.024,.012]),5,renk=KAHVE,mal=5,par=.3))
+        S.append(cizgi(lambda t:(x+.14*t,2.475+.035*(1-t*t)),np.array([.012,.024,.026,.024,.012]),5,renk=KAHVE,mal=5,par=.3))
         G.append(cizgi(lambda t:(x+.21*t,2.04+.15*(1-t*t)),np.r_[.018,np.full(n(6),.034),.018],n(6)+2,6,renk='2A150A',mal=5,par=.5))
         U.append(cizgi(lambda t:(x+.15*t,2.47-s*.055*t+.01),np.array([.014,.028,.028,.014]),4,renk=KAHVE,mal=5,par=.3))
     kafa=[leke(el(s*.69,1.77,.140,.100,n(14)),'FF9A6B',.012,.15,1,mal=9) for s in (1,-1)]
@@ -77,4 +77,7 @@ emzik=[tasi(kure_((0,0,0),(.13,.05,.13),10,6,renk='FF8FB4',mal=5,par=.6),tuple(y
 def uret():
     kanatlar(); ari('ari'); Q=.74
     ari('ari_postaci',Q,kep,canta,atki=None); ari('ari_bahcivan',Q,sapka,sula,atki='E0554A'); ari('ari_balci',Q,asci,kavanozcuk(),atki='FFFFFF'); ari('ari_kralice',Q,tac2,(),atki='B14FD0'); ari('ari_bebek',Q,fiyonk+emzik,(),atki=None); ari('ari_nine',Q,gozluk+topuz,(),atki='C9A2E8')
-if __name__=='__main__': uret()
+def sprite_ari():   # yalniz arayuz gorselleri icin (oyuna girmez)
+    import kit; k=yaz.__defaults__; ari('ari_kralice_b',1.0,tac2,(),atki='B14FD0'); ari('ari_kav',1.0,(),kavanozcuk())
+if __name__=='__main__':
+    import sys; (sprite_ari if 'spr' in sys.argv else uret)()

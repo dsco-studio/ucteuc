@@ -1,4 +1,6 @@
-"""Vizir gorselleri: sayfalari keser + arayuz parcalarini cizer. python3 tools/art/yap.py <kaynak_klasor>"""
+"""Vizir gorselleri: sayfalari keser + arayuz parcalarini cizer. python3 tools/art/yap.py <kaynak_klasor>
+DIKKAT (2.0): bu 1.x betigi artik kullanilmayan 2B zeminleri/evleri de yazar ve 3B surumun ari_*, ui_panel, ui_kart, ui_serit gorsellerini EZER.
+Calistirilirsa ardindan tools/art3/{vz_arayuz,vz_sprite,vz_acilis}.py calistirilir, bg_*/ev_*/hex_ari.. dosyalari silinir."""
 import sys,os,math
 import numpy as np, cv2, cairocffi as cairo
 from PIL import Image
@@ -127,6 +129,6 @@ k=np.zeros((160,160),np.uint8); cv2.rectangle(k,(48,48),(112,112),255,-1); k=cv2
 # acilis: ev zemini + logo yok; D&S amblemi
 import shutil
 shutil.copy(H+'/dsco_amblem.png',V+'/Marka/dsco_amblem.png')
-import subprocess; subprocess.run([sys.executable,H+'/genis.py'],check=True)   # acilis_tam, perde, acilis_yatay
+import subprocess
 subprocess.run([sys.executable,H+'/logo_bal.py',S,O+'/logo_en.png'],check=True)   # Winged Words logosu
 print(len(os.listdir(O)),'gorsel')

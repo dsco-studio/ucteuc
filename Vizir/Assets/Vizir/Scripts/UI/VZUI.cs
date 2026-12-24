@@ -23,7 +23,7 @@ namespace Vizir
         public static Image Img(Transform ust, string gorsel, Vector2 yer, Vector2 boy, Color? renk = null, Vector2? capa = null, bool isin = false)
         {
             var rt = Kutu(ust, gorsel, capa ?? Orta, yer, boy); var im = rt.gameObject.AddComponent<Image>(); im.sprite = VZArt.Get(gorsel); im.color = renk ?? Color.white; im.raycastTarget = isin;
-            if (im.sprite != null && im.sprite.border.sqrMagnitude > 0) im.type = Image.Type.Sliced; else im.preserveAspect = !gorsel.StartsWith("px") && !gorsel.StartsWith("bg_");
+            if (im.sprite != null && im.sprite.border.sqrMagnitude > 0) im.type = Image.Type.Sliced; else im.preserveAspect = !gorsel.StartsWith("px");
             return im;
         }
         public static Text Txt(Transform ust, string s, int punto, Color renk, Vector2 yer, Vector2 boy, bool kalin = true, TextAnchor hiza = TextAnchor.MiddleCenter, Vector2? capa = null)

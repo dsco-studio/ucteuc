@@ -47,15 +47,19 @@ namespace Vizir
 
         IEnumerator Acilis()
         {
-            // acilis gorseli (Unity acilis ekraniyla ayni) uzerinden yumusak gecis
-            var ort = VZUI.Doldur(VZUI.Kutu(sutun, "Acilis", Vector2.zero, Vector2.zero)); VZUI.Zemin(ort, "acilis_tam"); var gr = VZUI.Grup(ort.gameObject);
-            // logo oyunun dilinde, ana ekrandaki yerinde belirir: gecis bitince ayni yerde kalir
-            var ga = VZUI.Doldur(VZUI.Kutu(ort, "Guvenli", Vector2.zero, Vector2.zero)); ga.gameObject.AddComponent<VZGuvenliAlan>(); var lo = VZEv.Logo(ga); lo.localScale = Vector3.zero;
-            yield return null; yield return null; StartCoroutine(VZAnim.Run(0.45f, t => { if (lo != null) lo.localScale = Vector3.one * (VZSave.reduceMotion ? 1 : Mathf.LerpUnclamped(0.55f, 1f, VZAnim.OutBack(t, 1.6f))); }));
-            _ = VZLevels.Count; yield return null; _ = VZLevels.Kabul.Count; yield return null; _ = VZLevels.Yaygin.Count;
-            EvGoster();
-            yield return VZTime.Wait(0.5f);
-            yield return VZAnim.Run(0.35f, t => gr.alpha = 1 - t); Destroy(ort.gameObject);
+            // acilis gorseli (Unity acilis ekraniyla ayni) uzerinden yumusak gecis. Genis pencerede sistemin yatay acilis resmi zaten ayni 3B bahce: dogrudan oyunla baslanir.
+            if (VZSutun.Var) { _ = VZLevels.Count; _ = VZLevels.Kabul.Count; _ = VZLevels.Yaygin.Count; EvGoster(); yield return null; }
+            else
+            {
+                var ort = VZUI.Doldur(VZUI.Kutu(sutun, "Acilis", Vector2.zero, Vector2.zero)); VZUI.Zemin(ort, "acilis_tam"); var gr = VZUI.Grup(ort.gameObject);
+                // logo oyunun dilinde, ana ekrandaki yerinde belirir: gecis bitince ayni yerde kalir
+                var ga = VZUI.Doldur(VZUI.Kutu(ort, "Guvenli", Vector2.zero, Vector2.zero)); ga.gameObject.AddComponent<VZGuvenliAlan>(); var lo = VZEv.Logo(ga); lo.localScale = Vector3.zero;
+                yield return null; yield return null; StartCoroutine(VZAnim.Run(0.45f, t => { if (lo != null) lo.localScale = Vector3.one * (VZSave.reduceMotion ? 1 : Mathf.LerpUnclamped(0.55f, 1f, VZAnim.OutBack(t, 1.6f))); }));
+                _ = VZLevels.Count; yield return null; _ = VZLevels.Kabul.Count; yield return null; _ = VZLevels.Yaygin.Count;
+                EvGoster();
+                yield return VZTime.Wait(0.5f);
+                yield return VZAnim.Run(0.35f, t => gr.alpha = 1 - t); Destroy(ort.gameObject);
+            }
             VZTest.Kur(); VZAds.Init(); VZStore.Init(); VZPush.Reschedule();
             if (VZDebugTour.VideoMode) StartCoroutine(VZDebugTour.VideoRun());
             else if (VZDebugTour.Wanted) StartCoroutine(VZDebugTour.Run());

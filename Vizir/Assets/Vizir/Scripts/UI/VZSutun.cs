@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace Vizir
 {
     // Genis pencere (iPad yatay, iPad pencere kipi, katlanan telefon, Android bolunmus ekran): oyun ortada dikey bir sutunda kalir,
-    // yanlari oyunun kendi bulanik cayiri doldurur. Dikey telefonda ve dikey iPad'de hicbir sey degismez.
+    // 3B bahce iki yana uzanir. Dikey telefonda ve dikey iPad'de hicbir sey degismez.
     public static class VZSutun
     {
         public const float EnGenis = 0.76f;                          // sutunun en buyuk en/boy orani (dikey iPad: 0.75)

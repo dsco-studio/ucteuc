@@ -41,11 +41,9 @@ namespace Vizir
         }
 
         public static readonly string[] Cicek = { "papatya", "lavanta", "ihlamur", "kekik", "aycicegi", "kestane", "akasya", "gelincik", "yonca", "peygamber", "kadife", "kiraz", "portakal", "menekse", "hibiskus" };
-        static readonly int[] Zemin = { 1, 2, 4, 1, 3, 4, 2, 5, 1, 2, 3, 5, 4, 2, 5 };
         public static int Bolge(int n) => ((n - 1) / BolgeBoy) % Cicek.Length;
         public static int BolgeSayisi => Count / BolgeBoy;
         public static string CicekOf(int n) => "c_" + Cicek[Bolge(n)];
-        public static string ZeminOf(int n) => "bg_" + Zemin[Bolge(n)];
         public static string BolgeAdi(int b) => VZLoc.T("bolge." + b % 25); public static string CicekAdi(int b) => "c_" + Cicek[b % Cicek.Length];
     }
 }

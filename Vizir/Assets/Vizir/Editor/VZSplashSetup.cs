@@ -3,12 +3,12 @@ using UnityEngine;
 
 namespace Vizir.EditorTools
 {
-    // v2.0: Lokum Ustasi ile ayni acilis: logolu cini zemin (Resources/Art/acilis_tam.png, logo zemine gomulu)
-    // + D&S Co. amblemi, Unity logosu yok. Oyun ilk karede ayni gorselle baslar (VZApp.BootCover), siyah kare gorunmez.
+    // Acilis: 3B ana sayfanin goruntusu + D&S Co. amblemi (Resources/Art/acilis_tam.png, amblem zemine gomulu), Unity logosu yok.
+    // Oyun ilk karede ayni gorselle baslar (VZApp.Acilis), siyah kare gorunmez.
     public static class VZSplashSetup
     {
         const string Logo = "Assets/Vizir/Marka/dsco_amblem.png";
-        const string Bg = "Assets/Vizir/Resources/Art/acilis_tam.png", BgYatay = "Assets/Vizir/Marka/acilis_yatay.png";   // uretim: tools/art/genis.py
+        const string Bg = "Assets/Vizir/Resources/Art/acilis_tam.png", BgYatay = "Assets/Vizir/Marka/acilis_yatay.png";   // uretim: tools/art3/vz_acilis.py
         static readonly Color Navy = new Color(0.75f, 0.89f, 0.96f);
 
         static Sprite AsSprite(string path, int max)

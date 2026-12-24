@@ -19,7 +19,8 @@ namespace Vizir
             if (kom[0] == "bolum" || kom[0] == "sonsuz") { sonsuz = kom[0] == "sonsuz"; n = sonsuz ? 0 : int.Parse(kom[1]); var L = sonsuz ? Alan() : VZLevels.Get(n); S = new VZState(L); Kur(F("ek", 0)); int oy = (int)F("oyna", 0); for (int i = 0; i < oy; i++) { var y = L.cozum[i]; S.Uc(y, S.Kelime(y, VZLevels.Kabul) ?? "X"); } if (F("sec", 0) > 0) yol.AddRange(L.cozum[oy]); Hepsi(); T.Atla(); if (yol.Count > 1) { T.Iz(yol, 0, VZRenk.H("FFE788")); T.IzParla = .12f; } }
             else if (kom[0] == "ev") { w.Goster(VZDunya.Bakis.Ev); w.Kavanoz.Seviye(F("bal", .6f), false); w.Kavanoz.Dolu = F("bal", .6f) >= 1; }
             else if (kom[0] == "koy") { w.KoyAc(590); w.KoyKay = F("kay", 0) + Tuval.y / 2 - US - 550; }
-            for (float t = 0; t < sn; t += 1 / 30f) { Dongu.Kare(1 / 30f); if (T != null) Vizir(); }
+            if (sec.ContainsKey("acilis")) { foreach (var g in GameObject.hepsi) if (g.name == "Kav") g.SetActive(false); }
+            for (float t = 0; t < sn; t += 1 / 30f) { Dongu.Kare(1 / 30f); if (T != null) Vizir(); if (sec.ContainsKey("acilis")) { typeof(VZDunya).GetField("ariYuva", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(w, new Vector3(F("ax", 0), F("ay", .93f), F("az", -.55f))); w.EvAri.Olcek = F("aol", .50f); w.Kavanoz.Yerles(new Vector3(F("kx", 0), 0, F("kz", -.45f)), F("kol", .84f), .64f); } }
             Dok(a[0], w);
         }
         static VZLevel Alan() { var rs = new System.Random(4); var v = new VZLevel { id = 0, w = 6, h = 7, limit = 9999, par = 9999 }; v.harf = new char[v.N]; v.cell = new VZCell[v.N]; v.ozel = new VZOzel[v.N]; v.start = 20; for (int i = 0; i < v.N; i++) { v.cell[i] = VZCell.Normal; v.harf[i] = "AEİKLMNRSTUYBOÜ"[rs.Next(15)]; } foreach (int i in new[] { 3, 13, 28, 39 }) v.ozel[i] = VZOzel.Cicek; return v; }
