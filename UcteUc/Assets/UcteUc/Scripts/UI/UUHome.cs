@@ -34,13 +34,6 @@ namespace UcteUc
         {
             group = UUUI.Group(gameObject);
 
-            // carsi sokagi dunyada (UUEv); burada yalniz ust/alt okunurluk gecisi
-            var shade = new GameObject("Golgelendirme", typeof(RectTransform)).AddComponent<RawImage>();
-            shade.transform.SetParent(root, false);
-            UUUI.Stretch(shade.rectTransform);
-            shade.raycastTarget = false;
-            shade.texture = ShadeTex();
-
             inner = UUUI.Rect(root, "Guvenli");
             UUUI.Stretch(inner);
             inner.gameObject.AddComponent<UUSafeArea>();
@@ -61,7 +54,7 @@ namespace UcteUc
             UUUI.Place(titleRt, new Vector2(0.5f, 1), new Vector2(0, -LogoY), LogoBoyu);
 
             // Hayri Usta dunyada durur (UUEv); burada yalniz dokunma alani: dokununca ziplar, el sallar
-            heroRt = UUUI.Rect(inner, "Usta"); UUUI.Place(heroRt, new Vector2(0.5f, 0), new Vector2(0, 680), new Vector2(460, 520), new Vector2(0.5f, 0)); var hi = heroRt.gameObject.AddComponent<Image>(); hi.color = new Color(1, 1, 1, 0); var hb = heroRt.gameObject.AddComponent<Button>(); hb.targetGraphic = hi; hb.transition = Selectable.Transition.None; hb.onClick.AddListener(() => { UUAudio.Play("sfx_found", .5f, .04f, 1.25f); UUHaptics.Play(UUHaptics.Kind.Light); if (UUDunya.I != null) UUDunya.I.Ev.Selam(); });
+            heroRt = UUUI.Rect(inner, "Usta"); UUUI.Place(heroRt, new Vector2(0.5f, 0), new Vector2(0, 680), new Vector2(520, 580), new Vector2(0.5f, 0)); var hi = heroRt.gameObject.AddComponent<Image>(); hi.color = new Color(1, 1, 1, 0); var hb = heroRt.gameObject.AddComponent<Button>(); hb.targetGraphic = hi; hb.transition = Selectable.Transition.None; hb.onClick.AddListener(() => { UUAudio.Play("sfx_found", .5f, .04f, 1.25f); UUHaptics.Play(UUHaptics.Kind.Light); if (UUDunya.I != null) UUDunya.I.Ev.Selam(); });
 
             BuildOrderCard();
             BuildWash();
@@ -78,7 +71,7 @@ namespace UcteUc
         // acilis perdesi logoyu ayni resimle, ayni yere tasir (UUApp.BootCover)
         public Sprite LogoResmi => UUArt.Get(UULoc.Idx == 0 ? "logo_tr" : "logo_en");
         public Vector2 LogoBoyu => new Vector2(620, 470);
-        public float LogoY => 400;
+        public float LogoY => UUSutun.Oran > .52f ? 400 : 424;
         public void LogoGoster(bool g) => titleRt.GetComponent<Image>().enabled = g;
 
         public const float TezgahY = 452;      // tezgah tablasinin ust kenari: guvenli alanin altindan
@@ -182,23 +175,6 @@ namespace UcteUc
             p.badgeText.text = stock > 0 ? stock.ToString() : "+";
             p.label.text = locked ? UULoc.F("pre.lockedShort", kind == 0 ? ApprenticeLevel : SlotLevel) : UULoc.T(kind == 0 ? "pre.apprentice" : "pre.slot");
             UUUI.Group(p.rt.gameObject).alpha = locked ? 0.55f : 1f;
-        }
-
-        // ustte hafif sicak golge: haplar ve logo okunur
-        static Texture2D shadeTex;
-        static Texture2D ShadeTex()
-        {
-            if (shadeTex != null) return shadeTex;
-            const int H = 256;
-            shadeTex = new Texture2D(1, H, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
-            for (int y = 0; y < H; y++)
-            {
-                float v = y / (H - 1f);
-                float a = Mathf.Clamp01((v - 0.80f) / 0.20f) * 0.26f;                       // yalniz ustte; alti tezgah kapatiyor
-                shadeTex.SetPixel(0, y, new Color(0.24f, 0.12f, 0.05f, a));
-            }
-            shadeTex.Apply();
-            return shadeTex;
         }
 
         void RefreshOrder()

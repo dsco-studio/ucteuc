@@ -39,12 +39,12 @@ def dusuk(f):      # genis parcalar tek ornekle cizilir (bellek)
         finally: temel.K,temel.SS=e
     return g
 @dusuk
-def tezgah(ad='tezgah',W=1500,H=760,ust=62,ser=125,kirmizi='D93A34',krem='FFF1DA'):
-    """pazar tezgahi: ustte kalin ahsap tabla, altinda cizgili kumas etek (yatayda dikissiz: ser*2 ile bolunur)"""
+def tezgah(ad='tezgah',W=1500,H=760,ust=62,ser=125,kirmizi='BF302B',krem='FFF1DA',cizgi=False):
+    """pazar tezgahi: ustte kalin ahsap tabla, altinda kumas etek (yatayda dikissiz: ser*2 ile bolunur). 25 Ara 2026: tek renk, goz yormaz; cizgi=True eski cizgili hali"""
     X,Y=izgara(W,H+40); Y=Y-40
     # kumas
     p=((X-W/2)/ser+.5); s=np.floor(p)%2; e=np.abs((p%1)-.5)*2; ky=lin(hx(kirmizi)); kr=lin(hx(krem)); m=np.clip((((p%2)-1))*ser*K*.0+0,0,1)
-    kap=yum(-.012,.012,np.sin(np.pi*p)); alb=kr*(1-kap[...,None])+ky*kap[...,None]; dal=np.sin(2*np.pi*(p*.5+.12))*.5+.5; dal2=np.sin(2*np.pi*(p*1.0+.3))*.5+.5; v=np.clip((Y-ust)/(H-ust),0,1)
+    kap=yum(-.012,.012,np.sin(np.pi*p)) if cizgi else np.ones_like(X); alb=kr*(1-kap[...,None])+ky*kap[...,None]; dal=np.sin(2*np.pi*(p*.5+.12))*.5+.5; dal2=np.sin(2*np.pi*(p*1.0+.3))*.5+.5; v=np.clip((Y-ust)/(H-ust),0,1)
     g=gur(X/W*4,Y/300)[...,0]; f=(.80+.26*dal*.6+.14*dal2*.5)*(1-.20*v)*(1+.06*(g-.5)); tk=gur(X/W*60,Y/26)[...,1]; f=f*(1+.05*(tk-.5)); c=alb*f[...,None]*np.array([1.30,1.25,1.17]); gol=np.exp(-np.clip(Y-ust,0,None)/22)*.60; c=c*(1-gol)[...,None]
     # tabla
     t=np.clip(Y/ust,0,1); ta,kab=ahsap(X*(1440/W),Y+300,'D69A57','x',.0111*1); 
