@@ -32,7 +32,7 @@ namespace Vizir
 
         public static IEnumerator Run()
         {
-            yield return new WaitForSecondsRealtime(1.5f); var app = VZApp.I;
+            yield return new WaitForSecondsRealtime(1.5f); var app = VZApp.I; if (Url.Contains("sakin=1")) VZSave.reduceMotion = true;   // Hareketi Azalt ile tur (yavas makinede de pencere animasyonu cekime karismaz)
             var adimlar = new List<KeyValuePair<string, Action>>
             {
                 Step("ana", () => app.EvGoster()), Step("harita", () => VZHarita.Ac()), Step("bolge", () => VZHarita.Bolge(2)), Step("petek", () => VZHarfPetegi.Ac()), Step("balci", () => VZDukkan.Ac()), Step("ayarlar", () => VZPaneller.Ayarlar()), Step("nasil", () => VZPaneller.Nasil()), Step("sonsuzkart", () => VZPaneller.SonsuzKart()), Step("odul", () => VZPaneller.Odul(VZLoc.T("ev.kavanozAc"), 80, 1)), Step("bilgi", () => VZPaneller.Bilgi("ev.kavanoz", "ic_kavanoz", VZLoc.T("ev.kavanozBilgi"))), Step("reklamsiz", () => VZPaneller.ReklamsizOner()),
