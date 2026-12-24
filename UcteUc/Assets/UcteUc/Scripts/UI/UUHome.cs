@@ -69,7 +69,7 @@ namespace UcteUc
             // tezgahin onunde dort karo
             Karo(0, "Carsi", "ic_shop", () => { if (UUApp.I.ModalCount() == 0) UUShop.Show(); }, out shopLabel);
             var ord = Karo(1, "Siparis", "ic_book", () => { if (UUApp.I.ModalCount() == 0) UUOrdersPanel.Show(); }, out ordLabel); ordBadge = UUUI.Rozet(ord, new Vector2(92, 100), UUColors.Green, 26, out ordBadgeText);
-            var hf = Karo(2, "Hafta", "ic_medal", () => { if (UUApp.I.ModalCount() == 0) UUHaftaPanel.Show(); }, out hfLabel); hfIkon = hf.Find("Ikon").GetComponent<Image>(); hfKilit = UUUI.Icon(hf, "ic_lock", new Vector2(62, 62), Color.white); hfKilit.rectTransform.anchoredPosition = new Vector2(44, 6); hfKilit.raycastTarget = false; hfNokta = UUUI.Rozet(hf, new Vector2(92, 100), UUColors.Tea, 26, out var hu); hu.text = "!";
+            var hf = Karo(2, "Hafta", "ic_medal", () => { if (UUApp.I.ModalCount() == 0) UUHaftaPanel.Show(); }, out hfLabel); hfIkon = hf.Find("Ikon").GetComponent<Image>(); hfKilit = UUUI.Icon(hf, "lock", new Vector2(62, 62), Color.white); hfKilit.rectTransform.anchoredPosition = new Vector2(44, 6); hfKilit.raycastTarget = false; hfNokta = UUUI.Rozet(hf, new Vector2(92, 100), UUColors.Tea, 26, out var hu); hu.text = "!";
             var daily = Karo(3, "Gunluk", "ic_daily", () => UUDailyCard.Show(), out dailyLabel); dailyBadge = UUUI.Rozet(daily, new Vector2(92, 100), UUColors.Tea, 26, out dailyBadgeText); dailyBadgeText.text = "!";
             dailyCheck = UUUI.Icon(dailyBadge, "check", new Vector2(40, 40), Color.white); dailyCheck.rectTransform.anchoredPosition = Vector2.zero;
             Refresh();
