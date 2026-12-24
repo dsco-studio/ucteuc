@@ -59,18 +59,20 @@ namespace Vizir
         Vector3 Salin(Vector3 p) { if (VZSave.reduceMotion) return p; float t = VZTime.T + faz; return p + new Vector3(Mathf.Sin(t * 1.1f) * .07f, Mathf.Sin(t * 2.3f) * .06f, Mathf.Cos(t * .9f) * .04f) * Kat; }
         static readonly List<VZKoylu> hepsi = new List<VZKoylu>(); void OnEnable() => hepsi.Add(this); void OnDisable() => hepsi.Remove(this);
         // ust uste durmasinlar: yakin duran komsudan yana kayar
-        void Ayril(float dt) { foreach (var o in hepsi) { if (o == this || o.transform.parent != transform.parent) continue; var d = yer - o.Ari.Hedef; if (Mathf.Abs(d.y) > 1.6f * Kat) continue; d.y = 0; d.z *= .4f; float m = 2.35f * Ari.Olcek, u = d.magnitude; if (u < m) yer += (u < .02f ? Vector3.right * (faz > 4.5f ? 1 : -1) : d / u) * (m - u) * Mathf.Min(1, dt * 2.2f); } yer.x = Mathf.Clamp(yer.x, Yuva.x - 1.7f * Kat, Yuva.x + 1.7f * Kat); }
+        void Ayril(float dt) { foreach (var o in hepsi) { if (o == this || o.transform.parent != transform.parent) continue; var d = yer - o.Ari.Hedef; if (Mathf.Abs(d.y) > 1.6f * Kat) continue; d.y = 0; d.z *= .4f; float m = 2.35f * Ari.Olcek, u = d.magnitude; if (u < m) yer += (u < .02f ? Vector3.right * (faz > 4.5f ? 1 : -1) : d / u) * (m - u) * Mathf.Min(1, dt * 5); } yer.x = Mathf.Clamp(yer.x, Yuva.x - 1.7f * Kat, Yuva.x + 1.7f * Kat); }
+        // gidilecek yer: oteki koylulerin durdugu (ya da gittigi) yerlerden uzak olan
+        Vector3 BosYer(Func<Vector3> f) { Vector3 en = Yuva; float eu = -1; for (int i = 0; i < 6; i++) { var h = f(); float u = 99; foreach (var o in hepsi) if (o != this && o.transform.parent == transform.parent) { var d = h - o.yer; d.y *= .3f; u = Mathf.Min(u, d.magnitude); } if (u > eu) { eu = u; en = h; } } return en; }
         Vector3 yer; bool var; void Start() { yer = Yuva; var = true; }
         void Update()
         {
             if (!var) return; if (!isi) { if (!VZSave.reduceMotion) Ayril(VZTime.Dt); Ari.Hedef = Salin(yer); } if (isi || VZSave.reduceMotion) return; bekle -= VZTime.Dt; if (bekle > 0) return;
-            float r = UnityEngine.Random.value; bekle = UnityEngine.Random.Range(2.6f, 6.5f); if (r < .30f && Kapi != null) co = StartCoroutine(Eve()); else if (r < .62f) co = StartCoroutine(Git(Gez != null && r < .5f ? Gez() : Yuva)); else if (r < .85f) Ari.Selam(); else { Ari.Zipla(.8f); Ari.Sevin(.9f); }
+            float r = UnityEngine.Random.value; bekle = UnityEngine.Random.Range(2.6f, 6.5f); if (r < .30f && Kapi != null) co = StartCoroutine(Eve()); else if (r < .62f) co = StartCoroutine(Git(Gez != null && r < .5f ? BosYer(Gez) : Yuva)); else if (r < .85f) Ari.Selam(); else { Ari.Zipla(.8f); Ari.Sevin(.9f); }
         }
         IEnumerator Yol(Vector3 h, float hiz = 3.2f)
         {
             var a = Ari.Hedef; float u = Vector3.Distance(a, h), s = Mathf.Clamp(u / (hiz * Kat), .35f, 1.8f), yay = Mathf.Min(.9f, u * .22f); for (float t = 0; t < 1; t += VZTime.Dt / s) { float e = VZAnim.InOutCubic(t); Ari.Hedef = Vector3.Lerp(a, h, e) + Vector3.up * Mathf.Sin(e * Mathf.PI) * yay; yield return null; } Ari.Hedef = h;
         }
-        IEnumerator Git(Vector3 h) { isi = true; yield return Yol(h); yer = h; isi = false; }
+        IEnumerator Git(Vector3 h) { isi = true; yer = h; yield return Yol(h); isi = false; }
         IEnumerator Eve()
         {
             isi = true; var k = Kapi(); yield return Yol(k + new Vector3(0, .25f, -.75f) * Kat); yield return Yol(k, 2.2f); Ari.Gorun(0); yield return new WaitForSeconds(UnityEngine.Random.Range(1.6f, 4f)); Ari.Gorun(1); yield return Yol(k + new Vector3(0, .35f, -.9f) * Kat, 2.4f); Ari.Selam(1.1f); yield return new WaitForSeconds(.8f); yield return Yol(Yuva); yer = Yuva; isi = false;
