@@ -25,3 +25,12 @@ Amaç: uçuş (kelime) hakkı bitmeden bütün çiçekler. Öğeler: mum (9), go
 ## Test
 Web adresine: `?tasma=1&ekran=1` (yazı/ortalama denetimi), `?bot=1-300-7&bdil=en`, `?video=1&vlang=tr`, `?bolum=37`, `?dil=en`.
 Tip denetimi: `/home/claude/unityref/derle_kontrol.sh <Assets> <ios|android|webgl|editor>`.
+
+## 2.0 notları (dal `vz3`, Aralık 2026): 3B "kovan köyü"
+- Dünya gerçek 3B, arayüz uGUI: `Scripts/Gor/*` tuvalin arkasında çizer. `VZDunya` (kamera, güneş, 15 bölge teması, gece), `.Bolum` (bölüm sahnesi, köylüler, fenerler), `.Ev` (ana sayfa), `.Koy` (kaydırılan köy), `VZTahtaG` (petek tahtası: gözler tek örgü), `VZAriG` (Vızır + köylüler), `VZKavanozG`, `VZEfekt` (parçacık), `VZModel` (PVM1 yükleyici, gölgelendirici/doku önbelleği). `Game/VZOyun.cs` görünmez uGUI yer tutucularını hareket ettirir, tahta onları izler; kurallar (`VZRules`), bölümler, sözlükler, kayıt aynı.
+- `Resources/Model/*.bytes`, `Resources/Shader/VZ*.shader`, `Resources/Doku/{harf,parca}.png`, `Resources/Art/{ari_*,ui_levha,ui_durum,ui_ip,ui_panel,ui_kart,ui_serit,acilis_tam}.png` ÜRETİLMİŞ dosyalardır: kaynak `tools/art3` (`vz_*.py`, `gl/*.glsl`; gölgelendirici çevirici `cevir_vz.py`). Elle düzenleme.
+- Gölgelendiricilerde dizi, döngü, değişken indeks, `discard` YOK (iPhone'da donma dersi; `cevir_vz.py` engeller).
+- **Unity'siz sahne önizlemesi (saniyeler):** `nice bash tools/art3/mini/dene.sh <cikis.jpg> <olcek> "bolum 12 oyna=2 sec=1 ev=6 kat2=2" "sonsuz ev=8" "ev ev=9 bal=.6" "koy ev=15 kay=1800"` gerçek `Scripts/Gor` kodunu küçük bir Unity taklidiyle çalıştırır. `mini/Surucu.cs` `VZOyun.Yerlestir/Ciz` sayılarını tekrarlar: biri değişirse diğeri de değişir.
+- Gerçek oyunda deneme: web sürümünde `?test=1` → `SendMessage('Sinama','Komut','bolum 12')`; komutlar `Systems/VZTest.cs` (temiz, evler n k2, bolum n, uc n, sec, hata, ekran <ad>, koy, sonsuz, mektup, dil xx, sakin 0/1, buyuk 0/1, say…).
+- Çıktı dalları bu dalda `vz3-*` (eski `vizir-*` çıktıları ezilmez).
+- `tools/magaza`, `tools/reklam` hâlâ 1.x görünüşünü kullanır; 2.0 mağaza görselleri yapılırken yenilenecek (eski zemin görselleri silindi, `vizir` dalında duruyor).

@@ -1,6 +1,6 @@
 # Vızır — proje durumu
 
-**Ad:** TR "Vızır: Kelime Uçuşu", EN/DE/ES "Winged Words" (eski: Beeline, bırakıldı) · Paket `com.dsco.vizir` · Sürüm 1.0.0
+**Ad:** TR "Vızır: Kelime Uçuşu", EN/DE/ES "Winged Words" (eski: Beeline, bırakıldı) · Paket `com.dsco.vizir` · Sürüm: mağazada 1.x (dal `vizir`), 3B sürüm 2.0.0 (dal `vz3`)
 **Depo:** şimdilik `dsco-studio/ucteuc` deposunun `vizir` dalı (buluttan yeni depo açılamıyor). iOS imzalama: `dedemindeposu-ios` deposunun `vizir` dalı.
 **Site:** https://dsco-studio.github.io/vizir/ (tarayıcıda oyna: `/oyna/`, iPhone test kurulumu: `/indir/`, gizlilik, destek). Kaynak: `tools/ci/site.py`.
 
@@ -23,6 +23,11 @@
 "İnsan botu" (yaygın kelimelerin bir kısmını gören, açgözlü oyuncu) kazanma oranı: ilk 20 bölüm %61, 20–60 %35, 100–200 ~%20, sonrası ~%15. Ayar: `tools/levels/Program.cs` → `AyarOf().hedef`.
 
 ## Değişiklik günlüğü
+- **24 Ara 2026 21:15 (bulut, dal `vz3`)** — **2.0.0 (20): oyun gerçek 3B "kovan köyü" oldu** (Serkan: "Kedi oyunu gibi güzelleştirecektin ya"). Kurallar, 500 bölüm, sözlükler, kayıt, reklam, satın alma, bildirim AYNI; yalnız görünüş değişti.
+  - Tahta: ahşap arıcı çerçevesinde balmumu petek, bal akarak dolan gözler, kabartma harfler (TR/EN/DE/ES), 16 çiçek + gonca, kovan, zambak, akşamsefası, joker 3B. Vızır 3B (kanat, göz kırpma, uçuş, sevinme, baş sallama). Üst sokakta oyuncunun kurduğu evler, postacı/bahçıvan/balcı/kraliçe/bebek/nine arılar. 15 bölge için ayrı çimen, çiçek, ağaç; Uzun Uçuş gece (fener, ateşböceği).
+  - Ana sayfa: yamaçta aynı köy, yel değirmeni, önde Vızır ve balı gerçekten yükselen cam kavanoz. Kovan Köyü ekranı 3B, kaydırılır, ev kurma/süsleme canlandırmalı. Ekran geçişi petek perdesi. Arayüz ahşap levha dili.
+  - Yeni kod `Scripts/Gor/*`, `UI/VZGecis.cs`, `Systems/VZTest.cs`; değişen `VZApp`, `Game/VZOyun`, `UI/VZEv`, `VZGunluk`, `VZPaneller`, `VZUI`, `VZSutun`. Üretim araçları `tools/art3` (bkz. CLAUDE.md "2.0 notları"). Hiç kredi harcanmadı.
+  - Serkan henüz denemedi/onaylamadı; mağazaya gönderilmedi. `vizir` ve `main` dallarına dokunulmadı.
 - **24 Ara 2026 01:45 (bulut)** — **1.1.0 App Store dosyaları tek komutluk hazır:** 6 dil (en-GB eklendi), yeni ad "Winged Words", görsel dalı `magaza-vz11`, Apple notu `metin/not/vizir_1.1.0.txt` (ad değişikliğini anlatır). 1.0.0 onaylanınca: `/tmp/yayin.sh vizir guncelle` → `onizdurum` → Serkan'ın onayıyla `gonder`; 1.1.0 onaylanınca ülkeleri aç (`CAY_GIBI`).
 - **23 Ara 2026 23:35 (bulut)** — iOS **1.1.0 (12, yeni ad Winged Words) App Store Connect'te VALID**, TestFlight'ta denenebilir. 1.0.0 hâlâ incelemede; onaylanınca 1.1.0 Serkan'ın onayıyla gönderilecek, onun onayında ülkeler geri açılacak.
 - **23 Ara 2026 23:20 (bulut)** — **App Store'da yalnız TÜRKİYE açık bırakıldı** (Serkan 23:06: "Vızır için hangisi doğruysa onu yap"): 1.0.0 hâlâ incelemede ve İngilizce adı eski (Beeline); yurt dışında eski adla yayına girmesin diye 169 ülke kapatıldı (`yayin` deposu, `ulkekapat` + `"ulkeler":"TUR_HARIC"`). Doğrulama: 1/175 açık. **1.1.0 (Winged Words) onaylanınca hepsi geri açılacak:** istek.json `"ulkeler":"CAY_GIBI","acik":true` → `/tmp/yayin.sh vizir ulkekapat` (Çay Ocağı'nın listesine getirir; RUS/KAZ/KGZ/UZB dahil).
