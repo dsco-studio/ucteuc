@@ -10,7 +10,7 @@ namespace UcteUc
     public class UUHome : MonoBehaviour
     {
         RectTransform root, inner, heroRt, titleRt, playRt, coinPill, orderRt;
-        Image washGlow, hfIkon, dailyCheck;
+        Image washGlow, hfIkon, hfKilit, dailyCheck;
         RectTransform ordBadge, hfNokta, dailyBadge;
         Text dailyLabel, shopLabel, ordLabel, ordBadgeText, hfLabel, dailyBadgeText;
         Text playText, levelText, coinText, starText;
@@ -69,7 +69,7 @@ namespace UcteUc
             // tezgahin onunde dort karo
             Karo(0, "Carsi", "ic_shop", () => { if (UUApp.I.ModalCount() == 0) UUShop.Show(); }, out shopLabel);
             var ord = Karo(1, "Siparis", "ic_book", () => { if (UUApp.I.ModalCount() == 0) UUOrdersPanel.Show(); }, out ordLabel); ordBadge = UUUI.Rozet(ord, new Vector2(92, 100), UUColors.Green, 26, out ordBadgeText);
-            var hf = Karo(2, "Hafta", "ic_medal", () => { if (UUApp.I.ModalCount() == 0) UUHaftaPanel.Show(); }, out hfLabel); hfIkon = hf.Find("Ikon").GetComponent<Image>(); hfNokta = UUUI.Rozet(hf, new Vector2(92, 100), UUColors.Tea, 26, out var hu); hu.text = "!";
+            var hf = Karo(2, "Hafta", "ic_medal", () => { if (UUApp.I.ModalCount() == 0) UUHaftaPanel.Show(); }, out hfLabel); hfIkon = hf.Find("Ikon").GetComponent<Image>(); hfKilit = UUUI.Icon(hf, "ic_lock", new Vector2(62, 62), Color.white); hfKilit.rectTransform.anchoredPosition = new Vector2(44, 6); hfKilit.raycastTarget = false; hfNokta = UUUI.Rozet(hf, new Vector2(92, 100), UUColors.Tea, 26, out var hu); hu.text = "!";
             var daily = Karo(3, "Gunluk", "ic_daily", () => UUDailyCard.Show(), out dailyLabel); dailyBadge = UUUI.Rozet(daily, new Vector2(92, 100), UUColors.Tea, 26, out dailyBadgeText); dailyBadgeText.text = "!";
             dailyCheck = UUUI.Icon(dailyBadge, "check", new Vector2(40, 40), Color.white); dailyCheck.rectTransform.anchoredPosition = Vector2.zero;
             Refresh();
@@ -219,7 +219,7 @@ namespace UcteUc
             RefreshOrder();
             RefreshPre(preA, 0); RefreshPre(preS, 1);
             ordLabel.text = UULoc.T("ord.btn"); shopLabel.text = UULoc2.T("home.shop"); hfLabel.text = UULoc.T("hf.btn"); dailyLabel.text = UULoc.T("daily.btn");
-            hfNokta.gameObject.SetActive(UUHafta.OdulVar); if (hfIkon != null) { hfIkon.sprite = UUArt.Get(UULevels.ItemName(UUHafta.Dukkan, 0)); hfIkon.color = UUHafta.Acik ? Color.white : new Color(1, 1, 1, 0.45f); }
+            hfNokta.gameObject.SetActive(UUHafta.OdulVar); if (hfIkon != null) { hfIkon.sprite = UUArt.Get(UULevels.ItemName(UUHafta.Dukkan, 0)); hfIkon.color = UUHafta.Acik ? Color.white : new Color(1, 1, 1, 0.45f); hfKilit.gameObject.SetActive(!UUHafta.Acik); }
             int no = UUOrders.ReadyCount(); ordBadge.gameObject.SetActive(no > 0); ordBadgeText.text = no.ToString();
             bool dd = UUSave.DailyDoneToday; dailyBadge.GetChild(0).GetComponent<Image>().color = dd ? UUColors.Green : UUColors.Tea; dailyBadgeText.gameObject.SetActive(!dd); dailyCheck.gameObject.SetActive(dd);
             playText.text = UUUI.Buyult(UULoc.T("home.play"));

@@ -949,12 +949,26 @@ namespace UcteUc
             UUUI.Place(rowBg.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y - 110), new Vector2(820, 240));
             var disc = UUUI.Img(cardBg.transform, "Daire", UUArt.Circle, UUColors.CreamDark);
             UUUI.Place(disc.rectTransform, new Vector2(0, 1), new Vector2(150, y - 110), new Vector2(190, 190));
-            var ic = UUUI.Img(disc.transform, "Gorsel", UUArt.Get(art), Color.white);
-            ic.preserveAspect = true;
-            UUUI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(140, 140));
+            if (art == "karo")
+            {   // ortulu karo: altta koyu tas, ustunde onu orten acik tas
+                KucukKaro(disc.transform, new Vector2(-24, 20), "es_nazar_00", new Color(0.50f, 0.46f, 0.44f));
+                KucukKaro(disc.transform, new Vector2(24, -22), "es_cay_02", Color.white);
+            }
+            else
+            {
+                var ic = UUUI.Img(disc.transform, "Gorsel", UUArt.Get(art), Color.white);
+                ic.preserveAspect = true;
+                UUUI.Place(ic.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(140, 140));
+            }
             var t = UUUI.Txt(cardBg.transform, UULoc2.T(key), 34, UUColors.Ink, false, TextAnchor.MiddleLeft);
             UUUI.Place(t.rectTransform, new Vector2(0, 1), new Vector2(270, y - 110), new Vector2(560, 210), new Vector2(0, 0.5f));
             t.resizeTextForBestFit = true; t.resizeTextMinSize = 24; t.resizeTextMaxSize = 34;
+        }
+
+        static void KucukKaro(Transform ust, Vector2 yer, string esya, Color renk)
+        {
+            var k = UUUI.Img(ust, "Karo", UUArt.Get("karo"), renk); k.preserveAspect = true; UUUI.Place(k.rectTransform, new Vector2(0.5f, 0.5f), yer, new Vector2(108, 118));
+            var e = UUUI.Img(k.transform, "Esya", UUArt.Get(esya), renk); e.preserveAspect = true; UUUI.Place(e.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 5), new Vector2(76, 76));
         }
     }
 
