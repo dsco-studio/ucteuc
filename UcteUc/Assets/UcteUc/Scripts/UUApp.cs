@@ -104,22 +104,23 @@ namespace UcteUc
             var tus = rt.gameObject.AddComponent<Image>(); tus.color = new Color(0, 0, 0, 0); tus.raycastTarget = true;      // gecis bitene kadar dokunma yok
             var ir = UUUI.Rect(rt, "Resim"); UUUI.Stretch(ir); var img = ir.gameObject.AddComponent<RawImage>(); img.texture = tex.texture; img.raycastTarget = false; var grp = ir.gameObject.AddComponent<CanvasGroup>();
             var logo = UUUI.Img(rt, "Logo", home.LogoResmi, Color.white); logo.preserveAspect = true; var lr = logo.rectTransform; var lg = UUUI.Group(lr.gameObject); lg.alpha = 0;
-            rt.SetAsLastSibling(); home.LogoGoster(false);
-            yield return null;
-            bool az = UUSave.reduceMotion; float W = canvasRt.rect.width, H = canvasRt.rect.height, a = W / Mathf.Max(1f, H), ta = (float)tex.texture.width / tex.texture.height;
-            img.uvRect = a < ta ? new Rect(0.5f - a / ta * 0.5f, 0, a / ta, 1) : new Rect(0, 0.5f - ta / a * 0.5f, 1, ta / a);
-            // logo: ust ortada (%17), Usta'nin takkesine (resimde y 579) binmeyecek kadar buyuk
-            float k = a < ta ? H / 1920f : W / 1080f, kes = a < ta ? 0 : (1920f - H / k) * .5f, tepe = (579f - kes) * k - 12f, ust = UUKenar.Ust * H + 26f; var boy = home.LogoBoyu; float ol = Mathf.Clamp((tepe - ust) / boy.y, .5f, W * .66f / boy.x), y0 = Mathf.Clamp(H * .17f, ust + boy.y * ol * .5f, Mathf.Max(ust + boy.y * ol * .5f, tepe - boy.y * ol * .5f));
-            UUUI.Place(lr, new Vector2(.5f, 1), new Vector2(0, -y0), boy); lr.localScale = Vector3.one * ol;
-            Board.SetVisible(true); yield return null; yield return null; Board.SetVisible(HomeOpen == false); if (HomeOpen) UUDunya.I.Git(UUDunya.Bakis.Ev); yield return null;
-            yield return UUAnim.Run(.45f, t => { lg.alpha = Mathf.Clamp01(t * 4); lr.localScale = Vector3.one * (ol * (az ? 1 : Mathf.LerpUnclamped(.55f, 1f, UUAnim.OutBack(t, 1.6f)))); });
-            yield return UUTime.Wait(.5f);
-            float y1 = UUKenar.Ust * H + home.LogoY;
-            yield return UUAnim.Run(.45f, t =>
+            rt.SetAsLastSibling(); home.LogoGoster(false); bool az = UUSave.reduceMotion; float beliris = 0, solma = 0, ol, y0;
+            // Tuvalin olcegi ilk karelerde oturmaz: yer ve boylar her karede yeniden okunur; ilk kare de dogru kirpilmis cikar.
+            void Yer()
             {
-                float e = UUAnim.InOutCubic(t); grp.alpha = 1f - e; if (az) { lg.alpha = 1 - e; return; }
-                ir.localScale = Vector3.one * (1 + .05f * e); lr.anchoredPosition = new Vector2(0, -Mathf.Lerp(y0, y1, e)); lr.localScale = Vector3.one * Mathf.Lerp(ol, 1, e);
-            });
+                float W = canvasRt.rect.width, H = canvasRt.rect.height, a = W / Mathf.Max(1f, H), ta = (float)tex.texture.width / tex.texture.height; if (W < 2 || H < 2) return;
+                img.uvRect = a < ta ? new Rect(0.5f - a / ta * 0.5f, 0, a / ta, 1) : new Rect(0, 0.5f - ta / a * 0.5f, 1, ta / a);
+                // logo: ust ortada (%17), Usta'nin takkesine (resimde y 579) binmeyecek kadar buyuk; resim solarken ana sayfadaki yerine suzulur
+                float k = a < ta ? H / 1920f : W / 1080f, kes = a < ta ? 0 : (1920f - H / k) * .5f, tepe = (579f - kes) * k - 12f, ust = UUKenar.Ust * H + 26f; var boy = home.LogoBoyu; ol = Mathf.Clamp((tepe - ust) / boy.y, .5f, W * .66f / boy.x); float yari = boy.y * ol * .5f; y0 = Mathf.Clamp(H * .17f, ust + yari, Mathf.Max(ust + yari, tepe - yari));
+                float e = UUAnim.InOutCubic(solma), y1 = UUKenar.Ust * H + home.LogoY, b = az ? 1 : Mathf.LerpUnclamped(.55f, 1f, UUAnim.OutBack(beliris, 1.6f)); if (az) e = 0; UUUI.Place(lr, new Vector2(.5f, 1), new Vector2(0, -Mathf.Lerp(y0, y1, e)), boy); lr.localScale = Vector3.one * (Mathf.Lerp(ol, 1, e) * b); ir.localScale = Vector3.one * (1 + .05f * e);
+                grp.alpha = 1 - UUAnim.InOutCubic(solma); lg.alpha = Mathf.Clamp01(beliris * 4) * (az ? 1 - solma : 1);
+            }
+            Canvas.ForceUpdateCanvases(); Yer(); yield return null; Yer(); yield return null; Yer();
+            Board.SetVisible(true); yield return null; Yer(); yield return null; Yer(); Board.SetVisible(!HomeOpen); yield return null; Yer(); yield return null;
+            // adim en cok 1/30 sn: yukleme takilmasi gecisi tek karede bitirmesin
+            for (float t = 0; t < .45f;) { t += Mathf.Min(UUTime.Dt, 1f / 30f); beliris = Mathf.Clamp01(t / .45f); Yer(); yield return null; }
+            for (float t = 0; t < .5f;) { t += Mathf.Min(UUTime.Dt, 1f / 30f); Yer(); yield return null; }
+            for (float t = 0; t < .45f;) { t += Mathf.Min(UUTime.Dt, 1f / 30f); solma = Mathf.Clamp01(t / .45f); Yer(); yield return null; }
             home.LogoGoster(true); Destroy(rt.gameObject);
         }
 

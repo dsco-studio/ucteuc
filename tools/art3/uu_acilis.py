@@ -1,6 +1,7 @@
 # Acilis resmi: oyunun kendi 3B carsisi + sevincli 3B Hayri Usta + uc ayni karo + D&S amblemi (merkez 540,1580, en 170). Olcu standardi: alti oyunda ayni.
 # Ciktilar: Resources/Art/Acilis/acilis_tam.png (1080x1920), Marka/acilis_yatay.png (2048x1536).
 # Bakis gelistirme klasorunde (sah.js, gl, dok, model/ac) calisir; model/ac: ACILIS=<klasor> python3 uu_ev.py + Resources/Model + esya kabartma orguleri.
+# Genis pencere yan perdesi: python3 uu_acilis.py perde -> Resources/Art/perde.jpg
 import json,math,re,sys,os,subprocess
 import numpy as np, cv2
 MD='/K/home/claude/uu3d/model/ac'; ES='/K/home/claude/ucteuc/UcteUc/Assets/UcteUc/Resources/Art/'; U='/home/claude/ucteuc/UcteUc/Assets/UcteUc/'
@@ -39,6 +40,10 @@ def birlestir(tam,sb,bb,cik,amb,en,w,h):
     isi=np.array([220,243,255],np.float32)/255; g=np.interp(y,[0,.10,.36],[.42,.34,0])[:,None,None]; a=a*(1-g)+(1-(1-a)*(1-isi*.55))*g; a=a*np.interp(y,[0,.80,1],[1,1,.93])[:,None,None]
     o=a*(1-al[...,None])+on*al[...,None]; im=Image.fromarray((np.clip(o[...,::-1],0,1)*255+.5).astype(np.uint8)).convert('RGBA')
     m=Image.open('/home/claude/pati/tools/art/dsco_amblem.png').convert('RGBA'); m=m.crop(m.getbbox()); m=m.resize((en,round(m.height*en/m.width)),Image.LANCZOS); p=(amb[0]-m.width//2,amb[1]-m.height//2); g=Image.new('RGBA',im.size); g.paste((40,20,6,190),(p[0]+2,p[1]+7),m.getchannel('A')); im.alpha_composite(g.filter(ImageFilter.GaussianBlur(8))); im.alpha_composite(m,p); im.convert('RGB').save(cik,optimize=True); print(cik,im.size,os.path.getsize(cik)//1024,'KB')
+def perde():   # genis pencerede sutunun iki yanini dolduran bulanik, hafif koyu sokak (UI/UUSutun.cs)
+    q=sahne(1600,1200,'cik/perde.png',yari=5.2); q['nesneler']=[z for z in q['nesneler'] if not (z['m'].startswith('usta') or z['m'] in ('karo',ES0) and not z.get('tabela'))]; json.dump([q],open('ac.json','w')); subprocess.run('nice node sah.js ac.json 2>&1 | grep -v proxy',shell=True)
+    im=cv2.imread('cik/perde.png')[...,:3].astype(np.float32); im=cv2.resize(im,(1024,768),interpolation=cv2.INTER_AREA); im=cv2.GaussianBlur(im,(0,0),7.5); im=im*.74+np.array([22,30,46],np.float32)*.26*1.2; cv2.imwrite(U+'Resources/Art/perde.jpg',np.clip(im,0,255).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,90]); print('perde',os.path.getsize(U+'Resources/Art/perde.jpg')//1024,'KB')
+if __name__=='__main__' and 'perde' in sys.argv: perde(); sys.exit()
 if __name__=='__main__':
     L=[]
     for ad,w,h,y in (('d',1080,1920,4.5),('y',2048,1536,4.0)):
