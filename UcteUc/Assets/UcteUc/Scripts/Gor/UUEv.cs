@@ -43,7 +43,7 @@ namespace UcteUc
             don = Quaternion.Euler(Egim, 0, 0); yer = new Vector3(0, 2, 0); kamYer = yer; kamDon = don;
             float boyA = 2 * ArkaD * tan * Pay; arkaT.SetPositionAndRotation(yer + don * new Vector3(0, 0, ArkaD), don); arkaT.localScale = new Vector3(boyA * ResimOran, boyA, 1);
             // Usta kameranin onunde: beli tezgahin arkasinda, basi logonun altinda kalir
-            float ch = oran > .6f ? 1920f : 1080f / oran, bir = 2 * UstaD * tan / ch, boy = Mathf.Min(702, ch * .30f), alt = 664 + UUKenar.Alt * ch;
+            float ch = oran > .6f ? 1920f : 1080f / oran, bir = 2 * UstaD * tan / ch, boy = Mathf.Min(730, ch * .312f), alt = 610 + UUKenar.Alt * ch;
             onde.localScale = Vector3.one * (boy * bir / 1.92f); onde.rotation = don * Quaternion.Euler(-6, 0, 0); ustaYer = yer + don * new Vector3(0, (alt - ch * .5f) * bir, UstaD); onde.position = ustaYer;
         }
 
@@ -55,7 +55,7 @@ namespace UcteUc
             if (gecis < 1) { gecis = Mathf.Min(1, gecis + dt / 1.1f); arkaM.SetFloat(iGecis, gecis * gecis * (3 - 2 * gecis)); if (gecis >= 1 && eski != null) { arkaM.SetTexture(iEski, resim); Destroy(eski); eski = null; } }
             selam -= dt; if (selam < -5.5f) selam = 2.2f; zipla = Mathf.Max(0, zipla - dt); float zz = zipla > 0 ? Mathf.Sin(zipla / .55f * Mathf.PI) : 0;
             kolT.localRotation = Quaternion.Euler(0, 0, Mathf.Lerp(-24 + Mathf.Sin(t * 1.3f) * 3 * s, 4 + Mathf.Sin(t * 9.5f) * 17 * Mathf.Max(s, .4f), Mathf.Clamp01(selam > 0 ? 1 : 0) * Mathf.Clamp01(selam * 4) * Mathf.Clamp01((2.4f - selam) * 5)));
-            onde.position = ustaYer + kamDon * new Vector3(0, zz * .22f * onde.localScale.y, 0); onde.rotation = kamDon * Quaternion.Euler(-6 + Mathf.Sin(t * 1.1f) * 1.2f * s, Mathf.Sin(t * .7f) * 4f * s, Mathf.Sin(t * 1.6f) * 1.6f * s);
+            onde.position = ustaYer + kamDon * new Vector3(0, zz * .13f * onde.localScale.y, 0); onde.rotation = kamDon * Quaternion.Euler(-6 + Mathf.Sin(t * 1.1f) * 1.2f * s, Mathf.Sin(t * .7f) * 4f * s, Mathf.Sin(t * 1.6f) * 1.6f * s);
             float n = 1 + Mathf.Sin(t * 2.1f) * .010f * s + zz * .05f; onde.GetChild(0).localScale = new Vector3(1 / Mathf.Sqrt(n), n, 1 / Mathf.Sqrt(n));
             // havada agir agir suzulen birkac isik zerresi (ustanin arkasinda)
             zerre -= dt; if (zerre < 0 && s > 0) { zerre = R(.9f, 1.6f); float D = 24, y = D * Mathf.Tan(Fov * .5f * Mathf.Deg2Rad); UUEfekt.At(kamYer + kamDon * new Vector3(R(-.42f, .42f) * y, R(-.25f, .55f) * y, D), kamDon * new Vector3(R(-.12f, .12f), R(.12f, .28f), 0), UUEfekt.Goz.Isik, R(.10f, .22f), R(.12f, .26f), R(4f, 6.5f), new Color(1f, .98f, .88f, .55f), 0, 0, 0, .35f); }

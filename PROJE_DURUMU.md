@@ -19,6 +19,10 @@
 - Kullanıcıda: TÜRKPATENT 9./41. sınıf kontrolü; `ucteuc-ios` deposu; GitHub secret'ları; Apple/Play/AdMob/Firebase/Meta kayıtları.
 
 ## Değişiklik günlüğü
+- **25 Ara 2026 01:35 (bulut, dal `uu3`)** — **Ana sayfa sakinleşti** (Serkan 00:58: "ana ekrandaki görsel çok göz yormuyor mu?"). 16 dükkânlı sokak kalktı; yerine bulunulan dükkânın iki tezgâhını gösteren flu ve aydınlık TEK resim + önde 3B Hayri Usta.
+  - Resimler: `Resources/Ev/arka_00..15.bytes` (JPG, 40 KB; dükkân değişince renk ve mallar değişir), üretici `tools/art3/uu_arka.py`. Çizen `Resources/Shader/UUArka.shader`; `Gor/UUEv.cs` baştan yazıldı (yeni dükkânda 1,1 sn'de erir, ustaya dokununca zıplar ve kalp uçar, havada birkaç ışık zerresi).
+  - Tezgâh örtüsü tek renk (`ab_tezgah.png`, `tools/art/arayuz/blok.py` `cizgi=False`); üstteki koyu gölge kalktı; logo uzun ekranda 24 birim aşağıda.
+  - Kullanılmayan modeller silindi: `dukkan_kapali, kemer, ip_fener, isaret, sepet_port`. Ana sayfa artık birkaç çizim; açılış ve pil için de hafif.
 - **25 Ara 2026 00:20 (bulut, dal `uu3`)** — **Arayüz baştan: "boyalı ahşap oyuncak"** (Serkan: "butonlarını, yerleşimini beğenmiyorum"). Lacivert tamamen kalktı.
   - **Düğme dili**: her düğme alttan ahşap yanı görünen boyalı blok (`Resources/Art/ab_*.png`; kaynak `tools/art/arayuz/`, OKU.txt). Kuran yardımcılar `UI/UUUI.cs`: `Btn/RoundButton` (4 dilim blok), `Parca`, `Bas` (basınca iner), `Topuz` (ayar), `Rozet`, `Kalin` (dış çizgili yazı), `Buyult`, `UUSerit`. Palet `Systems/UUArt.cs`.
   - **Ana sayfa** (`UI/UUHome.cs`): önde kırmızı-krem örtülü pazar tezgâhı (`TezgahY`), üstünde büyük OYNA bloğu (yanlarında Çırak/Bereket), önünde dükkân levhası (ilerleme + sandık) ve dört karo: Çarşı, Sepetler, Haftalık (kapalıysa kilitli), Günlük.
