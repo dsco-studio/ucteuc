@@ -8,7 +8,7 @@ namespace Vizir.EditorTools
     public static class VZSplashSetup
     {
         const string Logo = "Assets/Vizir/Marka/dsco_amblem.png";
-        const string Bg = "Assets/Vizir/Resources/Art/acilis_tam.png", BgYatay = "Assets/Vizir/Marka/acilis_yatay.png";   // uretim: tools/art3/vz_acilis.py
+        const string Bg = "Assets/Vizir/Resources/Art/acilis_tam.png", BgYatay = "Assets/Vizir/Resources/Art/acilis_yatay.png";   // uretim: tools/art3/vz_acilis.py
         static readonly Color Navy = new Color(0.75f, 0.89f, 0.96f);
 
         static Sprite AsSprite(string path, int max)

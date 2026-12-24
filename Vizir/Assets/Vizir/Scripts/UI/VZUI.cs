@@ -79,7 +79,7 @@ namespace Vizir
         public static Image Zemin(Transform ust, string ad)
         {
             var rt = Kutu(ust, "Zemin", Vector2.zero, Vector2.zero); Doldur(rt); var im = rt.gameObject.AddComponent<Image>(); im.sprite = VZArt.Get(ad); im.raycastTarget = false;
-            var f = rt.gameObject.AddComponent<AspectRatioFitter>(); f.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; f.aspectRatio = 1080f / 1920f; return im;
+            var f = rt.gameObject.AddComponent<AspectRatioFitter>(); f.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; f.aspectRatio = im.sprite != null ? im.sprite.rect.width / im.sprite.rect.height : 1080f / 1920f; return im;
         }
     }
 

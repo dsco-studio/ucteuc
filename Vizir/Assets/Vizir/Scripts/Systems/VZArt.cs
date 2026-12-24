@@ -18,6 +18,8 @@ namespace Vizir
             if (!cep.TryGetValue(ad, out var s)) { cep[ad] = s = Resources.Load<Sprite>("Art/" + ad); if (s == null) Debug.LogWarning("Vizir gorsel yok: " + ad); }
             return s;
         }
+        // bir kez gosterilen buyuk gorsel (acilis) bellekten atilir
+        public static void Birak(string ad) { if (!cep.TryGetValue(ad, out var s)) return; cep.Remove(ad); if (s != null && s.texture != null) Resources.UnloadAsset(s.texture); }
         static Font kalin, orta;
         public static Font Kalin => kalin != null ? kalin : kalin = Resources.Load<Font>("Fonts/Baloo2-ExtraBold");
         public static Font Orta => orta != null ? orta : orta = Resources.Load<Font>("Fonts/Baloo2-SemiBold");

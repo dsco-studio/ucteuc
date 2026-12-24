@@ -20,7 +20,7 @@ namespace Vizir.EditorTools
             foreach (var y in new[] { "Portrait", "PortraitUpsideDown", "LandscapeLeft", "LandscapeRight" }) pad.AddString("UIInterfaceOrientation" + y);
             pl.root.SetBoolean("UIRequiresFullScreen", false); pl.WriteToFile(pp);
 
-            const string tam = "Assets/Vizir/Resources/Art/acilis_tam.png", yatay = "Assets/Vizir/Marka/acilis_yatay.png"; int n = 0;
+            const string tam = "Assets/Vizir/Resources/Art/acilis_tam.png", yatay = "Assets/Vizir/Resources/Art/acilis_yatay.png"; int n = 0;
             foreach (var f in Directory.GetFiles(path, "LaunchScreen-*.png")) { string ad = Path.GetFileName(f); File.Copy(ad.Contains("Landscape") ? yatay : tam, f, true); n++; }
             Debug.Log("VZIosPencere: yonler + " + n + " acilis gorseli");
         }
