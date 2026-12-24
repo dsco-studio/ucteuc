@@ -116,7 +116,7 @@ namespace Vizir
             if (S.kapali[i] && joker) sus = null; bool alt = sus != null && !joker; if (aribu && alt) sus = null;
             var h = new VZGozHal { kapali = S.kapali[i], dolu = S.dolu[i] && !sec && !aribu, sonuk = !(secMod < 0 || Hedef(i)), sus = sus, susBoy = S.kapali[i] ? 1.2f : 1, susY = joker || S.kapali[i] ? 0 : -hucre * .195f, harf = joker || S.kapali[i] ? '\0' : S.harf[i] };
             h.tur = (byte)(S.kapali[i] ? 0 : q.hata ? 4 : sec ? 2 : aribu ? 1 : S.dolu[i] ? 0 : ipucu.Contains(i) ? 3 : 0);
-            h.harfBoy = aribu ? .56f : alt ? .52f : .68f; h.harfYer = aribu ? new Vector2(-hucre * .15f, -hucre * .12f) : new Vector2(0, alt ? hucre * .222f : hucre * .01f); h.harfRenk = sec ? hSec : aribu ? hAri : S.dolu[i] ? hBal : hKahve; T.Hal(i, h);
+            h.harfBoy = (aribu ? .57f : alt ? .54f : .72f) * (VZSave.buyuk ? 1.1f : 1); h.harfYer = aribu ? new Vector2(-hucre * .15f, -hucre * .12f) : new Vector2(0, alt ? hucre * .222f : hucre * .01f); h.harfRenk = sec ? hSec : aribu ? hAri : S.dolu[i] ? hBal : hKahve; T.Hal(i, h);
         }
         void HepsiniCiz() { for (int i = 0; i < goz.Length; i++) Ciz(i); }
 

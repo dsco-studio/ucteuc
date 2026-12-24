@@ -40,7 +40,7 @@ namespace Vizir
         {
             bool sec = yol.Contains(i) && yol.Count > 1, aribu = S.ari == i; var oz = S.ozel[i]; bool joker = S.harf[i] == '*'; string sus = joker ? "c_joker" : oz == VZOzel.Cicek ? (sonsuz ? "c_unutmabeni" : VZLevels.CicekOf(n)) : oz == VZOzel.Gonca ? "c_gonca" : oz == VZOzel.Zambak ? "c_zambak" : oz == VZOzel.Gece ? (S.GeceAcik ? "c_unutmabeni" : "c_gece0") : S.L.ozel[i] == VZOzel.Kovan ? "c_kovan" : null; if (S.kapali[i] && joker) sus = null; bool alt = sus != null && !joker; if (aribu && alt) sus = null;
             var h = new VZGozHal { kapali = S.kapali[i], dolu = S.dolu[i] && !sec && !aribu, sus = sus, susBoy = S.kapali[i] ? 1.2f : 1, susY = joker || S.kapali[i] ? 0 : -hucre * .195f, harf = joker || S.kapali[i] ? '\0' : S.harf[i] }; h.tur = (byte)(S.kapali[i] ? 0 : sec ? 2 : aribu ? 1 : 0);
-            h.harfBoy = aribu ? .56f : alt ? .52f : .68f; h.harfYer = aribu ? new Vector2(-hucre * .15f, -hucre * .12f) : new Vector2(0, alt ? hucre * .222f : hucre * .01f); h.harfRenk = sec ? hSec : aribu ? hAri : S.dolu[i] ? hBal : hKahve; T.Hal(i, h);
+            h.harfBoy = aribu ? .57f : alt ? .54f : .72f; h.harfYer = aribu ? new Vector2(-hucre * .15f, -hucre * .12f) : new Vector2(0, alt ? hucre * .222f : hucre * .01f); h.harfRenk = sec ? hSec : aribu ? hAri : S.dolu[i] ? hBal : hKahve; T.Hal(i, h);
         }
         static void Vizir() { var v = VZDunya.I.Vizir; float hc = T.HC, h = .5f; v.Olcek = .212f * hc; v.Hedef = T.Dunya(yer[S.ari] + new Vector2(hucre * .21f, hucre * .25f), T.KapakY) + new Vector3(0, h * hc, -h * hc * VZDunya.CE / VZDunya.SE); }
 
