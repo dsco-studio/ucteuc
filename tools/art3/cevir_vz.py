@@ -113,7 +113,7 @@ def yaz(AD,src,PR,CB,TX='',RT='Opaque',Q='Geometry',DUR='Cull [_Cull]',GOLGE=Non
     open(f'{CIK}/VZ{AD}.shader','w').write(SAB%dict(AD=AD,PR=PR,RT=RT,Q=Q,CB=CB,TX=tx,KS=ks,DUR=DUR,LMB=LMB,ON=on,F=f,VERT=vert,GP=GOL%dict(C=GOLGE,GV=gv) if GOLGE else ''))
 yaz('Nesne','nesne','uTon ("Ton", Color) = (1,1,1,1) _Isi ("Vurgu", Float) = 0 _Cull ("Yuz", Float) = 2','float4 uTon; float _Isi;',GOLGE='Off',sonek='cikti.rgb+=cikti.rgb*_Isi;',yer=RUZ,sisli=True)
 V4=lambda *a: (' '.join(f'{x} ("{x}", Vector) = (0,0,0,0)' for x in a),' '.join(f'float4 {x};' for x in a))
-p,c=V4('uBas','uKol','uYuz','uGov'); yaz('Ari','ari','uTon ("Ton", Color) = (1,1,1,1) '+p,'float4 uTon; '+c,DUR='Cull Back',GOLGE='Off')
+p,c=V4('uBas','uKol','uYuz','uGov'); yaz('Ari','ari','uTon ("Ton", Color) = (1,1,1,1) '+p,'float4 uTon; '+c,DUR='Cull Back',GOLGE='Off',sisli=True)
 p,c=V4('uKan'); yaz('Kanat','kanat','uTon ("Ton", Color) = (1,1,1,1) '+p,'float4 uTon; '+c,RT='Transparent',Q='Transparent',DUR='Blend SrcAlpha OneMinusSrcAlpha ZWrite Off Cull Off',GOLGE='Off',say=True)
 yaz('Cimen','cimen','uTon ("Ton", Color) = (1,1,1,1) uRenk1 ("Koyu", Color) = (0.27,0.56,0.16,1) uRenk2 ("Acik", Color) = (0.55,0.80,0.26,1) uRenk3 ("Leke", Color) = (0.80,0.93,0.45,1) uYol ("Yol", Color) = (0.90,0.78,0.55,1)','float4 uTon; float4 uRenk1; float4 uRenk2; float4 uRenk3; float4 uYol;',DUR='Cull Back',sisli=True)
 # petek gozu: goze ozel veriler uc noktada (dizi yok)

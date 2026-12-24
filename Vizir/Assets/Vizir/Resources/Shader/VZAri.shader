@@ -62,7 +62,7 @@ void sekil(inout float3 p, inout float3 n, float4 c, float4 e){
   float fr=lerp(0.04,1.0,gpow(f,5.0)); float3 Rr=reflect(-V,N); float3 o=ortam(Rr,lerp(0.75,0.0,par)); c+=o*lerp(float3(fr,fr,fr)*par*1.10,alb*(0.85+0.6*fr),met)*lerp(0.40,1.0,ao);
   c+=alb*f*f*kad*(uGok+gun*0.35)*ao*1.1; c=lerp(c,alb*(m==11?float3(2.6,1.7,0.7):float3(2.4,2.4,2.4)),isi);
   cikti=float4(c,1.0);
- return float4(bitir(cikti.rgb),1.0); }
+ cikti.rgb=sis(cikti.rgb,gir.vW); return float4(bitir(cikti.rgb),1.0); }
             ENDHLSL
         }
         Pass

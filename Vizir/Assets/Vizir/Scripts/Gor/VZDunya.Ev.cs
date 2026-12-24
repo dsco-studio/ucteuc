@@ -52,7 +52,7 @@ namespace Vizir
         Vector2 Kenar { get { var s = Screen.safeArea; float k = Tuval.y / Mathf.Max(1, Screen.height); return new Vector2((Screen.height - s.yMax) * k, s.yMin * k); } }
         void EvGoster()
         {
-            EvHazirla(); evK.gameObject.SetActive(true); Isik(EvT, false); Shader.SetGlobalVector(gS, new Vector4(42, .0125f, 0, 0)); Shader.SetGlobalVector(gSR, new Vector4(.70f, .86f, .93f, 1)); GunesYon(new Vector3(-.52f, .74f, -.46f)); KameraEv(); EvYerles();
+            EvHazirla(); evK.gameObject.SetActive(true); Isik(EvT, false); Shader.SetGlobalVector(gS, new Vector4(16, .043f, 0, 0)); Shader.SetGlobalVector(gSR, new Vector4(.84f, .94f, .92f, 1)); GunesYon(new Vector3(-.52f, .74f, -.46f)); KameraEv(); EvYerles();
             string iz = string.Join("", VZSave.ev) + "|" + Surum + "|" + VZSave.EnBolum / 20; if (iz != evIz) { evIz = iz; KoyuKur(); }
             for (int i = 0; i < evKoylu.Count; i++) if (evKoylu[i] != null) evKoylu[i].gameObject.SetActive(true);
         }
@@ -82,9 +82,9 @@ namespace Vizir
             // yamacin iki yani ve tepesi: agaclar
             foreach (var (z, px) in new[] { (11.5f, 1f), (15.8f, .98f), (20.5f, 1.02f), (25.8f, 1.05f), (32.5f, .98f), (32.8f, .55f), (33, .18f), (33, -.2f), (32.6f, -.58f), (12f, -1f), (16.2f, -1f), (20.8f, -1.02f), (26, -1.05f), (32.3f, -.98f) }) { float x = PxX(px * (yar - 40), z); string ad = R(0, 1) < .55f ? "agac_yesil" : R(0, 1) < .45f ? "agac_kiraz" : R(0, 1) < .5f ? "agac_ihlamur" : "agac_selvi"; yE.Ekle(ad, EvM(x, z, R(.95f, 1.2f), R(0, 360))); }
             for (float w = yar + 60; w < Tuval.x / 2 + 700 && Tuval.x > 1500; w += 190) for (int yon = -1; yon <= 1; yon += 2) { float z = R(9, 26); yE.Ekle(R(0, 1) < .6f ? "agac_yesil" : "agac_kiraz", EvM(PxX(yon * w, z), z, R(.95f, 1.25f), R(0, 360))); }
-            for (int i = 0, k = 0; i < 90 && k < 20; i++) { float z = R(7, 31), x = PxX(R(-yar, yar), z); if (!Bos(x, z, .5f)) continue; dolu.Add(new Vector3(x, 0, z)); k++; yE.Ekle(R(0, 1) < .5f ? "cali_yesil" : R(0, 1) < .5f ? "cali_acik" : "cali_koyu", EvM(x, z, R(.55f, .85f), R(0, 360))); }
-            for (int i = 0; i < 150; i++) { float z = R(-3, 30), x = PxX(R(-yar, yar), z); if (Mathf.Abs(x - YolX(z)) > .5f && !(Mathf.Abs(x - PxX(196, 0)) < 1.0f && z > -1.6f && z < 1.4f)) EvCicek("k_" + VZLevels.Cicek[(int)R(0, 14.9f)], x, z, R(.12f, .19f)); }
-            for (int i = 0; i < 230; i++) { float z = i < 150 ? R(-5, 7) : R(7, 24), x = PxX(R(-yar, yar), z); if (Mathf.Abs(x - YolX(z)) > .42f && !(Mathf.Abs(x - PxX(196, 0)) < .7f && Mathf.Abs(z) < .7f)) yE2.Ekle(i % 3 == 0 ? "ot2" : "ot", EvM(x, z, R(.55f, .95f), R(0, 360)), null, -1); }
+            for (int i = 0, k = 0; i < 90 && k < 9; i++) { float z = R(7, 31), x = PxX(R(-yar, yar), z); if (!Bos(x, z, .5f)) continue; dolu.Add(new Vector3(x, 0, z)); k++; yE.Ekle(R(0, 1) < .5f ? "cali_yesil" : R(0, 1) < .5f ? "cali_acik" : "cali_koyu", EvM(x, z, R(.55f, .85f), R(0, 360))); }
+            for (int i = 0; i < 46; i++) { float z = R(-3, 30), x = PxX(R(-yar, yar), z); if (Mathf.Abs(x - YolX(z)) > .5f && !(Mathf.Abs(x - PxX(196, 0)) < 1.0f && z > -1.6f && z < 1.4f)) EvCicek("k_" + VZLevels.Cicek[(int)R(0, 14.9f)], x, z, R(.12f, .19f)); }
+            for (int i = 0; i < 110; i++) { float z = i < 80 ? R(-5, 7) : R(7, 24), x = PxX(R(-yar, yar), z); if (Mathf.Abs(x - YolX(z)) > .42f && !(Mathf.Abs(x - PxX(196, 0)) < .7f && Mathf.Abs(z) < .7f)) yE2.Ekle(i % 3 == 0 ? "ot2" : "ot", EvM(x, z, R(.55f, .95f), R(0, 360)), null, -1); }
             // cit, kapi, kucuk esyalar
             for (int i = -4; i <= 4; i++) { float x = i * 2.45f + (i <= -1 ? -1.35f : i == 0 ? 1.05f : 1.05f), z = 5.6f; if (Mathf.Abs(x - YolX(z)) < 1.35f) continue; yE.Ekle("cit", EvM(x, z, .80f)); }
             foreach (float yon in new[] { -1f, 1f }) yE.Ekle("fener", EvM(YolX(5.4f) + yon * .78f, 5.4f, .72f, yon < 0 ? 180 : 0));
