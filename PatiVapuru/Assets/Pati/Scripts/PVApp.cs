@@ -44,13 +44,15 @@ namespace PatiVapuru
 
         IEnumerator Acilis()
         {
-            // acilis gorseli (Unity acilis ekraniyla ayni) uzerinden yumusak gecis
-            var ort = PVUI.Doldur(PVUI.Kutu(tuval, "Acilis", Vector2.zero, Vector2.zero)); PVUI.Zemin(ort, "acilis_tam"); var gr = PVUI.Grup(ort.gameObject);
+            // D&S acilis standardi (butun oyunlarda ayni): sistemin acilis resmi aynen durur, logo ust ortada belirir, sonra resim 0,45 sn'de solup hafifce buyur.
+            var kok = PVUI.Doldur(PVUI.Kutu(tuval, "Acilis", Vector2.zero, Vector2.zero)); var gr = PVUI.Grup(kok.gameObject); var ort = PVUI.Doldur(PVUI.Kutu(kok, "Resim", Vector2.zero, Vector2.zero)); PVUI.Zemin(ort, "acilis_tam");
+            var lo = PVUI.Img(kok, "logo_" + (PVSave.lang == "tr" ? "tr" : "en"), Vector2.zero, new Vector2(713, 368)).rectTransform; lo.localScale = Vector3.zero; bool sakin = PVSave.reduceMotion;
             yield return null; yield return null;
+            var R = kok.rect; float bo = Mathf.Min(1f, R.height * 0.5625f / 1080f); lo.anchoredPosition = new Vector2(0, R.height * 0.33f); StartCoroutine(PVAnim.Run(0.45f, t => { if (lo != null) lo.localScale = Vector3.one * bo * (sakin ? 1 : Mathf.LerpUnclamped(0.55f, 1f, PVAnim.OutBack(t, 1.6f))); }));
             _ = PVBolumler.Sayi; yield return null; foreach (var m in new[] { "kedi", "vapur4", "vapur6", "vapur8" }) PVModel.Al(m); yield return null;
             if (PVSave.level == 1 && !PVDebugTour.Sessiz) Oyna(1); else EvGoster();   // ilk acilista dogrudan ilk bolum
             yield return PVTime.Wait(0.5f);
-            yield return PVAnim.Run(0.35f, t => gr.alpha = 1 - t); Destroy(ort.gameObject);
+            yield return PVAnim.Run(0.45f, t => { gr.alpha = 1 - t; if (!sakin) ort.localScale = Vector3.one * (1 + 0.05f * t); }); Destroy(kok.gameObject);
             PVAds.Init(); PVStore.Init(); PVPush.Reschedule();
             if (PVDebugTour.VideoMode) StartCoroutine(PVDebugTour.VideoRun());
             else if (PVDebugTour.MagazaWanted) StartCoroutine(PVDebugTour.MagazaRun()); else if (PVDebugTour.Wanted) StartCoroutine(PVDebugTour.Run());
