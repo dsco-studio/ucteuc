@@ -39,10 +39,10 @@ namespace UcteUc
             UUUI.Place(bubble, new Vector2(0.5f, 0), new Vector2(0, 118), new Vector2(960, 200));
             var bsh = UUUI.Img(bubble, "Golge", UUArt.Shadow, new Color(0.08f, 0.03f, 0.01f, 0.45f));
             UUUI.Place(bsh.rectTransform, new Vector2(1, 0.5f), new Vector2(-350, -10), new Vector2(760, 230));
-            var bg = UUUI.Img(bubble, "Zemin", UUArt.Panel, Color.white);
+            var bg = UUUI.Img(bubble, "Zemin", UUArt.Get("ui_balon", 70f), Color.white);
             bg.pixelsPerUnitMultiplier = 1.8f;
             UUUI.Place(bg.rectTransform, new Vector2(1, 0.5f), new Vector2(-350, 0), new Vector2(700, 190));
-            var tail = UUUI.Img(bubble, "Kuyruk", UUArt.Px, new Color(0.118f, 0.141f, 0.349f, 1f));
+            var tail = UUUI.Img(bubble, "Kuyruk", UUArt.Px, UUColors.Hex("8A5426"));
             UUUI.Place(tail.rectTransform, new Vector2(1, 0.5f), new Vector2(-700, -8), new Vector2(44, 44));
             tail.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
             tail.transform.SetSiblingIndex(bg.transform.GetSiblingIndex());

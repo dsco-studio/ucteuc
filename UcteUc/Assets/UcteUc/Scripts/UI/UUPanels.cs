@@ -25,10 +25,10 @@ namespace UcteUc
             cardBg = UUUI.Panel(rt, "Kart", size);
             card = (RectTransform)cardBg.transform.parent;
             UUUI.Place(card, new Vector2(0.5f, 0.5f), new Vector2(0, 20), size);
-            // Ucte Uc pencere taci: kartin ustunde sogan kemer + nazar boncugu; kapatilabilir pencerelerde sag ustte kirmizi carpi
-            var kemer = UUUI.Img(card, "Kemer", UUArt.Get("ui_kemer"), Color.white);
-            UUUI.Place(kemer.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 62), new Vector2(420, 150));
-            kemer.transform.SetAsFirstSibling();
+            // 2.0: pencere dev bir karo (fildisi + bambu), ustunde dukkan tentesi; kapatilabilir pencerelerde sag ustte kirmizi carpi
+            var tente = UUUI.Img(cardBg.transform, "Tente", UUArt.Get("ui_tente"), Color.white);
+            UUUI.Place(tente.rectTransform, new Vector2(0.5f, 1), new Vector2(0, 32), new Vector2(size.x + 62, 164));
+            tente.transform.SetAsFirstSibling();
             if (dimClose)
             {
                 var x = UUUI.RoundButton(card, "Kapat", "close", 84, UUColors.Cream, UUColors.Ink, () => Close());
@@ -267,10 +267,10 @@ namespace UcteUc
             var row = UUUI.Rect(cardBg.transform, "UstaSatiri");
             UUUI.Place(row, new Vector2(0.5f, 1), new Vector2(0, y), new Vector2(720, 124));
             // konusma balonu: ince ceviz cerceveli parsomen + Ustaya bakan kuyruk
-            var tail = UUUI.Img(row, "Kuyruk", UUArt.Px, new Color(0.45f, 0.22f, 0.14f, 1f));
+            var tail = UUUI.Img(row, "Kuyruk", UUArt.Px, UUColors.Hex("8A5426"));
             UUUI.Place(tail.rectTransform, new Vector2(0, 0.5f), new Vector2(140, -6), new Vector2(30, 30));
             tail.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
-            var bub = UUUI.Img(row, "Balon", UUArt.Panel, Color.white);
+            var bub = UUUI.Img(row, "Balon", UUArt.Get("ui_balon", 70f), Color.white);
             bub.pixelsPerUnitMultiplier = 2.4f;
             UUUI.Place(bub.rectTransform, new Vector2(0, 0.5f), new Vector2(140, 0), new Vector2(580, 118), new Vector2(0, 0.5f));
             var tailIn = UUUI.Img(row, "KuyrukIc", UUArt.Px, new Color(1f, 0.965f, 0.89f, 1f));

@@ -83,7 +83,7 @@ namespace UcteUc
 
         int lastW, lastH; float lastU;
         public void FitCamera() => Layout();
-        void Layout()
+        void Layout(bool aninda = true)
         {
             kap = G != null ? G.capacity : 7; int maxX = 14, maxY = 16, maxZ = 4;
             if (G != null) { maxX = maxY = maxZ = 0; foreach (var t in G.tiles) { maxX = Mathf.Max(maxX, t.x + 2); maxY = Mathf.Max(maxY, t.y + 2); maxZ = Mathf.Max(maxZ, t.z); } }
@@ -99,7 +99,7 @@ namespace UcteUc
             ox = -maxX * .25f; rafO = slotW * .86f / (.95f * ts); yanO = rafO * .84f;
             for (int i = 0; i < 4; i++) { float b = UUDuzen.GucBoy * UUDuzen.PX, X = UUDuzen.GucX(i) * UUDuzen.PX, Y = -10 + UUDuzen.GucOrta * UUDuzen.PX; var w = UUDunya.Ekr(X, Y, Yuk * b); float mz = UUDunya.Derin(w) / Uz; gucO = b * mz / .95f; w = UUDunya.Ekr(X, Y, Yuk * gucO); w.y = 0; gucP[i] = w; }
             if (UUDunya.I != null && UUDunya.I.Sokak != null) UUDunya.I.Sokak.Yerlestir(maxX * .5f * ts, slotW, kap);
-            Retarget(); foreach (var v in views) if (v.where != Where.Gone && v.har == Har.Izle) { v.p = v.hedef; v.o = v.hedefO; }
+            Retarget(); if (aninda) foreach (var v in views) if (v.where != Where.Gone && v.har == Har.Izle) { v.p = v.hedef; v.o = v.hedefO; }
         }
         float ox;
 
@@ -182,7 +182,7 @@ namespace UcteUc
         public const int AltinAkce = 8;
         // memnun musteri raf ustune bir tepsi daha koyar: bu bolumde 8. yuva + bahsis
         void MusteriMemnun() { RafBuyut(); UUSave.coins += UUMusteri.Bahsis; UUSave.Save(); CoinGift?.Invoke(UUMusteri.Bahsis); if (UUDunya.I != null) UUDunya.I.Sokak.MusteriSevindi(); }
-        void RafBuyut() { G.SetCapacity(8); Layout(); rafPar = 1; UUEfekt.Pirilti(rafM + Vector3.up * .5f, UUModel.H("FFD75A"), 20, slotW * 3f); }
+        void RafBuyut() { G.SetCapacity(8); Layout(false); rafPar = 1; UUEfekt.Pirilti(rafM + Vector3.up * .5f, UUModel.H("FFD75A"), 20, slotW * 3f); }
 
         public const int SackLevel = 30;
 
@@ -249,8 +249,9 @@ namespace UcteUc
                 }
                 case Har.Karis:
                 {
-                    v.t += dt; float t = Mathf.Clamp01(v.t / v.T), s = Mathf.Sin(t * Mathf.PI), don = (Az ? 0 : 150f) * UUAnim.InOutCubic(t); var or = new Vector3(0, 0, (UUDunya.Ekr(0, (UUDuzen.KaroUst + UUDuzen.KaroAlt) * .5f)).z); var r = v.hedef - or; r.y = 0; r *= 1 - .52f * s; float a = (don - (t > .5f ? 150f * (Az ? 0 : 1) : 0)) * Mathf.Deg2Rad; if (t > .5f) a = (Az ? 0 : 150f) * Mathf.Deg2Rad * (UUAnim.InOutCubic(t) - 1f);
-                    var q = new Vector3(r.x * Mathf.Cos(a) - r.z * SE * Mathf.Sin(a), 0, (r.x * Mathf.Sin(a) + r.z * SE * Mathf.Cos(a)) / SE); v.p = or + q + new Vector3(0, v.hedef.y + v.yuk * s, 0); v.o = v.hedefO * (1 - .10f * s); v.eg = new Vector3(0, 0, 0); if (t >= 1) { v.har = Har.Izle; v.ezV = Az ? 0 : -6f; } break;
+                    // serginin ortasi cevresinde bir tam tur: once daralir ve yukselir, sonra yerine iner
+                    v.t += dt; float t = Mathf.Clamp01(v.t / v.T), s = Mathf.Sin(t * Mathf.PI), a = (Az ? 0 : Mathf.PI * 2) * UUAnim.InOutCubic(t); var or = UUDunya.Ekr(0, (UUDuzen.KaroUst + UUDuzen.KaroAlt) * .5f); float rx = v.hedef.x, rz = (v.hedef.z - or.z) * SE, k = 1 - .55f * s, c = Mathf.Cos(a), n = Mathf.Sin(a);
+                    v.p = new Vector3((rx * c - rz * n) * k, v.hedef.y + v.yuk * s, or.z + (rx * n + rz * c) * k / SE); v.o = v.hedefO * (1 - .12f * s); v.eg = Vector3.zero; if (t >= 1) { v.har = Har.Izle; v.p = v.hedef; v.ezV = Az ? 0 : -6f; } break;
                 }
             }
         }
@@ -441,7 +442,7 @@ namespace UcteUc
             {
                 mikP = orta + new Vector3(Mathf.Sin(t * 40f) * .035f, 0, 0); for (int k = 0; k < n; k++) { var v = views[m[k]]; float g = Mathf.Clamp01(t * 1.25f - k * .11f), e = g * g * (3 - 2 * g); var h = uc + new Vector3((k - (n - 1) * .5f) * slotW * .98f, 0, 0); var p = Vector3.Lerp(a[k], h, e); p.y += 1.1f * Mathf.Sin(g * Mathf.PI); p += Vector3.Cross(Vector3.up, h - a[k]).normalized * Mathf.Sin(g * Mathf.PI) * (k % 2 == 0 ? .7f : -.7f); v.p = p; v.o = Mathf.Lerp(o[k], rafO * 1.05f, e); v.eg = new Vector3(-10 * e, Mathf.Sin(g * Mathf.PI) * 22f, 0); }
             });
-            foreach (int i in m) views[i].hedef = uc + new Vector3(0, 0, 0); for (int k = 0; k < n; k++) views[m[k]].hedef = uc + new Vector3((k - (n - 1) * .5f) * slotW * .98f, 0, 0); StartCoroutine(MatchCo(m, won, kombo, false)); yield return UUTime.Wait(Az ? .1f : .26f);
+            for (int k = 0; k < n; k++) views[m[k]].hedef = uc + new Vector3((k - (n - 1) * .5f) * slotW * .98f, 0, 0); StartCoroutine(MatchCo(m, won, kombo, false)); yield return UUTime.Wait(Az ? .1f : .26f);
             var s0 = mikP; yield return UUAnim.Run(Az ? .08f : .22f, t => { mikP = Vector3.Lerp(s0, bas + new Vector3(-UUDuzen.VW * 1.6f, 0, 0), UUAnim.InCubic(t)); mikO = 1.35f * (1 - .3f * t); }); mikT = -1;
         }
 

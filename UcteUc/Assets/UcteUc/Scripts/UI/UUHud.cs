@@ -78,7 +78,7 @@ namespace UcteUc
             for (int i = 0; i < 4; i++)
             {
                 var rt = (RectTransform)btns[Guc[i]].transform; float b = UUDuzen.GucBoy; UUUI.Place(rt, new Vector2(0.5f, 0), new Vector2(UUDuzen.GucX(i), UUDuzen.GucOrta - alt), new Vector2(b + 12, b + 30));
-                UUUI.Place((RectTransform)rt.Find("Ad"), new Vector2(0.5f, 0.5f), new Vector2(0, -b * .5f - 2), new Vector2(b - 2, 44)); UUUI.Place((RectTransform)rt.Find("Sayac"), new Vector2(0.5f, 0.5f), new Vector2(b * .5f - 14, b * .5f - 6), ((RectTransform)rt.Find("Sayac")).sizeDelta);
+                UUUI.Place((RectTransform)rt.Find("Ad"), new Vector2(0.5f, 0.5f), new Vector2(0, -b * .5f - 4), new Vector2(Mathf.Min(b + 28, UUDuzen.GucX(1) - UUDuzen.GucX(0) - 14), 46)); UUUI.Place((RectTransform)rt.Find("Sayac"), new Vector2(0.5f, 0.5f), new Vector2(b * .5f - 14, b * .5f - 6), ((RectTransform)rt.Find("Sayac")).sizeDelta);
             }
         }
         void LateUpdate() { if (surum != UUDuzen.Surum) Yerles(); BalonYeri(); }
@@ -127,7 +127,7 @@ namespace UcteUc
         void Boost(int i, System.Action a)
         {
             string key = Guc[i]; var rt = UUUI.Rect(root, "Guc_" + key); var im = rt.gameObject.AddComponent<Image>(); im.color = new Color(1, 1, 1, 0); im.raycastTarget = true; var b = rt.gameObject.AddComponent<Button>(); b.targetGraphic = im; b.transition = Selectable.Transition.None; var nav = b.navigation; nav.mode = Navigation.Mode.None; b.navigation = nav; b.onClick.AddListener(() => a()); var bas = rt.gameObject.AddComponent<UUGucBas>(); bas.board = board; bas.i = i;
-            var ad = UUUI.Img(rt, "Ad", UUArt.Pill, UUColors.A(UUColors.Night, .94f)); var lab = UUUI.Txt(ad.transform, UULoc2.T("b." + key), 24, UUColors.Cream, true); lab.name = "Yazi"; UUUI.Stretch(lab.rectTransform, 10, 1, 10, 0); UUUI.Fit(lab, 13);
+            var ad = UUUI.Img(rt, "Ad", UUArt.Pill, UUColors.A(UUColors.Night, .94f)); var lab = UUUI.Txt(ad.transform, UULoc2.T("b." + key), 26, UUColors.Cream, true); lab.name = "Yazi"; UUUI.Stretch(lab.rectTransform, 10, 1, 10, 0); UUUI.Fit(lab, 15);
             var kenar = UUUI.Img(rt, "Sayac", UUArt.Pill, UUColors.Cream); kenar.rectTransform.sizeDelta = new Vector2(62, 58); var badge = UUUI.Img(kenar.transform, "Rozet", UUArt.Pill, UUColors.Green); UUUI.Stretch(badge.rectTransform, 5, 5, 5, 5); var t = UUUI.Txt(badge.transform, "0", 30, UUColors.Cream, true); UUUI.Stretch(t.rectTransform, 0, 2, 0, 0); t.horizontalOverflow = HorizontalWrapMode.Overflow; badges[key] = (badge, t, kenar); btns[key] = b;
         }
 
