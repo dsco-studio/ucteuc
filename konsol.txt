@@ -1,0 +1,2153 @@
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+
+    "memorysetup-bucket-allocator-granularity=16"
+
+    "memorysetup-bucket-allocator-bucket-count=8"
+
+    "memorysetup-bucket-allocator-block-size=4194304"
+
+    "memorysetup-bucket-allocator-block-count=1"
+
+    "memorysetup-main-allocator-block-size=16777216"
+
+    "memorysetup-thread-allocator-block-size=16777216"
+
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+
+    "memorysetup-cache-allocator-block-size=4194304"
+
+    "memorysetup-typetree-allocator-block-size=2097152"
+
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+
+    "memorysetup-profiler-bucket-allocator-block-size=4194304"
+
+    "memorysetup-profiler-bucket-allocator-block-count=1"
+
+    "memorysetup-profiler-allocator-block-size=16777216"
+
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+
+    "memorysetup-temp-allocator-size-main=4194304"
+
+    "memorysetup-job-temp-allocator-block-size=2097152"
+
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+
+    "memorysetup-temp-allocator-size-background-worker=32768"
+
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+
+CodeReloadManager initialized
+
+Input System module state changed to: Initialized.
+
+[Physics::Module] Initialized fallback backend.
+
+[Physics::Module] Id: 0xdecafbad
+
+Loading player data from data.unity3d
+
+Initialize engine version: 6000.6.12f1 (ab2f669eaf9f)
+
+[EntityIdStore] init: page-table path, blockCount=262144, entitiesPerBlock=1024, top-level=2097152 bytes, sizeof(Block)=16512 (lazily allocated per committed block)
+
+[Subsystems] Discovering subsystems at path UnitySubsystems
+
+Creating WebGL 2.0 context.
+Renderer: WebKit WebGL
+
+Vendor:   WebKit
+
+Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))
+
+GLES:     3
+
+ EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic NV_shader_noperspective_interpolation OES_texture_float_linear WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_NV_shader_noperspective_interpolation GL_OES_texture_float_linear GL_WEBGL_clip_cull_distance GL_WEBGL_co
+
+mpressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode
+
+OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1
+
+[Physics::Module] Selected backend (deferred post-plugins).
+
+[Physics::Module] Name: PhysX
+
+[Physics::Module] Id: 0xf2b8ea05
+
+[Physics::Module] SDK Version: 4.1.2
+
+[Physics::Module] Integration Version: 1.0.0
+
+[Physics::Module] Threading Mode: Single-Threaded
+
+Input System initialize...
+
+UnloadTime: 2.299999 ms
+
+Manual synchronization of Unity Application.persistentDataPath via JS_FileSystem_Sync() is deprecated and will be later removed in a future Unity version. The persistent data directory will be automatically synchronized instead on file modification. Pass config.autoSyncPersistentDataPath = true; to configuration in createUnityInstance() to opt in to the new behavior.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+EKRAN_CEK|tr_ana
+
+Audio context resumed after 89.604 seconds.
+BINME|tr|harita|Ayçiçeği Ovası <> Çayırlar|Liste/Gorunum/Icerik/Bolge4/Yazi
+
+EKRAN_CEK|tr_harita
+
+EKRAN_CEK|tr_bolge
+
+EKRAN_CEK|tr_petek
+
+EKRAN_CEK|tr_balci
+
+EKRAN_CEK|tr_ayarlar
+
+EKRAN_CEK|tr_nasil
+
+EKRAN_CEK|tr_sonsuzkart
+
+EKRAN_CEK|tr_odul
+
+EKRAN_CEK|tr_bilgi
+
+EKRAN_CEK|tr_reklamsiz
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|tr_oyun1
+
+EKRAN_CEK|tr_oyun12
+
+EKRAN_CEK|tr_oyun45
+
+EKRAN_CEK|tr_oyun56
+
+EKRAN_CEK|tr_oyun97
+
+EKRAN_CEK|tr_oyun150
+
+EKRAN_CEK|tr_mola
+
+EKRAN_CEK|tr_kaybettin
+
+EKRAN_CEK|tr_oyun320
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|tr_sonsuz
+
+EKRAN_CEK|tr_sonsuzson
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|tr_oyun81
+
+EKRAN_CEK|tr_oyun141
+
+EKRAN_CEK|tr_oyun165
+
+EKRAN_CEK|tr_mektup_oyun
+
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|tr_ana2
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+Trying to get length of sound which is not loaded yet.
+Trying to get metadata of sound which is not loaded.
+EKRAN_CEK|tr_mektup
+
+EKRAN_CEK|tr_ciy
+
+BINME|tr|koy|Süsle <> Ulaştığın her çayır köyüne yeni bir ev açar. Her ev sabah çiyine +3 bal ekler.|Gorunum/Icerik/Ev3/Dugme:Süsle/Yazi
+
+BINME|tr|koy|Ulaştığın her çayır köyüne yeni bir ev açar. Her ev sabah çiyine +3 bal ekler. <> 195|Pencereler/Koy/Guvenli/Bilgi/Yazi
+
+EKRAN_CEK|tr_koy
+
+EKRAN_CEK|tr_nisanlar
+
+EKRAN_CEK|tr_koy_alt
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Trying to get length of sound which is not loaded yet.
+Trying to get metadata of sound which is not loaded.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|tr_mektup_kazan
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+ORTA|tr|mektup_tamam|17|fx_isik + ic_mektup2 + ari_kralice + Yazi:Bugünün kelimesi
+
+EKRAN_CEK|tr_mektup_tamam
+
+EKRAN_CEK|tr_ciy_tamam
+
+EKRAN_CEK|tr_nasil
+
+EKRAN_CEK|tr_ogretici81
+
+EKRAN_CEK|tr_ogretici141
+
+EKRAN_CEK|tr_buyuk_ayar
+
+EKRAN_CEK|tr_buyuk_balci
+
+EKRAN_CEK|tr_buyuk_petek
+
+BINME|tr|buyuk_harita|Çayırlar <> Ayçiçeği Ovası|Harita/Kart/Ic/Serit/Yazi
+
+EKRAN_CEK|tr_buyuk_harita
+
+EKRAN_CEK|tr_buyuk_nisan
+
+EKRAN_CEK|tr_buyuk_mektup
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|tr_buyuk_oyun
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|tr_buyuk_son
+
+EKRAN_CEK|tr_ogretici
+
+EKRAN_CEK|tr_ogretici56
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|tr_rehber
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Trying to get length of sound which is not loaded yet.
+Trying to get metadata of sound which is not loaded.
+Trying to get length of sound which is not loaded yet.
+Trying to get metadata of sound which is not loaded.
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Trying to get length of sound which is not loaded yet.
+Trying to get metadata of sound which is not loaded.
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Trying to get length of sound which is not loaded yet.
+Trying to get metadata of sound which is not loaded.
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|tr_yarim34
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|tr_yarim74
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|tr_yarim131
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|tr_yarim140
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|en_ana
+
+EKRAN_CEK|en_harita
+
+EKRAN_CEK|en_bolge
+
+EKRAN_CEK|en_petek
+
+EKRAN_CEK|en_balci
+
+EKRAN_CEK|en_ayarlar
+
+EKRAN_CEK|en_nasil
+
+EKRAN_CEK|en_sonsuzkart
+
+EKRAN_CEK|en_odul
+
+EKRAN_CEK|en_bilgi
+
+EKRAN_CEK|en_reklamsiz
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|en_oyun1
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_oyun12
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_oyun45
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_oyun56
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_oyun97
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_oyun150
+
+ORTA|en|mola|13|Yazi:Music + Yazi:Sounds + Yazi:Vibration
+
+EKRAN_CEK|en_mola
+
+EKRAN_CEK|en_kaybettin
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_oyun320
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|en_sonsuz
+
+EKRAN_CEK|en_sonsuzson
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|en_oyun81
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_oyun141
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_oyun165
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_mektup_oyun
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|en_ana2
+
+EKRAN_CEK|en_mektup
+
+EKRAN_CEK|en_ciy
+
+BINME|en|koy|Every meadow you reach opens a new home. Each home adds +3 honey to your morning dew. <> Decorate|Pencereler/Koy/Guvenli/Bilgi/Yazi
+
+EKRAN_CEK|en_koy
+
+EKRAN_CEK|en_nisanlar
+
+EKRAN_CEK|en_koy_alt
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|en_mektup_kazan
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+ORTA|en|mektup_tamam|17|fx_isik + ic_mektup2 + ari_kralice + Yazi:Today's word
+
+EKRAN_CEK|en_mektup_tamam
+
+EKRAN_CEK|en_ciy_tamam
+
+EKRAN_CEK|en_nasil
+
+EKRAN_CEK|en_ogretici81
+
+EKRAN_CEK|en_ogretici141
+
+EKRAN_CEK|en_buyuk_ayar
+
+EKRAN_CEK|en_buyuk_balci
+
+EKRAN_CEK|en_buyuk_petek
+
+BINME|en|buyuk_harita|Sunflower Plain <> Meadows|Liste/Gorunum/Icerik/Bolge4/Yazi
+
+EKRAN_CEK|en_buyuk_harita
+
+EKRAN_CEK|en_buyuk_nisan
+
+EKRAN_CEK|en_buyuk_mektup
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|en_buyuk_oyun
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|en_buyuk_son
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|en_ogretici
+
+EKRAN_CEK|en_ogretici56
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|en_rehber
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_yarim34
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_yarim74
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_yarim131
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|en_yarim140
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|de_ana
+
+EKRAN_CEK|de_harita
+
+EKRAN_CEK|de_bolge
+
+EKRAN_CEK|de_petek
+
+EKRAN_CEK|de_balci
+
+EKRAN_CEK|de_ayarlar
+
+EKRAN_CEK|de_nasil
+
+EKRAN_CEK|de_sonsuzkart
+
+EKRAN_CEK|de_odul
+
+EKRAN_CEK|de_bilgi
+
+EKRAN_CEK|de_reklamsiz
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|de_oyun1
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_oyun12
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_oyun45
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_oyun56
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_oyun97
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_oyun150
+
+ORTA|de|mola|12|Yazi:Musik + Yazi:Töne + Yazi:Vibration
+
+EKRAN_CEK|de_mola
+
+EKRAN_CEK|de_kaybettin
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_oyun320
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|de_sonsuz
+
+EKRAN_CEK|de_sonsuzson
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|de_oyun81
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_oyun141
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_oyun165
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_mektup_oyun
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|de_ana2
+
+EKRAN_CEK|de_mektup
+
+EKRAN_CEK|de_ciy
+
+BINME|de|koy|Jede erreichte Wiese öffnet ein neues Haus. Jedes Haus bringt +3 Honig zum Morgentau. <> Schmücken|Pencereler/Koy/Guvenli/Bilgi/Yazi
+
+EKRAN_CEK|de_koy
+
+EKRAN_CEK|de_nisanlar
+
+EKRAN_CEK|de_koy_alt
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|de_mektup_kazan
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+ORTA|de|mektup_tamam|17|fx_isik + ic_mektup2 + ari_kralice + Yazi:Das Wort von heute
+
+EKRAN_CEK|de_mektup_tamam
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|de_ciy_tamam
+
+EKRAN_CEK|de_nasil
+
+EKRAN_CEK|de_ogretici81
+
+EKRAN_CEK|de_ogretici141
+
+EKRAN_CEK|de_buyuk_ayar
+
+EKRAN_CEK|de_buyuk_balci
+
+EKRAN_CEK|de_buyuk_petek
+
+EKRAN_CEK|de_buyuk_harita
+
+EKRAN_CEK|de_buyuk_nisan
+
+EKRAN_CEK|de_buyuk_mektup
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|de_buyuk_oyun
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|de_buyuk_son
+
+EKRAN_CEK|de_ogretici
+
+EKRAN_CEK|de_ogretici56
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|de_rehber
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_yarim34
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_yarim74
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_yarim131
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|de_yarim140
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|es_ana
+
+EKRAN_CEK|es_harita
+
+EKRAN_CEK|es_bolge
+
+EKRAN_CEK|es_petek
+
+EKRAN_CEK|es_balci
+
+EKRAN_CEK|es_ayarlar
+
+EKRAN_CEK|es_nasil
+
+EKRAN_CEK|es_sonsuzkart
+
+EKRAN_CEK|es_odul
+
+EKRAN_CEK|es_bilgi
+
+EKRAN_CEK|es_reklamsiz
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|es_oyun1
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_oyun12
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_oyun45
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_oyun56
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_oyun97
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_oyun150
+
+EKRAN_CEK|es_mola
+
+EKRAN_CEK|es_kaybettin
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_oyun320
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|es_sonsuz
+
+EKRAN_CEK|es_sonsuzson
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|es_oyun81
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_oyun141
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_oyun165
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_mektup_oyun
+
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|es_ana2
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|es_mektup
+
+EKRAN_CEK|es_ciy
+
+BINME|es|koy|Decorar <> Cada pradera que alcanzas abre una casa nueva. Cada casa suma +3 de miel a tu rocío.|Gorunum/Icerik/Ev3/Dugme:Decorar/Yazi
+
+BINME|es|koy|Cada pradera que alcanzas abre una casa nueva. Cada casa suma +3 de miel a tu rocío. <> 195|Pencereler/Koy/Guvenli/Bilgi/Yazi
+
+EKRAN_CEK|es_koy
+
+EKRAN_CEK|es_nisanlar
+
+EKRAN_CEK|es_koy_alt
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|es_mektup_kazan
+
+getFrequency() is not supported for compressed sound.
+ORTA|es|mektup_tamam|17|fx_isik + ic_mektup2 + ari_kralice + Yazi:La palabra de hoy
+
+EKRAN_CEK|es_mektup_tamam
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|es_ciy_tamam
+
+EKRAN_CEK|es_nasil
+
+EKRAN_CEK|es_ogretici81
+
+EKRAN_CEK|es_ogretici141
+
+EKRAN_CEK|es_buyuk_ayar
+
+EKRAN_CEK|es_buyuk_balci
+
+EKRAN_CEK|es_buyuk_petek
+
+EKRAN_CEK|es_buyuk_harita
+
+EKRAN_CEK|es_buyuk_nisan
+
+EKRAN_CEK|es_buyuk_mektup
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|es_buyuk_oyun
+
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|es_buyuk_son
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|es_ogretici
+
+EKRAN_CEK|es_ogretici56
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+getFrequency() is not supported for compressed sound.
+EKRAN_CEK|es_rehber
+
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+getFrequency() is not supported for compressed sound.
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_yarim34
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_yarim74
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_yarim131
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+Coroutine couldn't be started because the the game object 'Oyun' is inactive!
+
+EKRAN_CEK|es_yarim140
+
+TASMA_BITTI|15
+
