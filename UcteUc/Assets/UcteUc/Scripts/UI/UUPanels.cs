@@ -350,7 +350,7 @@ namespace UcteUc
         {
             var lbl = Body(UULoc.T("win.reward"), labelY, 46, 32);
             lbl.alignment = TextAnchor.MiddleCenter;
-            var row = UUUI.Img(cardBg.transform, "OdulSatiri", UUArt.Get("ui_plaque", 56f), Color.white, true);
+            var row = UUUI.Img(cardBg.transform, "OdulSatiri", UUArt.BlokYuz, UUColors.Hex("12958B"), true); row.pixelsPerUnitMultiplier = 1.6f;
             UUUI.Place(row.rectTransform, new Vector2(0.5f, 1), new Vector2(0, rowY), new Vector2(400, 136));
             var sg = UUUI.Icon(row.transform, "coin", new Vector2(96, 96), Color.white);
             UUUI.Place(sg.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-92, 4), new Vector2(96, 96));
@@ -730,9 +730,11 @@ namespace UcteUc
             float by = -(h - bottom) - 20;
             if (fromGame)
             {
-                var home = UUUI.Btn(cardBg.transform, "AnaSayfa", new Vector2(560, 120), UUColors.Tea, () => Close(() => UUGecis.Yap(() => UUApp.I.ShowHome())));
-                UUUI.Place((RectTransform)home.transform, new Vector2(0.5f, 1), new Vector2(0, by - 60), new Vector2(560, 120));
-                UUUI.Label(home, UULoc.T("set.home"), 42, UUColors.Cream);
+                // bastan baslatma 24 Ara'da ust cubuktan buraya tasindi: iki dugme yan yana
+                var bas = UUUI.Btn(cardBg.transform, "Bastan", new Vector2(384, 120), UUColors.Gold, () => Close(() => { if (!UUApp.I.Board.Won) UUApp.I.RestartLevel(); }));
+                UUUI.Place((RectTransform)bas.transform, new Vector2(0.5f, 1), new Vector2(-202, by - 60), new Vector2(384, 120)); UUUI.Fit(UUUI.Label(bas, UULoc2.T("oom.retry"), 38, UUColors.Ink), 20);
+                var home = UUUI.Btn(cardBg.transform, "AnaSayfa", new Vector2(384, 120), UUColors.Tea, () => Close(() => UUGecis.Yap(() => UUApp.I.ShowHome())));
+                UUUI.Place((RectTransform)home.transform, new Vector2(0.5f, 1), new Vector2(202, by - 60), new Vector2(384, 120)); UUUI.Fit(UUUI.Label(home, UULoc.T("set.home"), 38, UUColors.Cream), 20);
                 by -= 150;
             }
 

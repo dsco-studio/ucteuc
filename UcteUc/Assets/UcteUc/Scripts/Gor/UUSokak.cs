@@ -63,9 +63,9 @@ namespace UcteUc
             // tenteler: etek cizgisi HUD'un altina gelir
             float zT = UUDunya.Ekr(0, UUDuzen.EtekY, 1.52f).z + 1.32f; int n = Mathf.Max(3, Mathf.CeilToInt(vw * 1.12f / 3.55f)); if (n % 2 == 0) n++; for (int i = 0; i < n; i++) UUModel.Koy(kTente, "tente", new Vector3((i - (n - 1) / 2) * 3.55f, 0, zT), 0, 1, UUModel.Malzeme(UUModel.H(tm.t[i % 3])));
             var f0 = kFener.GetChild(0); var f1 = kFener.GetChild(1); float fo = UUDuzen.EtekY - UUDuzen.OrtuUst < 1.5f ? .74f : .92f, fx = vw * .5f - .52f * fo; f0.localPosition = UUDunya.Ekr(-fx, UUDuzen.EtekY - .30f * fo, 3.1f); f1.localPosition = UUDunya.Ekr(fx, UUDuzen.EtekY - .42f * fo, 3.1f); f0.localScale = f1.localScale = Vector3.one * fo;
-            // rafin altindaki serit: iki yanda dukkanin esyalari
-            float o = Mathf.Clamp(UUDuzen.EsyaBoy / 1.28f, .50f, 1.02f), y = UUDuzen.EsyaY - .10f; var ust = new[] { (0, -vw * .5f + .62f * o, .02f, 8f, 1f), (1, -vw * .5f + 1.62f * o, -.12f, 24f, .86f), (2, vw * .5f - .62f * o, .02f, -12f, 1f), (3, vw * .5f - 1.62f * o, -.12f, -30f, .86f) };
-            foreach (var (i, x, dy, a, k) in ust) Esya(tm.e[i], x, y + dy * o, a, o * k); if (vw > 11.5f) { Esya(tm.e[1], -vw * .5f + 2.7f * o, y - .05f, 50, o * .8f); Esya(tm.e[3], vw * .5f - 2.7f * o, y - .05f, -60, o * .8f); }
+            // rafin altindaki serit: iki yanda dukkanin esyalari (24 Ara'dan beri orada ahsap tezgah var: serit dar, esya cizilmez)
+            bool serit = UUDuzen.EsyaBoy > .30f; float o = serit ? Mathf.Clamp(UUDuzen.EsyaBoy / 1.28f, .50f, 1.02f) : 0f, y = UUDuzen.EsyaY - .10f; var ust = new[] { (0, -vw * .5f + .62f * o, .02f, 8f, 1f), (1, -vw * .5f + 1.62f * o, -.12f, 24f, .86f), (2, vw * .5f - .62f * o, .02f, -12f, 1f), (3, vw * .5f - 1.62f * o, -.12f, -30f, .86f) };
+            if (serit) foreach (var (i, x, dy, a, k) in ust) Esya(tm.e[i], x, y + dy * o, a, o * k); if (serit && vw > 11.5f) { Esya(tm.e[1], -vw * .5f + 2.7f * o, y - .05f, 50, o * .8f); Esya(tm.e[3], vw * .5f - 2.7f * o, y - .05f, -60, o * .8f); }
             // genis ekranda serginin iki yani da dolu olsun
             float yan = vw * .5f - (karoEn * .5f + 1.1f); if (yan > .75f) for (int s = -1; s <= 1; s += 2) for (int j = 0; j < 4; j++) { float yy = Mathf.Lerp(UUDuzen.OrtuAlt + 1.2f, UUDuzen.OrtuUst - .6f, j / 3f); Esya(tm.e[(j + (s > 0 ? 2 : 0)) % 4], s * (vw * .5f - yan * .52f), yy, s * (20 + j * 40), Mathf.Min(1.05f, yan * .85f)); }
         }

@@ -31,6 +31,14 @@ namespace UcteUc
             return s;
         }
 
+        // kenarlari farkli 9 dilim (sol, alt, sag, ust; piksel)
+        public static Sprite Get4(string name, Vector4 kenar)
+        {
+            string key = name + "|4|" + kenar; if (cache.TryGetValue(key, out var s) && s != null) return s;
+            var tex = Resources.Load<Texture2D>("Art/" + name); if (tex == null) { Debug.LogWarning("Ucte Uc: gorsel bulunamadi: Art/" + name); tex = Texture2D.whiteTexture; }
+            tex.wrapMode = TextureWrapMode.Clamp; s = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), PPU, 0, SpriteMeshType.FullRect, kenar); s.name = name; cache[key] = s; return s;
+        }
+
         // isiklandirmadan bagimsiz sprite malzemesi (2D isiklar oyunda kullanilmiyor)
         static Material spriteMat;
         public static Material SpriteMat
@@ -55,6 +63,9 @@ namespace UcteUc
 
         public static Sprite Round => Get("ui_round", 48f);
         public static Sprite Btn3D => Get("ui_btn", 60f);
+        // boyali ahsap blok (tools/art/arayuz): boyanabilir yuz + ahsap yan. Alt kenar dilimi yan kalinligi kadar genis.
+        public static Sprite BlokYuz => Get4("ab_yuz", new Vector4(60, 87, 60, 60));
+        public static Sprite BlokYan => Get4("ab_yan", new Vector4(90, 126, 90, 81));
         public static Sprite BtnCircle => Get("ui_btn_circle");
         public static Sprite Ring => Get("ui_ring");
         public static Sprite CardBg => Get("ui_card2", 60f);          // simetrik kart (eskisi ui_card yamuk 9 dilim veriyordu)
@@ -105,22 +116,22 @@ namespace UcteUc
         static Font Builtin() => Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
     }
 
-    // Renk paleti (arayuz) - Ucte Uc: lacivert / altin / krem, nar kirmizisi ve zumrut vurgu (21 Ara 2026; diger oyunlardan bagimsiz)
+    // Renk paleti (arayuz) - Ucte Uc 2.0: boyali ahsap oyuncak (krem, ahsap, logonun turkuazi, gunes sarisi, nar kirmizisi). Lacivert kalkti (Serkan 24 Ara 22:59).
     public static class UUColors
     {
         public static readonly Color Cream = Hex("FFF6E3");
         public static readonly Color CreamDark = Hex("EBD9B4");
-        public static readonly Color Ink = Hex("2A2146");
-        public static readonly Color InkSoft = Hex("6B6388");
+        public static readonly Color Ink = Hex("4A2614");
+        public static readonly Color InkSoft = Hex("8A6A50");
         public static readonly Color Tea = Hex("C8383E");
         public static readonly Color TeaDark = Hex("962632");
         public static readonly Color Gold = Hex("F2B43C");
         public static readonly Color GoldDark = Hex("B8801E");
         public static readonly Color Green = Hex("2EA068");
         public static readonly Color GreenDark = Hex("1E764C");
-        public static readonly Color Night = Hex("1B1F4B");
-        public static readonly Color NightPanel = Hex("2A2F6B");
-        public static readonly Color Wood = Hex("30387F");
+        public static readonly Color Night = Hex("0E5459");
+        public static readonly Color NightPanel = Hex("14767A");
+        public static readonly Color Wood = Hex("C08A4C");
 
         public static Color Hex(string hex)
         {

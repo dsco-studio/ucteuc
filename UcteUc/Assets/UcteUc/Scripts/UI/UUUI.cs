@@ -198,13 +198,23 @@ namespace UcteUc
         {
             var rt = Rect(parent, name);
             rt.sizeDelta = size;
-            if (shadow)
+            Image face; float kal = 0;
+            if (sprite == null && shadow && c.a > 0.5f)
             {
-                var sh = Img(rt, "Golge", sprite ?? UUArt.Btn3D, new Color(0.10f, 0.04f, 0.01f, 0.28f));
-                Stretch(sh.rectTransform, 2, -9, 2, 9);
+                // boyali ahsap blok: altta ahsap yan (boyanmaz), ustte renge boyanan yuz; iki parca ayni tuvalde cizildi
+                var yan = Img(rt, "Golge", UUArt.BlokYan, Color.white); Blok(yan, size.y, 20f);
+                face = Img(rt, "Yuz", UUArt.BlokYuz, c, true); kal = 18f / Blok(face, size.y, 0f);
             }
-            var face = Img(rt, "Yuz", sprite ?? UUArt.Btn3D, c, true);
-            Stretch(face.rectTransform);
+            else
+            {
+                if (shadow)
+                {
+                    var sh = Img(rt, "Golge", sprite ?? UUArt.Btn3D, new Color(0.10f, 0.04f, 0.01f, 0.28f));
+                    Stretch(sh.rectTransform, 2, -9, 2, 9);
+                }
+                face = Img(rt, "Yuz", sprite ?? UUArt.Btn3D, c, true);
+                Stretch(face.rectTransform);
+            }
             var b = rt.gameObject.AddComponent<Button>();
             b.targetGraphic = face;
             b.transition = Selectable.Transition.None;
@@ -215,8 +225,56 @@ namespace UcteUc
                 UUHaptics.Play(UUHaptics.Kind.Light);
                 onClick?.Invoke();
             });
-            rt.gameObject.AddComponent<UUPress>().Target = face.rectTransform;
+            var bas = rt.gameObject.AddComponent<UUPress>(); bas.Target = face.rectTransform; bas.Derin = kal * 0.75f;
             return b;
+        }
+
+        // 9 dilimli blogu kutusuna oturtur (yan parcanin cevresinde golge payi var, yuzunkinde yok); koseler alcak dugmede kuculur. Doner: kuculme orani.
+        static float Blok(Image im, float h, float pay)
+        {
+            float k = Mathf.Max(1f, 112f / Mathf.Max(40f, h)); im.pixelsPerUnitMultiplier = 1.5f * k; pay /= k;
+            Stretch(im.rectTransform, -pay, -pay * 1.3f, -pay, -pay * 0.7f); return k;
+        }
+
+        // hazir boyali parca (ab_*.png, yogunluk 1,5): boyu gorselden gelir
+        public static Image Parca(Transform parent, string name, string dosya, float olcek = 1f, bool isin = false)
+        {
+            var sp = UUArt.Get(dosya); var im = Img(parent, name, sp, Color.white, isin); im.rectTransform.sizeDelta = new Vector2(sp.texture.width, sp.texture.height) / 1.5f * olcek; return im;
+        }
+
+        // hazir parcayi dugme yapar: basinca parca asagi coker
+        public static Button Bas(RectTransform rt, Image yuz, Action onClick, float derin)
+        {
+            var b = rt.gameObject.AddComponent<Button>(); b.targetGraphic = yuz; b.transition = Selectable.Transition.None; var nav = b.navigation; nav.mode = Navigation.Mode.None; b.navigation = nav;
+            b.onClick.AddListener(() => { UUAudio.Tap(); UUHaptics.Play(UUHaptics.Kind.Light); onClick?.Invoke(); });
+            var bs = rt.gameObject.AddComponent<UUPress>(); bs.Target = yuz.rectTransform; bs.Derin = derin; return b;
+        }
+
+        // yuvarlak krem ahsap topuz (ayarlar)
+        public static Button Topuz(Transform parent, string name, string icon, Vector2 capa, Vector2 yer, Action onClick, float olcek = 1f)
+        {
+            var rt = Rect(parent, name); Place(rt, capa, yer, new Vector2(112, 118) * olcek); var yuz = Parca(rt, "Yuz", "ab_topuz", olcek, true); var b = Bas(rt, yuz, onClick, 6 * olcek);
+            var ic = Icon(yuz.transform, icon, new Vector2(66, 66) * olcek, Color.white); ic.rectTransform.anchoredPosition = new Vector2(0, 13) * olcek; return b;
+        }
+
+        // kucuk yuvarlak rozet: krem kenar, renkli ic, kalin sayi. Ilk cocuk renkli ic dairedir.
+        public static RectTransform Rozet(Transform parent, Vector2 yer, Color c, float r, out Text t)
+        {
+            var d = Img(parent, "Rozet", UUArt.Circle, UUColors.Cream); Place(d.rectTransform, new Vector2(0.5f, 0.5f), yer, new Vector2(2 * r + 8, 2 * r + 8));
+            var ic = Img(d.transform, "Ic", UUArt.Circle, c); Place(ic.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(2 * r - 1, 2 * r - 1));
+            t = Txt(d.transform, "", Mathf.RoundToInt(r * 1.18f), UUColors.Cream, true); Stretch(t.rectTransform, 2, 1, 2, 0); Fit(t, 14); return d.rectTransform;
+        }
+
+        // oyunun dilinde buyuk harf (Turkce ve Azerice'de i -> I noktali)
+        public static string Buyult(string s) { string l = UUSave.lang; if (l == "tr" || l == "az") s = s.Replace("i", "\u0130").Replace("\u0131", "I"); return s.ToUpperInvariant(); }
+
+        // yazinin cevresine kalin koyu kenar (oyuncak harf): Outline dort yone, golge asagi
+        public static Text Kalin(Text t, Color kenar, float en = 4f, float alt = 0f)
+        {
+            var o = t.gameObject.AddComponent<Outline>(); o.effectColor = kenar; o.effectDistance = new Vector2(en, -en); o.useGraphicAlpha = true;
+            var o2 = t.gameObject.AddComponent<Outline>(); o2.effectColor = kenar; o2.effectDistance = new Vector2(en * .4f, -en * .4f);
+            if (alt > 0) { var g = t.gameObject.AddComponent<Shadow>(); g.effectColor = kenar; g.effectDistance = new Vector2(0, -alt); }
+            return t;
         }
 
         // v2.0: tek/az satirlik etiket kutusuna sigmazsa yaziyi kucult (en az min punto). Kutu en az bir satir almali.
@@ -233,7 +291,7 @@ namespace UcteUc
         {
             var face = b.transform.Find("Yuz");
             var t = Txt(face, str, size, c, bold);
-            Stretch(t.rectTransform, 24, 12, 24, 0);       // alt 3B dudak payi
+            Stretch(t.rectTransform, 24, 16, 24, 0);       // alt 3B dudak payi
             var sh = t.gameObject.AddComponent<Shadow>();
             sh.effectColor = new Color(0, 0, 0, 0.22f);
             sh.effectDistance = new Vector2(0, -3);
@@ -250,20 +308,13 @@ namespace UcteUc
             return img;
         }
 
-        // ikon butonu: Ucte Uc'da yuvarlak degil, yumusak koseli "sabun kalibi" (turkuaz cerceveli)
+        // ikon dugmesi: yumusak koseli kucuk ahsap blok
         public static Button RoundButton(Transform parent, string name, string icon, float d, Color c, Color iconColor, Action onClick)
         {
-            var b = Btn(parent, name, new Vector2(d, d), c, onClick, UUArt.Round);
+            var b = Btn(parent, name, new Vector2(d, d), c, onClick);
             var face = b.transform.Find("Yuz");
-            float ppm = Mathf.Max(1f, 120f / d);
-            face.GetComponent<Image>().pixelsPerUnitMultiplier = ppm;
-            var shd = b.transform.Find("Golge");
-            if (shd != null) shd.GetComponent<Image>().pixelsPerUnitMultiplier = ppm;
-            var ring = Img(face, "Halka", UUArt.CardBorder, UUColors.A(UUColors.Wood, 0.9f));
-            ring.pixelsPerUnitMultiplier = 128f / Mathf.Max(60f, d);
-            Stretch(ring.rectTransform);
             var ic = Icon(face, icon, new Vector2(d * 0.62f, d * 0.62f), iconColor);
-            ic.rectTransform.anchoredPosition = new Vector2(0, d * 0.02f);
+            ic.rectTransform.anchoredPosition = new Vector2(0, d * 0.055f);      // blogun ust yuzunun ortasi
             return b;
         }
 
@@ -330,17 +381,25 @@ namespace UcteUc
         }
     }
 
+    // Genis serit resmi: ortasi hep kutunun ortasinda, olcegi sabit; kutu genisligi degisince doku yeniden hizalanir
+    public class UUSerit : MonoBehaviour
+    {
+        public float en = 1500; float w = -1;
+        void OnEnable() => w = -1;
+        void LateUpdate() { float g = ((RectTransform)transform).rect.width; if (Mathf.Abs(g - w) < 0.5f) return; w = g; GetComponent<RawImage>().uvRect = new Rect(0.5f - g / en * 0.5f, 0, g / en, 1); }
+    }
+
     // Basma animasyonu: bas -> kucul, birak -> esneyerek geri gel
     public class UUPress : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler
     {
-        public RectTransform Target;
-        float cur = 1f, goal = 1f, vel;
+        public RectTransform Target; public float Derin;      // Derin > 0: kuculmek yerine asagi coker (ahsap blok)
+        float cur = 1f, goal = 1f, vel; Vector2 yer; bool yerVar;
 
         public void OnPointerDown(PointerEventData e) => goal = 0.92f;
         public void OnPointerUp(PointerEventData e) => goal = 1f;
         public void OnPointerExit(PointerEventData e) => goal = 1f;
 
-        void OnDisable() { cur = goal = 1f; vel = 0; if (Target) Target.localScale = Vector3.one; }
+        void OnDisable() { cur = goal = 1f; vel = 0; if (Target) { Target.localScale = Vector3.one; if (yerVar) Target.anchoredPosition = yer; } }
 
         void Update()
         {
@@ -350,7 +409,8 @@ namespace UcteUc
             float dt = Mathf.Min(UUTime.Dt, 0.033f);
             vel += ((goal - cur) * k - vel * d) * dt;
             cur += vel * dt;
-            Target.localScale = new Vector3(cur, cur, 1f);
+            if (Derin > 0f) { if (!yerVar) { yer = Target.anchoredPosition; yerVar = true; } Target.anchoredPosition = yer + new Vector2(0, -Derin * Mathf.Clamp((1f - cur) / 0.08f, -0.25f, 1.05f)); }
+            else Target.localScale = new Vector3(cur, cur, 1f);
         }
     }
 

@@ -1,0 +1,4 @@
+2.0 arayuz parcalari (boyali ahsap oyuncak): yukseklik haritasindan isiklandirilarak cizilir, yapay zeka yok, 0 kredi.
+python3 uret.py -> ui/ab_*.png + Resources/Art. temel.py: isik/yansima (Cay ile ortak yontem, renkler bu oyuna ozgu). blok.py: blok, levha, tezgah. taslak.py: gercek kare uzerinde deneme.
+Yogunluk 1,5 (tezgahlar 1,0). Bloklarin cevresinde 26 birim golge payi var (ust 18, alt 34); ab_yuz'de pay yok.
+Calisma klasoru bulutta /home/claude/uu_ui (dok/ klasoru gerekir: gurultu.png, ortam.png).

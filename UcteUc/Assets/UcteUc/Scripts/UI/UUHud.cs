@@ -5,8 +5,8 @@ using UnityEngine.UI;
 
 namespace UcteUc
 {
-    // Oyun ici arayuz (2.0): ustte tentenin ustunde ayarlar / bastan / bolum plakasi / Akce; altta dunyadaki dort karo blogunun
-    // (Geri Al, Karistir, Miknatis, Yan Tezgah) dokunma alani, adi ve sayaci. Musterinin istegi sokaktaki bebekten cikan baloncuktadir.
+    // Oyun ici arayuz (2.0, 24 Ara 2026): ustte tenteden iple sarkan bolum tabelasi (zor bolumde kirmizi), solda ayarlar topuzu (bastan baslatma ayarlarda), sagda Akce;
+    // altta ahsap tezgah ve dort renkli blok (Geri Al, Karistir, Miknatis, Yan Tezgah). Musterinin istegi sokaktaki bebekten cikan baloncuktadir.
     public class UUHud : MonoBehaviour
     {
         public const int UndoPrice = 120, ShufflePrice = 160, MagnetPrice = 200, SidePrice = 180;
@@ -14,14 +14,14 @@ namespace UcteUc
         public const int HintCooldown = 12;
 
         UUBoard board;
-        RectTransform root, coinPill, setRt, basRt, plakaRt;
+        RectTransform root, coinPill, setRt, plakaRt, tezgahRt;
         Text levelText, coinText, hardText;
-        Image hardBadge;
+        Image hardBadge, plaka; readonly RectTransform[] ip = new RectTransform[2];
         CanvasGroup group;
         int shownCoins, surum = -1;
         Coroutine coinCo;
         static readonly string[] Guc = { "undo", "shuffle", "magnet", "side" };
-        readonly Dictionary<string, (Image badge, Text text, Image kenar)> badges = new Dictionary<string, (Image, Text, Image)>();
+        readonly Dictionary<string, (Image badge, Text text, Image kenar)> badges = new Dictionary<string, (Image, Text, Image)>(); static readonly string[] Blok = { "ab_geri", "ab_karistir", "ab_miknatis", "ab_yantez" };
         readonly Dictionary<string, Button> btns = new Dictionary<string, Button>();
 
         public RectTransform CoinTarget => coinPill;
@@ -38,27 +38,24 @@ namespace UcteUc
         void Build()
         {
             group = UUUI.Group(gameObject);
-            // ust: solda ayarlar + bastan, ortada bolum plakasi (altinda zor rozeti), sagda Akce
-            var set = UUUI.RoundButton(root, "Ayarlar", "settings", 96, UUColors.Cream, UUColors.Ink, () => UUApp.I.OpenSettings(true)); setRt = (RectTransform)set.transform;
-            var rs = UUUI.RoundButton(root, "Bastan", "restart", 82, UUColors.Cream, UUColors.TeaDark, () => { if (!board.Won) UUApp.I.RestartLevel(); }); basRt = (RectTransform)rs.transform;
+            // alt tezgah: raftan sonra baslar, ekranin altina tasar
+            tezgahRt = UUUI.Rect(root, "Tezgah"); tezgahRt.anchorMin = Vector2.zero; tezgahRt.anchorMax = new Vector2(1, 0); tezgahRt.pivot = new Vector2(0.5f, 1); tezgahRt.sizeDelta = new Vector2(0, 600);
+            var ti = tezgahRt.gameObject.AddComponent<RawImage>(); ti.texture = UUArt.Get("ab_tezgah2").texture; ti.raycastTarget = false; tezgahRt.gameObject.AddComponent<UUSerit>().en = 1440;
 
-            var plate = UUUI.Img(root, "BolumPlakasi", UUArt.Get("ui_plaque", 70f), Color.white); plakaRt = plate.rectTransform;
-            levelText = UUUI.Txt(plate.transform, "", 42, UUColors.Cream, true);
-            UUUI.Stretch(levelText.rectTransform, 44, 10, 44, 4);
-            UUUI.Fit(levelText, 24);
+            var set = UUUI.Topuz(root, "Ayarlar", "settings", new Vector2(0, 1), Vector2.zero, () => UUApp.I.OpenSettings(true)); setRt = (RectTransform)set.transform;
 
-            hardBadge = UUUI.Img(root, "ZorRozeti", UUArt.Pill, UUColors.Tea);
-            hardText = UUUI.Txt(hardBadge.transform, "", 26, UUColors.Cream, true);
+            for (int k = 0; k < 2; k++) { var c = UUUI.Img(root, "Ip", UUArt.Px, UUColors.Hex("8A5A30")); ip[k] = c.rectTransform; UUUI.Stretch(UUUI.Img(c.transform, "Isik", UUArt.Px, UUColors.Hex("D9A868")).rectTransform, 2, 0, 4, 0); }
+            plaka = UUUI.Parca(root, "BolumTabelasi", "ab_bolum"); plakaRt = plaka.rectTransform;
+            levelText = UUUI.Txt(plaka.transform, "", 54, UUColors.Cream, true); UUUI.Place(levelText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 17), new Vector2(392, 76)); UUUI.Fit(levelText, 24);
+
+            hardBadge = UUUI.Img(root, "ZorRozeti", UUArt.Pill, UUColors.Cream);
+            hardText = UUUI.Txt(hardBadge.transform, "", 30, UUColors.Tea, true);
             UUUI.Stretch(hardText.rectTransform, 0, 1, 0, 0);
             hardText.horizontalOverflow = HorizontalWrapMode.Overflow;
 
-            var coin = UUUI.Img(root, "Akce", UUArt.Pill, UUColors.A(UUColors.Night, 0.92f));
-            coinPill = coin.rectTransform;
-            UUUI.Stretch(UUUI.Img(coin.transform, "Cerceve", UUArt.PillBorder, UUColors.A(UUColors.Gold, 0.9f)).rectTransform);
-            var ci = UUUI.Icon(coin.transform, "coin", new Vector2(70, 70), Color.white);
-            UUUI.Place(ci.rectTransform, new Vector2(0, 0.5f), new Vector2(40, 0), new Vector2(70, 70));
-            coinText = UUUI.Txt(coin.transform, "0", 40, UUColors.Cream, true);
-            UUUI.Stretch(coinText.rectTransform, 76, 2, 14, 0);
+            coinPill = UUUI.Parca(root, "Akce", "ab_hap").rectTransform;
+            var ci = UUUI.Icon(coinPill, "coin", new Vector2(82, 82), Color.white); ci.rectTransform.anchoredPosition = new Vector2(-86, 8);
+            coinText = UUUI.Txt(coinPill, "0", 42, UUColors.Ink, true); UUUI.Place(coinText.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(26, 9), new Vector2(132, 60)); UUUI.Fit(coinText, 22);
 
             Boost(0, () => Use("undo", UndoPrice, () => UUSave.bUndo, v => UUSave.bUndo = v, () => board.UseUndo()));
             Boost(1, () => Use("shuffle", ShufflePrice, () => UUSave.bStrainer, v => UUSave.bStrainer = v, () => board.UseShuffle()));
@@ -72,14 +69,13 @@ namespace UcteUc
         // yerler dunyayla ayni olcuden gelir (UUDuzen); ekran ya da raf degisince yenilenir
         void Yerles()
         {
-            surum = UUDuzen.Surum; float ust = UUKenar.Ust * UUDuzen.CH, alt = UUKenar.Alt * UUDuzen.CH, y = -(UUDuzen.HudY - ust);
-            UUUI.Place(setRt, new Vector2(0, 1), new Vector2(76, y), new Vector2(96, 96)); UUUI.Place(basRt, new Vector2(0, 1), new Vector2(180, y), new Vector2(82, 82)); UUUI.Place(plakaRt, new Vector2(0.5f, 1), new Vector2(0, y - 2), new Vector2(380, 116));
-            UUUI.Place(hardBadge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y - 76), new Vector2(hardBadge.rectTransform.sizeDelta.x, 42)); UUUI.Place(coinPill, new Vector2(1, 1), new Vector2(-132, y), new Vector2(224, 84));
-            for (int i = 0; i < 4; i++)
-            {
-                var rt = (RectTransform)btns[Guc[i]].transform; float b = UUDuzen.GucBoy; UUUI.Place(rt, new Vector2(0.5f, 0), new Vector2(UUDuzen.GucX(i), UUDuzen.GucOrta - alt), new Vector2(b + 12, b + 30));
-                UUUI.Place((RectTransform)rt.Find("Ad"), new Vector2(0.5f, 0.5f), new Vector2(0, -b * .5f - 4), new Vector2(Mathf.Min(b + 28, UUDuzen.GucX(1) - UUDuzen.GucX(0) - 14), 46)); UUUI.Place((RectTransform)rt.Find("Sayac"), new Vector2(0.5f, 0.5f), new Vector2(b * .5f - 14, b * .5f - 6), ((RectTransform)rt.Find("Sayac")).sizeDelta);
-            }
+            surum = UUDuzen.Surum; float ust = UUKenar.Ust * UUDuzen.CH, alt = UUKenar.Alt * UUDuzen.CH, y = -(UUDuzen.HudY - ust), o = UUDuzen.CH < 2050 ? 0.88f : 1f;
+            setRt.anchoredPosition = new Vector2(84, y - 6); setRt.localScale = Vector3.one * o; coinPill.anchorMin = coinPill.anchorMax = new Vector2(1, 1); coinPill.anchoredPosition = new Vector2(-140, y - 8); coinPill.localScale = Vector3.one * o;
+            plakaRt.anchorMin = plakaRt.anchorMax = new Vector2(0.5f, 1); plakaRt.anchoredPosition = new Vector2(0, y - 6); plakaRt.localScale = Vector3.one * o;
+            for (int k = 0; k < 2; k++) UUUI.Place(ip[k], new Vector2(0.5f, 1), new Vector2(k == 0 ? -140 : 140, ust + 6), new Vector2(10, ust + 6 - y - 40 * o), new Vector2(0.5f, 1));
+            UUUI.Place(hardBadge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y - 72 * o), new Vector2(hardBadge.rectTransform.sizeDelta.x, 46)); hardBadge.rectTransform.localScale = Vector3.one * o;
+            tezgahRt.anchoredPosition = new Vector2(0, UUDuzen.TezgahUst - alt + 40);
+            for (int i = 0; i < 4; i++) { var rt = (RectTransform)btns[Guc[i]].transform; rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0); rt.anchoredPosition = new Vector2(UUDuzen.GucX(i), UUDuzen.GucOrta - alt); rt.localScale = Vector3.one * (UUDuzen.GucBoy / 206f); }
         }
         void LateUpdate() { if (surum != UUDuzen.Surum) Yerles(); BalonYeri(); }
 
@@ -123,12 +119,14 @@ namespace UcteUc
             yield return UUTime.Wait(bekle); if (k == null || m.hal == UUMusteri.Hal.Bekliyor || board.Musteri != m) yield break; UUDunya.I.Sokak.MusteriGitti(); yield return UUAnim.Run(0.3f, t => { if (g != null) g.alpha = 1 - t; }); if (k != null) k.gameObject.SetActive(false);
         }
 
-        // dunyadaki karo blogunun ustune: gorunmez dugme + ad + sayac
+        // renkli ahsap blok: simge ustte, adi altinda, kosede sayac (stok bitince fiyat)
         void Boost(int i, System.Action a)
         {
-            string key = Guc[i]; var rt = UUUI.Rect(root, "Guc_" + key); var im = rt.gameObject.AddComponent<Image>(); im.color = new Color(1, 1, 1, 0); im.raycastTarget = true; var b = rt.gameObject.AddComponent<Button>(); b.targetGraphic = im; b.transition = Selectable.Transition.None; var nav = b.navigation; nav.mode = Navigation.Mode.None; b.navigation = nav; b.onClick.AddListener(() => a()); var bas = rt.gameObject.AddComponent<UUGucBas>(); bas.board = board; bas.i = i;
-            var ad = UUUI.Img(rt, "Ad", UUArt.Pill, UUColors.A(UUColors.Night, .94f)); var lab = UUUI.Txt(ad.transform, UULoc2.T("b." + key), 26, UUColors.Cream, true); lab.name = "Yazi"; UUUI.Stretch(lab.rectTransform, 10, 1, 10, 0); UUUI.Fit(lab, 15);
-            var kenar = UUUI.Img(rt, "Sayac", UUArt.Pill, UUColors.Cream); kenar.rectTransform.sizeDelta = new Vector2(62, 58); var badge = UUUI.Img(kenar.transform, "Rozet", UUArt.Pill, UUColors.Green); UUUI.Stretch(badge.rectTransform, 5, 5, 5, 5); var t = UUUI.Txt(badge.transform, "0", 30, UUColors.Cream, true); UUUI.Stretch(t.rectTransform, 0, 2, 0, 0); t.horizontalOverflow = HorizontalWrapMode.Overflow; badges[key] = (badge, t, kenar); btns[key] = b;
+            string key = Guc[i]; var rt = UUUI.Rect(root, "Guc_" + key); rt.sizeDelta = new Vector2(216, 232); var yuz = UUUI.Parca(rt, "Yuz", Blok[i], 1f, true); var b = UUUI.Bas(rt, yuz, () => a(), 10);
+            var ic = UUUI.Icon(yuz.transform, key, new Vector2(138, 138), Color.white); ic.rectTransform.anchoredPosition = new Vector2(0, 38);
+            var lab = UUUI.Txt(yuz.transform, UULoc2.T("b." + key), 33, UUColors.Cream, true); lab.name = "Ad"; UUUI.Place(lab.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, -53), new Vector2(194, 48)); UUUI.Fit(lab, 16); UUUI.Kalin(lab, UUColors.Hex("4A2614"), 3.5f);
+            var kenar = UUUI.Img(yuz.transform, "Sayac", UUArt.Pill, UUColors.Cream); UUUI.Place(kenar.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(92, 104), new Vector2(68, 68)); var badge = UUUI.Img(kenar.transform, "Rozet", UUArt.Pill, UUColors.Tea); UUUI.Stretch(badge.rectTransform, 5, 5, 5, 5);
+            var t = UUUI.Txt(badge.transform, "0", 35, UUColors.Cream, true); UUUI.Stretch(t.rectTransform, 0, 2, 0, 0); badges[key] = (badge, t, kenar); btns[key] = b;
         }
 
         // stokta varsa kullan; yoksa Akce ile al ve kullan; Akce de yoksa Carsi'yi ac
@@ -140,7 +138,7 @@ namespace UcteUc
             if (!act()) { UUAudio.Error(); return; }
             if (owned) set(get() - 1); else { UUSave.coins -= price; AnimateCoinsTo(UUSave.coins); }
             UUSave.Save();
-            board.GucZipla(System.Array.IndexOf(Guc, key)); UUHaptics.Play(UUHaptics.Kind.Light);
+            StartCoroutine(UUAnim.Punch((RectTransform)btns[key].transform.Find("Yuz"), 0.12f, 0.35f));
             Refresh();
         }
 
@@ -148,7 +146,7 @@ namespace UcteUc
 
         public void RefreshTexts()
         {
-            foreach (var kv in btns) { var y = kv.Value.transform.Find("Ad/Yazi"); if (y) y.GetComponent<Text>().text = UULoc2.T("b." + kv.Key); }
+            foreach (var kv in btns) { var y = kv.Value.transform.Find("Yuz/Ad"); if (y) y.GetComponent<Text>().text = UULoc2.T("b." + kv.Key); }
             Refresh();
         }
 
@@ -157,10 +155,9 @@ namespace UcteUc
             if (board.Def == null || board.G == null) return; MusteriGuncelle();
             levelText.text = UULevels.Title(board.Def, board.LevelNumber);
             bool hard = UULevels.IsHard(board.Def);
-            hardBadge.gameObject.SetActive(hard);
+            hardBadge.gameObject.SetActive(hard); plaka.sprite = UUArt.Get(hard ? "ab_bolum_zor" : "ab_bolum");
             hardText.text = UULevels.IsVeryHard(board.Def) ? UULoc2.T("hud.vhard") : UULoc.T("hud.hard");
-            hardBadge.color = UULevels.IsVeryHard(board.Def) ? UUColors.TeaDark : UUColors.Tea;
-            hardBadge.rectTransform.sizeDelta = new Vector2(Mathf.Max(150, hardText.preferredWidth + 40), 42);
+            hardBadge.rectTransform.sizeDelta = new Vector2(Mathf.Max(150, hardText.preferredWidth + 48), 46);
             if (coinCo == null) { shownCoins = UUSave.coins; coinText.text = shownCoins.ToString(); }
             SetBadge("undo", UUSave.bUndo, UndoPrice, 2);
             SetBadge("shuffle", UUSave.bStrainer, ShufflePrice, 3);
@@ -172,12 +169,12 @@ namespace UcteUc
         void SetBadge(string key, int n, int price, int unlock)
         {
             bool open = board.IsDaily || board.LevelNumber >= unlock || UUSave.level >= unlock;
-            bool gor = open && !board.TutorialMode; btns[key].gameObject.SetActive(gor); board.GucVar[System.Array.IndexOf(Guc, key)] = gor;
+            bool gor = open && !board.TutorialMode; btns[key].gameObject.SetActive(gor);
             var (badge, text, kenar) = badges[key];
             text.text = n > 0 ? n.ToString() : price.ToString();
-            badge.color = n > 0 ? UUColors.Green : UUColors.Gold;
+            badge.color = n > 0 ? UUColors.Tea : UUColors.Gold;
             text.color = n > 0 ? UUColors.Cream : UUColors.Ink;
-            kenar.rectTransform.sizeDelta = new Vector2(Mathf.Max(62, text.preferredWidth + 34), 58);
+            float en = Mathf.Max(68, text.preferredWidth + 40); kenar.rectTransform.sizeDelta = new Vector2(en, 68); kenar.rectTransform.anchoredPosition = new Vector2(92 - (en - 68) * 0.5f, 104);
         }
 
         public void AnimateCoinsTo(int target, float delay = 0f)
@@ -217,16 +214,5 @@ namespace UcteUc
             float from = group.alpha;
             yield return UUAnim.Run(0.25f, t => group.alpha = Mathf.Lerp(from, a, t));
         }
-    }
-
-    // guclendirici karosuna basinca blok hafifce coker
-    public class UUGucBas : MonoBehaviour, UnityEngine.EventSystems.IPointerDownHandler, UnityEngine.EventSystems.IPointerUpHandler, UnityEngine.EventSystems.IPointerExitHandler
-    {
-        public UUBoard board; public int i; float hedef;
-        public void OnPointerDown(UnityEngine.EventSystems.PointerEventData e) => hedef = 1;
-        public void OnPointerUp(UnityEngine.EventSystems.PointerEventData e) => hedef = 0;
-        public void OnPointerExit(UnityEngine.EventSystems.PointerEventData e) => hedef = 0;
-        void OnDisable() { hedef = 0; if (board != null) board.GucBas[i] = 0; }
-        void Update() { if (board != null) board.GucBas[i] = Mathf.MoveTowards(board.GucBas[i], hedef, UUTime.Dt * 9); }
     }
 }
