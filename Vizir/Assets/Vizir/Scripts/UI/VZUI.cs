@@ -90,7 +90,7 @@ namespace Vizir
         public static VZPencere Ac(string ad, Vector2 boy, string baslik, bool kapat, float y = 0)
         {
             var rt = VZUI.Kutu(VZApp.I.ModalRoot, ad, Vector2.zero, Vector2.zero); VZUI.Doldur(rt); var p = rt.gameObject.AddComponent<VZPencere>();
-            var kar = VZUI.Img(rt, "px", Vector2.zero, Vector2.zero, VZRenk.H("1D2A12", 0.62f), null, true); VZUI.Doldur(kar.rectTransform, -400, -400, -400, -400); kar.name = "Karartma";
+            var kar = VZUI.Img(rt, "px", Vector2.zero, Vector2.zero, VZRenk.H("1D2A12", 0.62f), null, true); VZUI.Doldur(kar.rectTransform, -2400, -600, -2400, -600); kar.name = "Karartma";
             kar.gameObject.AddComponent<Button>().onClick.AddListener(() => { if (p.disKapat) p.Kapat(); });
             p.kart = VZUI.Kutu(rt, "Kart", new Vector2(0, y), boy);
             var go = VZUI.Img(p.kart, "ui_golge", new Vector2(0, -22), boy + new Vector2(90, 90), new Color(1, 1, 1, 0.45f)); go.name = "Golge";

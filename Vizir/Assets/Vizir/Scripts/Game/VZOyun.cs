@@ -50,7 +50,7 @@ namespace Vizir
                 madalya = new Image[3]; for (int i = 0; i < 3; i++) madalya[i] = VZUI.Ikon(d.transform, "ic_yildiz", 60, new Vector2(x3 + (i - 1) * 62, 3));
                 if (mektup)
                 {   // yildiz yerine gizli kelimenin harf sayisi; harfler durum levhasinin altinda ayri levhada
-                    foreach (var m in madalya) m.gameObject.SetActive(false); VZUI.Ikon(d.transform, "ic_mektup", 80, new Vector2(x3 - 58, 3)); VZUI.Sigdir(VZUI.Txt(d.transform, Gizli.Length + "", 54, VZRenk.Kahve, new Vector2(x3 + 16, 4), new Vector2(70, 80)), 30); VZUI.Ikon(d.transform, "hex_bal", 46, new Vector2(x3 + 66, 3));
+                    foreach (var m in madalya) m.gameObject.SetActive(false); VZUI.Ikon(d.transform, "ic_mektup", 72, new Vector2(x3 - (kv ? 30 : 58), 3)); VZUI.Sigdir(VZUI.Txt(d.transform, Gizli.Length + "", 54, VZRenk.Kahve, new Vector2(x3 + (kv ? 36 : 16), 4), new Vector2(60, 80)), 30); VZUI.Ikon(d.transform, "hex_bal", 44, new Vector2(x3 + (kv ? 84 : 64), 3));
                     gizliAcik = new bool[Gizli.Length]; gizliAcik[0] = true; gizliK = VZUI.Img(g, "ui_durum", new Vector2(0, -312), new Vector2(Mathf.Min(900, Gizli.Length * 92 + 70), 112), null, VZUI.Ust).rectTransform; gizliK.name = "GizliKelime"; GizliCiz();
                 }
             }

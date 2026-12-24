@@ -34,7 +34,7 @@ namespace Vizir
             var cam = Camera.main; if (cam == null) cam = new GameObject("Kamera", typeof(Camera)) { tag = "MainCamera" }.GetComponent<Camera>();
             var cg = new GameObject("Tuval", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster)); cg.transform.SetParent(transform);
             var c = cg.GetComponent<Canvas>(); Tuval = c; c.renderMode = RenderMode.ScreenSpaceOverlay; var sc = cg.GetComponent<CanvasScaler>(); sc.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize; sc.referenceResolution = new Vector2(1080, 1920); sc.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            tuval = (RectTransform)cg.transform; sutun = VZSutunAlan.Kur(tuval); VZPerde.Kur(tuval);   // genis pencerede oyun ortadaki sutunda kalir
+            tuval = (RectTransform)cg.transform; sutun = VZSutunAlan.Kur(tuval);   // genis pencerede arayuz ortadaki sutunda kalir; 3B bahce iki yana uzanir (perde gerekmez)
             VZDunya.Kur(transform, cam);
             var es = new GameObject("OlaySistemi", typeof(EventSystem), typeof(InputSystemUIInputModule)); es.transform.SetParent(transform);
             es.GetComponent<EventSystem>().pixelDragThreshold = 4;

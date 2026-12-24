@@ -118,14 +118,15 @@ p,c=V4('uKan'); yaz('Kanat','kanat','uTon ("Ton", Color) = (1,1,1,1) '+p,'float4
 yaz('Cimen','cimen','uTon ("Ton", Color) = (1,1,1,1) uRenk1 ("Koyu", Color) = (0.27,0.56,0.16,1) uRenk2 ("Acik", Color) = (0.55,0.80,0.26,1) uRenk3 ("Leke", Color) = (0.80,0.93,0.45,1) uYol ("Yol", Color) = (0.90,0.78,0.55,1)','float4 uTon; float4 uRenk1; float4 uRenk2; float4 uRenk3; float4 uYol;',DUR='Cull Back',sisli=True)
 # petek gozu: goze ozel veriler uc noktada (dizi yok)
 GG='struct GirisG { float3 p : POSITION; float3 n : NORMAL; float4 c : COLOR; float4 e : TEXCOORD0; float4 t : TEXCOORD1; float4 d : TEXCOORD2; float2 l : TEXCOORD3; };\n        struct V2G { float4 h : SV_POSITION; float3 vW : TEXCOORD0; float3 vN : TEXCOORD1; float2 vL : TEXCOORD2; float4 vC : COLOR0; float4 vE : TEXCOORD4; float4 vT : TEXCOORD5; float4 vD : TEXCOORD6; };'
-s,ks=oku('goz'); ks='float sekilY(float2 l, float4 uT, float4 uD){ float r=length(l); float s=1.0-smoothstep(0.0,0.40,r); return uT.w*(0.030+0.034*s)*(1.0-uD.x)+uD.x*0.020; }'
+s,ks=oku('goz'); s=s.replace('kareT(','kare(')   # goz rengi uc noktadan gelir (sRGB): burada dogrusala cevrilir
+ks='float sekilY(float2 l, float4 uT, float4 uD){ float r=length(l); float s=1.0-smoothstep(0.0,0.40,r); return uT.w*(0.030+0.034*s)*(1.0-uD.x)+uD.x*0.020; }'
 on,f=ana(s,'return float4(bitir(cikti.rgb),1.0);',(('vM.xz','gir.vL'),('uT','gir.vT'),('uD','gir.vD'))); f=f.replace('gir.vM.xz','gir.vL'); assert 'vM' not in f,f
 # uHava, uFen.. duz kalir; uT/uD yalniz tam kelime eslesir
 VG='V2G vert(GirisG i) { V2G o; float3 w=TransformObjectToWorld(i.p); w.y+=i.e.y>0.5?sekilY(i.l,i.t,i.d)*uOlc.x:0.0; o.vW=w; o.h=TransformWorldToHClip(w); o.vN=i.n; o.vL=i.l; o.vC=i.c; o.vE=i.e; o.vT=i.t; o.vD=i.d; return o; }'
 GG2='G2 vert(GirisG i) { G2 o; float3 w=TransformObjectToWorld(i.p); w.y+=i.e.y>0.5?sekilY(i.l,i.t,i.d)*uOlc.x:0.0; o.h=golgeYer(w,i.n); return o; }'
 open(f'{CIK}/VZGoz.shader','w').write((SAB%dict(AD='Goz',PR='uOlc ("goz boyu", Vector) = (1,0,0,0)',RT='Opaque',Q='Geometry',CB='float4 uOlc;',TX='',KS=GG+'\n        '+ks,DUR='Cull Back',LMB=LMB,ON=on,F=f,VERT=VG,GP=GOL%dict(C='Off',GV=GG2))).replace('frag(V2F gir)','frag(V2G gir)'))
 # harf: atlas dikdortgenleri (renk uc noktada)
-s,_=oku('harf'); s=s.replace('float2 uv=uUv.xy+(vM.xz+0.5)*uUv.zw;',''); on,f=ana(s,'return float4(bitir(cikti.rgb),cikti.a);',(('uTon','gir.c'),('uv','gir.uv'))); f=f.replace('gir.vW','gir.w')
+s,_=oku('harf'); s=s.replace('kareT(','kare('); s=s.replace('float2 uv=uUv.xy+(vM.xz+0.5)*uUv.zw;',''); on,f=ana(s,'return float4(bitir(cikti.rgb),cikti.a);',(('uTon','gir.c'),('uv','gir.uv'))); f=f.replace('gir.vW','gir.w')
 GH='struct GirisH { float3 p : POSITION; float4 c : COLOR; float2 uv : TEXCOORD0; };\n        struct V2H { float4 h : SV_POSITION; float3 w : TEXCOORD0; float2 uv : TEXCOORD1; float4 c : COLOR0; };'
 VH='V2H vert(GirisH i) { V2H o; o.w=TransformObjectToWorld(i.p); o.h=TransformWorldToHClip(o.w); float4 on=TransformWorldToHClip(o.w+normalize(uGoz-o.w)*0.07); o.h.z=on.z/on.w*o.h.w; o.uv=i.uv; o.c=i.c; return o; }'
 open(f'{CIK}/VZHarf.shader','w').write((SAB%dict(AD='Harf',PR='tHarf ("Harf", 2D) = "black" {}',RT='Transparent',Q='Transparent',CB='float4 uBos;',TX='TEXTURE2D(tHarf); SAMPLER(sampler_tHarf);',KS=GH,DUR='Blend One OneMinusSrcAlpha ZWrite Off Cull Off',LMB=LMB,ON=on,F=f,VERT=VH,GP='')).replace('frag(V2F gir)','frag(V2H gir)').replace('uBos ("','uBos ("').replace('Properties { tHarf','Properties { uBos ("-", Vector) = (0,0,0,0) tHarf'))

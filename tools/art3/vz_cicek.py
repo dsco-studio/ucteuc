@@ -54,7 +54,7 @@ def aycicegi(d):
     return halka_(17,1,.150,m=4,k=3,tip='sivri',ren='FFC61E',dip='F08C0A',egim=6)+halka_(15,.88,.15,m=3,k=3,tip='sivri',ren='FFB912',dip='E87F06',egim=20,don=11)+[kubbe(.50,.15,.06,18,4,'6A3817','3C1D0C'),simit_((0,0,.10),.44,.055,18,5,renk='8E4E1C',mal=1,par=.15)]
 def gelincik(d):
     if d: return halka_(5,1,.60,m=2,k=3,yuv=.22,tip='genis',ren='EE3322',dip='A01A14',egim=22,cuk=.10)+[kubbe(.20,.22,.02,6,2,'2A2A1E')]
-    L=halka_(4,1.04,.66,yuv=.30,m=4,k=5,tip='genis',ren='F0372A',dip='8A1210',egim=16,cuk=.14,dal=.030,gecis=(.0,.42))+halka_(4,.90,.58,yuv=.30,m=4,k=5,tip='genis',ren='F5452F',dip='8A1210',egim=36,don=45,cuk=.14,dal=.030,gecis=(.0,.42))+[kubbe(.17,.26,.05,9,3,'7C9A3A','A9C050')]
+    L=halka_(5,1.04,.60,yuv=.30,m=4,k=5,tip='genis',ren='F0372A',dip='8A1210',egim=16,cuk=.14,dal=.030,gecis=(.0,.42))+halka_(5,.84,.50,yuv=.30,m=4,k=5,tip='genis',ren='FF5A40',dip='8A1210',egim=40,don=36,cuk=.14,dal=.030,gecis=(.0,.42))+[kubbe(.17,.26,.05,9,3,'7C9A3A','A9C050')]
     for i in range(16): a=i*2.39996; r=.27+.07*(i%3); L+=tel((.10*np.cos(a),.10*np.sin(a),.16),(r*np.cos(a),r*np.sin(a),.32),.012,'241218','1C0E16',.040,3)
     return L
 def lavanta(d):

@@ -48,7 +48,10 @@ namespace Vizir
             }
             for (float y = yEv + 215 * s; y < yarY + 150; y += 128) for (float x = sol + R(0, 90); x < sag; x += R(170, 260)) { bool ag = R(0, 1) < .42f; string m = ag ? (R(0, 1) < .6f ? t.a1 : t.a2) : t.cali; yB.Ekle(m, Dik(x, y + R(-24, 24), ag ? R(.92f, 1.10f) : R(.74f, .95f), R(-40, 40), .30f)); if (!ag) Caliya(x, y, .85f, cic, 2); }
             // ---- genis pencerede cercevenin iki yani ----
-            float bos = yarX - d.W / 2; if (bos > 46) for (int yon = -1; yon <= 1; yon += 2) for (float y = cUst - 60; y > cAlt - 20; y -= R(105, 150)) { float x = yon * (d.W / 2 + 34 + R(.25f, .75f) * Mathf.Max(0, bos - 40)); float r = R(0, 1); if (bos > 150 && r < .28f) yB.Ekle(R(0, 1) < .5f ? t.a1 : t.a2, Dik(x, y, R(.8f, 1.0f), R(-40, 40), .30f)); else if (r < .60f) { yB.Ekle(t.cali, Dik(x, y, R(.56f, .74f), R(-40, 40), .30f)); Caliya(x, y, .65f, cic, 2); } else Demet(x, y, cic, 4, .24f); }
+            float bos = yarX - d.W / 2; if (bos > 46) for (int yon = -1; yon <= 1; yon += 2) for (float dx = 0; dx < bos - 30; dx += 190) for (float y = cUst - 70 - (dx > 0 ? R(0, 60) : 0); y > cAlt - 20; y -= dx > 0 ? R(150, 230) : R(105, 150))
+            {
+                float gen = Mathf.Min(190, bos - dx), x = yon * (d.W / 2 + 34 + dx + R(.25f, .75f) * Mathf.Max(0, gen - 40)), r = R(0, 1); if (gen > 120 && r < .30f) yB.Ekle(R(0, 1) < .5f ? t.a1 : t.a2, Dik(x, y, R(.8f, 1.0f), R(-40, 40), .30f)); else if (r < .62f) { yB.Ekle(t.cali, Dik(x, y, R(.56f, .84f), R(-40, 40), .30f)); Caliya(x, y, .65f, cic, 2); } else Demet(x, y, cic, 4, .24f);
+            }
             // ---- on bahce: hapin iki yaninda esyalar, cit, cicek tarhi ----
             float yE = (d.hapUst + d.hapAlt) / 2 - 8, xE = Mathf.Min(yarX - 44, d.hapEn / 2 + 44); if (cAlt - d.hapAlt > 70)
             {
