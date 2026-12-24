@@ -333,6 +333,21 @@ namespace UcteUc
             return true;
         }
 
+        // Cihazda uretilen tezgah (500'den sonraki Usta bolumleri, gunun bulmacasi). tools/levels ayni kodla olcer ve tohumlari secer (Resources/Levels/tohum.txt).
+        // Engel konmaz: Assign cozulebilirligi kendisi dogrular.
+        public static UULevel Cihaz(int seed, int groups, double hard)
+        {
+            for (int d = 0; d < 40; d++)
+            {
+                var rng = new Random(seed + d * 101); int tiles = groups * 3, layers = 5, cols = 4;
+                while (Kap(cols, layers) < tiles && cols < 7) cols++; if (Kap(cols, layers) < tiles) layers++;
+                var lay = Layout(tiles, layers, cols, rng); if (lay == null) continue;
+                var lv = Assign(lay, Math.Min(16, Math.Max(6, (int)Math.Round(groups * (0.40 + 0.30 * hard)))), 3, 0.25 + 0.6 * hard, rng); if (lv != null) return lv;
+            }
+            return null;
+        }
+        static int Kap(int cols, int layers) { int k = 0; for (int z = 0; z < layers; z++) k += Math.Max(0, cols - z) * Math.Max(0, cols + 1 - z); return k; }
+
         // Yerlesim: katman katman, her katman bir oncekinin icine yarim hucre kayik oturur; sol-sag simetrik.
         public static UUTile[] Layout(int count, int layers, int cols, Random rng)
         {

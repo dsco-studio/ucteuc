@@ -14,7 +14,7 @@ namespace UcteUc
     }
 
     // Bolumler: ilk Count bolum Resources/Levels/levels.json (tools/levels uretir, cozum garantili, bot olcumlu).
-    // Sonrasi Usta modu ve gunun bulmacasi: ayni uretecle (UUGen) cihazda, tohumla deterministik uretilir.
+    // Sonrasi Usta modu ve gunun bulmacasi: ayni uretecle (UUGen.Cihaz) cihazda, botla secilmis tohumlardan deterministik uretilir.
     public static class UULevels
     {
         public const int ShopSize = 20;           // dukkan basina bolum
@@ -62,7 +62,7 @@ namespace UcteUc
             number = Mathf.Max(1, number);
             if (cache.TryGetValue(number, out var d)) return d;
             EnsureLoaded();
-            UULevel lv = number <= all.Length ? Clone(all[number - 1]) : Generate(number * 7919 + 13, 0.55f + 0.1f * (number % 4));
+            UULevel lv = number <= all.Length ? Clone(all[number - 1]) : Usta(number);
             lv.number = number;
             d = new LevelDef { number = number, tier = lv.band, level = lv, carpet = ShopOf(number) };
             if (cache.Count > 64) cache.Clear();
@@ -75,25 +75,29 @@ namespace UcteUc
         // gunun bulmacasi: tarihe gore (herkes ayni gun ayni tahtayi oynar)
         public static LevelDef GetDaily(int dateKey)
         {
-            var lv = Generate(dateKey * 31 + 977, 0.5f);
+            var t = Tohum(1); int gun = (int)(new System.DateTime(dateKey / 10000, dateKey / 100 % 100, dateKey % 100) - new System.DateTime(2026, 12, 25)).TotalDays; int i = ((gun % t.Length) + t.Length) % t.Length;
+            var lv = UUGen.Cihaz(t[i], GunTakim, 0.8) ?? Clone(all[29]); lv.band = 1;
             return new LevelDef { number = 0, tier = 1, tag = "daily", level = lv };
         }
 
-        static UULevel Clone(UULevel s) => new UULevel { number = s.number, capacity = s.capacity, band = s.band, tiles = (UUTile[])s.tiles.Clone() };
-
-        static UULevel Generate(int seed, float hard)
+        // Usta modu (son bolumden sonrasi): son bolumlerin zorluk dalgasi surer. Tohumlar botla secildi, 300 bolumde bir basa doner
+        static UULevel Usta(int number)
         {
-            for (int attempt = 0; attempt < 40; attempt++)
-            {
-                var rng = new System.Random(seed + attempt * 101);
-                int groups = 28 + rng.Next(8), layers = 5, cols = 6;   // 21 Ara: zorluk artirildi (kullanici istegi)
-                var lay = UUGen.Layout(groups * 3, layers, cols, rng);
-                if (lay == null) continue;
-                var lv = UUGen.Assign(lay, Mathf.Clamp(Mathf.RoundToInt(groups * (0.45f + 0.35f * hard)), 6, 16), 3, 0.25 + 0.6 * hard, rng);
-                if (lv != null) { lv.band = hard > 0.6f ? 2 : 1; return lv; }
-            }
-            return Clone(all[all.Length - 1]);
+            var t = Tohum(0); int i = (number - all.Length - 1) % t.Length; var lv = UUGen.Cihaz(t[i], UstaTakim + i % 3, 0.95) ?? Clone(all[all.Length - 1]);
+            lv.band = number % 10 == 0 ? 3 : (number - 1) % 6 == 3 || (number - 1) % 6 == 4 ? 2 : 1; return lv;
         }
+
+        // Resources/Levels/tohum.txt: 1. satir Usta (300), 2. satir gunun bulmacasi (400). Uretim: tools/levels "tohum" kipi; asagidaki iki sayi orada da ayni olmali
+        public const int UstaTakim = 52, GunTakim = 36;
+        static int[][] tohum;
+        static int[] Tohum(int k)
+        {
+            EnsureLoaded();
+            if (tohum == null) { var ta = Resources.Load<TextAsset>("Levels/tohum"); var sat = (ta != null ? ta.text : "1 2 3 4 5 6\n7 8 9 10 11 12").Trim().Split('\n'); tohum = new[] { Sayilar(sat[0] + " ").ToArray(), Sayilar(sat[1] + " ").ToArray() }; }
+            return tohum[k];
+        }
+
+        static UULevel Clone(UULevel s) => new UULevel { number = s.number, capacity = s.capacity, band = s.band, tiles = (UUTile[])s.tiles.Clone() };
 
         public static bool IsDaily(LevelDef d) => d != null && d.tag == "daily";
 
