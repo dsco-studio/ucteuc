@@ -19,6 +19,12 @@
 - Kullanıcıda: TÜRKPATENT 9./41. sınıf kontrolü; `ucteuc-ios` deposu; GitHub secret'ları; Apple/Play/AdMob/Firebase/Meta kayıtları.
 
 ## Değişiklik günlüğü
+- **25 Ara 2026 00:20 (bulut, dal `uu3`)** — **Arayüz baştan: "boyalı ahşap oyuncak"** (Serkan: "butonlarını, yerleşimini beğenmiyorum"). Lacivert tamamen kalktı.
+  - **Düğme dili**: her düğme alttan ahşap yanı görünen boyalı blok (`Resources/Art/ab_*.png`; kaynak `tools/art/arayuz/`, OKU.txt). Kuran yardımcılar `UI/UUUI.cs`: `Btn/RoundButton` (4 dilim blok), `Parca`, `Bas` (basınca iner), `Topuz` (ayar), `Rozet`, `Kalin` (dış çizgili yazı), `Buyult`, `UUSerit`. Palet `Systems/UUArt.cs`.
+  - **Ana sayfa** (`UI/UUHome.cs`): önde kırmızı-krem örtülü pazar tezgâhı (`TezgahY`), üstünde büyük OYNA bloğu (yanlarında Çırak/Bereket), önünde dükkân levhası (ilerleme + sandık) ve dört karo: Çarşı, Sepetler, Haftalık (kapalıysa kilitli), Günlük.
+  - **Bölüm** (`UI/UUHud.cs`): ipten sarkan bölüm tabelası (zor bölümde kırmızı + etiket), solda ayar, sağda Akçe; altta ahşap tezgâh ve dört renkli blok (Geri Al mavi, Karıştır sarı, Mıknatıs yeşil, Yan Tezgâh mercan). Yeniden başlatma üstten kalktı, bölüm içi ayarlara "Tekrar dene / Ana sayfa" olarak taşındı.
+  - Müşteri baloncuğu zorluk etiketine binmez: dar üst boşlukta aşağı kayar, kuyruğu müşteride kalır (`BalonYeri`). "Nasıl oynanır"da örtülü karo resmi.
+  - Denetim: Türkçe 65 ekranlık tur taşma/çakışma vermedi; 16:9 telefon, çentikli iPhone 11 ölçüsü ve iPad (Almanca) gözle bakıldı. Geniş oranı denemek için derlemenin `index.html`'indeki `0.4615` sınırı kaldırılır.
 - **24 Ara 2026 23:00 (bulut, dal `uu3`)** — **Hayri Usta her yerde aynı 3B oyuncak:** pencerelerdeki 6 portre (`Resources/Art/pamuk_*.png`) 3B modelden yeniden çizildi (sevinç, gurur, uyku, şaşkınlık, düşünme, göz kırpma; `tools/art3/uu_portre.py`, kredi harcanmadı). Gömlek mavi çizgili kırık beyaz oldu (ten rengiyle karışıyordu), omuzlar yuvarlandı, açılış resmi yenilendi. Çentikli/kısa ekran ve tablette sokak şeridi büyüdü (`Gor/UUDuzen.cs`). Zorluk dalı `uu3-zorluk` birleştirildi.
 - **24 Ara 2026 22:30 (bulut, dal `uu3`)** — **2.0.0 ikinci dilim: ana sayfa, pencereler, açılış, ölçü.**
   - **Ana sayfa** (`Gor/UUEv.cs`): 16 dükkânlı oyuncak çarşı sokağı; açılan dükkânlar tenteli ve mallı, açılmayanlar kepenkli + kilitli; kemerler, ışık dizileri, gezinen insanlar, önde el sallayan 3B Hayri Usta (dokununca sevinir). Kaynak `tools/art3/uu_ev.py`.
