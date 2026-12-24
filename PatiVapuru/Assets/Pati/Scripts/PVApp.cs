@@ -48,11 +48,14 @@ namespace PatiVapuru
             var kok = PVUI.Doldur(PVUI.Kutu(tuval, "Acilis", Vector2.zero, Vector2.zero)); var gr = PVUI.Grup(kok.gameObject); var ort = PVUI.Doldur(PVUI.Kutu(kok, "Resim", Vector2.zero, Vector2.zero)); PVUI.Zemin(ort, "acilis_tam");
             var lo = PVUI.Img(kok, "logo_" + (PVSave.lang == "tr" ? "tr" : "en"), Vector2.zero, new Vector2(713, 368)).rectTransform; lo.localScale = Vector3.zero; bool sakin = PVSave.reduceMotion;
             yield return null; yield return null;
-            var R = kok.rect; float bo = Mathf.Min(1f, R.height * 0.5625f / 1080f); lo.anchoredPosition = new Vector2(0, R.height * 0.33f); StartCoroutine(PVAnim.Run(0.45f, t => { if (lo != null) lo.localScale = Vector3.one * bo * (sakin ? 1 : Mathf.LerpUnclamped(0.55f, 1f, PVAnim.OutBack(t, 1.6f))); }));
+            void LogoYer(float o) { lo.anchoredPosition = new Vector2(0, kok.rect.height * 0.33f); lo.localScale = Vector3.one * Mathf.Min(1f, kok.rect.height * 0.5625f / 1080f) * o; }   // tuval olcegi ilk karelerde oturur: her karede okunur
+            float Adim() => Mathf.Min(PVTime.Dt, 1f / 30f);                                                                                                                             // yukleme takilsa da gecis atlanmaz
             _ = PVBolumler.Sayi; yield return null; foreach (var m in new[] { "kedi", "vapur4", "vapur6", "vapur8" }) PVModel.Al(m); yield return null;
             if (PVSave.level == 1 && !PVDebugTour.Sessiz) Oyna(1); else EvGoster();   // ilk acilista dogrudan ilk bolum
-            yield return PVTime.Wait(0.5f);
-            yield return PVAnim.Run(0.45f, t => { gr.alpha = 1 - t; if (!sakin) ort.localScale = Vector3.one * (1 + 0.05f * t); }); Destroy(kok.gameObject);
+            for (float t = 0; t < 0.45f; t += Adim()) { LogoYer(sakin ? 1 : Mathf.LerpUnclamped(0.55f, 1f, PVAnim.OutBack(t / 0.45f, 1.6f))); yield return null; }
+            for (float t = 0; t < 0.5f; t += Adim()) { LogoYer(1); yield return null; }
+            for (float t = 0; t < 0.45f; t += Adim()) { gr.alpha = 1 - t / 0.45f; if (!sakin) ort.localScale = Vector3.one * (1 + 0.05f * t / 0.45f); yield return null; }
+            Destroy(kok.gameObject);
             PVAds.Init(); PVStore.Init(); PVPush.Reschedule();
             if (PVDebugTour.VideoMode) StartCoroutine(PVDebugTour.VideoRun());
             else if (PVDebugTour.MagazaWanted) StartCoroutine(PVDebugTour.MagazaRun()); else if (PVDebugTour.Wanted) StartCoroutine(PVDebugTour.Run());
