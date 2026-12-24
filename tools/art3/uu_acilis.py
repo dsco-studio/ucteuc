@@ -5,7 +5,7 @@ import json,math,re,sys,os,subprocess
 import numpy as np, cv2
 MD='/K/home/claude/uu3d/model/ac'; ES='/K/home/claude/ucteuc/UcteUc/Assets/UcteUc/Resources/Art/'; U='/home/claude/ucteuc/UcteUc/Assets/UcteUc/'
 T=[re.findall(r'"([^"]+)"',l) for l in open(U+'Scripts/Gor/UUSokak.cs').read().split('\n') if l.strip().startswith('new Tema(')]
-hx=lambda h:[((int(h[i:i+2],16)/255)) for i in (0,2,4)]; ES0='es_cay_00'; SH='cay lokum nazar bakir baharat cini kahve hali kuyum saat sahaf cicek firin antika oyuncak kervan'.split()
+hx=lambda h:[((int(h[i:i+2],16)/255)) for i in (0,2,4)]; ES0='es_cini_00'; SH='cay lokum nazar bakir baharat cini kahve hali kuyum saat sahaf cicek firin antika oyuncak kervan'.split()
 def n(m,x,y,z,r=0,s=1,**k): d=dict(m=m,p=[x,y,z],r=r,s=s,u=dict(uKap=[0,0,0,0],uCerez=[.075,.31,.42,.55])); u=k.pop('u',None); d.update(k); u and d['u'].update(u); return d
 def donus(rx,ry,rz):   # motor.js trs ile ayni sira olmali: Ry*Rx*Rz
     a,b,c=[math.radians(q) for q in (rx,ry,rz)]; X=np.array([[1,0,0],[0,math.cos(a),-math.sin(a)],[0,math.sin(a),math.cos(a)]]); Y=np.array([[math.cos(b),0,math.sin(b)],[0,1,0],[-math.sin(b),0,math.cos(b)]]); Z=np.array([[math.cos(c),-math.sin(c),0],[math.sin(c),math.cos(c),0],[0,0,1]]); return Y@X@Z
