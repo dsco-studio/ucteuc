@@ -80,10 +80,10 @@ namespace UcteUc
         void LateUpdate() { if (surum != UUDuzen.Surum) Yerles(); BalonYeri(); }
 
         // ---------------- bolumun musterisi: sokaktaki bebekten cikan baloncuk (istedigi esya + kalan sabir + odul) ----------------
-        RectTransform balon, balonIc; UUMusteri musSon; UUMusteri.Hal musHal; Text musSabir, musYazi; CanvasGroup musGrup; RectTransform musIstek; bool balonAcik; float balonBekle; Vector2 balonSon;
+        RectTransform balon, balonIc; UUMusteri musSon; UUMusteri.Hal musHal; Text musSabir, musYazi; CanvasGroup musGrup; RectTransform musIstek; bool balonAcik; float balonBekle, balonKay; static readonly string[] KuyrukAd = { "Kuyruk", "KuyrukIc" }; Vector2 balonSon;
         void MusteriKur(UUMusteri m)
         {
-            if (balon != null) Destroy(balon.gameObject); balon = null; musSon = m; balonAcik = false; balonBekle = 0; if (m == null) return; musHal = UUMusteri.Hal.Bekliyor;
+            if (balon != null) Destroy(balon.gameObject); balon = null; musSon = m; balonAcik = false; balonBekle = 0; balonKay = 0; if (m == null) return; musHal = UUMusteri.Hal.Bekliyor;
             balon = UUUI.Rect(root, "MusteriBalonu"); balon.anchorMin = balon.anchorMax = new Vector2(.5f, .5f); balon.pivot = new Vector2(0, .5f); balon.sizeDelta = new Vector2(540, 116); musGrup = UUUI.Group(balon.gameObject); musGrup.alpha = 0; musGrup.blocksRaycasts = false; balonIc = balon;
             var ku = UUUI.Img(balon, "Kuyruk", UUArt.Px, UUColors.Gold); UUUI.Place(ku.rectTransform, new Vector2(0, .5f), new Vector2(4, -10), new Vector2(40, 40)); ku.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
             var k = UUUI.Img(balon, "Zemin", UUArt.CardBg, UUColors.Cream); k.pixelsPerUnitMultiplier = 1.3f; UUUI.Stretch(k.rectTransform); var ce = UUUI.Img(k.transform, "Cerceve", UUArt.CardBorder, UUColors.Gold); ce.pixelsPerUnitMultiplier = 1.3f; UUUI.Stretch(ce.rectTransform);
@@ -100,7 +100,11 @@ namespace UcteUc
         void BalonYeri()
         {
             if (balon == null || musSon == null || UUDunya.I == null) return; bool var = UUDunya.I.Sokak.MusteriNoktasi(out var px); balonBekle += UUTime.Dt; if (!var) { if (!balonAcik && balonBekle < 2.6f) return; if (balonAcik) return; px = UUDunya.I.Kam.WorldToScreenPoint(UUDunya.Ekr(-UUDuzen.VW * .5f + 1.3f, UUDuzen.OrtuUst + .5f) + Vector3.up * 1.15f); }
-            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(root, px, null, out var y)) { balon.anchoredPosition = y + new Vector2(20, 12); }
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(root, px, null, out var y)) 
+            {   // baloncuk musterinin basinin yaninda; dar ustte (centikli telefon) zorluk etiketine binmesin diye asagi kayar, kuyrugu musteride kalir
+                float by = y.y + 12, tavan = root.rect.yMax + (hardBadge.gameObject.activeSelf ? hardBadge.rectTransform.anchoredPosition.y - 23 * hardBadge.rectTransform.localScale.y : plakaRt.anchoredPosition.y - 74 * plakaRt.localScale.y) - 12 - 58, kay = Mathf.Max(0, by - tavan);
+                balon.anchoredPosition = new Vector2(y.x + 20, by - kay); if (Mathf.Abs(kay - balonKay) > .5f) { balonKay = kay; float ky = Mathf.Min(30, -10 + kay); foreach (var ad in KuyrukAd) { var k = balon.Find(ad) as RectTransform; if (k != null) k.anchoredPosition = new Vector2(k.anchoredPosition.x, ky); } }
+            }
             if (!balonAcik) { balonAcik = true; UUAudio.Play("sfx_musteri", 0.55f, 0.02f); var b = balon; var g = musGrup; StartCoroutine(UUAnim.Run(.34f, t => { if (b == null) return; g.alpha = Mathf.Clamp01(t * 3); b.localScale = Vector3.one * Mathf.LerpUnclamped(.35f, 1, UUAnim.OutBack(t)); })); }
         }
         void MusteriGuncelle()
