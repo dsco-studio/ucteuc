@@ -52,7 +52,7 @@ namespace Vizir
             if (ikon != null) Sira(im.transform, 14, 6, boy.x - 56, Ikon(im.transform, ikon, punto * 1.35f), t); else Sigdir(t, 20);
             return im.rectTransform;
         }
-        public static Image Ikon(Transform ust, string ikon, float boy, Vector2? yer = null, Color? c = null) => Img(ust, ikon, yer ?? Vector2.zero, new Vector2(boy, boy), c);
+        public static Image Ikon(Transform ust, string ikon, float boy, Vector2? yer = null, Color? c = null) => Img(ust, ikon, yer ?? Vector2.zero, Vector2.one * (boy < 200 && ikon.StartsWith("ari_") ? boy * 1.22f : boy), c);   // kanatli ari kucuk satirda digerleriyle ayni buyuklukte gorunsun
         // altigen ikon dugmesi
         public static RectTransform Hex(Transform ust, string renk, string ikon, float boy, Vector2 yer, Action a, Vector2? capa = null, Color? ikonRenk = null, float oran = 0.56f)
         {
