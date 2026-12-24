@@ -60,12 +60,8 @@ namespace UcteUc
             titleRt = title.rectTransform;
             UUUI.Place(titleRt, new Vector2(0.5f, 1), new Vector2(0, -400), new Vector2(620, 470));
 
-            // Hayri Usta: logonun altinda, ortada
-            var pam = UUUI.Img(inner, "Usta", UUArt.Get("pamuk_cheer"), Color.white);
-            pam.preserveAspect = true;
-            heroRt = pam.rectTransform;
-            UUUI.Place(heroRt, new Vector2(0.5f, 0), new Vector2(0, 706), new Vector2(490, 490), new Vector2(0.5f, 0));   // beli dukkan levhasinin arkasinda kalsin (kesik kenar gorunmesin)
-            heroRt.gameObject.AddComponent<UUBob>().Amp = 8f;
+            // Hayri Usta dunyada durur (UUEv); burada yalniz dokunma alani: dokununca ziplar, el sallar
+            heroRt = UUUI.Rect(inner, "Usta"); UUUI.Place(heroRt, new Vector2(0.5f, 0), new Vector2(0, 760), new Vector2(460, 480), new Vector2(0.5f, 0)); var hi = heroRt.gameObject.AddComponent<Image>(); hi.color = new Color(1, 1, 1, 0); var hb = heroRt.gameObject.AddComponent<Button>(); hb.targetGraphic = hi; hb.transition = Selectable.Transition.None; hb.onClick.AddListener(() => { UUAudio.Play("sfx_found", .5f, .04f, 1.25f); UUHaptics.Play(UUHaptics.Kind.Light); if (UUDunya.I != null) UUDunya.I.Ev.Selam(); });
 
             BuildOrderCard();
             BuildWash();
@@ -341,7 +337,7 @@ namespace UcteUc
         public void Show(bool animate)
         {
             Refresh();
-            gameObject.SetActive(true);
+            gameObject.SetActive(true); if (UUDunya.I != null) UUDunya.I.Ev.Yenile();
             group.blocksRaycasts = true;
             StopAllCoroutines();
             if (!animate) { group.alpha = 1; return; }
