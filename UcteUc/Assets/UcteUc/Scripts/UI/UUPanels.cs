@@ -755,7 +755,7 @@ namespace UcteUc
             // uzun etiket (DE/AZ): tek satirda kalsin, gerekirse yazi kuculsun
             t.horizontalOverflow = HorizontalWrapMode.Overflow;
             float pw = t.preferredWidth;
-            if (pw > labelW) t.fontSize = Mathf.Max(20, Mathf.FloorToInt(t.fontSize * labelW / pw));   // buyuk yazi acikken de ayni kutu
+            if (pw > labelW) t.fontSize = Mathf.Max(20, Mathf.FloorToInt(t.fontSize * labelW * .98f / pw));   // buyuk yazi acikken de ayni kutu
             return row.rectTransform;
         }
 
