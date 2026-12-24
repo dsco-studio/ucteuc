@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Vizir
@@ -56,10 +57,13 @@ namespace Vizir
         public VZAriG Ari; public Vector3 Yuva; public Func<Vector3> Kapi; public Func<Vector3> Gez; public float Kat = 1; float bekle, faz; bool isi; Coroutine co;
         public static VZKoylu Kur(Transform ust, string model, float olcek, Vector3 yuva, float gec) { var a = VZAriG.Kur(ust, model, olcek); var k = a.gameObject.AddComponent<VZKoylu>(); k.Ari = a; k.Yuva = yuva; k.faz = UnityEngine.Random.value * 9; k.bekle = gec; a.Isinla(yuva); return k; }
         Vector3 Salin(Vector3 p) { if (VZSave.reduceMotion) return p; float t = VZTime.T + faz; return p + new Vector3(Mathf.Sin(t * 1.1f) * .07f, Mathf.Sin(t * 2.3f) * .06f, Mathf.Cos(t * .9f) * .04f) * Kat; }
+        static readonly List<VZKoylu> hepsi = new List<VZKoylu>(); void OnEnable() => hepsi.Add(this); void OnDisable() => hepsi.Remove(this);
+        // ust uste durmasinlar: yakin duran komsudan yana kayar
+        void Ayril(float dt) { foreach (var o in hepsi) { if (o == this || o.transform.parent != transform.parent) continue; var d = yer - o.Ari.Hedef; if (Mathf.Abs(d.y) > 1.6f * Kat) continue; d.y = 0; d.z *= .4f; float m = 2.35f * Ari.Olcek, u = d.magnitude; if (u < m) yer += (u < .02f ? Vector3.right * (faz > 4.5f ? 1 : -1) : d / u) * (m - u) * Mathf.Min(1, dt * 2.2f); } yer.x = Mathf.Clamp(yer.x, Yuva.x - 1.7f * Kat, Yuva.x + 1.7f * Kat); }
         Vector3 yer; bool var; void Start() { yer = Yuva; var = true; }
         void Update()
         {
-            if (!var) return; if (!isi) Ari.Hedef = Salin(yer); if (isi || VZSave.reduceMotion) return; bekle -= VZTime.Dt; if (bekle > 0) return;
+            if (!var) return; if (!isi) { if (!VZSave.reduceMotion) Ayril(VZTime.Dt); Ari.Hedef = Salin(yer); } if (isi || VZSave.reduceMotion) return; bekle -= VZTime.Dt; if (bekle > 0) return;
             float r = UnityEngine.Random.value; bekle = UnityEngine.Random.Range(2.6f, 6.5f); if (r < .30f && Kapi != null) co = StartCoroutine(Eve()); else if (r < .62f) co = StartCoroutine(Git(Gez != null && r < .5f ? Gez() : Yuva)); else if (r < .85f) Ari.Selam(); else { Ari.Zipla(.8f); Ari.Sevin(.9f); }
         }
         IEnumerator Yol(Vector3 h, float hiz = 3.2f)

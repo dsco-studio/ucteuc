@@ -22,7 +22,7 @@ namespace Vizir
         {
             public RectTransform ka, us; public Vector2 yer; public VZGozHal h; public Color renk = Bos, harfR; public float dol, muh, isi, son, dolH; public bool kirli = true, ilk = true; public Vector3 ko, uo; public int sus = -1; public string susAd; public float susT = 1; public Vector3 sonU;
         }
-        G[] g; Uc[] v; int[] ix; int tn; VZKalip kal; Mesh orgu, harfM, izM; Material gozMat; VZYigin sus = new VZYigin(); MeshRenderer susR; bool susKur, harfKirli; float hc; Vector3 O; Transform ku;
+        G[] g; Uc[] v; int[] ix; int tn; VZKalip kal; Mesh orgu, harfM, izM; Material gozMat, harfMat; VZYigin sus = new VZYigin(); MeshRenderer susR; bool susKur, harfKirli; float hc; Vector3 O; Transform ku;
         readonly List<Vector3> hv = new List<Vector3>(); readonly List<Color32> hcR = new List<Color32>(); readonly List<Vector2> hu = new List<Vector2>(); readonly List<int> hi = new List<int>();
         static readonly Color Bos = VZRenk.H("FFF1D0"), Ari = VZRenk.H("86D0FF"), Secili = VZRenk.H("8ADC52"), Ipucu = VZRenk.H("FFC04A"), Hata = VZRenk.H("FF735A");
         const string HARF = "ABCÇDEFGĞHIİJKLMNOÖPQRSŞTUÜVWXYZÄÑ?";
@@ -31,10 +31,10 @@ namespace Vizir
         public static VZTahtaG Kur(Transform ust)
         {
             var k = VZModel.Bos("Tahta3", ust); var t = k.gameObject.AddComponent<VZTahtaG>(); t.ku = k; t.kal = VZModel.Kalip("goz"); t.gozMat = VZModel.Malzeme("VZGoz"); t.orgu = Yeni("Petek"); VZModel.Koy(k, "Petek", t.orgu, t.gozMat);
-            t.susR = VZModel.Koy(k, "Susler", t.sus.Orgu, VZModel.NesneCift); t.izM = Yeni("Iz"); t.izMat = VZModel.Malzeme("VZNesne"); t.izMat.SetFloat("_Cull", 2); VZModel.Koy(k, "Iz", t.izM, t.izMat, false); t.harfM = Yeni("Harf"); var hm = VZModel.Malzeme("VZHarf", 3010); hm.SetTexture("tHarf", VZModel.Doku("harf")); VZModel.Koy(k, "Harfler", t.harfM, hm, false); return t;
+            t.susR = VZModel.Koy(k, "Susler", t.sus.Orgu, VZModel.NesneCift); t.izM = Yeni("Iz"); t.izMat = VZModel.Malzeme("VZNesne"); t.izMat.SetFloat("_Cull", 2); VZModel.Koy(k, "Iz", t.izM, t.izMat, false); t.harfM = Yeni("Harf"); t.harfMat = VZModel.Malzeme("VZHarf", 3010); t.harfMat.SetTexture("tHarf", VZModel.Doku("harf")); VZModel.Koy(k, "Harfler", t.harfM, t.harfMat, false); return t;
         }
         static Mesh Yeni(string ad) { var m = new Mesh { name = ad }; m.MarkDynamic(); return m; }
-        void OnDestroy() { Destroy(orgu); Destroy(harfM); Destroy(izM); sus.Yoket(); if (gozMat != null) Destroy(gozMat); if (izMat != null) Destroy(izMat); }
+        void OnDestroy() { Destroy(orgu); Destroy(harfM); Destroy(izM); sus.Yoket(); if (gozMat != null) Destroy(gozMat); if (izMat != null) Destroy(izMat); if (harfMat != null) Destroy(harfMat); }
 
         public void Goz(int i, RectTransform ka, RectTransform us) { g[i] = new G { ka = ka, us = us }; }
         public void Basla(int n) { g = new G[n]; }
@@ -106,24 +106,24 @@ namespace Vizir
         }
 
         // ---------------- secim izi: kapaklarin ustunde yassi, parlak serit (mat orgu; ust uste binen ekler gorunmez) ----------------
-        VZUc[] iv = new VZUc[2048]; int[] ix2 = new int[4096]; Material izMat; static readonly float[] kx = { -1, -.62f, 0, .62f, 1 }, ky = { 0, .72f, 1, .72f, 0 }, jt = { 0, .34f, .42f, .5f, .58f, .66f, 1 }, jh = { 0, 0, .030f, .044f, .030f, 0, 0 }, jn = { 0, .25f, .35f, 0, -.35f, -.25f, 0 };
+        VZUc[] iv = new VZUc[2048]; int[] ix2 = new int[4096]; Material izMat; static readonly float[] kx = { -1, -.62f, 0, .62f, 1 }, ky = { 0, .72f, 1, .72f, 0 }, jt = { .370f, .405f, .445f, .5f, .555f, .595f, .630f }, jh = { .004f, .022f, .038f, .046f, .038f, .022f, .004f }, jn = { .30f, .35f, .25f, 0, -.25f, -.35f, -.30f };
         public float IzParla { set { if (izMat != null) izMat.SetFloat("_Isi", value); } }
         public void Iz(IList<int> yol, int bas, Color c)
         {
-            int n = yol == null ? 0 : yol.Count - bas; if (n < 2) { izM.Clear(true); return; } float en = hc * .092f, yk = hc * .030f, y0 = VZDunya.PetekY + .290f * hc; const float SE = VZDunya.SE; int nv = 0, ni = 0; byte r = B(c.r), gg = B(c.g), b8 = B(c.b);
+            int n = yol == null ? 0 : yol.Count - bas; if (n < 2) { izM.Clear(true); return; } float en = hc * .100f, yk = hc * .034f, y0 = VZDunya.PetekY + .290f * hc; const float SE = VZDunya.SE; int nv = 0, ni = 0; byte r = B(c.r), gg = B(c.g), b8 = B(c.b);
             int Ek(Vector2 p, float y, Vector3 nn) { nn.Normalize(); iv[nv] = new VZUc { x = O.x + p.x, y = y0 + y, z = O.z + p.y / SE, nx = (sbyte)(nn.x * 127), ny = (sbyte)(nn.y * 127), nz = (sbyte)(nn.z * 127), r = r, g = gg, b = b8, ao = 255, par = 140, mal = 5 }; return nv++; }
             void Uc3(int a, int b, int d) { ix2[ni++] = a; ix2[ni++] = b; ix2[ni++] = d; }
-            for (int i = 0; i < n; i++)
+            // yalniz gozlerin ARASINI baglar (harfin ustunden gecmez): kenarin ustunden kavislenen, uclari yuvarlak kopru
+            for (int i = 0; i < n - 1 && nv < 1960; i++)
             {
-                Vector2 a = g[yol[bas + i]].yer / VZDunya.PX; if (i < n - 1)
+                Vector2 a = g[yol[bas + i]].yer / VZDunya.PX, b = g[yol[bas + i + 1]].yer / VZDunya.PX, d = (b - a).normalized, w = new Vector2(-d.y, d.x); int o = nv;
+                for (int j = 0; j < 7; j++) { var m2 = Vector2.Lerp(a, b, jt[j]); float ek = jh[j] * hc; for (int k = 0; k < 5; k++) Ek(m2 + w * kx[k] * en, ek + ky[k] * yk, new Vector3(w.x * kx[k] - d.x * jn[j], .55f + ky[k], w.y * kx[k] - d.y * jn[j])); }
+                for (int j = 0; j < 6; j++) for (int k = 0; k < 4; k++) { int q = o + j * 5 + k; Uc3(q, q + 1, q + 6); Uc3(q, q + 6, q + 5); }
+                for (int u = 0; u < 2; u++)
                 {
-                    // serit goz kenarinin ustunden kavislenerek gecer
-                    Vector2 b = g[yol[bas + i + 1]].yer / VZDunya.PX, d = (b - a).normalized, w = new Vector2(-d.y, d.x); int o = nv; for (int j = 0; j < 7; j++) { var m2 = Vector2.Lerp(a, b, jt[j]); float ek = jh[j] * hc; for (int k = 0; k < 5; k++) Ek(m2 + w * kx[k] * en, ek + ky[k] * yk, new Vector3(w.x * kx[k] - d.x * jn[j], .55f + ky[k], w.y * kx[k] - d.y * jn[j])); }
-                    for (int j = 0; j < 6; j++) for (int k = 0; k < 4; k++) { int q = o + j * 5 + k; Uc3(q, q + 1, q + 6); Uc3(q, q + 6, q + 5); }
+                    var c0 = Vector2.Lerp(a, b, u == 0 ? jt[0] : jt[6]); float ek = jh[0] * hc; int m = Ek(c0, ek + yk, Vector3.up), h0 = nv; for (int j = 0; j < 9; j++) { float t = (j - 4) * Mathf.PI / 8; var e = (u == 0 ? -d : d) * Mathf.Cos(t) + w * Mathf.Sin(t); Ek(c0 + e * en * .62f, ek + yk * .72f, new Vector3(e.x * .6f, 1.2f, e.y * .6f)); Ek(c0 + e * en, ek, new Vector3(e.x, .5f, e.y)); }
+                    for (int j = 0; j < 8; j++) { int p = h0 + 2 * j, q = p + 2; if (u == 0) { Uc3(m, p, q); Uc3(p, p + 1, q + 1); Uc3(p, q + 1, q); } else { Uc3(m, q, p); Uc3(p, q, q + 1); Uc3(p, q + 1, p + 1); } }
                 }
-                // ek yeri ve uclar: yassi kubbe
-                float bb = i == 0 || i == n - 1 ? en * 1.35f : en; int m = Ek(a, yk * (bb > en ? 1.25f : 1), Vector3.up), h0 = nv; for (int j = 0; j < 12; j++) { float t = j * Mathf.PI / 6; var e = new Vector2(Mathf.Cos(t), Mathf.Sin(t)); Ek(a + e * bb * .62f, yk * .75f, new Vector3(e.x * .6f, 1.2f, e.y * .6f)); Ek(a + e * bb, 0, new Vector3(e.x, .5f, e.y)); }
-                for (int j = 0; j < 12; j++) { int p = h0 + 2 * j, q = h0 + 2 * ((j + 1) % 12); Uc3(m, q, p); Uc3(p, q, q + 1); Uc3(p, q + 1, p + 1); }
             }
             izM.Clear(true); VZModel.Yukle(izM, iv, nv, ix2, ni, new Bounds(O, new Vector3(30, 6, 40)));
         }

@@ -8,7 +8,7 @@ namespace Vizir
     public partial class VZDunya
     {
         // yerlesim: tuval pikseli, tuval ortasina gore
-        public struct Duzen { public Vector2 tahta; public float W, D, ust, hapUst, hapAlt, hapEn, gucUst; public int tohum, bolge; public bool gece; public bool Ayni(Duzen o) => (tahta - o.tahta).sqrMagnitude < 1 && Mathf.Abs(W - o.W) + Mathf.Abs(D - o.D) + Mathf.Abs(ust - o.ust) + Mathf.Abs(hapUst - o.hapUst) < 2 && tohum == o.tohum && bolge == o.bolge && gece == o.gece; }
+        public struct Duzen { public Vector2 tahta; public float W, D, ust, levha, hapUst, hapAlt, hapEn, gucUst; public int tohum, bolge; public bool gece; public bool Ayni(Duzen o) => (tahta - o.tahta).sqrMagnitude < 1 && Mathf.Abs(W - o.W) + Mathf.Abs(D - o.D) + Mathf.Abs(ust - o.ust) + Mathf.Abs(hapUst - o.hapUst) + Mathf.Abs(levha - o.levha) < 2 && tohum == o.tohum && bolge == o.bolge && gece == o.gece; }
         Transform bolumK, canliK; VZYigin yB = new VZYigin(), yB2 = new VZYigin(); readonly List<Vector3> isik = new List<Vector3>(); float isikT; MeshRenderer yBR, yerR; Material cimM; Duzen dz; bool dzVar; int dzSurum;
         public VZTahtaG Tahta { get; private set; } public VZAriG Vizir { get; private set; } readonly List<VZKoylu> koylu = new List<VZKoylu>(); readonly List<(Vector3 yer, Vector3 kapi, float s)> evler = new List<(Vector3, Vector3, float)>(); readonly List<Vector3> baca = new List<Vector3>(); readonly List<VZKelebek> kelebek = new List<VZKelebek>();
         float dumanT, dusT, bocekT;
@@ -33,10 +33,12 @@ namespace Vizir
             string cic = d.gece ? "k_unutmabeni" : "k_" + VZLevels.Cicek[d.bolge % VZLevels.Cicek.Length]; var ev = new List<Rect>();
 
             // ---- sokak: evler, tas yol, agaclar ----
-            float z = Mathf.Max(60, d.ust - cUst), s = Mathf.Clamp(z / 318f, .52f, 1.22f); int n = Mathf.Max(3, Mathf.RoundToInt(b.x / (2.26f * PX * s))); float ara = b.x / n; if (n == 3) ara = Mathf.Min(ara, 2.5f * PX * s); float yYol = cUst + 30 * s + 14, yEv = yYol + 112 * s;
-            var liste = Sokak(n, d.bolge); for (int i = 0; i < n; i++)
+            // ortadaki evlerin catisi durum levhasinin altinda biter, yandakiler levhanin yanindan yukselebilir; en uzun evler kenarda, en kisasi ortada durur
+            float z = Mathf.Max(60, d.ust - cUst), s = Mathf.Clamp((z - 6) / 340f, .54f, 1.22f); int n = Mathf.Max(3, Mathf.FloorToInt(b.x / (2.26f * PX * s) + .35f)); float ara = b.x / n; if (n == 3) ara = Mathf.Min(ara, 2.5f * PX * s); float yYol = cUst + 30 * s + 14, yEv = yYol + 112 * s;
+            var liste = Sirala(Sokak(n, d.bolge)); for (int i = 0; i < n; i++)
             {
-                float x = (i - (n - 1) / 2f) * ara, y = yEv + (i == 0 || i == n - 1 ? 7 : 0) * s, a = -x / yarX * 9; string ad = liste[i].ad; float es = s * (ad == "arsa" ? .92f : ad == "ev_13" ? .92f : 1); yB.Ekle(ad, Dik(x, y, es, a, .30f)); var yer = Zemin(x, y); var kp = yer + new Vector3(0, .42f, -.78f) * es; if (ad != "arsa" && ad != "ev_balci") evler.Add((yer, kp, es)); ev.Add(new Rect(x - 108 * s, y - 100 * s, 216 * s, 190 * s));
+                string ad = liste[i].ad; float x = (i - (n - 1) / 2f) * ara, a = -x / yarX * 9, ts = Tepe(ad), izin = d.ust + Mathf.Lerp(4, 92, Mathf.InverseLerp(d.levha - 30, d.levha + 60, Mathf.Abs(x))), es = Mathf.Clamp((izin - yEv + .95f * PX * s) / (PX * (ts + .95f)), s * .80f, s * 1.10f), y = yEv - (s - es) * .95f * PX; if (ad == "arsa") { es = s * .92f; y = yEv; }
+                yB.Ekle(ad, Dik(x, y, es, a, .30f)); var yer = Zemin(x, y); var kp = yer + new Vector3(0, .42f, -.78f) * es; if (ad != "arsa" && ad != "ev_balci") evler.Add((yer, kp, es)); ev.Add(new Rect(x - 108 * s, y - 100 * s, 216 * s, 190 * s));
                 if (ad == "ev_0") baca.Add(yer + new Vector3(-.45f, 1.6f, .85f) * es); else if (ad == "ev_vizir") baca.Add(yer + new Vector3(-.5f, 1.85f, .80f) * es); else if (ad == "ev_6") baca.Add(yer + new Vector3(.45f, 1.8f, .85f) * es);
                 if (liste[i].sus) Susle(x, y, es, "k_" + VZLevels.Cicek[int.Parse(ad.Substring(3))]);
             }
@@ -91,6 +93,11 @@ namespace Vizir
             var kur = new List<int>(); for (int i = 0; i < VZSave.ev.Length; i++) if (VZSave.ev[i] > 0) kur.Add(i); kur.Sort((a, c) => Mathf.Abs(a - bolge).CompareTo(Mathf.Abs(c - bolge))); int bosArsa = kur.Count < 15 ? 1 : 0; if (kur.Count > n - bosArsa && kur.Count >= n) kur.RemoveRange(n, kur.Count - n); else if (kur.Count > n) kur.RemoveRange(n, kur.Count - n); kur.Sort();
             var l = new List<(string, bool)>(); foreach (int i in kur) l.Add(("ev_" + i, VZSave.ev[i] > 1)); string[] dolgu = { "ev_vizir", "arsa", "ev_posta", "ev_balci", "agac_yesil", "ev_vizir" }; int k = 0; while (l.Count < n) { string d = dolgu[k++ % dolgu.Length]; if (d == "arsa" && kur.Count >= 15) continue; if (l.Count % 2 == 0) l.Add((d, false)); else l.Insert(0, (d, false)); } return l;
         }
+
+        // modelin ekrandaki tepesi (taban noktasindan, dunya birimi; .30 geri yatik)
+        static readonly Dictionary<string, float> tepe = new Dictionary<string, float>();
+        static float Tepe(string ad) { if (tepe.TryGetValue(ad, out float t)) return t; var k = VZModel.Kalip(ad); t = 0; if (k != null) foreach (var u in k.v) t = Mathf.Max(t, u.z * SE + u.y * (CE + .30f * SE)); return tepe[ad] = t; }
+        static List<(string ad, bool sus)> Sirala(List<(string ad, bool sus)> l) { l.Sort((p, q) => Tepe(q.ad).CompareTo(Tepe(p.ad))); var r = new (string, bool)[l.Count]; for (int i = 0, a = 0, b = l.Count - 1; i < l.Count; i++) r[(i & 1) == 0 ? a++ : b--] = l[i]; return new List<(string ad, bool sus)>(r); }
 
         // kelime olunca koyluler sevinir
         public void KoySevin(float s = 1.6f) { foreach (var k in koylu) if (k != null) k.Sevin(s); }

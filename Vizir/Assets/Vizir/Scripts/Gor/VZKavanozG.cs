@@ -17,7 +17,7 @@ namespace Vizir
         public void Yerles(Vector3 p, float kutukOlcek, float kavOlcek) { transform.localPosition = p; kutuk.localScale = Vector3.one * kutukOlcek; olcek = kavOlcek; kav.localPosition = new Vector3(0, .845f * kutukOlcek, 0); }
         public Vector3 Govde => kav.position + new Vector3(0, .75f * olcek, 0); public Vector3 Levha => transform.position + new Vector3(0, .845f * kutuk.localScale.y * .42f, -1.0f * kutuk.localScale.z); public float Olcek => olcek;
         // o: 0..1 doluluk. Ana sayfaya donunce bal eski yerinden yeni yerine yukselir
-        public void Seviye(float o, bool canli = true) { hedef = Mathf.Lerp(.17f, 1.30f, o); if (sev < 0) sev = canli && sonSeviye >= 0 ? sonSeviye : hedef; sonSeviye = hedef; }
+        public void Seviye(float o, bool canli = true) { hedef = Mathf.Lerp(.11f, 1.30f, o); if (sev < 0) sev = canli && sonSeviye >= 0 ? sonSeviye : hedef; sonSeviye = hedef; }
         public void Zipla(float g = 1) { zipV -= 4f * g; egimV += Random.Range(-1f, 1f) * g; }
         public void Bosalt() { VZEfekt.BalSicra(Govde + new Vector3(0, .5f * olcek, -.3f), .8f, 14); VZEfekt.Pirilti(Govde, VZRenk.H("FFE27A"), 18, .8f); Zipla(1.5f); }
         void Update()

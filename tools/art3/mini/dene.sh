@@ -1,6 +1,6 @@
 #!/bin/bash
 # dene.sh <cikis.jpg> <olcek> "komut1" "komut2" ...  : her komutu calistirip yan yana dizer
-C=$1; O=$2; shift 2; D=$(dirname $0); bash $D/derle.sh >/dev/null; A=(); i=0; F=()
+C=$1; O=$2; shift 2; D=$(dirname $0); bash $D/derle.sh 2>&1 | grep -E "error" | head -5; A=(); i=0; F=()
 for k in "$@"; do mkdir -p /home/claude/vz3d/dok3/$i; dotnet /home/claude/vz3d/mini_out/mini.dll /home/claude/vz3d/dok3/$i $k | tr '\n' ' '; A+=(/home/claude/vz3d/dok3/$i /tmp/_dene$i.png); F+=(/tmp/_dene$i.png); i=$((i+1)); done; echo
 nice node $D/ciz.js "${A[@]}" | grep -v "tamam 0"; python3 - "$C" "$O" "${F[@]}" <<'P'
 import sys; from PIL import Image

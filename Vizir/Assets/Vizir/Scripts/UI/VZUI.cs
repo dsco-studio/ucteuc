@@ -83,7 +83,7 @@ namespace Vizir
         }
     }
 
-    // Pencere: karartma + kart (yesil serit baslik, istege bagli kapat)
+    // Pencere: karartma + ahsap kart (levha baslik, istege bagli kapat)
     public class VZPencere : MonoBehaviour
     {
         public RectTransform kart; public Transform ic; CanvasGroup g; bool kapandi; public Action kapaninca, kapatGecis; public bool disKapat;
@@ -93,12 +93,13 @@ namespace Vizir
             var kar = VZUI.Img(rt, "px", Vector2.zero, Vector2.zero, VZRenk.H("1D2A12", 0.62f), null, true); VZUI.Doldur(kar.rectTransform, -2400, -600, -2400, -600); kar.name = "Karartma";
             kar.gameObject.AddComponent<Button>().onClick.AddListener(() => { if (p.disKapat) p.Kapat(); });
             p.kart = VZUI.Kutu(rt, "Kart", new Vector2(0, y), boy);
-            var go = VZUI.Img(p.kart, "ui_golge", new Vector2(0, -22), boy + new Vector2(90, 90), new Color(1, 1, 1, 0.45f)); go.name = "Golge";
-            var ze = VZUI.Img(p.kart, "ui_panel", Vector2.zero, boy, null, null, true); ze.name = "Zemin"; p.ic = ze.transform;
+            var go = VZUI.Img(p.kart, "ui_golge", new Vector2(0, -40), boy + new Vector2(106, 126), new Color(1, 1, 1, 0.45f)); go.name = "Golge";
+            // ahsap cerceve icerikten genis: alttaki dugmeler kenara degmez
+            var ze = VZUI.Img(p.kart, "ui_panel", new Vector2(0, -18), boy + new Vector2(16, 36), null, null, true); ze.name = "Zemin"; p.ic = VZUI.Kutu(p.kart, "Ic", Vector2.zero, boy);
             if (baslik != null)
             {
                 var s = VZUI.Img(p.ic, "ui_serit", new Vector2(0, -8), new Vector2(Mathf.Min(boy.x + 40, 780), 150), null, VZUI.Ust); s.name = "Serit";
-                VZUI.Kontur(VZUI.Sigdir(VZUI.Txt(s.transform, baslik, 60, Color.white, new Vector2(0, 16), new Vector2(s.rectTransform.sizeDelta.x - 200, 92)), 30), VZRenk.YesilKoyu, 3);
+                VZUI.Kontur(VZUI.Sigdir(VZUI.Txt(s.transform, baslik, 60, Color.white, new Vector2(0, 7), new Vector2(s.rectTransform.sizeDelta.x - 200, 92)), 30), VZRenk.Kahve, 3);
             }
             if (kapat) { p.disKapat = true; var k = VZUI.Hex(p.ic, "amber", "s_x", 118, new Vector2(-26, -26), () => p.Kapat(), Vector2.one, null, 0.5f); k.name = "Kapat"; }
             p.g = VZUI.Grup(rt.gameObject); p.StartCoroutine(p.Gir()); return p;

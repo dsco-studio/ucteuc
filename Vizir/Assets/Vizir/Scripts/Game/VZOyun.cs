@@ -102,13 +102,13 @@ namespace Vizir
             float D = boyS * hucre + cU + cA, orta = -r.height / 2 + 34 + cA + boyS * hucre / 2; tahtaOrta = alanOrta + new Vector2(0, orta);
             for (int i = 0; i < S.L.N; i++) { var q = goz[i]; if (q == null) continue; float gx = (i % w) + (i / w & 1) * 0.5f, gy = i / w; q.yer = new Vector2((gx - (x0 + x1) / 4f) * hucre, -(gy - (y0 + y1) / 2f) * hucre * 0.866f); }
             T.Yerlestir(hucre, tahtaOrta, i => goz[i].yer); HepsiniCiz(); ari.anchoredPosition = AriYer(S.ari); CizgiCiz(); var gv = VZApp.I.TuvalNokta(hap.transform.TransformPoint(hap.rectTransform.rect.center)); float ust = alanOrta.y + r.height / 2;
-            VZDunya.I.BolumKur(new VZDunya.Duzen { tahta = tahtaOrta + new Vector2(0, (cU - cA) / 2), W = enS * hucre + 2 * cY, D = D, ust = ust, hapUst = gv.y + 47, hapAlt = gv.y - 47, hapEn = HapEn, gucUst = gv.y - 368 + 176 + 80, tohum = sonsuz ? 5 : n, bolge = sonsuz ? 0 : VZLevels.Bolge(n), gece = sonsuz });
+            VZDunya.I.BolumKur(new VZDunya.Duzen { tahta = tahtaOrta + new Vector2(0, (cU - cA) / 2), W = enS * hucre + 2 * cY, D = D, ust = ust, levha = Gizli != null ? Mathf.Min(900, Gizli.Length * 92 + 70) / 2 : sonsuz ? 400 : S.kovanli ? 330 : 290, hapUst = gv.y + 47, hapAlt = gv.y - 47, hapEn = HapEn, gucUst = gv.y - 368 + 176 + 80, tohum = sonsuz ? 5 : n, bolge = sonsuz ? 0 : VZLevels.Bolge(n), gece = sonsuz });
         }
         Vector2 tahtaOrta; Vector2 AriYer(int i) => goz[i].yer + new Vector2(hucre * 0.21f, hucre * 0.25f);
         // 3B noktanin efekt katmanindaki yeri (arayuz ustunde ucan yazi ve cicekler icin)
         Vector2 EY(Vector3 w) => VZDunya.I.TuvalYer(w) - alanOrta; Vector2 EY(int i) => EY(T.Kapak(i));
 
-        static readonly Color hKahve = VZRenk.H("44230B"), hSec = VZRenk.H("1C4806"), hAri = VZRenk.H("0C4260"), hBal = VZRenk.H("7A3C04", .58f);
+        static readonly Color hKahve = VZRenk.H("381A07"), hSec = VZRenk.H("1C4806"), hAri = VZRenk.H("0C4260"), hBal = VZRenk.H("7A3C04", .58f);
         void Ciz(int i)
         {
             var q = goz[i]; if (q == null) return; bool sec = yol.Contains(i) && yol.Count > 1, aribu = S.ari == i; q.mum = S.kapali[i];

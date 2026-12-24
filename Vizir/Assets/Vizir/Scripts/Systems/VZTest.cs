@@ -56,7 +56,7 @@ namespace Vizir
                 case "mektup": VZGunluk.Mektup(); break; case "ciy": VZGunluk.Ciy(); break; case "nisan": VZGunluk.Nisanlar(); break; case "ogretici": VZPaneller.Ogretici("ic_gonca", VZLoc.T("og.21"), null); break;
             }
         }
-        static IEnumerator Uc(int n, float adim) { var o = O; for (int i = 0; i < n && o != null && !o.Bitti; i++) { while (!o.Hazir) yield return null; int[] y; if (o.sonsuz) y = o.BotSonsuzYol(); else { y = o.IpucuBul(out _); } if (y == null) yield break; yield return o.BotUc(y, adim); } }
+        static IEnumerator Uc(int n, float adim) { var o = O; for (int i = 0; i < n && o != null && !o.Bitti; i++) { while (o != null && !o.Hazir) yield return null; if (o == null) yield break; int[] y; if (o.sonsuz) y = o.BotSonsuzYol(); else { y = o.IpucuBul(out _); } if (y == null) yield break; yield return o.StartCoroutine(o.BotUc(y, adim)); } }
         // cizilen ucgen/orgu dokumu (bellek ve basarim denetimi)
         static void Say() { long u = 0; int r = 0; foreach (var m in FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)) { if (!m.enabled || !m.gameObject.activeInHierarchy) continue; var f = m.GetComponent<MeshFilter>(); if (f == null || f.sharedMesh == null) continue; r++; u += f.sharedMesh.GetIndexCount(0) / 3; } Debug.Log("SAY|cizici " + r + "|ucgen " + u + "|orgu " + Resources.FindObjectsOfTypeAll<Mesh>().Length + "|malzeme " + Resources.FindObjectsOfTypeAll<Material>().Length + "|doku " + Resources.FindObjectsOfTypeAll<Texture2D>().Length + "|bellek " + (UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong() >> 20) + "MB"); }
         static void Kapat() { foreach (Transform c in VZApp.I.ModalRoot) Destroy(c.gameObject); }

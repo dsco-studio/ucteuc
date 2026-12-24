@@ -161,7 +161,7 @@ namespace Vizir
         {
             foreach (Transform modal in VZApp.I.ModalRoot)
             {
-                var zemin = modal.Find("Kart/Zemin") as RectTransform;
+                var zemin = modal.Find("Kart/Ic") as RectTransform;
                 if (zemin == null || !modal.gameObject.activeInHierarchy) continue;
                 Rect card = WorldRect(zemin);
                 float unit = card.width / Mathf.Max(1f, zemin.rect.width);   // 1 tasarim birimi kac dunya birimi
