@@ -19,6 +19,7 @@
 - Kullanıcıda: TÜRKPATENT 9./41. sınıf kontrolü; `ucteuc-ios` deposu; GitHub secret'ları; Apple/Play/AdMob/Firebase/Meta kayıtları.
 
 ## Değişiklik günlüğü
+- **24 Ara 2026 23:00 (bulut, dal `uu3`)** — **Hayri Usta her yerde aynı 3B oyuncak:** pencerelerdeki 6 portre (`Resources/Art/pamuk_*.png`) 3B modelden yeniden çizildi (sevinç, gurur, uyku, şaşkınlık, düşünme, göz kırpma; `tools/art3/uu_portre.py`, kredi harcanmadı). Gömlek mavi çizgili kırık beyaz oldu (ten rengiyle karışıyordu), omuzlar yuvarlandı, açılış resmi yenilendi. Çentikli/kısa ekran ve tablette sokak şeridi büyüdü (`Gor/UUDuzen.cs`). Zorluk dalı `uu3-zorluk` birleştirildi.
 - **24 Ara 2026 22:30 (bulut, dal `uu3`)** — **2.0.0 ikinci dilim: ana sayfa, pencereler, açılış, ölçü.**
   - **Ana sayfa** (`Gor/UUEv.cs`): 16 dükkânlı oyuncak çarşı sokağı; açılan dükkânlar tenteli ve mallı, açılmayanlar kepenkli + kilitli; kemerler, ışık dizileri, gezinen insanlar, önde el sallayan 3B Hayri Usta (dokununca sevinir). Kaynak `tools/art3/uu_ev.py`.
   - **Pencereler**: gövde dev karo (`ui_panel`), üstte tente (`ui_tente`), baloncuk `ui_balon` (üretici `tools/art/uu2_arayuz.py`). Bölüm ↔ ana sayfa geçişi çizgili tente perdesi (`UI/UUGecis.cs`).
