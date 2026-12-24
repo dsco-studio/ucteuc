@@ -74,7 +74,7 @@ namespace UcteUc
         {
             surum = UUDuzen.Surum; float ust = UUKenar.Ust * UUDuzen.CH, alt = UUKenar.Alt * UUDuzen.CH, y = -(UUDuzen.HudY - ust);
             UUUI.Place(setRt, new Vector2(0, 1), new Vector2(76, y), new Vector2(96, 96)); UUUI.Place(basRt, new Vector2(0, 1), new Vector2(180, y), new Vector2(82, 82)); UUUI.Place(plakaRt, new Vector2(0.5f, 1), new Vector2(0, y - 2), new Vector2(380, 116));
-            UUUI.Place(hardBadge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y - 80), new Vector2(hardBadge.rectTransform.sizeDelta.x, 44)); UUUI.Place(coinPill, new Vector2(1, 1), new Vector2(-132, y), new Vector2(224, 84));
+            UUUI.Place(hardBadge.rectTransform, new Vector2(0.5f, 1), new Vector2(0, y - 76), new Vector2(hardBadge.rectTransform.sizeDelta.x, 42)); UUUI.Place(coinPill, new Vector2(1, 1), new Vector2(-132, y), new Vector2(224, 84));
             for (int i = 0; i < 4; i++)
             {
                 var rt = (RectTransform)btns[Guc[i]].transform; float b = UUDuzen.GucBoy; UUUI.Place(rt, new Vector2(0.5f, 0), new Vector2(UUDuzen.GucX(i), UUDuzen.GucOrta - alt), new Vector2(b + 12, b + 30));
@@ -160,7 +160,7 @@ namespace UcteUc
             hardBadge.gameObject.SetActive(hard);
             hardText.text = UULevels.IsVeryHard(board.Def) ? UULoc2.T("hud.vhard") : UULoc.T("hud.hard");
             hardBadge.color = UULevels.IsVeryHard(board.Def) ? UUColors.TeaDark : UUColors.Tea;
-            hardBadge.rectTransform.sizeDelta = new Vector2(Mathf.Max(150, hardText.preferredWidth + 40), 44);
+            hardBadge.rectTransform.sizeDelta = new Vector2(Mathf.Max(150, hardText.preferredWidth + 40), 42);
             if (coinCo == null) { shownCoins = UUSave.coins; coinText.text = shownCoins.ToString(); }
             SetBadge("undo", UUSave.bUndo, UndoPrice, 2);
             SetBadge("shuffle", UUSave.bStrainer, ShufflePrice, 3);

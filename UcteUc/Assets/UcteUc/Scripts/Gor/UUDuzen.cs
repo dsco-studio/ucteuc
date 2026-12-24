@@ -24,7 +24,8 @@ namespace UcteUc
             bool dar = u > 36, kisa = CH < 2050; HudY = u + (dar ? 66 : kisa ? 74 : 84); float etek = HudY + (dar || kisa ? 64 : 78); Slot = Mathf.Min(VW * .94f / (cap + .35f), kisa ? 1.30f : 1.5f); float sl = Slot / PX; GucBoy = Mathf.Min(kisa ? 164 : 176, CW * .165f); GucAlt = a * .8f + 18;
             float guc = GucAlt + GucBoy * 1.13f, raf = sl * 1.46f, yan = sl * .92f, pay = 66; float gerek = VW * .905f / Mathf.Max(1, sutun) * satir / PX;
             // once karolar; sonra insanlarin boyu sigana dek sokak; artan yer sokaga ve rafin altindaki esyalara. Yer darsa karolar en cok %4 kuculup sokaga yer acar.
-            float bos = CH - etek - pay - yan - raf - guc - gerek; float skA = musteri ? 158 : kisa ? 108 : 118, esA = kisa ? 34 : 50, skO = musteri ? 236 : 204, skU = musteri ? 330 : 300, esU = 178, sk = skA, es = esA;
+            float bos = CH - etek - pay - yan - raf - guc - gerek; bool genis = oran > .66f; float skA = genis ? (musteri ? 214 : 182) : musteri ? 158 : kisa ? 108 : 118, esA = genis ? 46 : kisa ? 34 : 50,   // tablette karolar zaten iri: insanlar tam gorunsun
+                skO = musteri ? 236 : 204, skU = musteri ? 330 : 300, esU = 178, sk = skA, es = esA;
             float eksik = skO + esA - bos; if (eksik > 0) bos += Mathf.Min(gerek * .04f, eksik);
             if (bos > skA + esA) { float f = bos - skA - esA, once = Mathf.Min(f, skO - skA); sk += once; f -= once; sk = Mathf.Min(skU, sk + f * .55f); es = Mathf.Min(esU, esA + f * .45f); }
             EtekY = 10 - etek * PX; OrtuUst = 10 - (etek + sk) * PX; KaroUst = OrtuUst - pay * PX; RafY = -10 + (guc + es + raf * .5f) * PX; YanY = RafY + (raf * .5f + yan * .5f) * PX; KaroAlt = RafY + (raf * .5f + yan) * PX; OrtuAlt = RafY + raf * .40f * PX; EsyaY = -10 + (guc + es * .5f) * PX; EsyaBoy = es * PX;
