@@ -7,7 +7,8 @@ using UnityEngine.InputSystem;
 
 namespace UcteUc
 {
-    // Oyun tahtasi (dunya uzayi): katmanli karolar + 7 yuvali raf + yan tezgah. Kurallar UUGame'de (Core/UURules.cs).
+    // Oyun tahtasi (2.0, 3B): serginin ustunde katmanli karo bloklari + 7 gozlu ahsap raf + yan tezgah + dort guclendirici karosu.
+    // Kurallar UUGame'de (Core/UURules.cs); burasi yalnizca gosterir: karolar UUKaroG ile topluca cizilir, her karonun kendi hareketi var.
     public class UUBoard : MonoBehaviour
     {
         public static UUBoard I { get; private set; }
@@ -37,32 +38,29 @@ namespace UcteUc
         public int WaterBought { get; private set; }
         public float WaterPack => 3f;                     // devam: raftan 3 esya yan tezgaha
         public void AddWaterPack(bool byAd) { if (byAd) WaterByAd++; else WaterBought++; UseSide(true); }
-        public Vector3 HintPos() { int i = G == null ? -1 : G.Hint(); return i >= 0 ? BoardPos(G.tiles[i]) : Vector3.zero; }
+        public Vector3 HintPos() { int i = G == null ? -1 : G.Hint(); return i >= 0 ? BoardPos(G.tiles[i]) + new Vector3(0, Yuk * ts, 0) : Vector3.zero; }
 
+        // ---------------- olculer ----------------
+        const float SE = UUDunya.SE, CE = UUDunya.CE, Yuk = .235f, KA = .105f, EsyaO = .76f;   // karo yuksekligi, katman basina ekran kaymasi, esya karesi (karo birimi)
+        float ts = 1.2f, oz, slotW = 1.2f, yanO = 1f, rafO = 1f, gucO = 1f; Vector3 rafM, yanM; int kap = 7; readonly Vector3[] gucP = new Vector3[4];
+        public float KaroBoy => ts; public float SlotBoy => slotW;
+
+        // ---------------- karolarin gorunumu ----------------
         enum Where { Board, Shelf, Side, Gone }
+        enum Har : byte { Izle, Ucus, Dusus, Karis, El }
         sealed class View
         {
-            public int idx; public Transform tr; public SpriteRenderer baseSR, sideSR, itemSR;
-            public Vector3 target; public float scale = 1f, targetScale = 1f; public Where where; public bool free; public float shade = 1f;
-            public bool hidden;   // cuvalli karo: ustu acilana kadar icindeki esya gorunmez
-            public SpriteRenderer obSR, ekSR; public readonly List<SpriteRenderer> pip = new List<SpriteRenderer>(); public bool obAcik;   // engel gorseli, kose rozeti (anahtar / altin), vitrin sayaci
+            public int idx; public Where where; public bool free, hidden, gizli; public string ad; public Har har;
+            public Vector3 p, hedef, a, eg, eg0; public float o = 1, hedefO = 1, o0 = 1, ez, ezV, kap, kapH, par, op, t, T = 1, bek, yuk, sal, yon; public float yay;
+            public bool obVar; public int obTur;                          // cizilecek engel
         }
-
-        const float ViewHalf = 10f;
-        Camera cam;
-        Transform tileRoot;
-        SpriteRenderer shelfBg, bg;
-        readonly List<SpriteRenderer> slots = new List<SpriteRenderer>();
-        View[] views = new View[0];
-        string[] itemNames = new string[0];
-        float tileSize = 1.6f, slotSize = 1.2f, shelfY, sideY;
-        Vector2 origin;
-        System.Random rng = new System.Random(1);
-        static readonly Color TileFace = new Color(1f, 0.973f, 0.91f), TileSide = new Color(0.77f, 0.63f, 0.44f);
-        static readonly Color ShelfWood = new Color(0.47f, 0.31f, 0.17f), SlotWood = new Color(0.36f, 0.23f, 0.12f);
-        static readonly Color[] Fallback = { Hex(0xE5484D), Hex(0x3E63DD), Hex(0x30A46C), Hex(0xF5A524), Hex(0x8E4EC6), Hex(0x12A594), Hex(0xE93D82), Hex(0x978365),
-                                             Hex(0x0091FF), Hex(0x99D52A), Hex(0xF76808), Hex(0x6E56CF), Hex(0x00A2C7), Hex(0xD6409F), Hex(0x46A758), Hex(0xAD7F58) };
-        static Color Hex(int v) => new Color(((v >> 16) & 255) / 255f, ((v >> 8) & 255) / 255f, (v & 255) / 255f);
+        struct Kopuk { public string ad; public Vector3 p, v; public float o, t, T, yon, don; public bool cam; }
+        View[] views = new View[0]; int[] sira = new int[0]; string[] itemNames = new string[0]; readonly List<Kopuk> kopuk = new List<Kopuk>();
+        readonly List<int> gorRaf = new List<int>(); readonly HashSet<int> birlesen = new HashSet<int>();      // raftaki gorunen sira (birlesmeyi bekleyenler dahil)
+        System.Random rng = new System.Random(1); UUKaroG cizim; Camera cam; bool gorunur; UUKaroG.Grup gOrta, gBolme, gUc, gYan, gVit, gVitK, gIp, gIpK, gCam, gMik; UUKaroG.Grup[] gGuc;
+        float rafSars, rafSarsT = 1, rafPar, yanT, yanH, girisKilit; public readonly bool[] GucVar = new bool[4]; public readonly float[] GucBas = new float[4]; readonly float[] gucEz = new float[4], gucEzV = new float[4];
+        static readonly string[] GucAd = { "ic_undo", "ic_shuffle", "ic_magnet", "ic_side" };
+        static bool Az => UUSave.reduceMotion;
 
         public static UUBoard Create(Transform parent, Camera cam)
         {
@@ -72,103 +70,42 @@ namespace UcteUc
             I = b; b.cam = cam; b.Build();
             return b;
         }
-
-        SpriteRenderer SR(string n, int order, Transform parent)
-        {
-            var go = new GameObject(n);
-            go.transform.SetParent(parent, false);
-            var sr = go.AddComponent<SpriteRenderer>();
-            sr.sortingOrder = order; sr.sharedMaterial = UUArt.SpriteMat;
-            return sr;
-        }
-
         void Build()
         {
-            bg = SR("Zemin", -100, transform);
-            if (Resources.Load<Texture2D>("Art/bg_tezgah") != null) bg.sprite = UUArt.Get("bg_tezgah");
-            tileRoot = new GameObject("Karolar").transform; tileRoot.SetParent(transform, false);
-            shelfBg = SR("Raf", -50, transform);
-            shelfBg.sprite = UUArt.Get("ui_raf", 70f); shelfBg.drawMode = SpriteDrawMode.Sliced; shelfBg.color = Color.white;
-            for (int i = 0; i < 8; i++)
-            {
-                var s = SR("Yuva", -40, transform);
-                s.sprite = UUArt.Get("ui_yuva"); s.color = Color.white;
-                slots.Add(s);
-            }
-            FitCamera();
+            cizim = new UUKaroG(); gOrta = cizim.Model("raf_orta"); gBolme = cizim.Model("raf_bolme"); gUc = cizim.Model("raf_uc"); gYan = cizim.Model("yantez"); gVit = cizim.Model("vitrin", false); gVitK = cizim.Model("vitrin", false, -.42f); gIp = cizim.Model("ip", false); gIpK = cizim.Model("ip", false, -.42f); gCam = cizim.Cam(); gMik = cizim.Model("miknatis");
+            gGuc = new UUKaroG.Grup[4]; for (int i = 0; i < 4; i++) gGuc[i] = cizim.Esya(GucAd[i]); FitCamera();
         }
 
-        public float ViewH => cam.orthographicSize * 2f;
-        public float ViewW => ViewH * UUSutun.Oran;
-        public float ViewTop => cam.transform.position.y + cam.orthographicSize;
+        // ekran 20 birim yuksek (pencerelerin kagit yagmuru bu olcuyle calisir)
+        public float ViewH => 20f;
+        public float ViewW => 20f * UUSutun.Oran;
+        public float ViewTop => 10f;
 
-        public void FitCamera()
-        {
-            cam.orthographic = true; cam.orthographicSize = ViewHalf;
-            cam.transform.position = new Vector3(0, 0, -10);
-            cam.backgroundColor = new Color(0.02f, 0.19f, 0.25f);
-            if (bg.sprite != null) { var bs = bg.sprite.bounds.size; bg.transform.localScale = Vector3.one * Mathf.Max(ViewW / bs.x, ViewH / bs.y); }
-            Layout();
-        }
-
-        int lastW, lastH;
-        void LateUpdate()
-        {
-            if (Screen.width != lastW || Screen.height != lastH) { lastW = Screen.width; lastH = Screen.height; FitCamera(); }
-        }
-
-        // yerlesim: ust HUD (~%17) | tahta | yan tezgah | raf | guclendirici cubugu (~%16)
+        int lastW, lastH; float lastU;
+        public void FitCamera() => Layout();
         void Layout()
         {
-            float vw = ViewW, vh = ViewH;
-            int cap = G != null ? G.capacity : 7;
-            slotSize = Mathf.Min(vw * 0.94f / (cap + 0.35f), 1.5f);
-            shelfY = -ViewHalf + vh * 0.205f;
-            sideY = shelfY + slotSize * 1.12f;
-            float sw = slotSize * cap + slotSize * 0.3f;
-            float rk = Mathf.Max(0.35f, slotSize * 0.55f); shelfBg.transform.localScale = Vector3.one * rk; shelfBg.size = new Vector2(sw + slotSize * 0.16f, slotSize * 1.42f) / rk; shelfBg.transform.position = new Vector3(0, shelfY - slotSize * 0.02f, 0);
-            for (int i = 0; i < slots.Count; i++)
+            kap = G != null ? G.capacity : 7; int maxX = 14, maxY = 16, maxZ = 4;
+            if (G != null) { maxX = maxY = maxZ = 0; foreach (var t in G.tiles) { maxX = Mathf.Max(maxX, t.x + 2); maxY = Mathf.Max(maxY, t.y + 2); maxZ = Mathf.Max(maxZ, t.z); } }
+            float sat = maxY * .5f + maxZ * KA + .12f; UUDuzen.Hesapla(kap, Musteri != null, maxX * .5f, sat); float Uz = UUDunya.Uzak;
+            rafM = UUDunya.Ekr(0, UUDuzen.RafY); slotW = UUDuzen.Slot * UUDunya.Derin(rafM) / Uz; yanM = UUDunya.Ekr(0, UUDuzen.YanY);
+            // karolar: alt sira one, ust katmanin arka kenari yukariya sigacak buyukluk ve yer
+            float ks = UUDuzen.KaroUst - UUDuzen.KaroAlt; ts = Mathf.Min(UUDuzen.VW * .9f / Mathf.Max(1, maxX * .5f), ks / sat, 2.1f); oz = 0;
+            for (int it = 0; it < 8; it++)
             {
-                slots[i].enabled = i < cap && shelfBg.enabled;
-                slots[i].transform.localScale = Vector3.one * (slotSize * 0.93f / 1.6f);
-                slots[i].transform.position = SlotPos(i, cap);
+                float hu = .06f + maxZ * Yuk * ts; var on = new Vector3(0, 0, oz); var ar = new Vector3(0, hu + Yuk * ts, oz + ((maxY - 1) * .5f * ts + maxZ * KA * ts - hu * CE + .5f * ts) / SE); float Y0 = UUDunya.Ekrana(on).y, Y1 = UUDunya.Ekrana(ar).y, X = maxX * .25f * ts * Uz / UUDunya.Derin(on);
+                float k = Mathf.Min(ks / Mathf.Max(.1f, Y1 - Y0), Mathf.Min(UUDuzen.VW * .4525f / Mathf.Max(.1f, X), 2.1f / ts)); ts *= k; oz += ((UUDuzen.KaroUst + UUDuzen.KaroAlt) * .5f - (Y0 + Y1) * .5f) / SE;
             }
-            if (G == null) return;
-            int maxX = 0, maxY = 0, maxZ = 0;
-            foreach (var t in G.tiles) { maxX = Mathf.Max(maxX, t.x + 2); maxY = Mathf.Max(maxY, t.y + 2); maxZ = Mathf.Max(maxZ, t.z); }
-            float top = ViewHalf - vh * (Musteri != null ? 0.198f : 0.125f), bottom = sideY + slotSize * 0.62f;
-            float areaW = vw * 0.90f, areaH = top - bottom;
-            tileSize = Mathf.Min(areaW / (maxX * 0.5f), areaH / (maxY * 0.5f + maxZ * 0.07f), 2.1f);
-            origin = new Vector2(-maxX * 0.25f * tileSize, (top + bottom) * 0.5f - (maxY * 0.5f + maxZ * 0.07f) * 0.5f * tileSize);
-            foreach (var v in views) Style(v);
-            Retarget();
+            ox = -maxX * .25f; rafO = slotW * .86f / (.95f * ts); yanO = rafO * .84f;
+            for (int i = 0; i < 4; i++) { float b = UUDuzen.GucBoy * UUDuzen.PX, X = UUDuzen.GucX(i) * UUDuzen.PX, Y = -10 + UUDuzen.GucOrta * UUDuzen.PX; var w = UUDunya.Ekr(X, Y, Yuk * b); float mz = UUDunya.Derin(w) / Uz; gucO = b * mz / .95f; w = UUDunya.Ekr(X, Y, Yuk * gucO); w.y = 0; gucP[i] = w; }
+            if (UUDunya.I != null && UUDunya.I.Sokak != null) UUDunya.I.Sokak.Yerlestir(maxX * .5f * ts, slotW, kap);
+            Retarget(); foreach (var v in views) if (v.where != Where.Gone && v.har == Har.Izle) { v.p = v.hedef; v.o = v.hedefO; }
         }
+        float ox;
 
-        Vector3 SlotPos(int i, int cap) => new Vector3((i - (cap - 1) * 0.5f) * slotSize, shelfY, 0);
-        Vector3 BoardPos(UUTile t) => new Vector3(origin.x + (t.x + 1) * 0.5f * tileSize, origin.y + (t.y + 1) * 0.5f * tileSize + t.z * 0.07f * tileSize, 0);
-
-        void Style(View v)
-        {
-            float s = 1f;      // yerel olcek 1 = tileSize
-            v.baseSR.transform.localScale = Vector3.one * (tileSize * 0.965f / 2.56f) * s;          // karo.png 256x280, 100 PPU
-            v.baseSR.transform.localPosition = new Vector3(0, -tileSize * 0.045f, 0);
-            v.sideSR.transform.localScale = Vector3.one * (tileSize * 0.965f / 2.48f);
-            v.sideSR.transform.localPosition = new Vector3(tileSize * 0.02f, -tileSize * 0.09f, 0);
-            var sp = v.itemSR.sprite;
-            if (sp != null)
-            {
-                float m = Mathf.Max(sp.bounds.size.x, sp.bounds.size.y);
-                v.itemSR.transform.localScale = Vector3.one * (tileSize * 0.72f / Mathf.Max(0.01f, m));
-                v.itemSR.transform.localPosition = new Vector3(0, tileSize * 0.035f, 0);
-            }
-            if (v.obSR != null)
-            {
-                bool ip = G.tiles[v.idx].ob == UUOb.Ip; v.obSR.transform.localScale = Vector3.one * (tileSize * (ip ? 1.30f : 0.95f) / Mathf.Max(0.01f, v.obSR.sprite.bounds.size.x));
-                v.obSR.transform.localPosition = ip ? new Vector3(tileSize * 0.5f, tileSize * 0.05f, 0) : new Vector3(0, tileSize * 0.03f, 0);
-                for (int k = 0; k < v.pip.Count; k++) { v.pip[k].transform.localScale = Vector3.one * (tileSize * 0.15f / Mathf.Max(0.01f, v.pip[k].sprite.bounds.size.x)); v.pip[k].transform.localPosition = new Vector3((k - (v.pip.Count - 1) * 0.5f) * tileSize * 0.17f, -tileSize * 0.33f, 0); }
-            }
-            if (v.ekSR != null) { v.ekSR.transform.localScale = Vector3.one * (tileSize * 0.40f / Mathf.Max(0.01f, v.ekSR.sprite.bounds.size.x)); v.ekSR.transform.localPosition = new Vector3(tileSize * 0.32f, tileSize * 0.36f, 0); }
-        }
+        Vector3 BoardPos(UUTile t) { float h = .06f + t.z * Yuk * ts; return new Vector3((ox + (t.x + 1) * .5f) * ts, h, oz + ((t.y + 1) * .5f * ts + t.z * KA * ts - h * CE) / SE); }
+        Vector3 SlotPos(int i) => rafM + new Vector3((i - (kap - 1) * .5f) * slotW, .215f * slotW, 0);
+        Vector3 YanPos(int k) => yanM + new Vector3((k - 1) * .97f * slotW * .86f, .175f * slotW * .86f, 0);
 
         // ---------------- bolum yukleme ----------------
         public void LoadLevel(int number) => LoadDef(number, UULevels.Get(number));
@@ -178,17 +115,17 @@ namespace UcteUc
 
         void LoadDef(int number, LevelDef def)
         {
-            StopAllCoroutines();
-            foreach (var v in views) if (v.tr != null) Destroy(v.tr.gameObject);
+            StopAllCoroutines(); kopuk.Clear(); gorRaf.Clear(); birlesen.Clear(); mikT = -1; UUEfekt.Temizle();
             Def = def; LevelNumber = number;
             var lv = new UULevel { number = def.level.number, capacity = def.level.capacity, band = def.level.band, tiles = (UUTile[])def.level.tiles.Clone() };
-            G = new UUGame(lv); Musteri = UUMusteri.Kur(number, IsDaily, lv); tutorialToast = 0;
-            Won = false; UsedBoosters = false; Continues = 0; Combo = 0; Strokes = 0; WaterByAd = 0; WaterBought = 0;
+            G = new UUGame(lv); Musteri = UUMusteri.Kur(number, IsDaily, lv);
+            Won = false; UsedBoosters = false; Continues = 0; Combo = 0; Strokes = 0; WaterByAd = 0; WaterBought = 0; yanT = yanH = 0; rafSars = 0; rafPar = 0;
             rng = new System.Random(number * 17 + 3);
             int kinds = 0; foreach (var t in G.tiles) kinds = Mathf.Max(kinds, t.kind + 1);
-            itemNames = UULevels.ItemsFor(number, kinds);
-            views = new View[G.tiles.Length];
-            for (int i = 0; i < views.Length; i++) views[i] = MakeView(i);
+            itemNames = UULevels.ItemsFor(number, kinds); cizim.Birak(new HashSet<string>(itemNames));
+            views = new View[G.tiles.Length]; sira = new int[views.Length];
+            for (int i = 0; i < views.Length; i++) { views[i] = MakeView(i); sira[i] = i; }
+            Array.Sort(sira, (a, b) => G.tiles[b].z.CompareTo(G.tiles[a].z));      // ustteki katman once cizilir (alttaki pikseller bosuna boyanmaz)
             // ENGEL: cuvalli karolar (30. bolumden sonra). Ustu kapali karolarin bir kismi cuval icinde baslar; kural degismez,
             // yalnizca bilgi gizlenir (bolumler yine cozulebilir). Oran 30. bolumde %10, 150. bolumde %40.
             float sackFrac = number >= SackLevel ? Mathf.Lerp(0.10f, 0.40f, Mathf.InverseLerp(SackLevel, 150, number)) : number <= 0 ? 0.2f : 0f;
@@ -198,61 +135,44 @@ namespace UcteUc
                     uint h = (uint)(number * 73856093) ^ (uint)(i * 19349663); h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15;
                     if (!G.IsFree(i) && (h % 1000) < sackFrac * 1000f) { views[i].hidden = true; SetItem(views[i]); }
                 }
-            Layout();
-            foreach (var v in views) { v.tr.position = v.target + new Vector3(0, 0.6f + G.tiles[v.idx].z * 0.25f, 0); v.scale = 0.2f; }
-            SetVisible(true);
+            Layout(); SetVisible(true); if (UUDunya.I != null) UUDunya.I.Sokak.Bolum(number, IsDaily, Musteri);
+            // sergi kurulur: karolar kat kat yukaridan iner
+            int mz = 1, my = 1; foreach (var t in G.tiles) { mz = Mathf.Max(mz, t.z); my = Mathf.Max(my, t.y); }
+            foreach (var v in views) { var t = G.tiles[v.idx]; v.har = Har.Dusus; v.t = 0; v.bek = (Az ? .1f : .42f) * t.z / mz + (Az ? 0 : .16f * t.y / my + .07f * (float)rng.NextDouble()) + UUGecis.Kalan; v.T = Az ? .18f : .34f; v.a = v.hedef + new Vector3(0, 5.2f, 0); v.p = v.a; v.gizli = true; v.eg = v.eg0 = new Vector3(0, ((float)rng.NextDouble() - .5f) * 26f, 0); }
             RefreshFree(true);
             Changed?.Invoke();
         }
 
         View MakeView(int i)
         {
-            var go = new GameObject("Karo" + i); go.transform.SetParent(tileRoot, false);
-            var v = new View { idx = i, tr = go.transform, where = Where.Board };
-            v.sideSR = SR("Kenar", 0, go.transform); v.baseSR = SR("Yuz", 1, go.transform); v.itemSR = SR("Esya", 2, go.transform);
-            v.baseSR.sprite = UUArt.Get("karo"); v.sideSR.sprite = UUArt.Get("karo_golge");
-            SetItem(v);
-            var t = G.tiles[i];
-            if (t.ob == UUOb.Kilit || t.ob == UUOb.Vitrin || t.ob == UUOb.Ip && t.p > i)
-            {
-                v.obSR = SR("Engel", 3, go.transform); v.obSR.sprite = UUArt.Get(t.ob == UUOb.Kilit ? "ob_zincir" : t.ob == UUOb.Vitrin ? "ob_vitrin" : "ob_ip");
-                if (t.ob == UUOb.Vitrin) for (int k = 0; k < t.p; k++) { var q = SR("Sayac", 4, go.transform); q.sprite = UUArt.Get("ob_altin"); v.pip.Add(q); }
-            }
-            bool anahtar = G.IsKey(i); if (anahtar || t.ob == UUOb.Altin) { v.ekSR = SR("Rozet", 5, go.transform); v.ekSR.sprite = UUArt.Get(anahtar ? "ob_anahtar" : "ob_altin"); }
-            return v;
+            var v = new View { idx = i, where = Where.Board }; SetItem(v); var t = G.tiles[i];
+            v.obTur = t.ob == UUOb.Kilit || t.ob == UUOb.Vitrin || t.ob == UUOb.Ip && t.p > i ? t.ob : 0; v.obVar = v.obTur != 0; return v;
         }
+        void SetItem(View v) { int k = G.tiles[v.idx].kind; v.ad = v.hidden ? "ob_cuval" : k < itemNames.Length ? itemNames[k] : null; }
 
         // ---------------- engeller ----------------
         public UUMusteri Musteri { get; private set; }     // bu bolumun musterisi (yoksa null)
         public string EsyaAdi(int kind) => kind >= 0 && kind < itemNames.Length ? itemNames[kind] : null;
         public event Action<int> CoinGift;                 // altin karo / musteri bahsisi
-        int tutorialToast;
+        Vector3 Ustu(View v) => v.p + new Vector3(0, Yuk * ts * v.o, 0);
         void EngelGuncelle(bool instant)
         {
             foreach (var v in views)
             {
-                if (v.ekSR != null && v.where != Where.Board && v.where != Where.Gone && G.tiles[v.idx].ob != UUOb.Altin) v.ekSR.enabled = false;
-                if (v.obSR == null) continue; var t = G.tiles[v.idx]; bool kapali = t.ob == UUOb.Ip ? G.alive[v.idx] && G.alive[t.p] : G.Blocked(v.idx);
-                if (t.ob == UUOb.Vitrin) { int kalan = Mathf.Max(0, t.p - G.matches); for (int k = 0; k < v.pip.Count; k++) v.pip[k].enabled = kapali && k < kalan; if (kapali && kalan < v.pip.Count) for (int k = 0; k < kalan; k++) v.pip[k].transform.localPosition = new Vector3((k - (kalan - 1) * 0.5f) * tileSize * 0.17f, -tileSize * 0.33f, 0); }
-                if (kapali == v.obSR.enabled && !(instant && !kapali)) continue;
-                if (!kapali && !instant && v.obSR.enabled) { StartCoroutine(EngelAc(v)); if (UUFx.I != null) UUFx.I.Sparkles(v.tr.position, new Color(1f, 0.88f, 0.5f), 10, tileSize * 0.7f); UUAudio.Play(t.ob == UUOb.Ip ? "sfx_select" : t.ob == UUOb.Vitrin ? "sfx_cam" : "sfx_zincir", 0.6f, 0.03f, t.ob == UUOb.Ip ? 1.25f : 1f); v.scale = 1.15f; }
-                else v.obSR.enabled = kapali;
+                if (v.obTur == 0) continue; var t = G.tiles[v.idx]; bool kapali = t.ob == UUOb.Ip ? G.alive[v.idx] && G.alive[t.p] : G.Blocked(v.idx); if (kapali == v.obVar) continue; bool acildi = v.obVar && !kapali; v.obVar = kapali; if (!acildi || instant) continue;
+                var u = Ustu(v); if (t.ob == UUOb.Ip) u.x += .5f * ts; kopuk.Add(new Kopuk { ad = t.ob == UUOb.Kilit ? "ob_zincir" : t.ob == UUOb.Ip ? "ob_ip" : null, cam = t.ob == UUOb.Vitrin, p = u, v = new Vector3(0, 3.4f, -1.2f), o = ts, T = .55f, don = 40 });
+                UUEfekt.Pirilti(u, UUModel.H("FFE08A"), 11, ts * .8f); UUAudio.Play(t.ob == UUOb.Ip ? "sfx_select" : t.ob == UUOb.Vitrin ? "sfx_cam" : "sfx_zincir", 0.6f, 0.03f, t.ob == UUOb.Ip ? 1.25f : 1f); v.ezV += 5f; v.par = Mathf.Max(v.par, .5f);
             }
-        }
-        IEnumerator EngelAc(View v)
-        {
-            var sr = v.obSR; var kop = new GameObject("EngelAcilis").AddComponent<SpriteRenderer>(); kop.transform.SetParent(transform, false); kop.sprite = sr.sprite; kop.sharedMaterial = UUArt.SpriteMat; kop.sortingOrder = 25000; kop.transform.position = sr.transform.position; float o = sr.transform.lossyScale.x; sr.enabled = false; var p0 = kop.transform.position;
-            yield return UUAnim.Run(0.42f, t => { if (kop == null) return; kop.transform.localScale = Vector3.one * o * (1f + 0.35f * t); kop.transform.position = p0 + new Vector3(0, -tileSize * 0.5f * t * t, 0); kop.transform.localRotation = Quaternion.Euler(0, 0, 14f * t); kop.color = new Color(1, 1, 1, 1f - t); });
-            if (kop != null) Destroy(kop.gameObject);
         }
         // kapali karoya dokununca: neden alinamadigini soyle, gerekli karoyu goster
         void EngelAnlat(int i)
         {
             var t = G.tiles[i]; if (G.Covered(i) || !G.Blocked(i)) return;
-            if (t.ob == UUOb.Kilit) { UUToast.Show(UULoc.T("ob.kilit"), 2f); StartCoroutine(UUAnim.Punch(views[t.p].tr, 0.22f, 0.5f)); }
+            if (t.ob == UUOb.Kilit) { UUToast.Show(UULoc.T("ob.kilit"), 2f); Vurgu(views[t.p]); }
             else if (t.ob == UUOb.Vitrin) UUToast.Show(UULoc.F("ob.vitrin", Mathf.Max(1, t.p - G.matches)), 2f);
-            else if (t.ob == UUOb.Ip) { UUToast.Show(UULoc.T("ob.ip"), 2f); StartCoroutine(Wobble(views[t.p])); }
+            else if (t.ob == UUOb.Ip) { UUToast.Show(UULoc.T("ob.ip"), 2f); views[t.p].sal = .34f; }
         }
+        void Vurgu(View v) { v.ezV += 9f; v.par = .75f; UUEfekt.Pirilti(Ustu(v), UUModel.H("FFE08A"), 8, ts * .8f); }
         void AltinBak(int[] m)
         {
             if (m == null) return; foreach (int i in m) if (G.tiles[i].ob == UUOb.Altin) { UUSave.coins += AltinAkce; UUSave.Save(); UUToast.Show(UULoc.F("ob.altin", AltinAkce), 1.6f); CoinGift?.Invoke(AltinAkce); }
@@ -261,69 +181,24 @@ namespace UcteUc
         static bool IsDead(int[] m) => m.Length == 0;
         public const int AltinAkce = 8;
         // memnun musteri raf ustune bir tepsi daha koyar: bu bolumde 8. yuva + bahsis
-        void MusteriMemnun() { G.SetCapacity(8); UUSave.coins += UUMusteri.Bahsis; UUSave.Save(); Layout(); CoinGift?.Invoke(UUMusteri.Bahsis); if (UUFx.I != null) UUFx.I.Sparkles(new Vector3(0, shelfY, 0), new Color(1f, 0.85f, 0.4f), 18, slotSize * 2f); }
+        void MusteriMemnun() { RafBuyut(); UUSave.coins += UUMusteri.Bahsis; UUSave.Save(); CoinGift?.Invoke(UUMusteri.Bahsis); if (UUDunya.I != null) UUDunya.I.Sokak.MusteriSevindi(); }
+        void RafBuyut() { G.SetCapacity(8); Layout(); rafPar = 1; UUEfekt.Pirilti(rafM + Vector3.up * .5f, UUModel.H("FFD75A"), 20, slotW * 3f); }
 
         public const int SackLevel = 30;
-        static readonly Color SackFace = new Color(0.95f, 0.88f, 0.76f);
-
-        void SetItem(View v)
-        {
-            if (v.hidden)
-            {   // cuval: lacivert karo + soru isareti
-                v.itemSR.sprite = UUArt.Get("ob_cuval"); v.itemSR.color = Color.white; v.itemSR.transform.localRotation = Quaternion.identity;
-                Style(v); Shade(v);
-                return;
-            }
-            int kind = G.tiles[v.idx].kind;
-            string name = kind < itemNames.Length ? itemNames[kind] : null;
-            var tex = name != null ? Resources.Load<Texture2D>("Art/" + name) : null;
-            if (tex != null) { v.itemSR.sprite = UUArt.Get(name); v.itemSR.color = Color.white; v.itemSR.transform.localRotation = Quaternion.identity; }
-            else
-            {   // gorsel henuz yok: tur basina renk + bicim (daire / kare / dondurulmus kare)
-                v.itemSR.sprite = (kind / Fallback.Length + kind) % 3 == 0 ? UUArt.Circle : UUArt.Round;
-                v.itemSR.transform.localRotation = Quaternion.Euler(0, 0, kind % 3 == 2 ? 45 : 0);
-                v.itemSR.color = Fallback[kind % Fallback.Length];
-            }
-            Style(v); Shade(v);
-        }
-
-        void Shade(View v)
-        {
-            float k = v.shade;
-            var item = v.itemSR.color; float a = item.a;
-            if (v.hidden)
-            {
-                v.baseSR.color = Golge(k, SackFace); v.sideSR.color = new Color(1f, 1f, 1f, 0.85f); v.itemSR.color = Golge(k, Color.white); if (v.ekSR != null) v.ekSR.color = Golge(Mathf.Max(k, 0.85f), Color.white); if (v.obSR != null) v.obSR.color = Golge(Mathf.Max(k, 0.8f), Color.white);
-                return;
-            }
-            v.baseSR.color = Golge(k, G != null && G.tiles[v.idx].ob == UUOb.Altin ? GoldFace : Color.white);
-            v.sideSR.color = new Color(1f, 1f, 1f, 0.85f); if (v.ekSR != null) v.ekSR.color = Golge(Mathf.Max(k, 0.85f), Color.white); if (v.obSR != null) v.obSR.color = Golge(Mathf.Max(k, 0.8f), Color.white);
-            var basec = G != null && Resources.Load<Texture2D>("Art/" + (G.tiles[v.idx].kind < itemNames.Length ? itemNames[G.tiles[v.idx].kind] : "-")) != null ? Color.white : Fallback[G.tiles[v.idx].kind % Fallback.Length];
-            var ic = Golge(k, basec); ic.a = a; v.itemSR.color = ic;
-        }
-        // kapali karolar griye degil, masa ortusunun mavisine dogru koyulasir; derinlik arttikca daha koyu
-        static Color Golge(float k, Color c) => new Color(c.r * k, c.g * Mathf.Lerp(0.09f, 1f, k), c.b * Mathf.Lerp(0.18f, 1f, k), 1f);
-        static readonly Color GoldFace = new Color(1f, 0.86f, 0.50f);
-
-        void Order(View v, int baseOrder)
-        {
-            v.sideSR.sortingOrder = baseOrder; v.baseSR.sortingOrder = baseOrder + 1; v.itemSR.sortingOrder = baseOrder + 2;
-            if (v.obSR != null) v.obSR.sortingOrder = baseOrder + 6; foreach (var q in v.pip) q.sortingOrder = baseOrder + 7; if (v.ekSR != null) v.ekSR.sortingOrder = baseOrder + 7;
-        }
 
         void RefreshFree(bool instant = false)
         {
             foreach (var v in views)
             {
-                if (v.where != Where.Board) continue;
-                v.free = G.IsFree(v.idx);
+                if (v.where != Where.Board) { v.kapH = 0; continue; }
+                bool once = v.free; v.free = G.IsFree(v.idx);
                 if (v.hidden && v.free)
                 {   // ustu acildi: cuval acilir, esya gorunur
                     v.hidden = false; SetItem(v);
-                    if (!instant) { v.scale = 1.18f; UUAudio.Play("sfx_cuval", 0.45f, 0.06f); }
+                    if (!instant) { v.ezV += 7f; v.par = .6f; UUEfekt.Toz(Ustu(v), ts, 5); UUAudio.Play("sfx_cuval", 0.45f, 0.06f); }
                 }
-                float want = v.free ? 1f : !G.Covered(v.idx) ? 0.92f : Derinlik(v.idx) == 1 ? 0.70f : 0.50f;
-                if (Mathf.Abs(want - v.shade) > 0.001f) { v.shade = want; Shade(v); }
+                else if (!instant && v.free && !once) { v.ezV += 3.2f; v.par = Mathf.Max(v.par, .22f); }
+                v.kapH = v.free ? 0f : !G.Covered(v.idx) ? .16f : Derinlik(v.idx) == 1 ? .92f : 1.32f; if (instant) v.kap = v.kapH;
             }
             EngelGuncelle(instant);
         }
@@ -334,33 +209,85 @@ namespace UcteUc
         void Retarget()
         {
             if (G == null) return;
-            foreach (var v in views)
+            foreach (var v in views) if (v.where == Where.Board) { v.hedef = BoardPos(G.tiles[v.idx]); v.hedefO = 1f; }
+            // raf: gorunen sira. Birlesmeyi bekleyen uclu yerinden kalkinca siradan duser, otekiler kayar.
+            gorRaf.RemoveAll(i => !birlesen.Contains(i) && !G.shelf.Contains(i)); foreach (int i in G.shelf) if (!gorRaf.Contains(i)) RafaKoy(i);
+            for (int k = 0; k < gorRaf.Count; k++) { var v = views[gorRaf[k]]; if (v.hidden) { v.hidden = false; SetItem(v); } v.hedef = SlotPos(Mathf.Min(k, kap - 1)); v.hedefO = rafO; }
+            for (int k = 0; k < G.side.Count; k++) { var v = views[G.side[k]]; if (v.hidden) { v.hidden = false; SetItem(v); } v.hedef = YanPos(k + (G.side.Count == 1 ? 1 : 0)); v.hedefO = yanO; }
+            yanH = G.side.Count > 0 ? 1 : 0;
+        }
+        void RafaKoy(int i) { int kind = G.tiles[i].kind, at = gorRaf.Count; for (int k = gorRaf.Count - 1; k >= 0; k--) if (!birlesen.Contains(gorRaf[k]) && G.tiles[gorRaf[k]].kind == kind) { at = k + 1; break; } gorRaf.Insert(at, i); }
+
+        public void SetVisible(bool vis) { gorunur = vis; if (UUDunya.I != null && (UUDunya.I.Simdi == UUDunya.Bakis.Tahta) != vis) UUDunya.I.Git(vis ? UUDunya.Bakis.Tahta : UUDunya.Bakis.Ev); }
+
+        // ---------------- hareket ----------------
+        void Ucur(View v, float yukselik = 1.5f, float sure = 0)
+        {
+            v.a = v.p; v.o0 = v.o; v.eg0 = Vector3.zero; v.t = 0; v.bek = 0; float d = Vector3.Distance(v.p, v.hedef); v.T = sure > 0 ? sure : Az ? .16f : Mathf.Clamp(.24f + d * .011f, .25f, .37f); v.yuk = Az ? .3f : yukselik + d * .07f; v.yon = ((v.idx * 37) % 7 - 3) * 2.2f; v.har = Har.Ucus; v.gizli = false;
+        }
+        void Kondu(View v, bool sesli)
+        {
+            v.har = Har.Izle; v.p = v.hedef; v.o = v.hedefO; v.eg = Vector3.zero; v.ezV = Az ? -1.5f : -7.5f; if (v.where == Where.Shelf || v.where == Where.Side) { UUEfekt.Toz(v.p, slotW * .9f, 5); if (sesli) UUAudio.Play("sfx_tap", 0.30f, 0.06f, .72f); }
+        }
+        void Yurut(View v, float dt)
+        {
+            float m = Mathf.Exp(-dt * 9f); v.kap = Mathf.Lerp(v.kapH, v.kap, m); v.par = Mathf.Max(0, v.par - dt * 2.6f); if (v.sal > 0) v.sal = Mathf.Max(0, v.sal - dt);
+            // yay gibi ezilme (konunca, acilinca, vurguda)
+            v.ezV += (-v.ez * 520f - v.ezV * 17f) * dt; v.ez = Mathf.Clamp(v.ez + v.ezV * dt, -.42f, .42f);
+            switch (v.har)
             {
-                if (v.where != Where.Board) continue;
-                var t = G.tiles[v.idx];
-                v.target = BoardPos(t); v.targetScale = 1f;
-                Order(v, t.z * 1000 + (60 - t.y) * 8 + (t.x % 2) * 3);
-            }
-            for (int k = 0; k < G.shelf.Count; k++)
-            {
-                var v = views[G.shelf[k]];
-                if (v.hidden) { v.hidden = false; SetItem(v); }
-                v.target = SlotPos(k, G.capacity); v.targetScale = slotSize * 0.97f / tileSize; Order(v, 20000 + k * 4);
-            }
-            for (int k = 0; k < G.side.Count; k++)
-            {
-                var v = views[G.side[k]];
-                if (v.hidden) { v.hidden = false; SetItem(v); }
-                v.target = new Vector3((k - (G.side.Count - 1) * 0.5f) * slotSize * 0.95f, sideY, 0); v.targetScale = slotSize * 0.8f / tileSize; Order(v, 19000 + k * 4);
+                case Har.Izle: { float k = 1f - Mathf.Exp(-dt * 17f); v.p = Vector3.Lerp(v.p, v.hedef, k); v.o = Mathf.Lerp(v.o, v.hedefO, k); v.eg = Vector3.Lerp(v.eg, Vector3.zero, k); break; }
+                case Har.Ucus:
+                {
+                    v.t += dt; float t = Mathf.Clamp01(v.t / v.T), e = t * t * (3 - 2 * t), y = Mathf.Lerp(v.a.y, v.hedef.y, t) + v.yuk * 4 * t * (1 - t); var d = v.hedef - v.a; var yat = new Vector3(d.x, 0, d.z); float eg = Mathf.Sin(t * Mathf.PI) * Mathf.Min(24f, 10f + yat.magnitude * 2.2f) * (Az ? 0 : 1); var n = yat.sqrMagnitude > .001f ? yat.normalized : Vector3.zero;
+                    v.p = new Vector3(Mathf.Lerp(v.a.x, v.hedef.x, e), y, Mathf.Lerp(v.a.z, v.hedef.z, e)); v.o = Mathf.Lerp(v.o0, v.hedefO, e) * (1 + .10f * Mathf.Sin(t * Mathf.PI)); v.eg = new Vector3(n.z * eg, v.yon * Mathf.Sin(t * Mathf.PI), -n.x * eg); if (t >= 1) Kondu(v, true); break;
+                }
+                case Har.Dusus:
+                {
+                    if (v.bek > 0) { v.bek -= dt; break; } v.gizli = false; v.t += dt; float t = Mathf.Clamp01(v.t / v.T); v.p = Vector3.Lerp(v.a, v.hedef, t * t); v.eg = v.eg0 * (1 - t); v.o = v.hedefO;
+                    if (t >= 1) { v.har = Har.Izle; v.p = v.hedef; v.eg = Vector3.zero; v.ezV = Az ? 0 : -5.5f; var q = G.tiles[v.idx]; if (q.z == 0 && v.idx % 3 == 0) UUEfekt.Toz(v.p, ts, 3); if (v.idx % 9 == 0) UUAudio.Play("sfx_tap", 0.16f, 0.12f, .62f); } break;
+                }
+                case Har.Karis:
+                {
+                    v.t += dt; float t = Mathf.Clamp01(v.t / v.T), s = Mathf.Sin(t * Mathf.PI), don = (Az ? 0 : 150f) * UUAnim.InOutCubic(t); var or = new Vector3(0, 0, (UUDunya.Ekr(0, (UUDuzen.KaroUst + UUDuzen.KaroAlt) * .5f)).z); var r = v.hedef - or; r.y = 0; r *= 1 - .52f * s; float a = (don - (t > .5f ? 150f * (Az ? 0 : 1) : 0)) * Mathf.Deg2Rad; if (t > .5f) a = (Az ? 0 : 150f) * Mathf.Deg2Rad * (UUAnim.InOutCubic(t) - 1f);
+                    var q = new Vector3(r.x * Mathf.Cos(a) - r.z * SE * Mathf.Sin(a), 0, (r.x * Mathf.Sin(a) + r.z * SE * Mathf.Cos(a)) / SE); v.p = or + q + new Vector3(0, v.hedef.y + v.yuk * s, 0); v.o = v.hedefO * (1 - .10f * s); v.eg = new Vector3(0, 0, 0); if (t >= 1) { v.har = Har.Izle; v.ezV = Az ? 0 : -6f; } break;
+                }
             }
         }
 
-        public void SetVisible(bool vis)
+        void Ciz()
         {
-            tileRoot.gameObject.SetActive(vis); bg.enabled = vis;
-            shelfBg.enabled = vis;
-            for (int i = 0; i < slots.Count; i++) slots[i].enabled = vis && i < (G != null ? G.capacity : 7);
+            cizim.Basla(); float uy = 1 / SE;
+            // raf ve yan tezgah
+            {
+                float sx = rafSars > 0 ? Mathf.Sin(rafSars * 58f) * .11f * Mathf.Clamp01(rafSars / rafSarsT) : 0; var k = rafM + new Vector3(sx, 0, 0); float b = 1 + .035f * Mathf.Sin(rafPar * Mathf.PI) * rafPar; var ol = new Vector3(slotW, slotW * b, slotW * b);
+                for (int i = 0; i < kap; i++) gOrta.Ekle(Matrix4x4.TRS(k + new Vector3((i - (kap - 1) * .5f) * slotW, 0, 0), Quaternion.identity, ol)); for (int i = 1; i < kap; i++) gBolme.Ekle(Matrix4x4.TRS(k + new Vector3((i - kap * .5f) * slotW, .275f * slotW, 0), Quaternion.identity, ol));
+                gUc.Ekle(Matrix4x4.TRS(k + new Vector3(kap * .5f * slotW, 0, 0), Quaternion.identity, ol)); gUc.Ekle(Matrix4x4.TRS(k - new Vector3(kap * .5f * slotW, 0, 0), Quaternion.Euler(0, 180, 0), ol));
+                if (yanT > .004f) gYan.Ekle(Matrix4x4.TRS(yanM + YanKay, Quaternion.identity, Vector3.one * slotW * .86f));
+            }
+            for (int s = 0; s < sira.Length; s++)
+            {
+                var v = views[sira[s]]; if (v.where == Where.Gone || v.gizli) continue; var t = G.tiles[v.idx]; var p = v.p; if (v.where == Where.Shelf && rafSars > 0) p.x += Mathf.Sin(rafSars * 58f) * .11f * Mathf.Clamp01(rafSars / rafSarsT); if (v.where == Where.Side && v.har == Har.Izle) p += YanKay;
+                float o = ts * v.o, en = o * (1 - v.ez * .42f), bo = o * (1 + v.ez); var q = Quaternion.Euler(v.eg.x, v.eg.y + (v.sal > 0 ? Mathf.Sin(v.sal * 46f) * 8f * v.sal * 2.2f : 0), v.eg.z); float par = Mathf.Clamp01(v.par) * .55f; bool cv = v.hidden;
+                cizim.Blok.Ekle(Matrix4x4.TRS(p, q, new Vector3(en, bo, en)), new Vector4(v.kap, par, t.ob == UUOb.Altin && !cv ? 1 : 0, cv ? 1 : 0)); var u = p + q * new Vector3(0, (Yuk + .001f) * bo, 0);
+                Kabart(v.ad, u, q, en * EsyaO, bo, uy, new Vector4(v.kap, par, v.op, v.har == Har.Ucus ? .35f : 0)); if (v.where != Where.Board && t.ob != UUOb.Altin) continue; float kk = v.kap * .55f;
+                if (t.ob == UUOb.Altin) Kabart("ob_altin", u + q * new Vector3(.31f * en, .02f * bo, .33f * en * uy), q, en * .34f, bo * .6f, uy, new Vector4(kk, par, 0, 0)); else if (v.where == Where.Board && G.IsKey(v.idx)) Kabart("ob_anahtar", u + q * new Vector3(.29f * en, .03f * bo, .31f * en * uy), q, en * .46f, bo * .8f, uy, new Vector4(kk, par, 0, 0));
+                if (!v.obVar || v.where != Where.Board) continue; bool koyu = v.kap > .5f;
+                if (v.obTur == UUOb.Kilit) Kabart("ob_zincir", u + new Vector3(0, .055f * bo, 0), q, en * 1.0f, bo, uy, new Vector4(kk, par, 0, .15f));
+                else if (v.obTur == UUOb.Vitrin) { var mm = Matrix4x4.TRS(p, q, new Vector3(o, o, o)); (koyu ? gVitK : gVit).Ekle(mm); gCam.Ekle(mm, new Vector4(0, par, 0, 0)); int kal = Mathf.Max(0, t.p - G.matches); for (int i = 0; i < kal; i++) Kabart("ob_altin", p + q * new Vector3((i - (kal - 1) * .5f) * .21f * o, .41f * o, -.34f * o * uy), q, o * .19f, o * .5f, uy, new Vector4(kk, 0, 0, 0)); }
+                else if (v.obTur == UUOb.Ip) { (koyu ? gIpK : gIp).Ekle(Matrix4x4.TRS(p, q, new Vector3(o, o, o))); Kabart("ob_ip", u + new Vector3(.5f * o, .075f * o, .02f * o), q, o * .74f, o * 1.1f, uy, new Vector4(kk, par, 0, .2f)); }
+            }
+            foreach (var k in kopuk)
+            {
+                float t = k.t / k.T; if (k.cam) { var m = Matrix4x4.TRS(k.p, Quaternion.Euler(-30 * t, k.don * t, 0), Vector3.one * k.o * (1 - .75f * t * t)); gVit.Ekle(m); gCam.Ekle(m, new Vector4(0, .3f, t, 0)); } else Kabart(k.ad, k.p, Quaternion.Euler(0, k.don * t, 0), k.o * (1 + .25f * t), k.o, uy, new Vector4(0, .25f * (1 - t), t * t, .2f));
+            }
+            // guclendiriciler
+            for (int i = 0; i < 4; i++) if (GucVar[i]) { float bo = gucO * (1 + gucEz[i]), en = gucO * (1 - gucEz[i] * .35f); var p = gucP[i] - new Vector3(0, .10f * gucO * GucBas[i], 0); cizim.Blok.Ekle(Matrix4x4.TRS(p, Quaternion.identity, new Vector3(en, bo, en)), Vector4.zero); var g = gGuc[i]; if (g != null) g.Ekle(Matrix4x4.TRS(p + new Vector3(0, (Yuk + .001f) * bo, .07f * en), Quaternion.identity, new Vector3(en * .76f, bo, en * .76f * uy)), new Vector4(0, 0, 0, 0)); }
+            if (mikT >= 0) gMik.Ekle(Matrix4x4.TRS(mikP, mikQ, Vector3.one * mikO));
+            cizim.Ciz(new Bounds(new Vector3(0, 2.5f, 0), new Vector3(UUDuzen.VW + 5, 9, 27)));
         }
+        Vector3 YanKay => new Vector3((1 - UUAnim.OutBack(yanT, .9f)) * -(UUDuzen.VW * .5f + slotW * 2.2f), 0, 0);
+        void Kabart(string ad, Vector3 u, Quaternion q, float en, float bo, float uy, Vector4 e) { var g = cizim.Esya(ad); if (g != null) g.Ekle(Matrix4x4.TRS(u, q, new Vector3(en, bo, en * uy)), e); }
 
         // ---------------- oyun dongusu ----------------
         static readonly List<RaycastResult> rayHits = new List<RaycastResult>();
@@ -375,112 +302,94 @@ namespace UcteUc
 
         void Update()
         {
-            if (G == null) return;
-            float dt = Mathf.Min(0.05f, UUTime.Dt), k = 1f - Mathf.Exp(-dt * 16f);
-            foreach (var v in views)
-            {
-                if (v.where == Where.Gone || v.tr == null) continue;
-                v.tr.position = Vector3.Lerp(v.tr.position, v.target, k);
-                v.scale = Mathf.Lerp(v.scale, v.targetScale, k);
-                v.tr.localScale = Vector3.one * v.scale;
-            }
+            if (G == null || !gorunur) return;
+            if (Screen.width != lastW || Screen.height != lastH || UUKenar.Ust != lastU) { lastW = Screen.width; lastH = Screen.height; lastU = UUKenar.Ust; Layout(); }
+            float dt = Mathf.Min(0.05f, UUTime.Dt); int adim = dt > .021f ? 2 : 1; for (int a = 0; a < adim; a++) foreach (var v in views) if (v.where != Where.Gone) Yurut(v, dt / adim);
+            for (int i = kopuk.Count - 1; i >= 0; i--) { var k = kopuk[i]; k.t += dt; if (k.t >= k.T) { kopuk.RemoveAt(i); continue; } k.v += new Vector3(0, -9f, 0) * dt; k.p += k.v * dt; kopuk[i] = k; }
+            for (int i = 0; i < 4; i++) { gucEzV[i] += (-gucEz[i] * 420f - gucEzV[i] * 14f) * dt; gucEz[i] = Mathf.Clamp(gucEz[i] + gucEzV[i] * dt, -.35f, .35f); }
+            yanT = Mathf.MoveTowards(yanT, yanH, dt / (Az ? .1f : .34f)); if (rafSars > 0) rafSars = Mathf.Max(0, rafSars - dt); rafPar = Mathf.Max(0, rafPar - dt * 1.6f); if (girisKilit > 0) girisKilit -= dt; Ciz();
             var p = Pointer.current;
-            if (p == null || InputLocked || Won || G.lost || !tileRoot.gameObject.activeSelf) return;
+            if (p == null || InputLocked || Won || G.lost || girisKilit > 0) return;
             if (!p.press.wasPressedThisFrame) return;
             Vector2 sp = p.position.ReadValue();
             if (OverUI(sp)) return;
-            Vector3 w = cam.ScreenToWorldPoint(new Vector3(sp.x, sp.y, 10f)); w.z = 0;
-            if (TapFilter != null && !TapFilter(w)) return;
-            // yan tezgah
-            foreach (int si in G.side)
-                if (Mathf.Abs(w.x - views[si].target.x) < slotSize * 0.45f && Mathf.Abs(w.y - views[si].target.y) < slotSize * 0.45f) { TapSide(si); return; }
-            int best = -1, bestZ = -1; bool blockedHit = false;
-            for (int i = 0; i < views.Length; i++)
-            {
-                var v = views[i];
-                if (v.where != Where.Board) continue;
-                var c = BoardPos(G.tiles[i]);
-                if (Mathf.Abs(w.x - c.x) > tileSize * 0.5f || Mathf.Abs(w.y - c.y) > tileSize * 0.5f) continue;
-                if (G.tiles[i].z > bestZ) { bestZ = G.tiles[i].z; best = i; blockedHit = !v.free; }
-            }
+            var isin = cam.ScreenPointToRay(sp);
+            if (TapFilter != null) { float u = (.1f - isin.origin.y) / Mathf.Min(-.0001f, isin.direction.y); var w = isin.origin + isin.direction * u; if (!TapFilter(new Vector2(w.x, w.z))) return; }
+            // isin en once hangi karoya carpiyor? (ust yuz, on yuz: gorunen neyse o)
+            int best = -1; bool yan = false; float enY = 1e9f;
+            foreach (int si in G.side) { var v = views[si]; float o = slotW * .43f; if (Kutu(isin, v.hedef + new Vector3(0, Yuk * ts * yanO * .5f, 0), new Vector3(o, Yuk * ts * yanO * .5f, o / SE), out float d) && d < enY) { enY = d; best = si; yan = true; } }
+            var yari = new Vector3(.5f * ts, Yuk * .5f * ts, .5f * ts / SE);
+            for (int i = 0; i < views.Length; i++) { var v = views[i]; if (v.where != Where.Board) continue; if (Kutu(isin, BoardPos(G.tiles[i]) + new Vector3(0, yari.y, 0), yari, out float d) && d < enY) { enY = d; best = i; yan = false; } }
             if (best < 0) return;
-            if (blockedHit) { UUAudio.Error(); StartCoroutine(Wobble(views[best])); EngelAnlat(best); return; }
+            if (yan) { TapSide(best); return; }
+            if (!views[best].free) { UUAudio.Error(); views[best].sal = .34f; EngelAnlat(best); return; }
             Tap(best);
+        }
+        static bool Kutu(Ray r, Vector3 c, Vector3 y, out float t)
+        {
+            t = 0; float t0 = -1e9f, t1 = 1e9f; for (int k = 0; k < 3; k++) { float o = r.origin[k] - c[k], d = r.direction[k]; if (Mathf.Abs(d) < 1e-7f) { if (Mathf.Abs(o) > y[k]) return false; continue; } float a = (-y[k] - o) / d, b = (y[k] - o) / d; if (a > b) { float q = a; a = b; b = q; } if (a > t0) t0 = a; if (b < t1) t1 = b; if (t0 > t1) return false; } t = t0; return t1 > 0;
         }
 
         void Tap(int i)
         {
             var r = G.Pick(i, out var matched);
             if (r == UUPick.Blocked) { UUAudio.Error(); return; }
-            views[i].where = Where.Shelf; views[i].shade = 1f; Shade(views[i]);
-            if (G.pair >= 0) { var es = views[G.pair]; es.where = Where.Shelf; es.shade = 1f; Shade(es); }
+            RaftaYerlestir(i); if (G.pair >= 0) RaftaYerlestir(G.pair);
             UUAudio.Tap(); UUHaptics.Play(UUHaptics.Kind.Light);
             if (Strokes++ == 0) FirstStroke?.Invoke();
             Musteri?.Hamle(); After(r, matched);
         }
+        void RaftaYerlestir(int i) { views[i].where = Where.Shelf; views[i].kapH = 0; views[i].kap = 0; if (!gorRaf.Contains(i)) RafaKoy(i); ucacak.Add(i); }
+        readonly List<int> ucacak = new List<int>();
 
         void TapSide(int i)
         {
             var r = G.PickSide(i, out var matched);
             if (r == UUPick.Blocked) { UUAudio.Error(); return; }
-            views[i].where = Where.Shelf; UUAudio.Tap();
+            RaftaYerlestir(i); UUAudio.Tap();
             After(r, matched);
         }
 
         void After(UUPick r, int[] matched)
         {
-            AltinBak(matched); AltinBak(G.pairMatched); RefreshFree(); Retarget(); var iki = G.pairMatched;
-            if (matched != null && matched.Length > 0) { Combo++; StartCoroutine(MatchCo(matched, r == UUPick.Won)); } if (iki != null) { Combo++; StartCoroutine(MatchCo(iki, r == UUPick.Won)); } if (matched == null && iki == null) Combo = 0;
+            var iki = G.pairMatched; if (matched != null) foreach (int i in matched) birlesen.Add(i); if (iki != null) foreach (int i in iki) birlesen.Add(i);
+            AltinBak(matched); AltinBak(iki); RefreshFree(); Retarget(); foreach (int i in ucacak) Ucur(views[i]); ucacak.Clear();
+            if (matched != null && matched.Length > 0) { Combo++; StartCoroutine(MatchCo(matched, r == UUPick.Won, Combo)); } if (iki != null) { Combo++; StartCoroutine(MatchCo(iki, r == UUPick.Won, Combo)); } if (matched == null && iki == null) Combo = 0;
             if (r == UUPick.Lost) StartCoroutine(LostCo());
             Changed?.Invoke();
         }
 
-        IEnumerator MatchCo(int[] m, bool won)
+        IEnumerator MatchCo(int[] m, bool won, int kombo, bool rafta = true)
         {
-            // uclu: ortadaki yuvada bulusur, buyur, kaybolur
-            Vector3 mid = Vector3.zero; foreach (int i in m) { views[i].where = Where.Gone; mid += views[i].target; }
-            mid /= m.Length;
-            var start = new Vector3[m.Length]; for (int a = 0; a < m.Length; a++) start[a] = views[m[a]].tr.position;
-            float s0 = slotSize * 0.97f / tileSize;
-            yield return UUAnim.Run(0.16f, t => { for (int a = 0; a < m.Length; a++) { var v = views[m[a]]; v.tr.position = Vector3.Lerp(start[a], v.target, UUAnim.OutCubic(t)); v.tr.localScale = Vector3.one * Mathf.Lerp(v.scale, s0, t); } });
+            // uclu: rafta yan yana gelir, birlikte sicrar, havada bulusur, talas ve pirilti sacar
+            if (rafta) { float b = 0; while (b < .75f) { bool ucan = false; foreach (int i in m) if (views[i].har == Har.Ucus) ucan = true; if (!ucan) break; b += UUTime.Dt; yield return null; } yield return UUTime.Wait(Az ? .02f : .045f); }
             { int k0 = G.tiles[m[0]].kind; if (k0 < itemNames.Length) { UUOrders.OnMatch(itemNames[k0]); if (UUHafta.OnMatch(itemNames[k0])) UUToast.Show(UULoc.T("hf.toast"), 2.2f); } }
-            UUAudio.Play("sfx_found", 0.75f, 0.03f, 1f + Mathf.Min(Combo, 8) * 0.04f);
-            UUHaptics.Play(UUHaptics.Kind.Medium);
-            if (UUFx.I != null) UUFx.I.Sparkles(mid, new Color(1f, 0.9f, 0.5f), 12, slotSize * 0.9f);
-            if (Combo >= 2) UUCombo.Show(Combo, mid + new Vector3(0, slotSize, 0), cam);
-            yield return UUAnim.Run(0.2f, t =>
-            {
-                for (int a = 0; a < m.Length; a++)
-                {
-                    var v = views[m[a]];
-                    v.tr.position = Vector3.Lerp(v.target, mid, UUAnim.InCubic(t));
-                    v.tr.localScale = Vector3.one * s0 * (t < 0.4f ? 1f + t * 0.6f : Mathf.Lerp(1.24f, 0f, (t - 0.4f) / 0.6f));
-                }
-            });
-            foreach (int i in m) if (views[i].tr != null) views[i].tr.gameObject.SetActive(false);
+            Vector3 mid = Vector3.zero; bool altin = false; foreach (int i in m) { mid += views[i].hedef; altin |= G.tiles[i].ob == UUOb.Altin; } mid /= m.Length; float s = slotW; var tepe = mid + new Vector3(0, (rafta ? 1.15f : .2f) * s, .15f * s); int n = m.Length;
+            var a = new Vector3[n]; var o = new float[n]; var sirali = new List<int>(m); sirali.Sort((x, y) => views[x].hedef.x.CompareTo(views[y].hedef.x));
+            for (int k = 0; k < n; k++) { var v = views[sirali[k]]; v.har = Har.El; a[k] = v.p; o[k] = v.o; birlesen.Remove(sirali[k]); } gorRaf.RemoveAll(i => Array.IndexOf(m, i) >= 0); Retarget();
+            UUAudio.Play("sfx_found", 0.75f, 0.03f, 1f + Mathf.Min(kombo, 8) * 0.04f); UUHaptics.Play(UUHaptics.Kind.Medium);
+            yield return UUAnim.Run(Az ? .06f : .15f, t => { float e = UUAnim.OutCubic(t); for (int k = 0; k < n; k++) { var v = views[sirali[k]]; float x = k - (n - 1) * .5f; v.p = Vector3.Lerp(a[k], tepe + new Vector3(x * .98f * s, 0, 0), e); v.o = Mathf.Lerp(o[k], rafO * 1.10f, e); v.eg = new Vector3(-14f * e, 0, -x * 9f * e); } });
+            var b0 = new Vector3[n]; for (int k = 0; k < n; k++) b0[k] = views[sirali[k]].p;
+            yield return UUAnim.Run(Az ? .05f : .12f, t => { float e = UUAnim.InCubic(t); for (int k = 0; k < n; k++) { var v = views[sirali[k]]; float x = k - (n - 1) * .5f; v.p = Vector3.Lerp(b0[k], tepe + new Vector3(x * .06f, x * x * .05f, 0), e); v.o = rafO * Mathf.Lerp(1.10f, .62f, e); v.eg = new Vector3(-14f, x * 50f * e, -x * (9f + 20f * e)); v.par = 1.4f * e; } });
+            foreach (int i in m) views[i].where = Where.Gone; UUEfekt.Uclu(tepe, s, kombo, altin); if (UUDunya.I != null) { if (kombo >= 3) UUDunya.I.Sars(.05f * Mathf.Min(kombo, 6)); UUDunya.I.Sokak.Sevin(kombo); }
+            if (kombo >= 2) UUCombo.Show(kombo, tepe + new Vector3(0, .6f, .5f) * s, cam);
             if (won || G.Won) Win();
         }
 
         void Win()
         {
             if (Won) return;
-            Won = true;
-            if (UUFx.I != null) UUFx.I.Confetti(new Vector3(0, 2, 0), ViewW * 0.9f);
-            StartCoroutine(UUAnim.Delay(0.45f, () => LevelWon?.Invoke()));
+            Won = true; kopuk.Clear();
+            if (UUDunya.I != null) { UUDunya.I.Sokak.Kutla(); UUEfekt.Konfeti(UUDunya.I.EkranNoktasi(0, -7.5f), ViewW * .8f, 90); }
+            StartCoroutine(UUAnim.Delay(Az ? .5f : .95f, () => LevelWon?.Invoke()));
         }
 
         IEnumerator LostCo()
         {
-            UUHaptics.Play(UUHaptics.Kind.Error);
-            yield return UUTime.Wait(0.55f);
+            float b = 0; while (b < .6f) { bool ucan = false; foreach (var v in views) if (v.har == Har.Ucus) ucan = true; if (!ucan) break; b += UUTime.Dt; yield return null; }
+            UUHaptics.Play(UUHaptics.Kind.Error); if (!Az) { rafSars = rafSarsT = .55f; for (int k = 0; k < gorRaf.Count; k++) views[gorRaf[k]].ezV += 6f + k * .8f; } foreach (int i in gorRaf) views[i].kapH = .35f; if (UUDunya.I != null) UUDunya.I.Sokak.Uzul();
+            yield return UUTime.Wait(0.62f);
             if (G.lost) { UUAudio.Fail(); MovesRanOut?.Invoke(); }
-        }
-
-        IEnumerator Wobble(View v)
-        {
-            var q = v.tr;
-            yield return UUAnim.Run(0.22f, t => { if (q != null) q.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(t * Mathf.PI * 4f) * 5f * (1f - t)); });
-            if (q != null) q.localRotation = Quaternion.identity;
         }
 
         // ---------------- guclendiriciler ----------------
@@ -490,55 +399,71 @@ namespace UcteUc
             if (G == null || Won) return false;
             int i = G.Undo();
             if (i < 0) return false;
-            views[i].where = Where.Board; if (G.pair >= 0) views[G.pair].where = Where.Board; UsedBoosters = true; Combo = 0; foreach (var v in views) if (v.ekSR != null && v.where == Where.Board) v.ekSR.enabled = true;
-            UUAudio.Select(); RefreshFree(); Retarget(); Changed?.Invoke();
+            UsedBoosters = true; Combo = 0; Geri(i); if (G.pair >= 0) Geri(G.pair); foreach (int k in gorRaf) views[k].kapH = 0;
+            UUAudio.Select(); RefreshFree(); Retarget(); Ucur(views[i], 1.2f); if (G.pair >= 0) Ucur(views[G.pair], 1.2f); foreach (var v in views) if (v.obTur != 0 && G.tiles[v.idx].ob == UUOb.Ip) v.obVar = G.alive[v.idx] && G.alive[G.tiles[v.idx].p]; Changed?.Invoke();
             return true;
         }
+        void Geri(int i) { views[i].where = Where.Board; gorRaf.Remove(i); birlesen.Remove(i); }
 
         public bool UseShuffle()
         {
-            if (G == null || Won || G.aliveCount < 2) return false;
-            UUGen.Shuffle(G, rng); UsedBoosters = true;
-            foreach (var v in views) if (v.where == Where.Board) { SetItem(v); v.scale = 0.75f; }
-            UUAudio.Play("sfx_shuffle", 0.7f); RefreshFree(true); Changed?.Invoke();
+            if (G == null || Won || G.aliveCount < 2 || girisKilit > 0) return false;
+            UUGen.Shuffle(G, rng); UsedBoosters = true; StartCoroutine(KaristirCo()); UUAudio.Play("sfx_shuffle", 0.7f); RefreshFree(true); Changed?.Invoke();
             return true;
+        }
+        IEnumerator KaristirCo()
+        {   // karolar havalanir, serginin ortasinda doner, esyalar tepede degisir, yerlerine iner
+            float T = Az ? .26f : .72f; girisKilit = T * .92f; foreach (var v in views) if (v.where == Where.Board) { v.har = Har.Karis; v.t = 0; v.T = T; v.yuk = Az ? .3f : 1.1f + G.tiles[v.idx].z * .35f; v.gizli = false; }
+            yield return UUTime.Wait(T * .48f); foreach (var v in views) if (v.where == Where.Board) { SetItem(v); v.par = .5f; }
         }
 
         // Miknatis: bir ucluyu tamamlar. Donus: silinen karo sayisi.
+        float mikT = -1, mikO; Vector3 mikP; Quaternion mikQ = Quaternion.identity;
         public int UseMagnet()
         {
             if (G == null || Won) return 0;
             var got = G.Magnet();
             if (got == null || got.Length == 0) return 0;
             UsedBoosters = true; UUAudio.Magnet(); AltinBak(got);
-            foreach (int i in got) { views[i].where = Where.Shelf; views[i].shade = 1f; Shade(views[i]); views[i].target = new Vector3(0, sideY + slotSize, 0); Order(views[i], 30000); }
-            RefreshFree(); Retarget();
-            foreach (int i in got) views[i].target = new Vector3(0, sideY + slotSize, 0);
-            Combo++; StartCoroutine(MatchCo(got, G.Won));
+            foreach (int i in got) { var v = views[i]; v.where = Where.Shelf; v.kapH = 0; if (v.hidden) { v.hidden = false; SetItem(v); } gorRaf.Remove(i); v.har = Har.El; v.gizli = false; }
+            foreach (int k in gorRaf) views[k].kapH = 0;
+            RefreshFree(); Retarget(); Combo++; StartCoroutine(MiknatisCo(got, G.Won, Combo));
             Changed?.Invoke();
             return got.Length;
+        }
+        IEnumerator MiknatisCo(int[] m, bool won, int kombo)
+        {
+            // nal miknatis serginin ustune gelir, karolar kivrilarak uclarina kosar, sonra uclu orada birlesir
+            float Y = Mathf.Lerp(UUDuzen.KaroAlt, UUDuzen.KaroUst, .42f); var orta = UUDunya.Ekr(0, Y, 3.0f); var bas = UUDunya.Ekr(UUDuzen.VW * .75f, Y + 1.5f, 4.2f); mikT = 0; mikO = 1.35f; mikP = bas; mikQ = Quaternion.Euler(-24, 180, 0); int n = m.Length; var a = new Vector3[n]; var o = new float[n];
+            yield return UUAnim.Run(Az ? .08f : .20f, t => { mikP = Vector3.Lerp(bas, orta, UUAnim.OutCubic(t)); mikQ = Quaternion.Euler(-24, 180, Mathf.Lerp(40, 0, t)); });
+            for (int k = 0; k < n; k++) { a[k] = views[m[k]].p; o[k] = views[m[k]].o; views[m[k]].kapH = 0; } var uc = orta + new Vector3(0, -.35f, -1.25f);
+            yield return UUAnim.Run(Az ? .16f : .36f, t =>
+            {
+                mikP = orta + new Vector3(Mathf.Sin(t * 40f) * .035f, 0, 0); for (int k = 0; k < n; k++) { var v = views[m[k]]; float g = Mathf.Clamp01(t * 1.25f - k * .11f), e = g * g * (3 - 2 * g); var h = uc + new Vector3((k - (n - 1) * .5f) * slotW * .98f, 0, 0); var p = Vector3.Lerp(a[k], h, e); p.y += 1.1f * Mathf.Sin(g * Mathf.PI); p += Vector3.Cross(Vector3.up, h - a[k]).normalized * Mathf.Sin(g * Mathf.PI) * (k % 2 == 0 ? .7f : -.7f); v.p = p; v.o = Mathf.Lerp(o[k], rafO * 1.05f, e); v.eg = new Vector3(-10 * e, Mathf.Sin(g * Mathf.PI) * 22f, 0); }
+            });
+            foreach (int i in m) views[i].hedef = uc + new Vector3(0, 0, 0); for (int k = 0; k < n; k++) views[m[k]].hedef = uc + new Vector3((k - (n - 1) * .5f) * slotW * .98f, 0, 0); StartCoroutine(MatchCo(m, won, kombo, false)); yield return UUTime.Wait(Az ? .1f : .26f);
+            var s0 = mikP; yield return UUAnim.Run(Az ? .08f : .22f, t => { mikP = Vector3.Lerp(s0, bas + new Vector3(-UUDuzen.VW * 1.6f, 0, 0), UUAnim.InCubic(t)); mikO = 1.35f * (1 - .3f * t); }); mikT = -1;
         }
 
         public bool CanSide => G != null && !Won && G.shelf.Count > 0 && G.side.Count == 0;
         public bool UseSide(bool asContinue = false)
         {
             if (G == null || Won || G.shelf.Count == 0) return false;
-            var moved = G.MoveToSide();
-            foreach (int i in moved) views[i].where = Where.Side;
-            if (asContinue) Continues++; else UsedBoosters = true;
-            UUAudio.Select(); Retarget(); Changed?.Invoke();
+            var moved = G.MoveToSide(); foreach (int i in moved) { views[i].where = Where.Side; gorRaf.Remove(i); birlesen.Remove(i); } foreach (int k in gorRaf) views[k].kapH = 0;
+            if (asContinue) Continues++; else UsedBoosters = true; foreach (int i in moved) views[i].kapH = 0;
+            UUAudio.Select(); Retarget(); foreach (int i in moved) { Ucur(views[i], 1.1f, Az ? .2f : .42f); } Changed?.Invoke();
             return true;
         }
 
         // Bereket: bu bolumde raf 8 yuva.
-        public void UseExtraSlot() { if (G == null) return; G.SetCapacity(8); UsedBoosters = true; Layout(); Changed?.Invoke(); }
+        public void UseExtraSlot() { if (G == null) return; UsedBoosters = true; RafBuyut(); Changed?.Invoke(); }
 
         // Cirak: bolum basinda n ucluyu temizler.
         public void UseApprentice(int n) { StartCoroutine(ApprenticeCo(n)); }
         IEnumerator ApprenticeCo(int n)
         {
-            InputLocked = true;
-            for (int k = 0; k < n && !Won && G.aliveCount > 0; k++) { UseMagnet(); yield return UUTime.Wait(0.5f); }
+            InputLocked = true; yield return UUTime.Wait(Az ? .3f : .9f);
+            for (int k = 0; k < n && !Won && G.aliveCount > 0; k++) { UseMagnet(); yield return UUTime.Wait(Az ? .6f : 1.05f); }
             InputLocked = false;
         }
 
@@ -546,10 +471,11 @@ namespace UcteUc
         {
             if (G == null || Won) return -1;
             int i = G.Hint();
-            if (i >= 0) StartCoroutine(UUAnim.Punch(views[i].tr, 0.18f, 0.4f));
+            if (i >= 0) Vurgu(views[i]);
             return i;
         }
         public bool HasMagnetTargets => G != null && !Won && (G.aliveCount > 0 || G.shelf.Count > 0);
+        public void GucZipla(int i) { if (i >= 0 && i < 4) gucEzV[i] = -5.5f; }
 
         // ---------------- eski kodla uyum / test ----------------
         public void AddSuperStrokes(int n) { }
@@ -565,16 +491,18 @@ namespace UcteUc
             }
         }
         public void DebugAutoSolve() { StartCoroutine(VideoPlay(999, 0.14f)); }
-        public void DebugWin() { if (G == null || Won) return; foreach (var v in views) { v.where = Where.Gone; if (v.tr != null) v.tr.gameObject.SetActive(false); } Win(); }
+        public void DebugWin() { if (G == null || Won) return; foreach (var v in views) v.where = Where.Gone; gorRaf.Clear(); birlesen.Clear(); Win(); }
         public void DebugShowcase(float frac = 0.5f)
         {
-            int moves = Mathf.RoundToInt(G.tiles.Length * frac);
+            Yerlestir(); int moves = Mathf.RoundToInt(G.tiles.Length * frac);
             for (int n = 0; n < moves && !Won && !G.lost; n++) { int i = UUOyuncuBot.Choose(G, rng, 0); if (i < 0) break; Tap(i); }
         }
+        // deneme: kurulus animasyonunu atla
+        public void Yerlestir() { foreach (var v in views) if (v.har == Har.Dusus) { v.har = Har.Izle; v.p = v.hedef; v.gizli = false; v.eg = Vector3.zero; v.ez = v.ezV = 0; } }
         // yalniz ekran turu (magaza gorseli): rafa iki cift ve bir tek koyar; ciftlerin ucuncusu tezgahta acikta kalir
         public void DebugRaf(int cift = 2)
         {
-            var kullanilan = new HashSet<int>();
+            Yerlestir(); var kullanilan = new HashSet<int>();
             for (int t = 0; t <= cift; t++)
             {
                 var say = new Dictionary<int, List<int>>(); for (int i = 0; i < views.Length; i++) if (views[i].where == Where.Board && views[i].free && !views[i].hidden && G.tiles[i].ob == 0 && !kullanilan.Contains(G.tiles[i].kind)) { if (!say.TryGetValue(G.tiles[i].kind, out var l)) say[G.tiles[i].kind] = l = new List<int>(); l.Add(i); }
@@ -585,6 +513,7 @@ namespace UcteUc
         public void DebugMusteri(bool memnun) { if (Musteri == null) return; if (memnun) { Musteri.hal = UUMusteri.Hal.Memnun; MusteriMemnun(); } else { Musteri.sabir = 0; Musteri.hal = UUMusteri.Hal.Gitti; } Changed?.Invoke(); }
         public void DebugEmptyWater()
         {
+            Yerlestir();
             for (int n = 0; n < 60 && !G.lost && !Won; n++)
             {   // rafi bilerek doldur: rafta esi olmayan acik karolari al
                 int pick = -1;
@@ -594,5 +523,10 @@ namespace UcteUc
                 Tap(pick);
             }
         }
+        public string DebugDurum() { int ucan = 0, el = 0; foreach (var v in views) { if (v.har == Har.Ucus) ucan++; if (v.har == Har.El && v.where != Where.Gone) el++; } return "bolum " + LevelNumber + " kalan " + (G != null ? G.aliveCount : -1) + " raf " + (G != null ? G.shelf.Count : -1) + "/" + kap + " gorunenRaf " + gorRaf.Count + " bekleyen " + birlesen.Count + " ucan " + ucan + " el " + el + " kombo " + Combo + " karo " + ts.ToString("0.000") + " yuva " + slotW.ToString("0.000") + " kazandi " + Won + " kaybetti " + (G != null && G.lost); }
+        // deneme: gercek dokunus yolu (ekran pikseli)
+        public int DebugIsin(Vector2 sp) { var isin = cam.ScreenPointToRay(sp); int best = -1; float en = 1e9f; var yari = new Vector3(.5f * ts, Yuk * .5f * ts, .5f * ts / SE); for (int i = 0; i < views.Length; i++) if (views[i].where == Where.Board && Kutu(isin, BoardPos(G.tiles[i]) + new Vector3(0, yari.y, 0), yari, out float d) && d < en) { en = d; best = i; } return best; }
+        public Vector2 DebugEkran(int i) => cam.WorldToScreenPoint(BoardPos(G.tiles[i]) + new Vector3(0, Yuk * ts, 0));
+        public bool DebugAcik(int i) => views[i].free;
     }
 }

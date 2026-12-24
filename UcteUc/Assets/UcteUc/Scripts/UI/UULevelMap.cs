@@ -96,7 +96,7 @@ namespace UcteUc
         void Pick(int i)
         {
             UUAudio.Play("sfx_tap", 0.6f);
-            Close(() => UUApp.I.PlayLevel(i));
+            Close(() => UUGecis.Yap(() => UUApp.I.PlayLevel(i)));
         }
     }
 

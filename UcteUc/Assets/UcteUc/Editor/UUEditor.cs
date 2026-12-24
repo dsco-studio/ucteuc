@@ -13,8 +13,18 @@ namespace UcteUc.EditorTools
         const string ArtPath = "Assets/UcteUc/Resources/Art/";
         const string AudioPath = "Assets/UcteUc/Resources/Audio/";
 
+        // 2.0: Resources/Doku (dunya dokulari) ve Resources/Kabart (esya kabartmalari). Renk tasimayanlar dogrusal okunur.
+        void DokuAyar(TextureImporter ti)
+        {
+            string d = Path.GetFileNameWithoutExtension(assetPath); bool kab = assetPath.Contains("/Kabart/"), renk = d == "ortam" || d == "cerez" || d == "parca", dolgu = kab || d == "lale" || d == "parca";
+            ti.textureType = TextureImporterType.Default; ti.sRGBTexture = renk; ti.mipmapEnabled = true; ti.alphaIsTransparency = d == "parca"; ti.alphaSource = TextureImporterAlphaSource.FromInput; ti.npotScale = TextureImporterNPOTScale.None; ti.filterMode = d == "lale" || d == "ortam" ? FilterMode.Trilinear : FilterMode.Bilinear; ti.anisoLevel = 1; ti.maxTextureSize = 1024;
+            ti.wrapMode = dolgu ? TextureWrapMode.Clamp : TextureWrapMode.Repeat; if (d == "ortam") { ti.wrapModeU = TextureWrapMode.Repeat; ti.wrapModeV = TextureWrapMode.Clamp; }
+            ti.textureCompression = d == "ortam" || d == "gurultu" ? TextureImporterCompression.Uncompressed : TextureImporterCompression.CompressedHQ;
+        }
+
         void OnPreprocessTexture()
         {
+            if (assetPath.StartsWith("Assets/UcteUc/Resources/Doku/") || assetPath.StartsWith("Assets/UcteUc/Resources/Kabart/")) { DokuAyar((TextureImporter)assetImporter); return; }
             if (!assetPath.StartsWith(ArtPath)) return;
             var ti = (TextureImporter)assetImporter;
             ti.textureType = TextureImporterType.Sprite;
@@ -25,11 +35,13 @@ namespace UcteUc.EditorTools
             ti.npotScale = TextureImporterNPOTScale.None;
             // buyuk arka planlar ve koleksiyon onizlemeleri sikistirilir (uygulama boyutu); geri kalan her sey kayipsiz
             string file = Path.GetFileName(assetPath);
-            bool big = file.StartsWith("bg_") || file.StartsWith("thumb_") || file.StartsWith("map_") || file.StartsWith("acilis_") || file.StartsWith("hali_") || file.StartsWith("d_") || file.StartsWith("pamuk_") || file.StartsWith("logo_");   // v2.0: harita duraklari, halilar, dukkan
+            bool big = file.StartsWith("bg_") || file.StartsWith("thumb_") || file.StartsWith("map_") || file.StartsWith("acilis_") || file.StartsWith("hali_") || file.StartsWith("d_") || file.StartsWith("pamuk_") || file.StartsWith("logo_") || file.StartsWith("perde");   // v2.0: harita duraklari, halilar, dukkan
             ti.textureCompression = big ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Uncompressed;
             ti.filterMode = FilterMode.Bilinear;
             ti.wrapMode = TextureWrapMode.Clamp;
             ti.maxTextureSize = 2048;
+            // 2.0: karolarin ustunde kabartma olarak da cizilen resimler kuculunce titremesin (mipmap) ve bellegi buyutmesin
+            if (file.StartsWith("es_") || file.StartsWith("ob_") || file == "ic_undo.png" || file == "ic_shuffle.png" || file == "ic_magnet.png" || file == "ic_side.png") { ti.mipmapEnabled = true; ti.textureCompression = TextureImporterCompression.CompressedHQ; }
         }
 
         void OnPreprocessAudio()
@@ -69,7 +81,7 @@ namespace UcteUc.EditorTools
         {
             PlayerSettings.companyName = "D&S Co.";
             PlayerSettings.productName = ProductName;
-            PlayerSettings.bundleVersion = "1.1.0";
+            PlayerSettings.bundleVersion = "2.0.0";
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, BundleId);
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, BundleId);
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone, BundleId);

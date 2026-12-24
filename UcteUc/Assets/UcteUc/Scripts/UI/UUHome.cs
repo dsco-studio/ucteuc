@@ -17,7 +17,6 @@ namespace UcteUc
         Image dailyCheck;
         Text playText, levelText, coinText, starText;
         CanvasGroup group;
-        RawImage yard;
         // siparis karti
         Image custImg;
         Text custName, orderTitle, orderCount, orderStep;
@@ -37,13 +36,7 @@ namespace UcteUc
         {
             group = UUUI.Group(gameObject);
 
-            // carsi sokagi (ekrani kaplar) + ust/alt okunurluk gecisi
-            yard = new GameObject("Carsi", typeof(RectTransform)).AddComponent<RawImage>();
-            yard.transform.SetParent(root, false);
-            UUUI.Stretch(yard.rectTransform);
-            yard.raycastTarget = false;
-            var spr = UUArt.Get("bg_home");
-            if (spr != null) yard.texture = spr.texture;
+            // carsi sokagi dunyada (UUEv); burada yalniz ust/alt okunurluk gecisi
             var shade = new GameObject("Golgelendirme", typeof(RectTransform)).AddComponent<RawImage>();
             shade.transform.SetParent(root, false);
             UUUI.Stretch(shade.rectTransform);
@@ -180,7 +173,7 @@ namespace UcteUc
         {
             washGlow = UUUI.Img(inner, "OynaIsik", UUArt.Get("fx_glow"), new Color(1f, 0.85f, 0.4f, 0.5f));
             UUUI.Place(washGlow.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 372), new Vector2(900, 420));
-            var play = UUUI.Btn(inner, "Oyna", new Vector2(640, 190), UUColors.Green, () => UUApp.I.Play());
+            var play = UUUI.Btn(inner, "Oyna", new Vector2(640, 190), UUColors.Green, () => UUGecis.Yap(() => UUApp.I.Play()));
             playRt = (RectTransform)play.transform;
             UUUI.Place(playRt, new Vector2(0.5f, 0), new Vector2(0, 372), new Vector2(640, 190));
             var face = play.transform.Find("Yuz");
@@ -281,17 +274,6 @@ namespace UcteUc
             return shadeTex;
         }
 
-        Vector2 lastRootSize;
-
-        void FitYard()
-        {
-            var sz = root.rect.size;
-            if (yard.texture == null || sz.x < 1f || sz.y < 1f) return;
-            lastRootSize = sz;
-            float a = sz.x / sz.y, ta = (float)yard.texture.width / yard.texture.height;
-            yard.uvRect = a < ta ? new Rect(0.5f - a / ta * 0.5f, 0, a / ta, 1) : new Rect(0, 0.5f - ta / a * 0.5f, 1, ta / a);
-        }
-
         void RefreshOrder()
         {
             int stop = UUJourney.CurrentStop;
@@ -345,7 +327,6 @@ namespace UcteUc
         void Update()
         {
             if (group.alpha < 0.05f) return;
-            if (root.rect.size != lastRootSize) FitYard();
             // Yika butonunun arkasinda su isigi nabzi
             float k = 0.35f + 0.18f * Mathf.Sin(UUTime.T * 2.0f);
             washGlow.color = new Color(1f, 0.85f, 0.4f, k);
@@ -363,7 +344,6 @@ namespace UcteUc
             gameObject.SetActive(true);
             group.blocksRaycasts = true;
             StopAllCoroutines();
-            FitYard();
             if (!animate) { group.alpha = 1; return; }
             StartCoroutine(Enter());
         }

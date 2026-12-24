@@ -364,12 +364,12 @@ namespace UcteUc
         void Awake() { rt = (RectTransform)transform; Apply(); }
         void Update()
         {
-            if (Screen.safeArea != last || lastScreen.x != Screen.width || lastScreen.y != Screen.height) Apply();
+            if (UUKenar.Alan != last || lastScreen.x != Screen.width || lastScreen.y != Screen.height) Apply();
         }
 
         void Apply()
         {
-            var sa = Screen.safeArea;
+            var sa = UUKenar.Alan;
             last = sa;
             lastScreen = new Vector2Int(Screen.width, Screen.height);
             if (Screen.width <= 0 || Screen.height <= 0) return;
@@ -421,14 +421,14 @@ namespace UcteUc
 
         IEnumerator Run(string msg, float seconds)
         {
-            text.text = msg;
+            text.text = msg; float yer = -Mathf.Max(262f, UUDuzen.HudY + 150f);
             float w = Mathf.Clamp(text.preferredWidth + 110, 360, 980);
             card.sizeDelta = new Vector2(w, 110);
             card.sizeDelta = new Vector2(w, Mathf.Max(110, text.preferredHeight + 44));      // iki satir da kutunun icinde kalsin
             yield return UUAnim.Run(0.25f, t =>
             {
                 g.alpha = t;
-                card.anchoredPosition = new Vector2(0, Mathf.Lerp(-212, -262, UUAnim.OutBack(t)));
+                card.anchoredPosition = new Vector2(0, Mathf.LerpUnclamped(yer + 50, yer, UUAnim.OutBack(t)));
             });
             yield return UUTime.Wait(seconds);
             yield return UUAnim.Run(0.25f, t => g.alpha = 1f - t);

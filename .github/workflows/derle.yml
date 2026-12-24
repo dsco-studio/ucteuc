@@ -106,6 +106,7 @@ jobs:
           ANDROID_KEYALIAS_PASS: ${{ inputs.hedef == 'android' && secrets.ANDROID_KEYALIAS_PASS || '' }}
           ANDROID_VERSION_CODE: ${{ inputs.hedef == 'android' && inputs.surum_kodu || '' }}
           IOS_BUILD_NUMBER: ${{ inputs.hedef == 'ios' && inputs.surum_kodu || '' }}
+          WEBGL_DOKU: ${{ contains(inputs.ek, 'astc') && 'astc' || '' }}
         run: |
           set -o pipefail
           derle_() {
@@ -144,10 +145,10 @@ jobs:
           done
           cd "$GITHUB_WORKSPACE/ekran"
           ls | wc -l
-          git init -q -b ekran
+          git init -q -b uu3-ekran
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Ekran turu ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ekran
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" uu3-ekran
 
       - name: Tanitim videosu (oyun kendini oynar, kare kare kayit; TR + EN, 886x1920)
         if: inputs.hedef == 'video'
@@ -166,10 +167,10 @@ jobs:
           done
           cd "$GITHUB_WORKSPACE/video"
           ls -la
-          git init -q -b video
+          git init -q -b uu3-video
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Tanitim videosu ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" video
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" uu3-video
 
       - name: iOS Xcode projesini 'ios-xcode' dalina koy (90 MB parcalar; ucteuc-ios deposu Mac'te derler)
         if: inputs.hedef == 'ios'
@@ -183,10 +184,10 @@ jobs:
           echo "dosya sayisi: $(find . -type f | wc -l)" > "$X/xcode/OKU.txt"
           ls -la "$X/xcode"
           cd "$X"
-          git init -q -b ios-xcode
+          git init -q -b uu3-ios-xcode
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "iOS Xcode ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ios-xcode
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" uu3-ios-xcode
 
       - name: Çıktıyı yükle
         if: inputs.hedef != 'ekran' && inputs.hedef != 'ios' && inputs.hedef != 'video'
@@ -203,10 +204,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/aab" && cp build/Android/*.aab "$RUNNER_TEMP/aab/" && cd "$RUNNER_TEMP/aab"
           ls -la
           for f in *.aab; do s=$(stat -c%s "$f"); if [ $s -gt 95000000 ]; then split -b 90m -d "$f" "$f.part-" && rm "$f"; fi; done
-          git init -q -b android
+          git init -q -b uu3-android
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Android AAB ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" android
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" uu3-android
 
       - name: WebGL'i 'webgl' dalina koy (onizleme / GitHub Pages)
         if: inputs.hedef == 'webgl'
@@ -215,7 +216,7 @@ jobs:
           cp -r tools/ci/indir build/WebGL/indir   # iPhone ad-hoc kurulum sayfasi
           cd build/WebGL
           touch .nojekyll
-          git init -q -b webgl
+          git init -q -b uu3-webgl
           git add -A
           git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "WebGL derleme ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" webgl
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" uu3-webgl

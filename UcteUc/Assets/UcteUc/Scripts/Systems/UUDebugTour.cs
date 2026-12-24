@@ -153,7 +153,7 @@ namespace UcteUc
             steps.Add(Step("mag_ana", () => { Clean(); UUSave.level = 212; UUSave.coins = 2450; UUSave.bStartWater = 2; UUSave.bStartWide = 1; if (UUSave.stars.Length < 211) { var sb = new System.Text.StringBuilder(); for (int i = 0; i < 211; i++) sb.Append(i % 5 == 3 ? '2' : '3'); UUSave.stars = sb.ToString(); } UUSave.InvalidateStars(); app.ShowHome(); }));
             steps.Add(Step("mag_dukkanlar", () => UUJourneyMap.Show())); steps.Add(Step("mag_hafta", () => { UUHafta.DebugSet(52); UUHaftaPanel.Show(); })); steps.Add(Step("mag_siparis", () => UUOrdersPanel.Show())); steps.Add(Step("mag_kazandin", () => UUWin.Show(212, true, 64, 14, 5, 3, null)));
             for (int i = 0; i < 6; i++) UUSave.tutorialDone |= 1 << (22 + i);
-            int oldTut = UUSave.tutorialDone, oldM3 = UUSave.bStartWater, oldSG = UUSave.bStartWide;
+            int oldTut = UUSave.tutorialDone, oldM3 = UUSave.bStartWater, oldSG = UUSave.bStartWide, ortu = 0;
             count = 0; seen.Clear();
             string sz = UrlParam("adim"); if (sz != null) { sz = Uri.UnescapeDataString(sz); steps = steps.FindAll(x => System.Text.RegularExpressions.Regex.IsMatch(x.Key, sz)); }
             foreach (var lang in (UrlParam("diller") ?? string.Join(",", UULoc.Langs)).Split(','))
@@ -169,7 +169,7 @@ namespace UcteUc
                     yield return new WaitForSecondsRealtime(Slow ? 6f : Bekleme(st.Key));
                     Audit(lang, st.Key);
                     AuditOverlap(lang, st.Key);
-                    AuditCenter(lang, st.Key);
+                    AuditCenter(lang, st.Key); ortu += UUDenetim.Bak(lang, st.Key, app.ModalRoot, seen);
                     if (ShotDir != null) Debug.Log("EKRAN_TURU: " + lang + " " + st.Key);
                     if (WebShots) { Debug.Log("EKRAN_CEK|" + lang + "_" + st.Key); yield return new WaitForSecondsRealtime(Slow ? 9f : 2.5f); }
                     if (ShotDir != null)
@@ -189,7 +189,7 @@ namespace UcteUc
             UUSave.tutorialDone = oldTut; UUSave.bStartWater = oldM3; UUSave.bStartWide = oldSG;
             UUSave.Save();
             app.OnLanguageChanged();
-            Debug.Log("TASMA_BITTI|" + count);
+            Debug.Log("ORTU_BITTI|" + ortu); Debug.Log("TASMA_BITTI|" + count);
             if (sz == null) yield return BotRun();
             if (ShotDir != null) { yield return new WaitForSecondsRealtime(1f); Application.Quit(); }
         }

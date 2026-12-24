@@ -563,7 +563,7 @@ namespace UcteUc
 
             if (!done)
             {
-                MainButton(UULoc.T("daily.play"), UUColors.Green, UUColors.Cream, 90, 560, () => Close(() => UUApp.I.PlayDaily()));
+                MainButton(UULoc.T("daily.play"), UUColors.Green, UUColors.Cream, 90, 560, () => Close(() => UUGecis.Yap(() => UUApp.I.PlayDaily())));
             }
             else
             {
@@ -730,7 +730,7 @@ namespace UcteUc
             float by = -(h - bottom) - 20;
             if (fromGame)
             {
-                var home = UUUI.Btn(cardBg.transform, "AnaSayfa", new Vector2(560, 120), UUColors.Tea, () => Close(() => UUApp.I.ShowHome()));
+                var home = UUUI.Btn(cardBg.transform, "AnaSayfa", new Vector2(560, 120), UUColors.Tea, () => Close(() => UUGecis.Yap(() => UUApp.I.ShowHome())));
                 UUUI.Place((RectTransform)home.transform, new Vector2(0.5f, 1), new Vector2(0, by - 60), new Vector2(560, 120));
                 UUUI.Label(home, UULoc.T("set.home"), 42, UUColors.Cream);
                 by -= 150;

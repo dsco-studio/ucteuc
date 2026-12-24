@@ -22,6 +22,7 @@ namespace UcteUc
         public UUBoard Board { get; private set; }
         public UUHud Hud { get; private set; }
         public RectTransform ModalRoot { get; private set; }
+        public RectTransform PerdeKok => canvasRt;                // gecis tentesi (UUGecis) buraya kurulur
         public bool HomeOpen => home != null && home.IsOpen;
 
         Camera cam;
@@ -60,6 +61,7 @@ namespace UcteUc
             EnsureEventSystem();
             UUAudio.Create(transform);
             UUFx.Create(transform);
+            UUDunya.Kur(transform, cam);                              // 2.0: 3B carsi (kamera, isik, sokak, ana sayfa sahnesi)
 
             if (UUDebugTour.ShotDir != null) Debug.Log("EKRAN_TURU: init ses_fx");
             Board = UUBoard.Create(transform, cam);
@@ -83,6 +85,7 @@ namespace UcteUc
             Wake();
             StartCoroutine(BootCover());                                          // v2.0: logolu acilistan yumusak gecis
             if (UUDebugTour.ShotDir != null) { Debug.Log("EKRAN_TURU: init bitti"); StartCoroutine(UUDebugTour.Heartbeat()); }
+            UUTest.Kur(); UUAkici.Kur(gameObject);
             if (UUDebugTour.Wanted) StartCoroutine(UUDebugTour.Run());
             else if (UUDebugTour.BotWanted) StartCoroutine(UUDebugTour.BotRun());
             if (UUDebugTour.PreWanted) StartCoroutine(UUDebugTour.PreRun());
@@ -123,9 +126,7 @@ namespace UcteUc
                 go.tag = "MainCamera";
                 cam = go.AddComponent<Camera>();
             }
-            cam.orthographic = true;
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.22f, 0.18f, 0.14f);
+            cam.clearFlags = CameraClearFlags.SolidColor;           // 2.0: bakis ve isik UUDunya'da
         }
 
         static void EnsureEventSystem()
@@ -177,7 +178,7 @@ namespace UcteUc
         int lastW, lastH;
 
         // ---------------- v1.2: pil / kare hizi ----------------
-        // Oyunda dokunmadan 20 sn (menude 4 sn) gecince 30 fps'e iner, dokununca hemen 60'a doner.
+        // Oyunda dokunmadan 30 sn (menude 20 sn) gecince 30 fps'e iner, dokununca hemen 60'a doner.
         // 90 sn hic dokunulmazsa ekranin kendiliginden kararmasina izin verilir.
         static float lastActive;
         static bool VideoRec => UUDebugTour.VideoMode;
@@ -191,10 +192,10 @@ namespace UcteUc
             if (ptr != null && ptr.press.isPressed) lastActive = UUTime.T;
             float idle = UUTime.T - lastActive;
             bool menu = HomeOpen || ModalCount() > 0;
-            int fps = idle < (menu ? 4f : 20f) ? 60 : 30;
+            int fps = idle < (menu ? 20f : 30f) ? 60 : 30;        // 2.0: ana sayfa da canli (3B), hemen yavaslamasin
             // video kaydinda kare hizina dokunma: targetFrameRate>0 olunca WebGL dongusu setTimeout'a gecip rAF disinda da kare uretir
             // (video 2 kat hizli gorunuyordu)
-            if (fps != curFps && !VideoRec) { curFps = fps; Application.targetFrameRate = fps; }
+            if (fps != curFps && !VideoRec) { curFps = fps; Application.targetFrameRate = fps == 60 && Application.platform == RuntimePlatform.WebGLPlayer ? -1 : fps; }     // tarayicida 60 = rAF (setTimeout titretiyordu)
             int sleep = idle > 90f ? SleepTimeout.SystemSetting : SleepTimeout.NeverSleep;
             if (sleep != curSleep) { curSleep = sleep; Screen.sleepTimeout = sleep; }
             // istatistik: oyunda gecen sure (ana sayfa haric, bosta 60 sn'den fazlasi sayilmaz)
@@ -220,7 +221,6 @@ namespace UcteUc
             }
 #if UNITY_EDITOR
             var kb = UnityEngine.InputSystem.Keyboard.current;
-            if (kb != null && kb.f8Key.wasPressedThisFrame) DumpScene();
             if (kb != null && kb.f2Key.wasPressedThisFrame && !HomeOpen) Board.DebugWin();
             if (kb != null && kb.homeKey.wasPressedThisFrame) { UUAudio.DebugNextTrack(); Debug.Log("Ucte Uc muzik: " + UUAudio.NowPlaying); }
             // End: bolumu kendisi oynar (ipucu yolunu izler)
@@ -263,26 +263,6 @@ namespace UcteUc
 #endif
         }
 
-#if UNITY_EDITOR
-        // gelistirme: sahnedeki sprite'larin durumunu dosyaya yazar
-        void DumpScene()
-        {
-            var sb = new System.Text.StringBuilder();
-            foreach (var sr in Board.GetComponentsInChildren<SpriteRenderer>(true))
-            {
-                var t = sr.transform;
-                string path = t.name;
-                for (var p = t.parent; p != null && p != Board.transform; p = p.parent) path = p.name + "/" + path;
-                var sg = sr.GetComponentInParent<UnityEngine.Rendering.SortingGroup>();
-                sb.AppendLine(path + " en=" + sr.enabled + "/" + sr.gameObject.activeInHierarchy + " spr=" + (sr.sprite ? sr.sprite.name : "-") +
-                              " col=" + sr.color + " ord=" + sr.sortingOrder + " grp=" + (sg ? sg.sortingOrder.ToString() : "-") +
-                              " mask=" + sr.maskInteraction + " pos=" + t.position + " lscale=" + t.lossyScale + " mat=" + (sr.sharedMaterial ? sr.sharedMaterial.name : "-"));
-            }
-            System.IO.Directory.CreateDirectory("Screenshots");
-            System.IO.File.WriteAllText("Screenshots/dump.txt", sb.ToString());
-            Debug.Log("Ucte Uc: dump yazildi");
-        }
-#endif
 
         void OnBack()
         {
@@ -294,7 +274,7 @@ namespace UcteUc
                 if (top.BackClosable) top.Close();
                 return;
             }
-            if (!HomeOpen) { ShowHome(); return; }
+            if (!HomeOpen) { UUGecis.Yap(ShowHome); return; }
 #if UNITY_ANDROID && !UNITY_EDITOR
             try
             {
@@ -496,7 +476,7 @@ namespace UcteUc
             UUSave.Save();
             Wake();
             UUPush.Reschedule();
-            UUDailyWin.Show(reward, bonus, UUSave.dailyStreak, () => { ShowHome(); UUAchievements.Check(); UUPush.AskOnce(); });
+            UUDailyWin.Show(reward, bonus, UUSave.dailyStreak, () => UUGecis.Yap(() => { ShowHome(); UUAchievements.Check(); UUPush.AskOnce(); }));
         }
 
         // ne: neye harcandi (olay kaydi icin)

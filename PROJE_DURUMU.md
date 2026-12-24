@@ -19,6 +19,10 @@
 - Kullanıcıda: TÜRKPATENT 9./41. sınıf kontrolü; `ucteuc-ios` deposu; GitHub secret'ları; Apple/Play/AdMob/Firebase/Meta kayıtları.
 
 ## Değişiklik günlüğü
+- **24 Ara 2026 20:40 (bulut, dal `uu3`)** — **2.0.0 başladı: "ahşap oyuncak çarşı" (3B).** Karolar gerçek blok (fildişi + bambu), eşyalar 192 resimden otomatik kabartma, raf/yan tezgâh/engeller 3B, sokak + torna insanlar + güvercinler, 16 dükkân teması, müşteri baloncuğu sokaktaki bebekten çıkar.
+  - Yeni: `Scripts/Gor/{UUModel,UUDunya,UUKaroG,UUSokak,UUEfekt,UUDuzen,UUEv}.cs`, `UI/{UUGecis,UUKenar}.cs`, `Systems/{UUTest,UUAkici,UUDenetim}.cs`; `Game/UUBoard.cs` ve `UI/UUHud.cs` baştan yazıldı (dışa açık yüz, kurallar, kayıt aynı).
+  - Üretilmiş dosyalar: `Resources/Model/*.bytes`, `Resources/Kabart/*.png`, `Resources/Doku/*.png`, `Resources/Shader/UU{Ortak,Nesne,Ortu}.*` — kaynak `tools/art3` (`uu_oyun.py`, `uu_kisi.py`, `uu_esya.py`, `kabart.py`, `doku_uu.py`, `cevir_uu.py`). Elle düzenleme.
+  - Ayarlar: gölge haritası 2048 / uzaklık 101, MSAA 4, örnekleme sürümleri "hepsi kalsın" (`GraphicsSettings.m_InstancingStripping: 2`), sürüm 2.0.0. Bu dalın bulut çıktıları `uu3-webgl`, `uu3-ios-xcode`, `uu3-android`, `uu3-ekran`, `uu3-video` dallarına gider (main'in dalları değişmez).
 - **24 Ara 2026 01:45 (bulut)** — **1.1.0 App Store dosyaları tek komutluk hazır:** 9 dil metin (en-GB eklendi, iPad satırı), görsel dalı `magaza-uu11`, Apple notu `metin/not/ucteuc_1.1.0.txt` (`dedemindeposu-ios` yayin dalı, `oyunlar.json` → `sonraki`). 1.0.0 onaylanınca: `/tmp/yayin.sh ucteuc guncelle` → `onizdurum` → Serkan'ın onayıyla `gonder`.
 - **24 Ara 2026 01:25 (bulut)** — Kazandın penceresinde para + sayı artık kutunun tam ortasında (`UI/UUPanels.cs` `OrtalaOdul`); kodda hazır, 1.1.0 (13) derlemesinde yok, sonraki derlemeyle gelir.
 - **23 Ara 2026 23:35 (bulut)** — iOS **1.1.0 (13) App Store Connect'te VALID**, TestFlight'ta denenebilir. Mağazada 1.0.0 hâlâ incelemede; 1.1.0, 1.0.0 onaylandıktan sonra Serkan'ın onayıyla gönderilecek.

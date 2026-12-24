@@ -77,7 +77,7 @@ namespace UcteUc
 
             MainButton(UULoc2.T("oom.retry"), UUColors.Tea, UUColors.Cream, 196, 640, () => Close(() => UUApp.I.RestartLevel()));
 
-            var home = UUUI.Btn(cardBg.transform, "AnaSayfa", new Vector2(360, 70), new Color(0, 0, 0, 0), () => Close(() => UUApp.I.ShowHome()), null, false);
+            var home = UUUI.Btn(cardBg.transform, "AnaSayfa", new Vector2(360, 70), new Color(0, 0, 0, 0), () => Close(() => UUGecis.Yap(() => UUApp.I.ShowHome())), null, false);
             UUUI.Place((RectTransform)home.transform, new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(360, 70));
             UUUI.Label(home, UULoc2.T("oom.home"), 34, UUColors.InkSoft, false);
 
