@@ -1,0 +1,4 @@
+// zemin: uc tonlu cayir, bicilmis serit, yonca lekeleri, toprak yol (uYol), gece feneri
+uniform vec4 uTon, uRenk1, uRenk2, uRenk3, uYol; in vec3 vW, vN, vM, vNo; in vec4 vC, vE; out vec4 cikti;
+void main(){ vec4 g=texture(tGur,vW.xz*0.047); vec4 h=texture(tGur,vW.xz*0.27); vec4 k=texture(tGur,vW.xz*vec2(2.1,1.35)); vec4 l=texture(tGur,vW.xz*vec2(5.3,2.6)+0.37); float t=0.42*g.r+0.34*h.g+0.30*k.r+0.16*l.g-0.12; vec3 a=mix(kareT(uRenk1.rgb),kareT(uRenk2.rgb),clamp(t,0.0,1.0)); float be=smoothstep(0.78,0.86,k.b)*smoothstep(0.50,0.68,h.r); a=mix(a,kareT(uRenk3.rgb),be*0.55); a*=0.90+0.20*smoothstep(0.35,0.75,l.r);
+ vec3 N=normalize(vec3((k.r-0.5)*0.55+(l.r-0.5)*0.35,1.0,(k.g-0.5)*0.55+(l.g-0.5)*0.35)+vN-vec3(0.0,1.0,0.0)); float gol=golge(vW,vec3(0.0,1.0,0.0)); vec3 gun=uGun*bulut(vW); float d=doy((dot(N,uGunY)+0.35)/1.35)*gol; vec3 c=a*(gun*d+uGok*0.80); if(uHava.y>0.0) c+=a*fenerler(vW,N); cikti=vec4(c,1.0); }

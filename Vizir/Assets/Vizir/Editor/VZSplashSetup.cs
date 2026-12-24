@@ -30,7 +30,8 @@ namespace Vizir.EditorTools
             var logo = AsSprite(Logo, 1024);
             var bg = AsSprite(Bg, 2048); var by = AsSprite(BgYatay, 2048);
             if (logo == null || bg == null) { PlayerSettings.SplashScreen.show = false; Debug.LogWarning("VZSplashSetup: gorsel yok, acilis kapali"); return; }
-            PlayerSettings.SplashScreen.show = true;
+            // iPhone: sistemin acilis resmi ilk oyun karesine kadar durur, oyun ayni resimle baslar (VZApp.Acilis); araya Unity acilisi girmez.
+            PlayerSettings.SplashScreen.show = EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS;
             PlayerSettings.SplashScreen.showUnityLogo = false;
             PlayerSettings.SplashScreen.drawMode = PlayerSettings.SplashScreen.DrawMode.AllSequential;
             PlayerSettings.SplashScreen.animationMode = PlayerSettings.SplashScreen.AnimationMode.Static;

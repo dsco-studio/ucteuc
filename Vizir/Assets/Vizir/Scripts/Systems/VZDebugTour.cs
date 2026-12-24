@@ -21,7 +21,7 @@ namespace Vizir
         static string Param(string k) { var m = System.Text.RegularExpressions.Regex.Match(Url, k + "=([^&#]+)"); return m.Success ? m.Groups[1].Value : null; }
         static KeyValuePair<string, Action> Step(string n, Action a) => new KeyValuePair<string, Action>(n, a);
 
-        static void Vitrin(int bolum)
+        public static void Vitrin(int bolum)
         {
             VZSave.level = bolum; VZSave.bal = 1240; VZSave.ogretici = 0x7FFFFFFF; VZSave.sonsuzRekor = 1385; VZSave.kavanoz = 74; VZSave.kavanozSira = 3; var r = new System.Random(5); for (int i = 1; i < bolum; i++) VZSave.YildizYaz(i, r.Next(10) < 6 ? 3 : r.Next(10) < 7 ? 2 : 1);
             VZSave.mkSeri = 4; VZSave.mkGun = VZSave.Bugun - 1; VZSave.mkEn = 7; VZSave.mkGizli = 6; VZSave.mkToplam = 12; VZSave.ciySeri = 2; VZSave.ciyGun = VZSave.Bugun - 1; VZSave.ciyToplam = 9; VZSave.nisan = 1 | 2 | 16; for (int i = 0; i < 15; i++) VZSave.ev[i] = i < 3 ? 2 : i < 6 ? 1 : 0;

@@ -13,8 +13,18 @@ namespace Vizir.EditorTools
         const string ArtPath = "Assets/Vizir/Resources/Art/";
         const string AudioPath = "Assets/Vizir/Resources/Audio/";
 
+        // 2.0: 3B sahnenin dokulari (Resources/Doku). ortam: yansima haritasi (sRGB, puruzluluk = mip), gurultu ve harf atlasi dogrusal.
+        void DokuAyar(TextureImporter ti)
+        {
+            string d = Path.GetFileNameWithoutExtension(assetPath); bool renk = d == "ortam" || d == "parca";
+            ti.textureType = TextureImporterType.Default; ti.sRGBTexture = renk; ti.mipmapEnabled = true; ti.alphaIsTransparency = d == "parca"; ti.alphaSource = TextureImporterAlphaSource.FromInput; ti.npotScale = TextureImporterNPOTScale.None;
+            ti.wrapModeU = d == "gurultu" || d == "ortam" ? TextureWrapMode.Repeat : TextureWrapMode.Clamp; ti.wrapModeV = d == "gurultu" ? TextureWrapMode.Repeat : TextureWrapMode.Clamp; ti.filterMode = d == "ortam" ? FilterMode.Trilinear : FilterMode.Bilinear; ti.anisoLevel = d == "harf" ? 2 : 1; ti.maxTextureSize = 1024;
+            ti.textureCompression = d == "gurultu" ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Uncompressed;
+        }
+
         void OnPreprocessTexture()
         {
+            if (assetPath.StartsWith("Assets/Vizir/Resources/Doku/")) { DokuAyar((TextureImporter)assetImporter); return; }
             if (!assetPath.StartsWith(ArtPath)) return;
             var ti = (TextureImporter)assetImporter;
             ti.textureType = TextureImporterType.Sprite;
@@ -28,7 +38,7 @@ namespace Vizir.EditorTools
             ti.textureCompression = file.StartsWith("bg_") || file.StartsWith("acilis_") ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Uncompressed;
             // 9 dilim kenarlari (sol, alt, sag, ust)
             string ad = Path.GetFileNameWithoutExtension(assetPath); Vector4 k = Vector4.zero;
-            if (ad.StartsWith("ui_btn_")) k = new Vector4(56, 66, 56, 60); else if (ad == "ui_panel") k = new Vector4(72, 72, 72, 72); else if (ad == "ui_kart") k = new Vector4(50, 50, 50, 50); else if (ad == "ui_cukur") k = new Vector4(42, 42, 42, 42);
+            if (ad.StartsWith("ui_btn_")) k = new Vector4(56, 66, 56, 60); else if (ad == "ui_panel") k = new Vector4(84, 86, 84, 84); else if (ad == "ui_levha") k = new Vector4(56, 44, 56, 44); else if (ad == "ui_durum") k = new Vector4(48, 42, 48, 40); else if (ad == "ui_kart") k = new Vector4(50, 50, 50, 50); else if (ad == "ui_cukur") k = new Vector4(42, 42, 42, 42);
             else if (ad == "ui_hap" || ad == "ui_duz") k = new Vector4(42, 41, 42, 41); else if (ad == "ui_bar") k = new Vector4(29, 27, 29, 27); else if (ad == "ui_dolgu") k = new Vector4(22, 21, 22, 21); else if (ad == "ui_golge") k = new Vector4(70, 70, 70, 70); else if (ad == "ui_serit") k = new Vector4(90, 0, 90, 0);
             ti.spriteBorder = k;
             var ts = new TextureImporterSettings(); ti.ReadTextureSettings(ts); ts.spriteMeshType = SpriteMeshType.FullRect; ti.SetTextureSettings(ts);
@@ -74,16 +84,16 @@ namespace Vizir.EditorTools
         {
             PlayerSettings.companyName = "D&S Co.";
             PlayerSettings.productName = ProductName;
-            PlayerSettings.bundleVersion = "1.1.0";
+            PlayerSettings.bundleVersion = "2.0.0";
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, BundleId);
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, BundleId);
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone, BundleId);
-            PlayerSettings.iOS.buildNumber = "1";
+            PlayerSettings.iOS.buildNumber = "20";
             PlayerSettings.iOS.appleDeveloperTeamID = TeamId;
             PlayerSettings.iOS.appleEnableAutomaticSigning = true;
             PlayerSettings.iOS.targetOSVersionString = "15.0";
             PlayerSettings.iOS.hideHomeButton = false;
-            PlayerSettings.Android.bundleVersionCode = 1;
+            PlayerSettings.Android.bundleVersionCode = 20;
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.allowedAutorotateToLandscapeLeft = false;
             PlayerSettings.allowedAutorotateToLandscapeRight = false;

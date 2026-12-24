@@ -90,6 +90,8 @@ namespace Vizir.EditorTools
             PlayerSettings.WebGL.dataCaching = false;
             PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
             PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.WebGL, ManagedStrippingLevel.Low);
+            // -f 'inputs[ek]=astc': telefon tarayicisi icin ASTC dokular (iPhone DXT acamaz; dokular bellekte 4-6 kat buyurdu)
+            if (Env("WEBGL_DOKU") == "astc") EditorUserBuildSettings.webGLBuildSubtarget = WebGLTextureSubtarget.ASTC;
             string dir = Path.Combine(OutRoot, "WebGL");
             Directory.CreateDirectory(dir);
             return BuildPipeline.BuildPlayer(new BuildPlayerOptions

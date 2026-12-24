@@ -1,0 +1,4 @@
+uniform vec4 uTon, uUv; uniform sampler2D tHarf; in vec3 vW, vN, vM, vNo; in vec4 vC, vE; out vec4 cikti;
+void main(){ vec2 uv=uUv.xy+(vM.xz+0.5)*uUv.zw; vec4 t=texture(tHarf,uv); float w=clamp(fwidth(t.r)*0.75,0.004,0.25); float a=smoothstep(0.5-w,0.5+w,t.r); vec3 N=normalize(vec3((t.g-0.5)*2.6,1.0,(t.b-0.5)*2.6)); vec3 V=normalize(uGoz-vW), L=uGunY; float gol=mix(0.35,1.0,golge(vW,vec3(0.0,1.0,0.0))); vec3 gun=uGun*bulut(vW)*gol;
+  float nl=dot(N,L); vec3 alb=kareT(uTon.rgb); vec3 c=alb*(gun*doy((nl+0.35)/1.35)+uGok*0.80); if(uHava.y>0.0) c+=alb*fenerler(vW,N); vec3 H=normalize(L+V); float nh=max(dot(N,H),0.0); c+=gun*pow(nh,60.0)*0.42; c+=ortam(reflect(-V,N),0.25)*(0.012+0.25*pow(1.0-max(dot(N,V),0.0),4.0));
+  float g=texture(tHarf,uv+vec2(-0.0062,0.0100)).a*(1.0-a)*0.46*uTon.a; float k=a*uTon.a; cikti=vec4(c*k,k+g*(1.0-k)); }

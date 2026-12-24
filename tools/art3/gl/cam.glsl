@@ -1,0 +1,3 @@
+// cam kavanoz: on yuz / arka yuz (uCam.x), kenar cizgisi, yansima. On carpilmis alfa.
+uniform vec4 uTon, uCam; in vec3 vW, vN, vM, vNo; in vec4 vC, vE; out vec4 cikti;
+void main(){ vec3 V=normalize(uGoz-vW); float on=uCam.x; vec3 N=normalize(vN)*(on>0.5?1.0:-1.0); float nv=abs(dot(N,V)); float f=pow(1.0-nv,2.6); vec3 R=reflect(-V,N); vec3 o=ortam(R,0.03); float ken=smoothstep(0.50,0.06,nv); float al=mix(0.03,0.42,ken)*mix(0.50,1.0,on); vec3 c=vec3(0.60,0.74,0.80)*al*mix(0.55,1.0,ken)*(uGok+uGun*0.4); c+=o*mix(0.10,0.62,f)*mix(0.35,1.0,on); vec3 H=normalize(uGunY+V); c+=uGun*pow(max(dot(N,H),0.0),420.0)*2.4*on+uGun*pow(max(dot(N,H),0.0),40.0)*0.16*on; float kn=(nv-0.24)/0.06; c+=vec3(1.0,1.0,1.0)*exp(-kn*kn)*0.20*mix(0.35,1.0,on); cikti=vec4(c,al); }
