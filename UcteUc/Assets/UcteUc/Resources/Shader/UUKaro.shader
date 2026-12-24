@@ -30,7 +30,7 @@ Shader "UU/Karo"
                 float2 q=lerp(float2(g.vM.x,g.vM.y+g.vM.z)*float2(0.06,0.80),g.vM.xz*0.8+g.yer*0.31,fil); float4 t=SAMPLE_TEXTURE2D(tGur,sampler_tGur,q); alb*=lerp(0.80+0.40*t.r,0.965+0.06*t.r,fil);
                 alb=lerp(alb,alb*float3(0.92,0.76,0.52)*(0.90+0.20*t.a),g.ek.w*fil);   // cuvalli karo: bez rengi
                 // altin karo: ustu varak gibi
-                float3 alt=float3(1.0,0.66,0.20)*(0.80+0.35*t.g); alb=lerp(alb,alt,g.ek.z*fil); par=lerp(par,0.72,g.ek.z*fil);
+                float3 alt=float3(0.98,0.52,0.085)*(0.82+0.36*t.g); alb=lerp(alb,alt,g.ek.z*fil); par=lerp(par,0.66,g.ek.z*fil);
                 // kenara dogru ince oyuk cizgi (taş hissi)
                 float2 k=abs(g.vM.xz)/float2(0.475,0.5485); float kn=max(k.x,k.y); alb*=1.0-fil*0.10*smoothstep(0.80,0.835,kn)*smoothstep(0.875,0.84,kn)*step(0.9,N.y);
                 float nl=dot(N,L), gol=golge(g.vW,N), sar=lerp(0.30,0.42,fil), d=doy((nl+sar)/(1.0+sar))*gol, nv=max(dot(N,V),0.0), f=1.0-nv;

@@ -19,7 +19,7 @@ namespace UcteUc
         {
             esG = UUModel.Golgelendirici("UUEsya"); var mk = UUModel.Ozel(Color.white, -.14f); mk.renderQueue = 2060; for (int i = 0; i < 3; i++) UUModel.Koy(transform, "kaldirim", new Vector3(0, -.02f, -4 + i * 26.4f), i == 1 ? 180 : 0, 1, mk, false);
             dukkanlar = Alt("Dukkanlar"); sus = Alt("Sus"); onde = Alt("Usta"); isaret = UUModel.Koy(transform, "isaret", Vector3.zero, 0, .62f).transform;
-            var u = UUModel.Koy(onde, "usta", Vector3.zero, 0, 1, null, false); u.receiveShadows = true; kolT = UUModel.Koy(onde, "usta_kol", new Vector3(.40f, .80f, -.03f), 0, 1, null, false).transform;
+            var mu = UUModel.Ozel(Color.white, .07f); var u = UUModel.Koy(onde, "usta", Vector3.zero, 0, 1, mu, false); u.receiveShadows = true; kolT = UUModel.Koy(onde, "usta_kol", new Vector3(.40f, .80f, -.03f), 0, 1, mu, false).transform;
             foreach (var ad in new[] { "k_hanim", "k_simitci", "k_cocuk", "k_dede", "k_hamal", "k_turist", "k_hanim2", "k_firinci", "k_kaptan", "k_muzisyen" }) { var y = new Yolcu { t = UUModel.Koy(Alt2, ad, Vector3.zero).transform, ad = ad }; y.t.gameObject.SetActive(false); yolcular.Add(y); }
             for (int i = 0; i < 5; i++) { var r = UUModel.Koy(Alt2, "guvercin", Vector3.zero); kuslar.Add(new Kus { t = r.transform, f = r.GetComponent<MeshFilter>(), i = i }); }
         }
@@ -41,7 +41,7 @@ namespace UcteUc
             // kemerler ve ipler
             for (int s = Mathf.Max(-1, s0 - 2); s <= s0 + 6; s++) { if ((s & 1) == 0) { var ip = UUModel.Koy(sus, "ip_fener", new Vector3(0, .25f, SiraZ(s) + .1f), 0, 1.02f).transform; ipler.Add(ip); } if (((s % 3) + 3) % 3 == 2) UUModel.Koy(sus, "kemer", new Vector3(0, 0, SiraZ(s) + Sira * .5f), 0, .94f); }
             var ip0 = new Vector3((durak % 2 == 0 ? -1 : 1) * Yan, 3.55f, SiraZ(durak / 2) + .5f); isaret.localPosition = ip0; isaretY = ip0.y; if (g) for (int s = Mathf.Max(-1, s0 - 2); s <= s0 + 6; s++) for (int sag = -1; sag <= 1; sag += 2) Dolgu(new Vector3(sag * (Yan + 2.75f), 0, SiraZ(s) + Sira * .45f), sag, s * 3 + sag + 40);
-            foreach (var y in yolcular) y.t.gameObject.SetActive(false); int n = 0; foreach (var y in yolcular) { if (n >= 5) break; Dogur(y, n++ / 5f); } foreach (var k in kuslar) { k.b = KusYeri(); k.t.localPosition = k.b; k.aci = R(0, 360); }
+            foreach (var y in yolcular) y.t.gameObject.SetActive(false); int n = 0; foreach (var y in yolcular) { if (n >= 7) break; Dogur(y, (n + .5f) / 7f + (n % 2 == 0 ? .01f : -.01f), n % 2 == 0 ? 1 : -1); n++; } foreach (var k in kuslar) { k.b = KusYeri(); k.t.localPosition = k.b; k.aci = R(0, 360); }
         }
         float isaretY;
         // carsinin basinda / sonunda ve genis ekranda yanlarda: bos gecit yerine esya yiginlari
@@ -67,12 +67,18 @@ namespace UcteUc
         sealed class Yolcu { public Transform t; public string ad; public float x, z, hiz, faz, dur, sonraki, aci, sev; public int yon; }
         float bos;
         float Z0 => SiraZ(durak / 2) - 5.2f; float Z1 => SiraZ(durak / 2) + 14.5f;
-        void Dogur(Yolcu y, float oran) { y.yon = Random.value < .5f ? 1 : -1; y.x = -y.yon * R(.22f, .58f); y.z = Mathf.Lerp(Z0, Z1, oran) + R(0, 2f); y.hiz = R(.55f, .95f) * (y.ad == "k_dede" ? .7f : 1); y.faz = R(0, 6); y.sonraki = R(1, 6); y.dur = 0; y.aci = y.yon > 0 ? 180 : 0; y.t.gameObject.SetActive(true); }
+        const float Aralik = 2.7f;                                   // ayni seritte ard arda yuruyenler (ustten bakista ust uste binmesin)
+        void Dogur(Yolcu y, float oran, int yon = 0) { y.yon = yon != 0 ? yon : Random.value < .5f ? 1 : -1; y.x = -y.yon * R(.46f, .54f); y.z = Mathf.Lerp(Z0, Z1, oran); y.hiz = R(.55f, .95f) * (y.ad == "k_dede" ? .7f : 1); y.faz = R(0, 6); y.sonraki = R(1, 6); y.dur = 0; y.aci = y.yon > 0 ? 180 : 0; y.t.gameObject.SetActive(true); }
         void Yuru(Yolcu y, float dt)
         {
             float h = y.yon > 0 ? 180 : 0; y.faz += dt * (y.sev > 0 ? 9 : y.dur > 0 ? 5 : 5 + y.hiz * 5); if (y.sev > 0) { y.sev -= dt; h = Mathf.Sin(y.faz * .4f) * 18; }
-            else if (y.dur > 0) { y.dur -= dt; h = y.x > 0 ? 62 : -62; h += Mathf.Sin(y.faz * .16f) * 12; if (y.x > 0) h = -180 + 118 + Mathf.Sin(y.faz * .16f) * 12; else h = 62 + Mathf.Sin(y.faz * .16f) * 12; }
-            else { y.z += y.yon * y.hiz * dt; y.sonraki -= dt; if (y.sonraki <= 0) { y.dur = R(1.6f, 4f); y.sonraki = R(4, 10); if (y.ad == "k_muzisyen") UUEfekt.Nota(y.t.localPosition + Vector3.up * 1.7f, 1f); } foreach (var b in yolcular) if (b != y && b.t.gameObject.activeSelf && Mathf.Abs(b.x - y.x) < .55f && (b.z - y.z) * y.yon > 0 && Mathf.Abs(b.z - y.z) < 1.15f) y.x = Mathf.MoveTowards(y.x, b.x > y.x ? -SokakYari * .72f : SokakYari * .72f, dt * .9f); if (y.z * y.yon > (y.yon > 0 ? Z1 : -Z0)) { y.t.gameObject.SetActive(false); return; } }
+            else if (y.dur > 0) { y.dur -= dt; h = (y.x > 0 ? 34 : -34) + Mathf.Sin(y.faz * .16f) * 16; }
+            else
+            {
+                float on = 99; foreach (var b in yolcular) if (b != y && b.t.gameObject.activeSelf && b.yon == y.yon) { float u = (b.z - y.z) * y.yon; if (u > 0 && u < on) on = u; }
+                if (on < Aralik) y.dur = R(.3f, .6f); else { y.z += y.yon * y.hiz * Mathf.Clamp01((on - Aralik) * 2f + .35f) * dt; y.sonraki -= dt; } if (y.sonraki <= 0) { y.dur = R(1.6f, 4f); y.sonraki = R(5, 11); if (y.ad == "k_muzisyen") UUEfekt.Nota(y.t.localPosition + Vector3.up * 1.7f, 1f); }
+                if (y.z * y.yon > (y.yon > 0 ? Z1 : -Z0)) { y.t.gameObject.SetActive(false); return; }
+            }
             bool yur = y.dur <= 0 && y.sev <= 0; float hop = y.sev > 0 ? Mathf.Abs(Mathf.Sin(y.faz * 1.1f)) * .4f : yur ? Mathf.Abs(Mathf.Sin(y.faz)) * .06f : 0, roll = Az ? 0 : Mathf.Sin(y.faz) * (yur ? 7 : 1.4f); y.aci = Mathf.LerpAngle(y.aci, h, 1 - Mathf.Exp(-dt * 6)); y.t.localPosition = new Vector3(y.x, hop, y.z); y.t.localRotation = Quaternion.Euler(0, y.aci, 0) * Quaternion.Euler(0, 0, roll);
         }
         sealed class Kus { public Transform t; public MeshFilter f; public int i; public Vector3 a, b; public float faz, ucus = -1, aci, bekle; }
@@ -83,7 +89,7 @@ namespace UcteUc
         void Update()
         {
             float dt = Mathf.Min(.05f, UUTime.Dt), t = UUTime.T; int say = 0; foreach (var y in yolcular) if (y.t.gameObject.activeSelf) { Yuru(y, dt); say++; }
-            bos += dt; if (say < 5 && bos > 1.1f) { bos = 0; var l = yolcular.FindAll(q => !q.t.gameObject.activeSelf); if (l.Count > 0) { var y = l[Random.Range(0, l.Count)]; Dogur(y, 0); y.z = y.yon > 0 ? Z0 : Z1; } }
+            bos += dt; if (say < 7 && bos > 1.1f) { bos = R(-1, 0); int yon = Random.value < .5f ? 1 : -1; float zb = yon > 0 ? Z0 : Z1; bool acik = true; foreach (var y in yolcular) if (y.t.gameObject.activeSelf && y.yon == yon && Mathf.Abs(y.z - zb) < Aralik) acik = false; var l = acik ? yolcular.FindAll(q => !q.t.gameObject.activeSelf) : null; if (l != null && l.Count > 0) { var y = l[Random.Range(0, l.Count)]; Dogur(y, 0, yon); y.z = zb; } }
             // usta: hafif sallanir, arada el sallar
             selam -= dt; if (selam < -5.5f) selam = 2.2f; float el = selam > 0 ? Mathf.SmoothStep(0, 1, Mathf.Min(selam, 2.2f - Mathf.Min(selam, 2.2f)) * 5 + .0f) : 0; float s = Az ? 0 : 1; zipla = Mathf.Max(0, zipla - dt); float zz = zipla > 0 ? Mathf.Sin(zipla / .55f * Mathf.PI) : 0;
             kolT.localRotation = Quaternion.Euler(0, 0, Mathf.Lerp(-24 + Mathf.Sin(t * 1.3f) * 3 * s, 4 + Mathf.Sin(t * 9.5f) * 17 * Mathf.Max(s, .4f), Mathf.Clamp01(selam > 0 ? 1 : 0) * Mathf.Clamp01(selam * 4) * Mathf.Clamp01((2.4f - selam) * 5)));

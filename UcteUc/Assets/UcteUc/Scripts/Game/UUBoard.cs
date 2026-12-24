@@ -274,7 +274,7 @@ namespace UcteUc
                 Kabart(v.ad, u, q, en * EsyaO, bo, uy, new Vector4(v.kap, par, v.op, v.har == Har.Ucus ? .35f : 0)); if (v.where != Where.Board && t.ob != UUOb.Altin) continue; float kk = v.kap * .55f;
                 if (t.ob == UUOb.Altin) Kabart("ob_altin", u + q * new Vector3(.31f * en, .02f * bo, .33f * en * uy), q, en * .34f, bo * .6f, uy, new Vector4(kk, par, 0, 0)); else if (v.where == Where.Board && G.IsKey(v.idx)) Kabart("ob_anahtar", u + q * new Vector3(.29f * en, .03f * bo, .31f * en * uy), q, en * .46f, bo * .8f, uy, new Vector4(kk, par, 0, 0));
                 if (!v.obVar || v.where != Where.Board) continue; bool koyu = v.kap > .5f;
-                if (v.obTur == UUOb.Kilit) Kabart("ob_zincir", u + new Vector3(0, .055f * bo, 0), q, en * 1.0f, bo, uy, new Vector4(kk, par, 0, .15f));
+                if (v.obTur == UUOb.Kilit) Kabart("ob_zincir", u + new Vector3(0, .055f * bo, -.075f * en), q, en * .98f, bo, uy, new Vector4(kk, par, 0, .15f));
                 else if (v.obTur == UUOb.Vitrin) { var mm = Matrix4x4.TRS(p, q, new Vector3(o, o, o)); (koyu ? gVitK : gVit).Ekle(mm); gCam.Ekle(mm, new Vector4(0, par, 0, 0)); int kal = Mathf.Max(0, t.p - G.matches); for (int i = 0; i < kal; i++) Kabart("ob_altin", p + q * new Vector3((i - (kal - 1) * .5f) * .21f * o, .41f * o, -.34f * o * uy), q, o * .19f, o * .5f, uy, new Vector4(kk, 0, 0, 0)); }
                 else if (v.obTur == UUOb.Ip) { (koyu ? gIpK : gIp).Ekle(Matrix4x4.TRS(p, q, new Vector3(o, o, o))); Kabart("ob_ip", u + new Vector3(.5f * o, .075f * o, .02f * o), q, o * .74f, o * 1.1f, uy, new Vector4(kk, par, 0, .2f)); }
             }
