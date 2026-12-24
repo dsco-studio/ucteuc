@@ -115,7 +115,7 @@ yaz('Nesne','nesne','uTon ("Ton", Color) = (1,1,1,1) _Isi ("Vurgu", Float) = 0 _
 V4=lambda *a: (' '.join(f'{x} ("{x}", Vector) = (0,0,0,0)' for x in a),' '.join(f'float4 {x};' for x in a))
 p,c=V4('uBas','uKol','uYuz','uGov'); yaz('Ari','ari','uTon ("Ton", Color) = (1,1,1,1) '+p,'float4 uTon; '+c,DUR='Cull Back',GOLGE='Off')
 p,c=V4('uKan'); yaz('Kanat','kanat','uTon ("Ton", Color) = (1,1,1,1) '+p,'float4 uTon; '+c,RT='Transparent',Q='Transparent',DUR='Blend SrcAlpha OneMinusSrcAlpha ZWrite Off Cull Off',GOLGE='Off',say=True)
-yaz('Cimen','cimen','uTon ("Ton", Color) = (1,1,1,1) uRenk1 ("Koyu", Color) = (0.27,0.56,0.16,1) uRenk2 ("Acik", Color) = (0.55,0.80,0.26,1) uRenk3 ("Leke", Color) = (0.80,0.93,0.45,1)','float4 uTon; float4 uRenk1; float4 uRenk2; float4 uRenk3;',DUR='Cull Back',sisli=True)
+yaz('Cimen','cimen','uTon ("Ton", Color) = (1,1,1,1) uRenk1 ("Koyu", Color) = (0.27,0.56,0.16,1) uRenk2 ("Acik", Color) = (0.55,0.80,0.26,1) uRenk3 ("Leke", Color) = (0.80,0.93,0.45,1) uYol ("Yol", Color) = (0.90,0.78,0.55,1)','float4 uTon; float4 uRenk1; float4 uRenk2; float4 uRenk3; float4 uYol;',DUR='Cull Back',sisli=True)
 # petek gozu: goze ozel veriler uc noktada (dizi yok)
 GG='struct GirisG { float3 p : POSITION; float3 n : NORMAL; float4 c : COLOR; float4 e : TEXCOORD0; float4 t : TEXCOORD1; float4 d : TEXCOORD2; float2 l : TEXCOORD3; };\n        struct V2G { float4 h : SV_POSITION; float3 vW : TEXCOORD0; float3 vN : TEXCOORD1; float2 vL : TEXCOORD2; float4 vC : COLOR0; float4 vE : TEXCOORD4; float4 vT : TEXCOORD5; float4 vD : TEXCOORD6; };'
 s,ks=oku('goz'); ks='float sekilY(float2 l, float4 uT, float4 uD){ float r=length(l); float s=1.0-smoothstep(0.0,0.40,r); return uT.w*(0.030+0.034*s)*(1.0-uD.x)+uD.x*0.020; }'
@@ -132,6 +132,7 @@ open(f'{CIK}/VZHarf.shader','w').write((SAB%dict(AD='Harf',PR='tHarf ("Harf", 2D
 SY='Blend One OneMinusSrcAlpha ZWrite Off Cull [_Cull]'
 p,c=V4('uCam'); yaz('Cam','cam','uTon ("Ton", Color) = (1,1,1,1) _Cull ("Yuz", Float) = 2 '+p,'float4 uTon; '+c,RT='Transparent',Q='Transparent',DUR=SY,say=True)
 p,c=V4('uBal'); yaz('Bal','balic','uTon ("Ton", Color) = (1,1,1,1) '+p,'float4 uTon; '+c,DUR='Cull Back',GOLGE='Off')
+p,c=V4('uUst','uAlt','uGunes'); yaz('Gok','gok','uTon ("Ton", Color) = (1,1,1,1) '+p.replace('uUst ("uUst", Vector) = (0,0,0,0)','uUst ("Ust", Color) = (0.36,0.66,0.96,1)').replace('uAlt ("uAlt", Vector) = (0,0,0,0)','uAlt ("Alt", Color) = (0.86,0.95,0.98,1)'),'float4 uTon; '+c,DUR='Cull Off ZWrite Off',Q='Background')
 open(f'{CIK}/VZEfekt.shader','w').write('''// URETILDI: tools/art3/cevir_vz.py  parcaciklar (on carpilmis renk; alfa 0 ise ekleyerek parlar)
 Shader "VZ/Efekt"
 {

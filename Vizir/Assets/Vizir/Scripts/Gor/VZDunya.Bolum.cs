@@ -9,13 +9,13 @@ namespace Vizir
     {
         // yerlesim: tuval pikseli, tuval ortasina gore
         public struct Duzen { public Vector2 tahta; public float W, D, ust, hapUst, hapAlt, hapEn, gucUst; public int tohum, bolge; public bool gece; public bool Ayni(Duzen o) => (tahta - o.tahta).sqrMagnitude < 1 && Mathf.Abs(W - o.W) + Mathf.Abs(D - o.D) + Mathf.Abs(ust - o.ust) + Mathf.Abs(hapUst - o.hapUst) < 2 && tohum == o.tohum && bolge == o.bolge && gece == o.gece; }
-        Transform bolumK, canliK; VZYigin yB = new VZYigin(); MeshRenderer yBR, yerR; Material cimM; Duzen dz; bool dzVar; int dzSurum;
+        Transform bolumK, canliK; VZYigin yB = new VZYigin(), yB2 = new VZYigin(); readonly List<Vector3> isik = new List<Vector3>(); float isikT; MeshRenderer yBR, yerR; Material cimM; Duzen dz; bool dzVar; int dzSurum;
         public VZTahtaG Tahta { get; private set; } public VZAriG Vizir { get; private set; } readonly List<VZKoylu> koylu = new List<VZKoylu>(); readonly List<(Vector3 yer, Vector3 kapi, float s)> evler = new List<(Vector3, Vector3, float)>(); readonly List<Vector3> baca = new List<Vector3>(); readonly List<VZKelebek> kelebek = new List<VZKelebek>();
         float dumanT, dusT, bocekT;
 
         void BolumHazirla()
         {
-            if (bolumK != null) return; bolumK = VZModel.Bos("Bolum", transform); cimM = VZModel.Malzeme("VZCimen"); yerR = VZModel.Koy(bolumK, "Cimen", VZModel.Orgu("duzlem_y"), cimM, false); yBR = VZModel.Koy(bolumK, "Bahce", yB.Orgu, VZModel.NesneCift); canliK = VZModel.Bos("Canli", bolumK);
+            if (bolumK != null) return; bolumK = VZModel.Bos("Bolum", transform); cimM = VZModel.Malzeme("VZCimen"); yerR = VZModel.Koy(bolumK, "Cimen", VZModel.Orgu("duzlem_y"), cimM, false); yBR = VZModel.Koy(bolumK, "Bahce", yB.Orgu, VZModel.NesneCift); VZModel.Koy(bolumK, "Ot", yB2.Orgu, VZModel.NesneCift, false); canliK = VZModel.Bos("Canli", bolumK);
         }
         // yeni oyun: tahta ve ari bastan kurulur
         public VZTahtaG BolumAc() { BolumHazirla(); if (Tahta != null) Destroy(Tahta.gameObject); if (Vizir != null) Destroy(Vizir.gameObject); Tahta = VZTahtaG.Kur(bolumK); Vizir = VZAriG.Kur(bolumK, "ari", .2f); dzVar = false; Goster(Bakis.Bolum); return Tahta; }
@@ -27,7 +27,7 @@ namespace Vizir
         {
             BolumHazirla(); if (dzVar && dz.Ayni(d) && dzSurum == Surum) return; dz = d; dzVar = true; dzSurum = Surum; rs = new System.Random(d.tohum * 7919 + 17); var t = d.gece ? Gece : Temalar[d.bolge % Temalar.Length]; Isik(t, d.gece); Kam.backgroundColor = VZRenk.H(t.c2);
             yerR.transform.localScale = new Vector3(70, 1, 70); cimM.SetColor("uRenk1", VZRenk.H(t.c1)); cimM.SetColor("uRenk2", VZRenk.H(t.c2)); cimM.SetColor("uRenk3", VZRenk.H(t.c3));
-            foreach (var k in koylu) if (k != null) Destroy(k.gameObject); koylu.Clear(); foreach (var k in kelebek) if (k != null) Destroy(k.gameObject); kelebek.Clear(); evler.Clear(); baca.Clear(); yB.Temizle(); var b = Tuval; float yarX = b.x / 2, yarY = b.y / 2, sol = -yarX - 40, sag = yarX + 40;
+            foreach (var k in koylu) if (k != null) Destroy(k.gameObject); koylu.Clear(); foreach (var k in kelebek) if (k != null) Destroy(k.gameObject); kelebek.Clear(); evler.Clear(); baca.Clear(); yB.Temizle(); yB2.Temizle(); isik.Clear(); var b = Tuval; float yarX = b.x / 2, yarY = b.y / 2, sol = -yarX - 40, sag = yarX + 40;
             float cw = d.W / PX, cd = d.D / PX / SE; var o = Zemin(d.tahta, .3f); float cUst = d.tahta.y + d.D / 2, cAlt = d.tahta.y - d.D / 2;
             yB.EkleK(Esnet("cerceve", (cw - 8) / 2, (cd - 8) / 2), Matrix4x4.Translate(new Vector3(o.x, .02f, o.z)));
             string cic = d.gece ? "k_unutmabeni" : "k_" + VZLevels.Cicek[d.bolge % VZLevels.Cicek.Length]; var ev = new List<Rect>();
@@ -50,7 +50,7 @@ namespace Vizir
             // ---- genis pencerede cercevenin iki yani ----
             float bos = yarX - d.W / 2; if (bos > 46) for (int yon = -1; yon <= 1; yon += 2) for (float y = cUst - 60; y > cAlt - 20; y -= R(105, 150)) { float x = yon * (d.W / 2 + 34 + R(.25f, .75f) * Mathf.Max(0, bos - 40)); float r = R(0, 1); if (bos > 150 && r < .28f) yB.Ekle(R(0, 1) < .5f ? t.a1 : t.a2, Dik(x, y, R(.8f, 1.0f), R(-40, 40), .30f)); else if (r < .60f) { yB.Ekle(t.cali, Dik(x, y, R(.56f, .74f), R(-40, 40), .30f)); Caliya(x, y, .65f, cic, 2); } else Demet(x, y, cic, 4, .24f); }
             // ---- on bahce: hapin iki yaninda esyalar, cit, cicek tarhi ----
-            float yE = Mathf.Min(cAlt - 34, d.hapUst + 6), xE = Mathf.Min(yarX - 46, d.hapEn / 2 + 38); if (cAlt - d.hapAlt > 70)
+            float yE = (d.hapUst + d.hapAlt) / 2 - 8, xE = Mathf.Min(yarX - 44, d.hapEn / 2 + 44); if (cAlt - d.hapAlt > 70)
             {
                 yB.Ekle("mantar", Dik(-xE, yE, .74f, 0, .34f)); yB.Ekle("mantar", Dik(-xE + 54, yE - 34, .50f, 40, .34f)); yB.Ekle("bal_kavanoz", Dik(xE - 6, yE + 2, .66f, 0, .34f)); yB.Ekle("bal_kavanoz", Dik(xE - 66, yE - 26, .50f, 30, .34f)); yB.Ekle("ugur", Dik(-xE + 128, yE - 8, .60f, 60, 0));
             }
@@ -59,18 +59,18 @@ namespace Vizir
             for (int yon = -1; yon <= 1; yon += 2) { yB.Ekle(t.cali, Dik(yon * (yarX - 24), yC - 96, .92f, yon * 30, .30f)); Caliya(yon * (yarX - 24), yC - 96, .9f, cic, 3); yB.Ekle(t.cali, Dik(yon * (yarX - 8), -yarY + 40, .98f, yon * 70, .30f)); Caliya(yon * (yarX - 8), -yarY + 40, 1f, cic, 3); }
             // ---- cimen: ot obekleri, serpme cicek, tas ----
             bool Dolu(float x, float y) { if (Mathf.Abs(x - d.tahta.x) < d.W / 2 + 6 && y < cUst + 8 && y > cAlt - 8) return true; if (Mathf.Abs(y - yYol) < 34 * s) return true; foreach (var r in ev) if (r.Contains(new Vector2(x, y))) return true; return false; }
-            int ot = Mathf.RoundToInt(250 * b.x / 1080 * b.y / 2340); for (int i = 0; i < ot; i++) { float x = R(sol, sag), y = R(-yarY - 30, yarY + 40); if (!Dolu(x, y)) yB.Ekle(i % 3 == 0 ? "ot2" : "ot", Dik(x, y, R(.85f, 1.35f), R(0, 360), .22f), null, -1); }
+            int ot = Mathf.RoundToInt(250 * b.x / 1080 * b.y / 2340); for (int i = 0; i < ot; i++) { float x = R(sol, sag), y = R(-yarY - 30, yarY + 40); if (!Dolu(x, y)) yB2.Ekle(i % 3 == 0 ? "ot2" : "ot", Dik(x, y, R(.85f, 1.35f), R(0, 360), .22f), null, -1); }
             for (int i = 0; i < 46; i++) { float x = R(sol, sag), y = R(-yarY - 10, yarY + 20); if (!Dolu(x, y) && Mathf.Abs(y - yYol) > 60 * s) Cicek(i % 3 == 0 ? "k_papatya" : cic, x, y, R(.13f, .20f), R(.06f, .14f)); }
             for (int i = 0; i < 5 + t.tas * 16; i++) { float x = R(sol, sag), y = R(-yarY, yarY); if (!Dolu(x, y)) yB.Ekle("tas", Dik(x, y, R(.40f, .85f), R(0, 360), .1f)); }
-            if (t.dus != null) for (int i = 0; i < 70; i++) { float x = R(sol, sag), y = R(-yarY, yarY); if (!Dolu(x, y)) yB.Ekle("yer_yaprak", Dik(x, y, R(.30f, .46f), R(0, 360), 0), VZRenk.H(t.dus)); }
+            if (t.dus != null) for (int i = 0; i < 70; i++) { float x = R(sol, sag), y = R(-yarY, yarY); if (!Dolu(x, y)) yB2.Ekle("yer_yaprak", Dik(x, y, R(.30f, .46f), R(0, 360), 0), VZRenk.H(t.dus)); }
             // ---- gece: dort fener ----
-            if (d.gece) for (int i = 0; i < 4; i++) { float x = (i % 2 == 0 ? -1 : 1) * Mathf.Min(yarX - 26, d.W / 2 + 8), y = i < 2 ? cUst + 4 : cAlt - 26; yB.Ekle("fener", Dik(x, y, 1.05f, i % 2 == 0 ? 0 : 180, .32f)); var p = Zemin(x + (i % 2 == 0 ? 36 : -36), y); Fener(i, p + new Vector3(0, 1.1f, .4f), 1.55f); }
-            yB.Yukle();
+            if (d.gece) for (int i = 0; i < 4; i++) { int yon = i % 2 == 0 ? -1 : 1; float x = yon * (yarX - (i < 2 ? 74 : 30)), y = i < 2 ? yYol + 66 * s : (d.hapUst + d.hapAlt) / 2 - 92, fs = i < 2 ? 1.0f * s : .95f; yB.Ekle("fener", Dik(x, y, fs, yon < 0 ? 0 : 180, .32f)); var p = Zemin(x, y) + new Vector3(-yon * .33f, 1.04f, .33f) * fs; isik.Add(p); Fener(i, Zemin(yon * Mathf.Min(yarX - 90, d.W / 2 - 60), i < 2 ? cUst - 40 : cAlt + 60) + new Vector3(0, 1.5f, 0), 1.9f); }
+            yB.Yukle(); yB2.Yukle();
 
             // ---- canlilar ----
-            string[] kim = { "ari_postaci", "ari_bahcivan", "ari_bebek", "ari_balci", "ari_kralice", "ari_nine" }; int m0 = s < .62f ? 3 : 5, kay = d.gece ? 0 : d.bolge; float ks = Mathf.Clamp(.45f * s, .30f, .52f); for (int i = 0; i < m0; i++)
+            string[] kim = { "ari_postaci", "ari_bahcivan", "ari_bebek", "ari_balci", "ari_kralice", "ari_nine" }; int m0 = s < .62f ? 3 : 5, kay = d.gece ? 0 : d.bolge; float ks = Mathf.Clamp(.385f * s, .27f, .46f); for (int i = 0; i < m0; i++)
             {
-                string ad = kim[(i + kay) % kim.Length]; float x = (i - (m0 - 1) / 2f) * (b.x - 170 * s) / (m0 - 1), y = yYol - 6 * s + (i & 1) * 12 * s, h = .52f * s + (i % 3) * .14f; var p = Zemin(x, y + 60 * s, h); float kk = ks * (ad == "ari_bebek" ? .74f : 1); var k = VZKoylu.Kur(canliK, ad, kk, p, 1.2f + i * 1.1f); k.Kat = s; k.Ari.Yatik = 33; koylu.Add(k);
+                string ad = kim[(i + kay) % kim.Length]; float x = (i - (m0 - 1) / 2f) * (b.x - 170 * s) / (m0 - 1), y = yYol - 10 * s + (i & 1) * 16 * s, h = .50f * s + (i % 3) * .16f; var p = Zemin(x, y + 52 * s, h); float kk = ks * (ad == "ari_bebek" ? .74f : 1); var k = VZKoylu.Kur(canliK, ad, kk, p, 1.2f + i * 1.1f); k.Kat = s; k.Ari.Yatik = 33; koylu.Add(k);
                 k.Kapi = () => { if (evler.Count == 0) return p; var e = evler[UnityEngine.Random.Range(0, evler.Count)]; return e.kapi + new Vector3(0, .12f, 0); }; k.Gez = () => Zemin(UnityEngine.Random.Range(-yarX + 80, yarX - 80), yYol + UnityEngine.Random.Range(40, 210) * s, UnityEngine.Random.Range(.6f, 1.5f) * s);
             }
             string[] kr = { "FFFFFF", "FFB0D0", "9FD0FF" }; for (int i = 0; i < 2; i++) kelebek.Add(VZKelebek.Kur(canliK, VZRenk.H(kr[(i + d.bolge) % 3]), i == 0 ? Zemin(-yarX * .5f, yC - 70, .5f) : Zemin(yarX * .4f, yEv + 40 * s, 1.4f), .30f)); dumanT = 0; dusT = 1;
@@ -78,7 +78,7 @@ namespace Vizir
         // evin cevresi suslendi (kat 2): cicek kumeleri + iki fener
         void Susle(float x, float y, float s, string c) { for (int i = 0; i < 9; i++) { float a = Mathf.Lerp(-200, 20, i / 8f) * Mathf.Deg2Rad; Cicek(c, x + Mathf.Cos(a) * 128 * s, y + Mathf.Sin(a) * 92 * s, R(.20f, .28f) * s, .2f); } yB.Ekle("fener", Dik(x - 92 * s, y - 62 * s, .62f * s, 180, .32f)); }
         void Cicek(string ad, float x, float y, float s, float h) { var p = Zemin(x, y); bool yonlu = ad == "k_menekse" || ad == "k_akasya" || ad == "k_kestane" || ad == "k_lavanta"; yB.Ekle(ad, Matrix4x4.TRS(p + new Vector3(0, h, 0), Quaternion.Euler(R(-30, -8), 0, R(-10, 10)) * Quaternion.Euler(0, yonlu ? R(-14, 14) : R(0, 360), 0), new Vector3(s, s, s)), null, .9f); }
-        void Demet(float x, float y, string c, int n, float s) { for (int i = 0; i < n; i++) Cicek(c, x + R(-34, 34), y + R(-26, 26), s * R(.8f, 1.15f), R(.10f, .28f)); yB.Ekle("ot", Dik(x, y, 1.2f, R(0, 360), .2f), null, -1); }
+        void Demet(float x, float y, string c, int n, float s) { for (int i = 0; i < n; i++) Cicek(c, x + R(-34, 34), y + R(-26, 26), s * R(.8f, 1.15f), R(.10f, .28f)); yB2.Ekle("ot", Dik(x, y, 1.2f, R(0, 360), .2f), null, -1); }
         // calinin ustune bolgenin cicekleri
         void Caliya(float x, float y, float s, string c, int n) { var p = Zemin(x, y); for (int i = 0; i < n; i++) { float a = R(-2.9f, -.2f), r = R(.18f, .50f) * s; yB.Ekle(c, Matrix4x4.TRS(p + new Vector3(Mathf.Cos(a) * r * 1.1f, (.68f - r * .5f) * s, Mathf.Sin(a) * r * .8f + .20f * s), Quaternion.Euler(R(-46, -18), 0, R(-20, 20)), Vector3.one * R(.15f, .21f)), null, .5f); } }
 
@@ -97,7 +97,7 @@ namespace Vizir
         {
             if (VZSave.reduceMotion) return; dumanT -= dt; if (dumanT <= 0) { dumanT = .55f; foreach (var p in baca) VZEfekt.Duman(p, .8f); } var b = Tuval; dusT -= dt;
             if (dusT <= 0) { dusT = T.dus != null ? .55f : 1.9f; var p = Zemin(UnityEngine.Random.Range(-b.x / 2, b.x / 2), b.y / 2 + 40, 3); var c = T.dus != null ? VZRenk.H(T.dus) : new Color(1, 1, 1, .85f); VZEfekt.At(p, new Vector3(UnityEngine.Random.Range(.1f, .5f), -.42f, -1.1f), VZEfekt.Goz.Tac, .26f, .20f, 6.5f, c, 0, UnityEngine.Random.Range(-70, 70), 0, .7f, false, 0, .1f); }
-            if (GeceMi) { bocekT -= dt; if (bocekT <= 0) { bocekT = .32f; var p = Zemin(UnityEngine.Random.Range(-b.x / 2, b.x / 2), UnityEngine.Random.Range(-b.y / 2, b.y / 2), UnityEngine.Random.Range(.4f, 1.8f)); VZEfekt.At(p, new Vector3(UnityEngine.Random.Range(-.25f, .25f), .12f, UnityEngine.Random.Range(-.2f, .2f)), VZEfekt.Goz.Bocek, .42f, .42f, UnityEngine.Random.Range(2.5f, 4.5f), VZRenk.H("E8FF7A"), 0, 0, 0, .5f, false, .9f); } }
+            if (GeceMi) { isikT -= dt; if (isikT <= 0) { isikT = .45f; foreach (var p in isik) VZEfekt.At(p + new Vector3(0, .05f, -.1f), Vector3.zero, VZEfekt.Goz.Toz, 1.5f, 1.65f, 1.35f, new Color(1, .70f, .30f, .34f), 0, 0, 0, 0, false, 1); } bocekT -= dt; if (bocekT <= 0) { bocekT = .32f; var p = Zemin(UnityEngine.Random.Range(-b.x / 2, b.x / 2), UnityEngine.Random.Range(-b.y / 2, b.y / 2), UnityEngine.Random.Range(.4f, 1.8f)); VZEfekt.At(p, new Vector3(UnityEngine.Random.Range(-.25f, .25f), .12f, UnityEngine.Random.Range(-.2f, .2f)), VZEfekt.Goz.Bocek, .42f, .42f, UnityEngine.Random.Range(2.5f, 4.5f), VZRenk.H("E8FF7A"), 0, 0, 0, .5f, false, .9f); } }
         }
     }
 

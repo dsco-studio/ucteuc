@@ -98,8 +98,8 @@ namespace Vizir
             var r = alan.rect; if (r.width < 10 || goz == null) return; alanBoy = r.size; surum = VZDunya.I.Surum; alanOrta = VZApp.I.TuvalNokta(alan.TransformPoint(r.center)); int w = S.L.w, h = S.L.h;
             int x0 = 99, x1 = -1, y0 = 99, y1 = -1; for (int i = 0; i < S.L.N; i++) if (goz[i] != null) { int xx = (i % w) * 2 + (i / w & 1); x0 = Mathf.Min(x0, xx); x1 = Mathf.Max(x1, xx); y0 = Mathf.Min(y0, i / w); y1 = Mathf.Max(y1, i / w); }
             // cerceve citalari: ust 48, alt 38, yan 36 piksel; ustte koyun sokagina yer kalir
-            const float cU = 48, cA = 40, cY = 42; float enS = (x1 - x0) / 2f + 1, boyS = (y1 - y0) * 0.866f + 1.1547f, sokak = Mathf.Clamp(r.height * .13f, 120, 190); hucre = Mathf.Min((r.width - 58) / (enS + .16f), (r.height - sokak - cU - cA - 20) / boyS, 188f);
-            float D = boyS * hucre + cU + cA, orta = -r.height / 2 + 10 + cA + boyS * hucre / 2; tahtaOrta = alanOrta + new Vector2(0, orta);
+            const float cU = 48, cA = 40, cY = 42; float enS = (x1 - x0) / 2f + 1, boyS = (y1 - y0) * 0.866f + 1.1547f, sokak = Mathf.Clamp(r.height * .13f, 120, 190); hucre = Mathf.Min((r.width - 58) / (enS + .16f), (r.height - sokak - cU - cA - 44) / boyS, 188f);
+            float D = boyS * hucre + cU + cA, orta = -r.height / 2 + 34 + cA + boyS * hucre / 2; tahtaOrta = alanOrta + new Vector2(0, orta);
             for (int i = 0; i < S.L.N; i++) { var q = goz[i]; if (q == null) continue; float gx = (i % w) + (i / w & 1) * 0.5f, gy = i / w; q.yer = new Vector2((gx - (x0 + x1) / 4f) * hucre, -(gy - (y0 + y1) / 2f) * hucre * 0.866f); }
             T.Yerlestir(hucre, tahtaOrta, i => goz[i].yer); HepsiniCiz(); ari.anchoredPosition = AriYer(S.ari); CizgiCiz(); var gv = VZApp.I.TuvalNokta(hap.transform.TransformPoint(hap.rectTransform.rect.center)); float ust = alanOrta.y + r.height / 2;
             VZDunya.I.BolumKur(new VZDunya.Duzen { tahta = tahtaOrta + new Vector2(0, (cU - cA) / 2), W = enS * hucre + 2 * cY, D = D, ust = ust, hapUst = gv.y + 47, hapAlt = gv.y - 47, hapEn = HapEn, gucUst = gv.y - 368 + 176 + 80, tohum = sonsuz ? 5 : n, bolge = sonsuz ? 0 : VZLevels.Bolge(n), gece = sonsuz });
@@ -114,14 +114,14 @@ namespace Vizir
             var q = goz[i]; if (q == null) return; bool sec = yol.Contains(i) && yol.Count > 1, aribu = S.ari == i; q.mum = S.kapali[i];
             var oz = S.ozel[i]; bool joker = S.harf[i] == '*'; string sus = joker ? "c_joker" : oz == VZOzel.Cicek ? (sonsuz ? "c_unutmabeni" : VZLevels.CicekOf(n)) : oz == VZOzel.Gonca ? "c_gonca" : oz == VZOzel.Zambak ? "c_zambak" : oz == VZOzel.Gece ? (S.GeceAcik ? "c_unutmabeni" : "c_gece0") : S.L.ozel[i] == VZOzel.Kovan ? "c_kovan" : null;
             if (S.kapali[i] && joker) sus = null; bool alt = sus != null && !joker; if (aribu && alt) sus = null;
-            var h = new VZGozHal { kapali = S.kapali[i], dolu = S.dolu[i] && !sec && !aribu, sonuk = !(secMod < 0 || Hedef(i)), sus = sus, susBoy = S.kapali[i] ? 1.2f : 1, susY = joker || S.kapali[i] ? 0 : -hucre * .165f, harf = joker || S.kapali[i] ? '\0' : S.harf[i] };
+            var h = new VZGozHal { kapali = S.kapali[i], dolu = S.dolu[i] && !sec && !aribu, sonuk = !(secMod < 0 || Hedef(i)), sus = sus, susBoy = S.kapali[i] ? 1.2f : 1, susY = joker || S.kapali[i] ? 0 : -hucre * .195f, harf = joker || S.kapali[i] ? '\0' : S.harf[i] };
             h.tur = (byte)(S.kapali[i] ? 0 : q.hata ? 4 : sec ? 2 : aribu ? 1 : S.dolu[i] ? 0 : ipucu.Contains(i) ? 3 : 0);
-            h.harfBoy = aribu ? .56f : alt ? .54f : .68f; h.harfYer = aribu ? new Vector2(-hucre * .15f, -hucre * .12f) : new Vector2(0, alt ? hucre * .20f : hucre * .01f); h.harfRenk = sec ? hSec : aribu ? hAri : S.dolu[i] ? hBal : hKahve; T.Hal(i, h);
+            h.harfBoy = aribu ? .56f : alt ? .52f : .68f; h.harfYer = aribu ? new Vector2(-hucre * .15f, -hucre * .12f) : new Vector2(0, alt ? hucre * .222f : hucre * .01f); h.harfRenk = sec ? hSec : aribu ? hAri : S.dolu[i] ? hBal : hKahve; T.Hal(i, h);
         }
         void HepsiniCiz() { for (int i = 0; i < goz.Length; i++) Ciz(i); }
 
-        static readonly Color izYesil = VZRenk.H("4FA61F"), izAmber = VZRenk.H("F59512");
-        void CizgiCiz() { T.IzParla = 0; if (yol.Count > 1) T.Iz(yol, 0, izYesil); else T.Iz(ipucuYol, 0, izAmber); }
+        static readonly Color izYesil = VZRenk.H("FFE788"), izAmber = VZRenk.H("F0860C");
+        void CizgiCiz() { T.IzParla = yol.Count > 1 ? .12f : 0; if (yol.Count > 1) T.Iz(yol, 0, izYesil); else T.Iz(ipucuYol, 0, izAmber); }
 
         public void Yenile()
         {

@@ -14,7 +14,7 @@ namespace Vizir
         public Transform EkranRoot, ModalRoot; public VZEv Ev; public VZOyun Oyun; RectTransform guvenli, tuval, sutun; public Canvas Tuval; public RectTransform Sutun => sutun;
         public RectTransform Guvenli => guvenli;
         // tuval olculeri 3B dunyaya (VZDunya) aktarilir: piksel, tuval ortasina gore
-        public Vector2 TuvalBoy => tuval != null ? tuval.rect.size : Vector2.zero; public Vector2 TuvalNokta(Vector3 d) { var p = tuval.InverseTransformPoint(d); return (Vector2)p - tuval.rect.center; }
+        public Vector2 TuvalBoy => tuval != null ? tuval.rect.size : Vector2.zero; public Vector3 TuvalDunya(Vector2 p) => tuval.TransformPoint(p + tuval.rect.center); public Vector2 TuvalNokta(Vector3 d) { var p = tuval.InverseTransformPoint(d); return (Vector2)p - tuval.rect.center; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Boot() { if (I != null) return; var go = new GameObject("Vizir"); DontDestroyOnLoad(go); I = go.AddComponent<VZApp>(); I.Kur(); }
@@ -40,7 +40,7 @@ namespace Vizir
             es.GetComponent<EventSystem>().pixelDragThreshold = 4;
             EkranRoot = VZUI.Doldur(VZUI.Kutu(sutun, "Ekran", Vector2.zero, Vector2.zero));
             var g = VZUI.Doldur(VZUI.Kutu(sutun, "Pencereler", Vector2.zero, Vector2.zero)); guvenli = g; ModalRoot = g;
-            var ust = VZUI.Doldur(VZUI.Kutu(sutun, "Bildirimler", Vector2.zero, Vector2.zero)); ust.gameObject.AddComponent<VZGuvenliAlan>(); VZToast.Create(ust);
+            VZGecis.Kur(tuval); var ust = VZUI.Doldur(VZUI.Kutu(sutun, "Bildirimler", Vector2.zero, Vector2.zero)); ust.gameObject.AddComponent<VZGuvenliAlan>(); VZToast.Create(ust);
             VZAudio.Create(transform);
             StartCoroutine(Acilis());
         }

@@ -84,11 +84,11 @@ namespace Vizir
         }
 
         // ---------------- cicekler ----------------
-        static readonly Dictionary<string, (float boy, float yat, float dik)> susOlc = new Dictionary<string, (float, float, float)> { ["c_gonca"] = (.25f, 26, .02f), ["c_gece0"] = (.25f, 26, .02f), ["c_kovan"] = (.27f, 30, .02f), ["c_joker"] = (.36f, 0, .02f), ["c_zambak"] = (.27f, -26, .10f), ["c_lavanta"] = (.25f, -20, .05f), ["c_akasya"] = (.26f, -28, .08f), ["c_kestane"] = (.25f, -14, .04f), ["c_yonca"] = (.25f, -16, .04f) };
+        static readonly Dictionary<string, (float boy, float yat, float dik)> susOlc = new Dictionary<string, (float, float, float)> { ["c_gonca"] = (.178f, 26, .02f), ["c_gece0"] = (.178f, 26, .02f), ["c_kovan"] = (.200f, 30, .02f), ["c_joker"] = (.36f, 0, .02f), ["c_zambak"] = (.235f, -26, .10f), ["c_lavanta"] = (.225f, -20, .05f), ["c_akasya"] = (.225f, -28, .08f), ["c_kestane"] = (.215f, -14, .04f), ["c_yonca"] = (.215f, -16, .04f) };
         void SusKur() { susKur = false; sus.Temizle(); foreach (var q in g) if (q != null) { q.sus = -1; q.susAd = q.h.sus; if (q.h.sus != null) { q.sus = sus.Ekle(q.h.sus, SusM(q), null, 0); } } susR.enabled = sus.Sayi > 0; }
         Matrix4x4 SusM(G q)
         {
-            if (!susOlc.TryGetValue(q.h.sus, out var m)) m = (.25f, -24, .09f); float s = m.boy * hc * q.h.susBoy * Mathf.Max(0, q.us.localScale.x), y = VZDunya.PetekY + (.295f + m.dik) * hc; var p = Dunya(q.yer + new Vector2(0, q.h.susY), 0); p.z -= m.dik * hc * .4f;
+            if (!susOlc.TryGetValue(q.h.sus, out var m)) m = (.218f, -24, .09f); float s = m.boy * hc * q.h.susBoy * Mathf.Max(0, q.us.localScale.x), y = VZDunya.PetekY + (.295f + m.dik) * hc; var p = Dunya(q.yer + new Vector2(0, q.h.susY), 0); p.z -= m.dik * hc * .4f; if (m.yat > 0) p.z -= s * .62f;
             if (m.yat > 0) return VZModel.Dik(new Vector3(p.x, y, p.z), 0, new Vector3(s, s, s), .42f); return Matrix4x4.TRS(new Vector3(p.x, y, p.z), Quaternion.Euler(m.yat, 0, 0), new Vector3(s, s, s));
         }
         void SusYaz(G q) { if (q.sus >= 0 && q.h.sus == q.susAd) sus.Degis(q.sus, SusM(q)); }
@@ -106,7 +106,7 @@ namespace Vizir
         }
 
         // ---------------- secim izi: kapaklarin ustunde yassi, parlak serit (mat orgu; ust uste binen ekler gorunmez) ----------------
-        VZUc[] iv = new VZUc[1024]; int[] ix2 = new int[4096]; Material izMat; static readonly float[] kx = { -1, -.62f, 0, .62f, 1 }, ky = { 0, .72f, 1, .72f, 0 };
+        VZUc[] iv = new VZUc[2048]; int[] ix2 = new int[4096]; Material izMat; static readonly float[] kx = { -1, -.62f, 0, .62f, 1 }, ky = { 0, .72f, 1, .72f, 0 }, jt = { 0, .34f, .42f, .5f, .58f, .66f, 1 }, jh = { 0, 0, .030f, .044f, .030f, 0, 0 }, jn = { 0, .25f, .35f, 0, -.35f, -.25f, 0 };
         public float IzParla { set { if (izMat != null) izMat.SetFloat("_Isi", value); } }
         public void Iz(IList<int> yol, int bas, Color c)
         {
@@ -117,7 +117,9 @@ namespace Vizir
             {
                 Vector2 a = g[yol[bas + i]].yer / VZDunya.PX; if (i < n - 1)
                 {
-                    Vector2 b = g[yol[bas + i + 1]].yer / VZDunya.PX, d = (b - a).normalized, w = new Vector2(-d.y, d.x); int o = nv; for (int k = 0; k < 5; k++) { var nn = new Vector3(w.x * kx[k], .55f + ky[k], w.y * kx[k]); Ek(a + w * kx[k] * en, ky[k] * yk, nn); Ek(b + w * kx[k] * en, ky[k] * yk, nn); } for (int k = 0; k < 4; k++) { int q = o + 2 * k; Uc3(q, q + 2, q + 3); Uc3(q, q + 3, q + 1); }
+                    // serit goz kenarinin ustunden kavislenerek gecer
+                    Vector2 b = g[yol[bas + i + 1]].yer / VZDunya.PX, d = (b - a).normalized, w = new Vector2(-d.y, d.x); int o = nv; for (int j = 0; j < 7; j++) { var m2 = Vector2.Lerp(a, b, jt[j]); float ek = jh[j] * hc; for (int k = 0; k < 5; k++) Ek(m2 + w * kx[k] * en, ek + ky[k] * yk, new Vector3(w.x * kx[k] - d.x * jn[j], .55f + ky[k], w.y * kx[k] - d.y * jn[j])); }
+                    for (int j = 0; j < 6; j++) for (int k = 0; k < 4; k++) { int q = o + j * 5 + k; Uc3(q, q + 1, q + 6); Uc3(q, q + 6, q + 5); }
                 }
                 // ek yeri ve uclar: yassi kubbe
                 float bb = i == 0 || i == n - 1 ? en * 1.35f : en; int m = Ek(a, yk * (bb > en ? 1.25f : 1), Vector3.up), h0 = nv; for (int j = 0; j < 12; j++) { float t = j * Mathf.PI / 6; var e = new Vector2(Mathf.Cos(t), Mathf.Sin(t)); Ek(a + e * bb * .62f, yk * .75f, new Vector3(e.x * .6f, 1.2f, e.y * .6f)); Ek(a + e * bb, 0, new Vector3(e.x, .5f, e.y)); }

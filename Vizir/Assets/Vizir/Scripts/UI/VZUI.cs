@@ -86,7 +86,7 @@ namespace Vizir
     // Pencere: karartma + kart (yesil serit baslik, istege bagli kapat)
     public class VZPencere : MonoBehaviour
     {
-        public RectTransform kart; public Transform ic; CanvasGroup g; bool kapandi; public Action kapaninca; public bool disKapat;
+        public RectTransform kart; public Transform ic; CanvasGroup g; bool kapandi; public Action kapaninca, kapatGecis; public bool disKapat;
         public static VZPencere Ac(string ad, Vector2 boy, string baslik, bool kapat, float y = 0)
         {
             var rt = VZUI.Kutu(VZApp.I.ModalRoot, ad, Vector2.zero, Vector2.zero); VZUI.Doldur(rt); var p = rt.gameObject.AddComponent<VZPencere>();
@@ -103,6 +103,11 @@ namespace Vizir
             if (kapat) { p.disKapat = true; var k = VZUI.Hex(p.ic, "amber", "s_x", 118, new Vector2(-26, -26), () => p.Kapat(), Vector2.one, null, 0.5f); k.name = "Kapat"; }
             p.g = VZUI.Grup(rt.gameObject); p.StartCoroutine(p.Gir()); return p;
         }
+        // karartmasiz, tam ekran (3B sahnenin ustunde duran arayuz; Kovan Koyu)
+        public static VZPencere TamEkran(string ad)
+        {
+            var rt = VZUI.Kutu(VZApp.I.ModalRoot, ad, Vector2.zero, Vector2.zero); VZUI.Doldur(rt); var p = rt.gameObject.AddComponent<VZPencere>(); p.kart = rt; p.ic = rt; p.disKapat = true; p.g = VZUI.Grup(rt.gameObject); return p;
+        }
         IEnumerator Gir()
         {
             bool sakin = VZSave.reduceMotion; g.alpha = 0;
@@ -110,7 +115,7 @@ namespace Vizir
         }
         public void Kapat(Action sonra = null)
         {
-            if (kapandi) return; kapandi = true; g.interactable = false; g.blocksRaycasts = false; VZApp.I.StartCoroutine(Cik(sonra));
+            if (kapatGecis != null) { kapatGecis(); return; } if (kapandi) return; kapandi = true; g.interactable = false; g.blocksRaycasts = false; VZApp.I.StartCoroutine(Cik(sonra));
         }
         IEnumerator Cik(Action sonra)
         {

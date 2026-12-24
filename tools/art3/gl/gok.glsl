@@ -1,0 +1,3 @@
+// gok: dikey gecis, gunes halesi, uzak ince bulutlar (3B bulutlar ayrica durur). vM.xz: 0..1 dikdortgen
+uniform vec4 uTon, uUst, uAlt, uGunes; in vec3 vW, vN, vM, vNo; in vec4 vC, vE; out vec4 cikti;
+void main(){ vec2 u=vec2(vM.x+0.5,vM.z+0.5); float t=pow(clamp(u.y,0.0,1.0),0.8); vec3 c=mix(kareT(uAlt.rgb),kareT(uUst.rgb),t); vec2 q=(u-uGunes.xy)*vec2(1.0,uGunes.z); float r=length(q); c+=vec3(1.0,0.86,0.55)*(exp(-r*r*14.0)*0.42+exp(-r*r*140.0)*0.55)*uGunes.w; vec4 g=texture(tGur,u*vec2(1.1,2.6)+vec2(uZaman*0.0012,0.0)); vec4 h=texture(tGur,u*vec2(3.1,6.5)+vec2(uZaman*0.0021,0.3)); float b=smoothstep(0.52,0.80,g.r*0.72+h.g*0.34)*smoothstep(0.05,0.35,u.y); c=mix(c,vec3(1.0,1.0,1.0)*(uGok*0.9+uGun*0.35),b*0.42*uTon.a); cikti=vec4(c,1.0); }

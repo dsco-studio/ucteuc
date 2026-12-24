@@ -65,9 +65,9 @@ def lavanta(d):
             t=j/(b-1); q=j*2.39996; rr=.17*(1-.55*t); p=np.array([rr*np.cos(q),rr*np.sin(q),.34+.82*t*(1 if i==0 else .92)]); L.append(tasi(okta((0,0,0),.125*(1-.35*t),('8A5BD8','7040C4','A57BEC')[j%3],8,.15,1.35),tuple(M@p),M))
     return L+(yapraklar(5,.62,.13,don=30,tip='sivri',m=2 if d else 3,k=2 if d else 3))
 def ihlamur(d):
-    L=yapraklar(3 if d else 5,1.0,.42,don=36,egim=2,m=2 if d else 4,k=2 if d else 3); P_=[(0,0,.28,0,0,.44)] if d else [(0,.02,.34,0,0,.42)]+[(.46*np.cos(a),.46*np.sin(a),.24,np.degrees(a)-90,32,.36) for a in np.linspace(.3,6.58,5,endpoint=False)]
+    L=yapraklar(3 if d else 5,.96,.34,don=36,egim=2,m=2 if d else 4,k=2 if d else 3); P_=[(0,0,.28,0,0,.44)] if d else [(0,.02,.36,0,0,.50)]+[(.50*np.cos(a),.50*np.sin(a),.24,np.degrees(a)-90,30,.44) for a in np.linspace(.3,6.58,5,endpoint=False)]
     for x,y,z,a,yt,o in P_:
-        L+=mini((x,y,z),o*(1.5 if d else 1),5,'FFF3C4','F2DE92','FFD23C',yon(a,yt),'sivri' if not d else 'oval',m=2,k=2 if d else 3,w=.34)
+        L+=mini((x,y,z),o*(1.5 if d else 1),5,'FFF0A8','F5CF5A','FFC21E',yon(a,yt),'oval',m=2,k=2 if d else 3,w=.36)
         if not d:
             for q in range(6): b=q*1.0472+.4; e=yon(a,yt)@np.array([.52*o*np.cos(b),.52*o*np.sin(b),.52*o]); L+=tel((x,y,z+.03),tuple(np.array([x,y,z])+e),.011,'FBE58E','F7B51C',.042,3)
     return L
