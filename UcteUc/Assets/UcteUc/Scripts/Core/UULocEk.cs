@@ -352,6 +352,7 @@ namespace UcteUc
             { "ach.l480.d", new[] { "Termina 150 niveles", "Terminez 150 niveaux", "Completa 150 livelli", "Conclua 150 níveis" } },
             { "shop.free", new[] { "Akçe gratis", "Akçe gratuits", "Akçe gratis", "Akçe grátis" } },
             { "shop.freeB", new[] { "Mira un anuncio corto y gana +{0} Akçe. Hoy quedan: {1}", "Regardez une courte pub, gagnez +{0} Akçe. Restant : {1}", "Guarda un breve spot, ottieni +{0} Akçe. Rimasti oggi: {1}", "Veja um anúncio curto e ganhe +{0} Akçe. Restam hoje: {1}" } },
+            { "back.again", new[] { "Pulsa atrás otra vez para salir", "Appuie encore sur Retour pour quitter", "Premi ancora Indietro per uscire", "Toque em Voltar de novo para sair" } },
         };
     }
 }

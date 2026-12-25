@@ -351,6 +351,8 @@ T = {
 "push.b3": ["{0}. bölüm bıraktığın yerde seni bekliyor.", "Level {0} is right where you left it.", "Level {0} wartet genau dort, wo du aufgehört hast.", "{0}. bölmə qoyduğun yerdə səni gözləyir."],
 "shop.free": ["Bedava Akçe", "Free Akçe", "Gratis-Akçe", "Pulsuz Akçe"],
 "shop.freeB": ["Kısa bir reklam izle, +{0} Akçe al. Bugün kalan: {1}", "Watch a short ad, get +{0} Akçe. Left today: {1}", "Kurze Werbung ansehen, +{0} Akçe. Heute übrig: {1}", "Qısa reklama bax, +{0} Akçe al. Bu gün qalan: {1}"],
+# Android geri tusu ana sayfada bir kez daha sorar (kapali test geri bildirimi, 25 Ara 2026)
+"back.again": ["Çıkmak için bir kez daha bas", "Press back again to exit", "Zum Beenden nochmal Zurück", "Çıxmaq üçün bir də bas"],
 }
 
 def cs_escape(s): return s.replace('\\', '\\\\').replace('"', '\\"')

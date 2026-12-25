@@ -405,6 +405,7 @@ namespace UcteUc
             { "push.b3", new[] { "{0}. bölüm bıraktığın yerde seni bekliyor.", "Level {0} is right where you left it.", "Level {0} wartet genau dort, wo du aufgehört hast.", "{0}. bölmə qoyduğun yerdə səni gözləyir." } },
             { "shop.free", new[] { "Bedava Akçe", "Free Akçe", "Gratis-Akçe", "Pulsuz Akçe" } },
             { "shop.freeB", new[] { "Kısa bir reklam izle, +{0} Akçe al. Bugün kalan: {1}", "Watch a short ad, get +{0} Akçe. Left today: {1}", "Kurze Werbung ansehen, +{0} Akçe. Heute übrig: {1}", "Qısa reklama bax, +{0} Akçe al. Bu gün qalan: {1}" } },
+            { "back.again", new[] { "Çıkmak için bir kez daha bas", "Press back again to exit", "Zum Beenden nochmal Zurück", "Çıxmaq üçün bir də bas" } },
         };
 
         static readonly string[][] months =

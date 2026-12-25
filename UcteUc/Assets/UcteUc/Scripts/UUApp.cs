@@ -271,6 +271,9 @@ namespace UcteUc
         }
 
 
+#if UNITY_ANDROID || UNITY_EDITOR
+        float geriZamani = -9f;      // ana sayfada geri tusuna son basis
+#endif
         void OnBack()
         {
             if (tutorial != null) return;
@@ -282,6 +285,11 @@ namespace UcteUc
                 return;
             }
             if (!HomeOpen) { UUGecis.Yap(ShowHome); return; }
+#if UNITY_ANDROID || UNITY_EDITOR
+            // yanlislikla cikilmasin: ilk basista sorar, 2,5 sn icinde ikinci basista oyun arkaya gecer
+            if (Time.unscaledTime - geriZamani > 2.5f) { geriZamani = Time.unscaledTime; UUToast.Show(UULoc.T("back.again"), 2f); return; }
+            geriZamani = -9f;
+#endif
 #if UNITY_ANDROID && !UNITY_EDITOR
             try
             {
