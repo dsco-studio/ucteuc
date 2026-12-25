@@ -73,11 +73,23 @@ namespace PatiVapuru
         {
             var k = UnityEngine.InputSystem.Keyboard.current; if (k != null && k.escapeKey.wasPressedThisFrame) Geri();
         }
+        // ilk basista sorar, 2,5 sn icinde ikinci basista oyun arkaya gecer (kapali test geri bildirimi, 25 Ara 2026)
+        float geriZamani = -9f;
+        void Cik()
+        {
+            if (Application.platform != RuntimePlatform.Android) return;
+            if (Time.unscaledTime - geriZamani > 2.5f) { geriZamani = Time.unscaledTime; PVToast.Show(PVLoc.T("geri.cik"), 2f); return; }
+            geriZamani = -9f; PVSave.Save();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try { using (var up = new AndroidJavaClass("com.unity3d.player.UnityPlayer")) using (var act = up.GetStatic<AndroidJavaObject>("currentActivity")) act.Call<bool>("moveTaskToBack", true); }
+            catch (System.Exception) { Application.Quit(); }
+#endif
+        }
         void Geri()   // Android geri tusu
         {
             PVPencere ust = null; foreach (Transform t in ModalRoot) { var p = t.GetComponent<PVPencere>(); if (p != null) ust = p; }
             if (ust != null) { if (ust.disKapat) ust.Kapat(); return; }
-            if (Oyun != null) PVPaneller.Duraklat(Oyun); else if (Application.platform == RuntimePlatform.Android) Application.Quit();
+            if (Oyun != null) PVPaneller.Duraklat(Oyun); else Cik();
         }
     }
 }
