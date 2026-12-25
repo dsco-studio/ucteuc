@@ -11,6 +11,8 @@ BOY = {"ios69": (1290, 2796), "play": (1080, 1920), "ipad": (2064, 2752), "tab":
 KAHVE = (78, 38, 8)
 # balin duz kenari (yukseklik orani), yazi alaninin tavani
 UST = {"ios69": (.128, .030), "play": (.120, .010), "ipad": (.118, .010), "tab": (.118, .010)}
+# ustte logo ya da pencere basligi olan sahnelerde bal kisa damlar: yazinin uzerine inmez
+KISAB = ('ev', 'petek', 'harita', 'mektup', 'koy'); KISA = ((.297, .024, .046), (.728, .022, .036))
 # sahne: (ad, ari pozu, ari merkezi x orani, y (bal kenarina gore, genislik orani), boy orani, dondurme, tohum)
 SAHNE = [("kelime", "uc_sol", .787, .094, .195, 0, 3), ("cicek", "dusun", .787, .094, .195, 0, 5), ("mektup", "kralice", .787, .094, .195, 0, 8), ("koy", "sevin", .787, .094, .195, 0, 11), ("gece", "uc_sag", .787, .094, .195, 0, 14), ("ev", None, 0, 0, 0, 0, 17), ("petek", "el", .787, .094, .195, 0, 21), ("harita", "uc_sag", .787, .094, .195, 0, 25)]
 YAZI = {
@@ -29,7 +31,7 @@ def _sig(s, p, w):
     while ImageFont.truetype(F, p).getlength(s) > w and p > 14: p -= 1
     return p
 def baslik(z, boy, n, dil):
-    W, H = z.size; ad, poz, ax, ay, ab, don, toh = SAHNE[n]; kenar, tavan = UST[boy]; h = int(H * kenar); im = B.bal(W, h, toh, L=B.dizi(toh)); g = B.golge(im, W); z.alpha_composite(Image.fromarray(g).crop((0, 0, W, min(H, g.shape[0])))); z.alpha_composite(Image.fromarray(im).crop((0, 0, W, min(H, im.shape[0]))))
+    W, H = z.size; ad, poz, ax, ay, ab, don, toh = SAHNE[n]; kenar, tavan = UST[boy]; h = int(H * kenar); im = B.bal(W, h, toh, L=B.dizi(toh, KISA) if ad in KISAB else B.dizi(toh)); g = B.golge(im, W); z.alpha_composite(Image.fromarray(g).crop((0, 0, W, min(H, g.shape[0])))); z.alpha_composite(Image.fromarray(im).crop((0, 0, W, min(H, im.shape[0]))))
     a, b = YAZI[dil][ad]; alan = h - int(H * tavan); en = W * (.94 if boy in ('ios69', 'play') else .86); p2 = _sig(b, int(min(alan * .50, W * (.118 if boy == 'ios69' else .112 if boy == 'play' else .094))), en); p1 = _sig(a, int(min(alan * .40, p2 * .82)), en); top = p1 * .98 + p2 * .92; y = int(H * tavan + (alan - top) / 2 + alan * .02)
     for s, p, r in ((a, p1, ((255, 252, 238), (255, 240, 200))), (b, p2, ((255, 255, 255), (255, 246, 214)))):
         t, tb = _yazi(s, p, r, max(3, round(p * .085)), max(2, round(p * .055))); z.alpha_composite(t, ((W - t.width) // 2, max(0, int(y + p * .74 - tb)))); y += int(p1 * .98) if s == a else 0
