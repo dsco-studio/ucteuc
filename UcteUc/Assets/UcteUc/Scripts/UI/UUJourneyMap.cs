@@ -148,7 +148,7 @@ namespace UcteUc
     {
         public static void Show(int stop, Action onDone)
         {
-            var m = Spawn<UUStopCard>("Teslim");
+            var m = Spawn<UUStopCard>("Teslim"); m.Geri = onDone;
             m.Build(stop, onDone);
         }
 

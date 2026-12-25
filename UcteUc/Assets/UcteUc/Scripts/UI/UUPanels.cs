@@ -15,6 +15,8 @@ namespace UcteUc
 
         // geri tusuyla kapatilabilir mi (arka plana dokununca kapanan pencereler)
         public bool BackClosable { get; private set; }
+        // arka plana dokununca kapanmayan kartlarda Android geri tusu: kart kapanir, bu is yapilir (cogunda ana sayfa ya da devam); null = geri tusu ise yaramaz
+        public Action Geri;
 
         protected void BuildBase(Vector2 size, bool dimClose)
         {
@@ -166,9 +168,9 @@ namespace UcteUc
         protected Text rewardText;
         protected RectTransform rewardIcon;
 
-        public static void Show(int level, bool hard, int baseReward, int bonus, int streak, int stars, Action onNext)
+        public static void Show(int level, bool hard, int baseReward, int bonus, int streak, int stars, Action onNext, Action geri = null)
         {
-            var m = Spawn<UUWin>("Kazandin");
+            var m = Spawn<UUWin>("Kazandin"); m.Geri = geri;
             m.Build(level, hard, baseReward, bonus, streak, stars, onNext);
         }
 
@@ -428,7 +430,7 @@ namespace UcteUc
     {
         public static void Show(int n, Action onDone)
         {
-            var m = Spawn<UUMilestone>("KilometreTasi");
+            var m = Spawn<UUMilestone>("KilometreTasi"); m.Geri = onDone;
             m.Build(n, onDone);
         }
 
@@ -601,7 +603,7 @@ namespace UcteUc
     {
         public static void Show(int baseReward, int bonus, int streak, Action onNext)
         {
-            var m = Spawn<UUDailyWin>("GununCayiKazandin");
+            var m = Spawn<UUDailyWin>("GununCayiKazandin"); m.Geri = onNext;
             m.Build(baseReward, bonus, streak, onNext);
         }
 
@@ -836,7 +838,7 @@ namespace UcteUc
 
         public static void Show(int kind, Action done)
         {
-            var m = Spawn<UUIntroCard>("Tanitim");
+            var m = Spawn<UUIntroCard>("Tanitim"); m.Geri = done;
             m.BuildBase(new Vector2(860, 900), false);
             m.Title(UULoc2.T(Key(kind) + ".t"), -90, 60);
             var pam = UUUsta.Portrait(m.cardBg.transform, UUUsta.Mood.Talk, 140);

@@ -7,7 +7,7 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 K = os.path.dirname(os.path.abspath(__file__)); RES = K + '/../../UcteUc/Assets/UcteUc/Resources/'; F = RES + 'Fonts/Rowdies-Bold.ttf'; T = K + '/tabela/'
 BOY = {"ios69": (1290, 2796), "play": (1080, 1920), "ipad": (2064, 2752), "tab": (1440, 2560)}
-YER = {"ios69": (.0215, .915, .0935), "play": (.014, .88, .102), "ipad": (.016, .70, .100), "tab": (.014, .82, .100)}      # tabelanin ust kenari (yukseklik orani), eni (genislik orani), boyu (yukseklik orani)
+YER = {"ios69": (.0215, .915, .0935), "play": (.014, .88, .102), "ipad": (.006, .70, .083), "tab": (.014, .82, .100)}      # tabelanin ust kenari (yukseklik orani), eni (genislik orani), boyu (yukseklik orani)
 def yazi(s, punto, ic, dis, cizgi, golge):
     """boyali ahsaba kabartma yazi: kalin koyu kenar, ustten alta hafif gecisli dolgu"""
     q = 2; f = ImageFont.truetype(F, punto * q); c = cizgi * q; l, t, r, b = f.getbbox(s, stroke_width=c); a, d = f.getmetrics(); w, h = r - l + 40, a + d + 2 * c + 40

@@ -83,7 +83,7 @@ namespace UcteUc
         }
         public static void Show(int k, Action done)
         {
-            var m = Spawn<UUTanitim>("Tanitim"); m.BuildBase(new Vector2(880, 1010), false); var t = m.Title(UULoc.T("tn." + Ad[k] + ".t"), -110, 60); UUUI.Fit(t, 34);
+            var m = Spawn<UUTanitim>("Tanitim"); m.Geri = done; m.BuildBase(new Vector2(880, 1010), false); var t = m.Title(UULoc.T("tn." + Ad[k] + ".t"), -110, 60); UUUI.Fit(t, 34);
             var g = UUUI.Rect(m.cardBg.transform, "Gorsel"); UUUI.Place(g, new Vector2(0.5f, 1), new Vector2(0, -345), new Vector2(720, 330)); var isik = UUUI.Img(g, "Isik", UUArt.Get("fx_glow"), new Color(1f, 0.86f, 0.45f, 0.55f)); UUUI.Place(isik.rectTransform, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(560, 400)); m.Sahne(g, k);
             var b = m.Body(UULoc.T("tn." + Ad[k] + ".b"), -540, 230, 38); b.alignment = TextAnchor.UpperCenter; UUUI.Fit(b, 24); m.MainButton(UULoc.T("intro.ok"), UUColors.Green, UUColors.Cream, 92, 520, () => m.Close(done));
         }

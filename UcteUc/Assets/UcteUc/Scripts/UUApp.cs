@@ -310,7 +310,7 @@ namespace UcteUc
             if (modals.Length > 0)
             {
                 var top = modals[modals.Length - 1];
-                if (top.BackClosable) top.Close();
+                if (top.BackClosable) top.Close(); else if (top.Geri != null) { var g = top.Geri; top.Geri = null; top.Close(g); }
                 return;
             }
             if (!HomeOpen) { UUGecis.Yap(ShowHome); return; }
@@ -455,7 +455,7 @@ namespace UcteUc
                 if (purse > 0) UUToast.Show(UULoc2.F("purse", purse), 1.8f);
                 if (mile > 0) UUMilestone.Show(mile, withBook);
                 else withBook();
-            });
+            }, mile > 0 ? (System.Action)null : () => UUGecis.Yap(() => { ShowHome(); UUAchievements.Check(); }));
         }
 
         public static int MileBit(int n) => n == 100 ? 1 : n == 250 ? 2 : 4;

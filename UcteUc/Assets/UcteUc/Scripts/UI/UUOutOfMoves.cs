@@ -15,7 +15,7 @@ namespace UcteUc
 
         public static void Show()
         {
-            var m = Spawn<UUOutOfMoves>("HamleBitti");
+            var m = Spawn<UUOutOfMoves>("HamleBitti"); m.Geri = () => UUGecis.Yap(() => UUApp.I.ShowHome());
             m.Build();
         }
 
