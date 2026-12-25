@@ -282,7 +282,7 @@ namespace UcteUc
         }
 
         // magaza gorselleri icin ilerlemis oyuncu gorunumu (yalniz CI turunda; kayit tarayicida kalir)
-        static void Showcase()
+        internal static void Showcase()
         {
             UUSave.level = Mathf.Max(UUSave.level, 196); UUSave.coins = 2450; UUSave.decor = 0x1FFF; UUSave.album = 0x2F7B;
             if (UUSave.stars.Length < 195) { var sb = new System.Text.StringBuilder(); for (int i = 0; i < 195; i++) sb.Append(i % 5 == 3 ? '2' : '3'); UUSave.stars = sb.ToString(); }

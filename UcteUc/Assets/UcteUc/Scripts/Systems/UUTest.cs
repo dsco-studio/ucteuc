@@ -19,6 +19,8 @@ namespace UcteUc
                 {
                     case "temiz": UUSave.tutorialDone = 0x7FFFFFFF; Kapat(); break;
                     case "kapat": Kapat(); break;
+                    case "vitrinkur": UUDebugTour.Showcase(); UUSave.level = 212; UUSave.bStartWater = 2; UUSave.bStartWide = 1; a.RefreshHome(); if (UUDunya.I != null) UUDunya.I.Ev.Yenile(); break;
+                    case "panel": Kapat(); Panel(s, p.Length > 2 ? int.Parse(p[2]) : 0); break;
                     case "seviye": UUSave.level = n; a.RefreshHome(); if (UUDunya.I != null) UUDunya.I.Ev.Yenile(); break;
                     case "jeton": UUSave.coins = n; a.RefreshHome(); a.Hud.Refresh(); break;
                     case "stok": UUSave.bUndo = UUSave.bStrainer = UUSave.bMagnet = UUSave.bGlass = n; a.Hud.Refresh(); break;
@@ -51,6 +53,17 @@ namespace UcteUc
                 }
             }
             catch (Exception e) { Debug.Log("KOMUT_HATA|" + k + "|" + e); }
+        }
+        // magaza kareleri: pencereyi ornek icerikle acar
+        static void Panel(string ad, int n)
+        {
+            switch (ad)
+            {
+                case "dukkanlar": UUJourneyMap.Show(); break; case "dukkan": UUStopCard.Show(n, null); break; case "harita": UULevelMap.Show(161, 200, UUJourney.Name(8)); break;
+                case "carsi": UUShop.Show(); break; case "siparis": UUOrdersPanel.Show(); break; case "hafta": UUHafta.DebugSet(n > 0 ? n : 52); UUHaftaPanel.Show(); break;
+                case "gunluk": UUDailyCard.Show(); break; case "kazan": UUWin.Show(Mathf.Max(1, n), true, 64, 14, 5, 3, null); break; case "kutlama": UUMilestone.Show(Mathf.Max(50, n), null); break;
+                default: Debug.Log("KOMUT?|panel " + ad); break;
+            }
         }
         static void Kapat() { foreach (Transform c in UUApp.I.ModalRoot) Destroy(c.gameObject); UUApp.I.Board.InputLocked = UUApp.I.HomeOpen; }
     }
