@@ -22,6 +22,8 @@ namespace PatiVapuru
             Kam = Camera.main; if (Kam == null) { var k = new GameObject("Kamera", typeof(Camera), typeof(AudioListener)); k.tag = "MainCamera"; Kam = k.GetComponent<Camera>(); }
             Kam.clearFlags = CameraClearFlags.SolidColor; Kam.backgroundColor = PVRenk.H("33B9D6"); Kam.cullingMask = ~0; Kam.orthographic = true; Kam.allowHDR = false; Kam.allowMSAA = true; Kam.useOcclusionCulling = false; Kam.transform.rotation = Quaternion.Euler(Egim, 0, 0); Kam.nearClipPlane = 1; Kam.farClipPlane = 70;
             var ek = Kam.GetUniversalAdditionalCameraData(); if (ek != null) { ek.renderPostProcessing = false; ek.renderShadows = true; ek.antialiasing = AntialiasingMode.None; ek.requiresDepthOption = CameraOverrideOption.Off; ek.requiresColorOption = CameraOverrideOption.Off; }
+            // Android'de sahne hep ara dokuya cizilir (.94, gozle ayirt edilmez): dogrudan ekrana cizimde sanal telefonun Vulkan surucusu renkleri koyu gosterdi
+            if (Application.platform == RuntimePlatform.Android && GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset ra) ra.renderScale = .94f;
             var gg = new GameObject("Gunes"); gg.transform.SetParent(transform, false); Gunes = gg.AddComponent<Light>(); Gunes.type = LightType.Directional; Gunes.shadows = LightShadows.Soft; Gunes.shadowStrength = 1; Gunes.shadowBias = 0.02f; Gunes.shadowNormalBias = 0.35f; gg.transform.rotation = Quaternion.Euler(52, -34, 0); RenderSettings.sun = Gunes;
             Isik(false);
             suM = new Material(Resources.Load<Shader>("Shader/PVSu")); suM.SetTexture("_Isik", Resources.Load<Texture2D>("Art/su_isik"));
