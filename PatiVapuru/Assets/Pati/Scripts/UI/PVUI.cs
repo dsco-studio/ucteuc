@@ -84,7 +84,7 @@ namespace PatiVapuru
     // Pencere: karartma + kart (zincirle asili emaye tabela baslik, istege bagli kapat)
     public class PVPencere : MonoBehaviour
     {
-        public RectTransform kart; public Transform ic; CanvasGroup g; bool kapandi; public Action kapaninca; public bool disKapat;
+        public RectTransform kart; public Transform ic; CanvasGroup g; bool kapandi; public Action kapaninca, geri; public bool disKapat;      // geri: Android geri tusunun yapacagi is (disaridan kapanmayan kartlarda)
         public static PVPencere Ac(string ad, Vector2 boy, string baslik, bool kapat, float y = 0)
         {
             var rt = PVUI.Kutu(PVApp.I.ModalRoot, ad, Vector2.zero, Vector2.zero); PVUI.Doldur(rt); var p = rt.gameObject.AddComponent<PVPencere>();

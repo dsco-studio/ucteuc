@@ -33,7 +33,7 @@ namespace PatiVapuru
             bool ikiKat = false; RectTransform b2 = null; b2 = PVUI.Btn(ic, "sari", L("kz.iki"), 46, new Vector2(0, -170 + dy), new Vector2(620, 142), () => PVAds.ShowRewarded(ok => { if (!ok || ikiKat || p == null) return; ikiKat = true; PVSave.balik += odul; PVSave.Save(); y.text = "+" + Sayi(odul * 2); p.StartCoroutine(PVAnim.Punch(y.transform, .4f, .5f)); PVAudio.Coin(); PVParca.Sac(ic, new Vector2(-140, 248), "ic_balik", 12, 760, 62); b2.gameObject.SetActive(false); }, "double_win"), "s_video");
             bool gitti = false; void Git(Action a) { if (gitti) return; gitti = true; p.Kapat(() => PVAds.AfterLevel(n, () => { a(); PuanSor(n); })); }
             bool yapVar = hazir && PVSave.balik >= PVSave.YapiFiyat(m, k); var bd = PVUI.Btn(ic, "kirmizi", L(yapVar ? "kz.insa" : "kz.sonraki"), 54, new Vector2(-72, -340 + dy), new Vector2(476, 156), () => Git(() => { if (yapVar) PVApp.I.EvGoster(); else PVApp.I.Oyna(PVSave.level); }));
-            PVUI.Yuv(ic, "krem", yapVar ? "s_ok" : "s_ev", 134, new Vector2(243, -338 + dy), () => Git(() => { if (yapVar) PVApp.I.Oyna(PVSave.level); else PVApp.I.EvGoster(); }));
+            p.geri = () => Git(() => PVApp.I.EvGoster()); PVUI.Yuv(ic, "krem", yapVar ? "s_ok" : "s_ev", 134, new Vector2(243, -338 + dy), () => Git(() => { if (yapVar) PVApp.I.Oyna(PVSave.level); else PVApp.I.EvGoster(); }));
             p.StartCoroutine(Say(y, odul)); PVParca.Sac(ic, new Vector2(-140, 248), "ic_balik", 8, 640, 54);
         }
         // sefer bileti: solda yazi ve odul, koparma yerinin saginda sefer numarasi (gece: tarih); pati muhru sonradan vurulur. Gorseller: tools/art/bilet.py
@@ -69,7 +69,7 @@ namespace PatiVapuru
                 var b1 = PVUI.Btn(ic, "sari", L("kb.video"), 44, new Vector2(0, 70), new Vector2(700, 146), () => PVAds.ShowRewarded(ok => { if (ok) Dev(); }, "continue"), "s_video");
                 var b2 = PVUI.Btn(ic, "turkuaz", "", 44, new Vector2(0, -94), new Vector2(700, 146), () => { if (PVSave.balik < PVSave.DevamFiyat) { PVPaneller.Dukkan(true); return; } PVSave.balik -= PVSave.DevamFiyat; PVSave.Save(); PVOlay.Harcadi(PVSave.DevamFiyat, "continue"); PVAudio.Coin(); Dev(); }); var t1 = PVUI.Txt(b2, L("kb.ek"), 44, Color.white, Vector2.zero, new Vector2(300, 70)); var t2 = PVUI.Txt(b2, PVSave.DevamFiyat.ToString(), 44, Color.white, Vector2.zero, new Vector2(100, 70)); SiraUc(b2, t1, PVUI.Ikon(b2, "ic_balik", 70), t2, 620);
             }
-            PVUI.Btn(ic, "kirmizi", L("kb.yeniden"), 44, new Vector2(66, olur ? -258 : -60 + u + 60), new Vector2(568, 146), () => { if (bitti) return; bitti = true; if (!o.Gece) PVSave.seri = 0; PVSave.Save(); p.Kapat(() => PVAds.AfterLevel(o.Gece ? PVSave.level : o.n, () => PVApp.I.Oyna(o.n))); }, "s_yenile").name = "Kemer"; PVUI.Yuv(ic, "krem", "s_ev", 126, new Vector2(-287, olur ? -258 : -60 + u + 60), () => { if (bitti) return; bitti = true; if (!o.Gece) PVSave.seri = 0; PVSave.Save(); p.Kapat(() => PVApp.I.EvGoster()); }).name = "Kemer";
+            PVUI.Btn(ic, "kirmizi", L("kb.yeniden"), 44, new Vector2(66, olur ? -258 : -60 + u + 60), new Vector2(568, 146), () => { if (bitti) return; bitti = true; if (!o.Gece) PVSave.seri = 0; PVSave.Save(); p.Kapat(() => PVAds.AfterLevel(o.Gece ? PVSave.level : o.n, () => PVApp.I.Oyna(o.n))); }, "s_yenile").name = "Kemer"; PVUI.Yuv(ic, "krem", "s_ev", 126, new Vector2(-287, olur ? -258 : -60 + u + 60), p.geri = () => { if (bitti) return; bitti = true; if (!o.Gece) PVSave.seri = 0; PVSave.Save(); p.Kapat(() => PVApp.I.EvGoster()); }).name = "Kemer";
         }
         static void SiraUc(Transform t, Text a, Image i, Text b, float en) { a.rectTransform.sizeDelta = new Vector2(a.preferredWidth + 2, 70); float dig = i.rectTransform.sizeDelta.x + b.preferredWidth + 30; if (a.preferredWidth + dig > en) { a.fontSize = Mathf.FloorToInt(a.fontSize * (en - dig) / a.preferredWidth); } PVUI.Sira(t, 12, 7, 0, a, i, b); }
 
@@ -137,7 +137,7 @@ namespace PatiVapuru
         // yeni oge ya da yeni yardimci tanitimi
         public static PVPencere Tanit(string gorsel, string baslik, string metin, string dugme, Action a)
         {
-            var p = PVPencere.Ac("Tanit", new Vector2(840, 960), baslik, false); PVUI.Img(p.ic, "ui_isin", new Vector2(0, 160), new Vector2(620, 620), new Color(1, 1, 1, .55f)).gameObject.AddComponent<PVSpin>(); PVUI.Ikon(p.ic, gorsel, 440, new Vector2(0, 160)); Metin(p.ic, metin, 40, -160, 700, 170, false); PVUI.Btn(p.ic, "kirmizi", dugme, 52, new Vector2(0, -345), new Vector2(480, 146), () => p.Kapat(a)); PVAudio.Odul(); return p;
+            var p = PVPencere.Ac("Tanit", new Vector2(840, 960), baslik, false); p.geri = () => p.Kapat(a); PVUI.Img(p.ic, "ui_isin", new Vector2(0, 160), new Vector2(620, 620), new Color(1, 1, 1, .55f)).gameObject.AddComponent<PVSpin>(); PVUI.Ikon(p.ic, gorsel, 440, new Vector2(0, 160)); Metin(p.ic, metin, 40, -160, 700, 170, false); PVUI.Btn(p.ic, "kirmizi", dugme, 52, new Vector2(0, -345), new Vector2(480, 146), () => p.Kapat(a)); PVAudio.Odul(); return p;
         }
         public static void BolumBasi(PVOyun o)
         {   // bolume girince: once yeni yardimci hediyesi, sonra yeni oge
@@ -153,7 +153,7 @@ namespace PatiVapuru
         public static void MahalleBitti(int m, Action a)
         {
             var p = PVPencere.Ac("Mahalle", new Vector2(860, 900), L("mh." + m), false, -60); PVUI.Img(p.kart, "ui_isin", new Vector2(0, 500), new Vector2(980, 980), new Color(1, 1, 1, .85f)).gameObject.AddComponent<PVSpin>(); var kap = PVUI.Img(p.kart, "kap_mutlu", new Vector2(0, 664), new Vector2(540, 540)); kap.name = "Kemer"; kap.transform.SetAsFirstSibling(); p.kart.Find("ui_isin").SetAsFirstSibling();
-            Metin(p.ic, L(m < PVSave.MahalleSay - 1 ? "mh.bitti" : "mh.hepsi"), 42, 180, 720, 170, false); int od = 100 + m * 50; var ku = PVUI.Img(p.ic, "ui_cukur", new Vector2(0, -10), new Vector2(480, 140)); Fiyat(ku.transform, od, 70, new Vector2(0, 2), La, 440, "+"); PVSave.balik += od; PVSave.Save(); PVSave.PushCloud(); PVAudio.Win(); PVUI.Btn(p.ic, "kirmizi", L(m < PVSave.MahalleSay - 1 ? "mh.sonraki" : "tamam"), 48, new Vector2(0, -260), new Vector2(560, 150), () => p.Kapat(a));
+            Metin(p.ic, L(m < PVSave.MahalleSay - 1 ? "mh.bitti" : "mh.hepsi"), 42, 180, 720, 170, false); int od = 100 + m * 50; var ku = PVUI.Img(p.ic, "ui_cukur", new Vector2(0, -10), new Vector2(480, 140)); Fiyat(ku.transform, od, 70, new Vector2(0, 2), La, 440, "+"); PVSave.balik += od; PVSave.Save(); PVSave.PushCloud(); PVAudio.Win(); PVUI.Btn(p.ic, "kirmizi", L(m < PVSave.MahalleSay - 1 ? "mh.sonraki" : "tamam"), 48, new Vector2(0, -260), new Vector2(560, 150), () => p.Kapat(a)); p.geri = () => p.Kapat(a);
         }
     }
 }
