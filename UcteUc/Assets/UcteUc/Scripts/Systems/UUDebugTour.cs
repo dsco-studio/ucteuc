@@ -226,58 +226,26 @@ namespace UcteUc
 
         public static IEnumerator VideoRun()
         {
-            var app = UUApp.I;
-            string lang = UrlParam("vlang") ?? "en";
-            UUSave.lang = lang;
-            UUSave.sfx = true;
-            UUSave.level = 130;
-            UUSave.coins = 2300;
-            UUSave.decor = 0x3FF;
-            Clean();
-            app.OnLanguageChanged();
-            app.ShowHome();
-            UUAchievements.Check();                       // ilerlemeye gore rozet bildirimleri kayittan once gelip gecsin
-            yield return new WaitForSeconds(7f);          // acilis kapagi + rozet bildirimleri gecsin
-            ClearModals();
-            yield return null;
-
-            Debug.Log("VIDEO_BASLA");
-            yield return new WaitForSeconds(1.4f);
-            // A: kisa bir bolum, bastan sona + kazandin karti
-            Clean(); app.PlayLevel(4);
-            yield return new WaitForSeconds(1.0f);
-            yield return app.Board.VideoPlay(12, 0.34f);
-            yield return app.Board.VideoPlay(999, 0.15f);
-            if (!app.Board.Won) app.Board.DebugWin();
-            yield return new WaitForSeconds(3.0f);
-            // B: raf dolmak uzere (kanca): iki cift + bir tek, sonra kurtaran hamleler
-            ClearModals(); yield return null; Clean(); app.PlayLevel(36);
-            yield return new WaitForSeconds(1.0f);
-            app.Board.DebugRaf();
-            yield return new WaitForSeconds(2.2f);
-            yield return app.Board.VideoPlay(10, 0.42f);
-            yield return new WaitForSeconds(0.6f);
-            // C: zincir, cuval, ip + miknatis
-            ClearModals(); yield return null; Clean(); app.PlayLevel(75);
-            yield return new WaitForSeconds(1.2f);
-            yield return app.Board.VideoPlay(12, 0.28f);
-            app.Board.UseMagnet();
-            yield return new WaitForSeconds(1.4f);
-            // D: yeni dukkanlardan zor bir tezgah
-            ClearModals(); yield return null; Clean(); app.PlayLevel(225);
-            yield return new WaitForSeconds(1.1f);
-            yield return app.Board.VideoPlay(12, 0.26f);
-            yield return new WaitForSeconds(0.5f);
-            // E: dukkanlar
+            var app = UUApp.I; string lang = UrlParam("vlang") ?? "en"; UUSave.lang = lang; UUSave.sfx = true; Showcase(); UUSave.level = 212; Clean(); app.OnLanguageChanged(); app.ShowHome(); UUAchievements.Check();
+            yield return new WaitForSeconds(7f); ClearModals(); yield return null;          // acilis ve bildirimler kayittan once gecsin
+            IEnumerator Bolum(int n, float bekle) { ClearModals(); yield return null; Clean(); app.PlayLevel(n); yield return null; if (bekle >= 0) { app.Board.Yerlestir(); yield return new WaitForSeconds(bekle); } }
+            // A oncesi: kisa bolumun ilk hamleleri; kayit ucluler uctugu yerden baslar
+            yield return Bolum(5, .4f); yield return app.Board.VideoPlay(5, 0.25f); yield return new WaitForSeconds(0.8f);
+            Debug.Log("VIDEO_BASLA"); int kare0 = Time.frameCount;
+            void Isaret(string ad) => Debug.Log("VSAHNE|" + ad + "|" + ((Time.frameCount - kare0) / 30f).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture));   // kurgu bu saniyeleri kullanir
+            Isaret("uclu"); yield return new WaitForSeconds(0.2f); yield return app.Board.VideoPlay(12, 0.40f); yield return app.Board.VideoPlay(999, 0.16f); if (!app.Board.Won) app.Board.DebugWin();
+            Isaret("kazandin"); yield return new WaitForSeconds(4.2f);
+            // B: raf dolmak uzere, kurtaran hamleler
+            Isaret("raf"); yield return Bolum(36, .3f); app.Board.DebugRaf(); yield return new WaitForSeconds(1.1f); yield return app.Board.VideoPlay(9, 0.44f); yield return new WaitForSeconds(0.6f);
+            // C: tezgaha gelen musteri sevinir, raf uzar
+            Isaret("musteri"); yield return Bolum(300, 1.4f); yield return app.Board.VideoPlay(3, 0.36f); app.Board.DebugMusteri(true); yield return new WaitForSeconds(2.6f);
+            // D: zincir, cam vitrin, cuval + miknatis
+            Isaret("engel"); yield return Bolum(190, .3f); app.Board.DebugRaf(); yield return new WaitForSeconds(0.9f); yield return app.Board.VideoPlay(5, 0.36f); app.Board.UseMagnet(); yield return new WaitForSeconds(1.8f);
+            // E: dukkanlar, F: Haftanin Dukkani, G: ana sayfa
             Showcase(); UUSave.level = 212; ClearModals(); yield return null; app.ShowHome(); yield return null; ClearModals(); yield return null;
-            UUJourneyMap.Show();
-            yield return new WaitForSeconds(2.2f);
-            // F: Haftanin Dukkani
-            ClearModals(); yield return null; HaftaAc();
-            yield return new WaitForSeconds(2.4f);
-            // G: ana sayfa
-            ClearModals(); yield return null;
-            yield return new WaitForSeconds(1.8f);
+            Isaret("dukkanlar"); UUJourneyMap.Show(); yield return new WaitForSeconds(2.4f);
+            Isaret("hafta"); ClearModals(); yield return null; HaftaAc(); yield return new WaitForSeconds(2.4f);
+            Isaret("ana"); ClearModals(); yield return null; yield return new WaitForSeconds(2.6f);
             Debug.Log("VIDEO_BITTI");
         }
 
