@@ -34,6 +34,9 @@ namespace UcteUc
                 var x = UUUI.RoundButton(card, "Kapat", "close", 84, UUColors.Cream, UUColors.Ink, () => Close());
                 UUUI.Place((RectTransform)x.transform, new Vector2(1, 1), new Vector2(-18, -18), new Vector2(84, 84));
             }
+            // kisa ekranda (16:9 telefon, tablet) uzun pencerenin tentesi ust kenardan tasmasin: gerekirse biraz kuculur, sonra asagi kayar
+            float H = UUApp.I.ModalRoot.rect.height, tepe = UUKenar.Ust * H + 12, dip = UUKenar.Alt * H + 16, k = Mathf.Min(1, (H - tepe - dip) / (size.y + 114));
+            if (H > 600) { card.localScale = Vector3.one * k; card.anchoredPosition = new Vector2(0, Mathf.Min(20, H / 2 - tepe - (size.y / 2 + 114) * k)); }
             group = UUUI.Group(gameObject);
             UUApp.I.Board.InputLocked = true;
             UUApp.Wake();
