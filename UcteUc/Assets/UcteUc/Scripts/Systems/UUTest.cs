@@ -43,6 +43,7 @@ namespace UcteUc
                     case "kenar": UUKenar.DenemeUst = n / 1000f; UUKenar.DenemeAlt = p.Length > 2 ? int.Parse(p[2]) / 1000f : 0; break;
                     case "dil": UUSave.lang = s; a.OnLanguageChanged(); break;
                     case "sakin": UUSave.reduceMotion = n == 1; break;
+                    case "arayuz": foreach (var c in FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None)) if (c.isRootCanvas) c.enabled = n == 1; break;      // 0: yalniz 3B sahne (gorsel zemini)
                     case "buyuk": UUSave.big = n == 1; UUBuyuk.Yenile(); a.OnLanguageChanged(); break;
                     case "perde": UUGecis.Yap(() => a.PlayLevel(n)); break;
                     case "karo": { var b = a.Board; int say = b.G.tiles.Length, dogru = 0, acik = 0; for (int i = 0; i < say; i++) if (b.G.alive[i] && b.DebugAcik(i)) { acik++; if (b.DebugIsin(b.DebugEkran(i)) == i) dogru++; } Debug.Log("KARO|acik " + acik + " isinla bulunan " + dogru); break; }
