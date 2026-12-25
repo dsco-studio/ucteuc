@@ -22,7 +22,7 @@ namespace Vizir
         class GucD { public RectTransform rt; public Text rozet; public Image rozetZ, damla; public bool kilit; public int bolum; public string ad; }
         readonly GucD[] guc = new GucD[4];
         // sonsuz
-        public int puan, nektar = 12, ucusSay; const int NektarAzami = 16; string enUzun = ""; bool canVideo; System.Random rs = new System.Random();
+        public int puan, nektar = 12, ucusSay; const int NektarAzami = 16; const float NektarEn = 346; string enUzun = ""; bool canVideo; System.Random rs = new System.Random();
         static readonly int[] GucFiyat = { 40, 60, 80 }; const int GeriFiyat = 15;
         public static int Fiyat(int i) => GucFiyat[i];
 
@@ -133,7 +133,7 @@ namespace Vizir
                 ucusT.text = S.Kalan.ToString(); ucusT.color = S.Kalan <= 1 && !S.Kazandi ? VZRenk.Kirmizi : VZRenk.Kahve; cicekT.text = S.kalanCicek.ToString();
                 int y = VZState.Yildiz(Mathf.Max(1, S.ucus + (S.Kazandi ? 0 : 1)), S.L.par, S.L.limit); for (int i = 0; i < 3; i++) madalya[i].sprite = VZArt.Get(i < y ? "ic_yildiz" : "ic_yildiz0");
             }
-            else { ucusT.text = VZLoc.T("ss.nektar") + " " + nektar; nektarDolgu.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(416f * nektar / NektarAzami, 46, 416), 46); nektarDolgu.enabled = nektar > 0; puanT.text = puan.ToString(); }
+            else { ucusT.text = VZLoc.T("ss.nektar") + " " + nektar; nektarDolgu.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(NektarEn * nektar / NektarAzami, 46, NektarEn), 46); nektarDolgu.enabled = nektar > 0; puanT.text = puan.ToString(); }
             for (int i = 0; i < 4; i++)
             {
                 var q = guc[i]; if (q == null || q.kilit) continue; int c = i == 0 ? geriHak : VZSave.Guc(i - 1), f = i == 0 ? GeriFiyat : GucFiyat[i - 1]; bool para = c <= 0;
