@@ -19,7 +19,7 @@
 - Kullanıcıda: TÜRKPATENT 9./41. sınıf kontrolü; `ucteuc-ios` deposu; GitHub secret'ları; Apple/Play/AdMob/Firebase/Meta kayıtları.
 
 ## Değişiklik günlüğü
-- **25 Ara 2026 11:00 (bulut, dal `uu3`)** — **Geri tuşu ana sayfada bir kez daha soruyor (Android).** Kapalı test raporundaki istek: geri tuşu oyunu hemen kapatıyordu. Artık ilk basışta "Çıkmak için bir kez daha bas" yazar, 2,5 sn içinde ikinci basışta oyun arkaya geçer (ilerleme kaybolmaz). `UUApp.OnBack`, metin `back.again` (`uu_metinler.py`, `ek_diller.txt`). Çay Ocağı'nın test raporundan geldi. Tip denetimi temiz.
+- **25 Ara 2026 10:28 (bulut, dal `uu3`)** — **Geri tuşu ana sayfada bir kez daha soruyor (Android).** Kapalı test raporundaki istek: geri tuşu oyunu hemen kapatıyordu. Artık ilk basışta "Çıkmak için bir kez daha bas" yazar, 2,5 sn içinde ikinci basışta oyun arkaya geçer (ilerleme kaybolmaz). `UUApp.OnBack`, metin `back.again` (`uu_metinler.py`, `ek_diller.txt`). Çay Ocağı'nın test raporundan geldi. Tip denetimi temiz.
 - **25 Ara 2026 01:35 (bulut, dal `uu3`)** — **Ana sayfa sakinleşti** (Serkan 00:58: "ana ekrandaki görsel çok göz yormuyor mu?"). 16 dükkânlı sokak kalktı; yerine bulunulan dükkânın iki tezgâhını gösteren flu ve aydınlık TEK resim + önde 3B Hayri Usta.
   - Resimler: `Resources/Ev/arka_00..15.bytes` (JPG, 40 KB; dükkân değişince renk ve mallar değişir), üretici `tools/art3/uu_arka.py`. Çizen `Resources/Shader/UUArka.shader`; `Gor/UUEv.cs` baştan yazıldı (yeni dükkânda 1,1 sn'de erir, ustaya dokununca zıplar ve kalp uçar, havada birkaç ışık zerresi).
   - Tezgâh örtüsü tek renk (`ab_tezgah.png`, `tools/art/arayuz/blok.py` `cizgi=False`); üstteki koyu gölge kalktı; logo uzun ekranda 24 birim aşağıda.
