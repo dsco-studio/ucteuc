@@ -39,6 +39,7 @@ namespace Vizir
                     case "dil": VZSave.lang = VZDil.Kod = s; a.EvGoster(); break;
                     case "sakin": VZSave.reduceMotion = n == 1; break;
                     case "buyuk": VZSave.buyuk = n == 1; break;
+                    case "kenar": VZGuvenliAlan.DenemeUst = n / 1000f; VZGuvenliAlan.DenemeAlt = F(2) / 1000f; VZDunya.I.Olculeri(); break;      // centik ve alt cizgi payi (binde)
                     case "u": Shader.SetGlobalVector(s, new Vector4(F(2), F(3), F(4), F(5))); break;                      // isik denemesi
                     case "durum": Debug.Log("DURUM|" + (O != null ? O.n + "|" + O.S.ucus + "/" + O.S.sinir + "|cicek " + O.S.kalanCicek + "|bitti " + O.Bitti + "|hazir " + O.Hazir : "ev")); break;
                     case "say": Say(); break;

@@ -145,9 +145,12 @@ namespace Vizir
     public class VZGuvenliAlan : MonoBehaviour
     {
         Rect son; Vector2Int ek;
+        // denemede centik ve alt cizgi (VZTest 'kenar'): ekran boyunun orani; oyuncu surumunde hep 0
+        public static float DenemeUst, DenemeAlt;
+        public static Rect Alan => DenemeUst <= 0 && DenemeAlt <= 0 ? Screen.safeArea : new Rect(0, DenemeAlt * Screen.height, Screen.width, Screen.height * (1 - DenemeUst - DenemeAlt));
         void Update()
         {
-            var sa = Screen.safeArea; if ((sa == son && ek.x == Screen.width && ek.y == Screen.height) || Screen.width <= 0) return; son = sa; ek = new Vector2Int(Screen.width, Screen.height);
+            var sa = Alan; if ((sa == son && ek.x == Screen.width && ek.y == Screen.height) || Screen.width <= 0) return; son = sa; ek = new Vector2Int(Screen.width, Screen.height);
             float x0 = VZSutun.X0, w = Mathf.Max(1, VZSutun.W);   // sutuna gore
             var rt = (RectTransform)transform; rt.anchorMin = new Vector2(Mathf.Clamp01((sa.xMin - x0) / w), sa.yMin / Screen.height); rt.anchorMax = new Vector2(Mathf.Clamp01((sa.xMax - x0) / w), sa.yMax / Screen.height); rt.offsetMin = rt.offsetMax = Vector2.zero;
         }

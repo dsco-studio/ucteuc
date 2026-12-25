@@ -68,6 +68,7 @@ namespace Vizir
 
         Vector3 sarsinti; float sars, sarsG; public void Sars(float guc, float sure = .3f) { if (VZSave.reduceMotion) return; sars = sure; sarsG = guc; }
         Vector2Int sonEkran; Vector2 sonTuval; public int Surum { get; private set; }      // ekran boyu degisince artar
+        public void Olculeri() => sonEkran = default;      // kenar payi degisince yeniden olc (deneme)
 
         void KameraBolum()
         {

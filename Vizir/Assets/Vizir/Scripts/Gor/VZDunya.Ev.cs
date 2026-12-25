@@ -49,7 +49,7 @@ namespace Vizir
             (-430, 23, .92f, 6), (-150, 22.7f, .84f, 7), (160, 23, .84f, 8), (436, 23.2f, .92f, 9), (-486, 28.8f, 1.0f, 10), (-252, 28.4f, .94f, 11), (4, 28.8f, .94f, 12), (258, 28.4f, .94f, 13), (490, 28.8f, 1.02f, 14),
         };
         // ekranin guvenli kenarlari (tuval pikseli): ust, alt
-        Vector2 Kenar { get { var s = Screen.safeArea; float k = Tuval.y / Mathf.Max(1, Screen.height); return new Vector2((Screen.height - s.yMax) * k, s.yMin * k); } }
+        Vector2 Kenar { get { var s = VZGuvenliAlan.Alan; float k = Tuval.y / Mathf.Max(1, Screen.height); return new Vector2((Screen.height - s.yMax) * k, s.yMin * k); } }
         void EvGoster()
         {
             EvHazirla(); evK.gameObject.SetActive(true); Isik(EvT, false); Shader.SetGlobalVector(gS, new Vector4(16, .043f, 0, 0)); Shader.SetGlobalVector(gSR, new Vector4(.84f, .94f, .92f, 1)); GunesYon(new Vector3(-.52f, .74f, -.46f)); KameraEv(); EvYerles();

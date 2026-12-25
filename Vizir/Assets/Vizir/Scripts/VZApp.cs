@@ -93,7 +93,7 @@ namespace Vizir
             else if (VZDebugTour.BotWanted) StartCoroutine(VZDebugTour.BotRun());
         }
 
-        void Temizle() { if (Oyun != null) VZOlay.BolumBitti(false, Oyun.S != null ? Oyun.S.ucus : 0, 0, Oyun.yardimli, Oyun.Bitti ? "moves" : "quit"); VZUI.Sil(EkranRoot); VZUI.Sil(ModalRoot); Ev = null; Oyun = null; }
+        void Temizle() { if (Oyun != null) VZOlay.BolumBitti(false, Oyun.S != null ? Oyun.S.ucus : 0, 0, Oyun.yardimli, Oyun.Bitti ? "moves" : "quit"); VZUI.Sil(EkranRoot); VZUI.Sil(ModalRoot); EkranRoot.gameObject.SetActive(true); Ev = null; Oyun = null; }      // Kovan Koyu acikken ekran kapali durur: baska sayfaya gecince geri acilir
         public void EvGoster() { Temizle(); Ev = VZEv.Kur(EkranRoot); VZAudio.SetGameMusic(false); }
         public void Oyna(int n) { Temizle(); VZOlay.BolumBasla(n, n < VZSave.level ? "replay" : "normal"); Oyun = VZOyun.Kur(EkranRoot, n, false); VZAudio.SetGameMusic(true); }
         public void MektupOyna() { Temizle(); VZOlay.BolumBasla(0, "daily"); Oyun = VZOyun.Kur(EkranRoot, VZLevels.GunNo(), false); VZAudio.SetGameMusic(true); }

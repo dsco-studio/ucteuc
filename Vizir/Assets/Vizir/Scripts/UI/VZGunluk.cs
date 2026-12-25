@@ -136,7 +136,7 @@ namespace Vizir
     // koyun ustundeki arayuz: baslik levhasi, bal, evlerin adi ve dugmeleri. Etiketler 3B arsalarin tuvaldeki yerini izler.
     public class VZKoyEkran : MonoBehaviour
     {
-        static string L(string k) => VZLoc.T(k); RectTransform ic, gorus; ScrollRect kay; readonly RectTransform[] h = new RectTransform[15]; Text bt, et; VZPencere p; Action cik; float ustY; int surum = -1; RectTransform balS; Image bi, ei; bool kapandi;
+        static string L(string k) => VZLoc.T(k); RectTransform ic, gorus; ScrollRect kay; readonly RectTransform[] h = new RectTransform[15]; Text bt, et; VZPencere p; Action cik; float ustY, levhaAlt; int surum = -1; readonly CanvasGroup[] hg = new CanvasGroup[15]; RectTransform balS; Image bi, ei; bool kapandi;
         public void Kur(VZPencere pn, Action kapat)
         {
             p = pn; cik = kapat; p.kapatGecis = Kapat; gorus = VZUI.Img(p.ic, "px", Vector2.zero, Vector2.zero, new Color(0, 0, 0, 0), null, true).rectTransform; VZUI.Doldur(gorus); gorus.name = "Gorunum"; ic = VZUI.Kutu(gorus, "Icerik", Vector2.zero, Vector2.zero); ic.anchorMin = new Vector2(0, 1); ic.anchorMax = new Vector2(1, 1); ic.pivot = new Vector2(.5f, 1);
@@ -147,14 +147,14 @@ namespace Vizir
         }
         void Kapat() { if (kapandi) return; kapandi = true; VZGecis.Yap(cik); }
         void Ust() { bt.text = VZSave.bal.ToString(); et.text = VZSave.EvSayisi + "/" + VZSave.ev.Length; VZUI.Sira(balS, 8, 0, 330, bi, bt, ei, et); }
-        void Olc() { surum = VZDunya.I.Surum; Canvas.ForceUpdateCanvases(); var b = VZDunya.I.Tuval; float k = b.y / Mathf.Max(1, Screen.height), us = (Screen.height - Screen.safeArea.yMax) * k, al = Screen.safeArea.yMin * k; ustY = b.y / 2 - us - 300 - 250; float enAlt = -b.y / 2 + al + 400; ic.sizeDelta = new Vector2(0, b.y + Mathf.Max(0, enAlt - ustY - VZDunya.KoyYer(14, VZKoy.Satir).y)); }
+        void Olc() { surum = VZDunya.I.Surum; Canvas.ForceUpdateCanvases(); var b = VZDunya.I.Tuval; float k = b.y / Mathf.Max(1, Screen.height), us = (Screen.height - VZGuvenliAlan.Alan.yMax) * k, al = VZGuvenliAlan.Alan.yMin * k; ustY = b.y / 2 - us - 300 - 250; levhaAlt = b.y / 2 - us - 280; float enAlt = -b.y / 2 + al + 400; ic.sizeDelta = new Vector2(0, b.y + Mathf.Max(0, enAlt - ustY - VZDunya.KoyYer(14, VZKoy.Satir).y)); }
         void LateUpdate()
         {
-            if (ic == null || VZDunya.I.Simdi != VZDunya.Bakis.Koy) return; if (surum != VZDunya.I.Surum) Olc(); VZDunya.I.KoyKay = ic.anchoredPosition.y + ustY; VZDunya.I.KoyKamera(); float yar = VZDunya.I.Tuval.y / 2 + 420; for (int b = 0; b < 15; b++) { var q = VZDunya.I.TuvalYer(VZDunya.I.KoyArsa(b)); bool gor = Mathf.Abs(q.y) < yar; if (h[b].gameObject.activeSelf != gor) h[b].gameObject.SetActive(gor); if (gor) h[b].position = VZApp.I.TuvalDunya(q); }
+            if (ic == null || VZDunya.I.Simdi != VZDunya.Bakis.Koy) return; if (surum != VZDunya.I.Surum) Olc(); VZDunya.I.KoyKay = ic.anchoredPosition.y + ustY; VZDunya.I.KoyKamera(); float yar = VZDunya.I.Tuval.y / 2 + 420; for (int b = 0; b < 15; b++) { var q = VZDunya.I.TuvalYer(VZDunya.I.KoyArsa(b)); bool gor = Mathf.Abs(q.y) < yar; if (h[b].gameObject.activeSelf != gor) h[b].gameObject.SetActive(gor); if (!gor) continue; h[b].position = VZApp.I.TuvalDunya(q); float a = Mathf.Clamp01((levhaAlt - (q.y - 108)) / 60); hg[b].alpha = a; hg[b].blocksRaycasts = a > .5f; }   // ustteki levhanin altina giren etiket yarim gorunmesin, solsun
         }
         void Hucre(int b)
         {
-            if (h[b] != null) DestroyImmediate(h[b].gameObject); var k = h[b] = VZUI.Kutu(ic, "Ev" + b, VZUI.Ust, Vector2.zero, new Vector2(420, 400)); bool acik = VZKoy.Acik(b); int kat = VZSave.ev[b];
+            if (h[b] != null) DestroyImmediate(h[b].gameObject); var k = h[b] = VZUI.Kutu(ic, "Ev" + b, VZUI.Ust, Vector2.zero, new Vector2(420, 400)); hg[b] = VZUI.Grup(k.gameObject); bool acik = VZKoy.Acik(b); int kat = VZSave.ev[b];
             var gv = VZUI.Img(k, "px", new Vector2(0, 40), new Vector2(330, 300), new Color(0, 0, 0, 0), null, true); gv.name = "Gorsel"; var gb = gv.gameObject.AddComponent<Button>(); gb.transition = Selectable.Transition.None; gb.onClick.AddListener(() => { VZAudio.Play(kat > 0 ? "sfx_bal" : "sfx_tap", 0.7f); VZDunya.I.KoyDokun(b); });
             var e = VZUI.Img(k, "ui_hap", new Vector2(0, -146), new Vector2(340, 66)); e.name = "Etiket"; VZUI.Sigdir(VZUI.Txt(e.transform, L("ky.ev" + b), 36, VZRenk.Kahve, new Vector2(0, 2), new Vector2(306, 54)), 20);
             if (!acik) { VZUI.Ikon(k, "ic_kilit", 88, new Vector2(0, 26)); var kl = VZUI.Img(k, "ui_durum", new Vector2(0, -212), new Vector2(330, 64)); VZUI.Sigdir(VZUI.Txt(kl.transform, VZLoc.F("hr.kilit", b * VZLevels.BolgeBoy + 1), 30, VZRenk.KahveAcik, new Vector2(0, 2), new Vector2(286, 48)), 18); return; }
