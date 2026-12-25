@@ -44,6 +44,8 @@ namespace Vizir
             foreach (var l in FindObjectsByType<Light>(FindObjectsSortMode.None)) l.enabled = false; kamT = Kam.transform;
             Kam.clearFlags = CameraClearFlags.SolidColor; Kam.backgroundColor = VZRenk.H("8CCB42"); Kam.cullingMask = ~0; Kam.orthographic = false; Kam.allowHDR = false; Kam.allowMSAA = true; Kam.useOcclusionCulling = false;
             var ek = Kam.GetUniversalAdditionalCameraData(); if (ek != null) { ek.renderPostProcessing = false; ek.renderShadows = true; ek.antialiasing = AntialiasingMode.None; ek.requiresDepthOption = CameraOverrideOption.Off; ek.requiresColorOption = CameraOverrideOption.Off; }
+            // Android'de sahne hep ara dokuya cizilir (.94, gozle ayirt edilmez): dogrudan ekrana cizimde sanal telefonun Vulkan surucusu renkleri koyu gosterdi
+            if (Application.platform == RuntimePlatform.Android && GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset ra) { olcek = .94f; ra.renderScale = olcek; }
             var gg = new GameObject("Gunes"); gg.transform.SetParent(transform, false); gunesT = gg.transform; gunes = gg.AddComponent<Light>(); gunes.type = LightType.Directional; gunes.shadows = LightShadows.Soft; gunes.shadowStrength = 1; gunes.shadowBias = .02f; gunes.shadowNormalBias = .25f; RenderSettings.sun = gunes; RenderSettings.fog = false;
             Shader.SetGlobalTexture("tGur", VZModel.Doku("gurultu")); Shader.SetGlobalTexture("tOrtam", VZModel.Doku("ortam")); GunesYon(new Vector3(-.48f, .78f, -.16f)); Isik(Temalar[0], false); VZEfekt.Kur(transform, Kam);
         }
