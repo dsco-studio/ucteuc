@@ -6,7 +6,7 @@ namespace Vizir
     // Ana ekran: 3B kovan koyu (Gor/VZDunya.Ev). Onde Vizir ve bal kavanozu, altta oyna dugmesi ve dort yer. Buradaki alanlar saydam dokunma yerleridir.
     public class VZEv : MonoBehaviour
     {
-        Transform g; Text balT, kavT; RectTransform kavTik, ariTik, levha; Image levhaIm; Image levhaIk; GameObject harfNokta, mkNokta, ciyNokta, koyNokta, nsNokta; int surum = -1; bool dolu;
+        Transform g; Text balT, kavT; RectTransform kavTik, ariTik, levha; Image levhaIm; Image levhaIk; GameObject harfNokta, mkNokta, ciyNokta, koyNokta, nsNokta; int surum = -1; Vector3 gYer; bool dolu;
 
         public static VZEv Kur(Transform ust)
         {
@@ -67,7 +67,8 @@ namespace Vizir
         }
         void LateUpdate()
         {
-            var d = VZDunya.I; if (surum != d.Surum && d.Simdi == VZDunya.Bakis.Ev) { surum = d.Surum; ariTik.position = VZApp.I.TuvalDunya(d.AriTuval); kavTik.position = VZApp.I.TuvalDunya(d.KavanozTuval); levha.position = VZApp.I.TuvalDunya(d.LevhaTuval); }
+            var d = VZDunya.I; if ((surum != d.Surum || gYer != g.position) && d.Simdi == VZDunya.Bakis.Ev) { surum = d.Surum; gYer = g.position;      // guvenli alan sonradan oturunca kutu kayar: levha kutugun ustunde kalsin
+                ariTik.position = VZApp.I.TuvalDunya(d.AriTuval); kavTik.position = VZApp.I.TuvalDunya(d.KavanozTuval); levha.position = VZApp.I.TuvalDunya(d.LevhaTuval); }
             if (dolu && !VZSave.reduceMotion) levha.localScale = Vector3.one * (1 + 0.05f * Mathf.Sin(VZTime.T * 5));
         }
     }
