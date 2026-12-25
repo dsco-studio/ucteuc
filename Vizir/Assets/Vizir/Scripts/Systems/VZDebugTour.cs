@@ -96,7 +96,8 @@ namespace Vizir
         // Tanitim videosu: 30 kare/sn sabit zaman (Time.captureFramerate); disaridaki Chrome her kareyi alir.
         public static IEnumerator VideoRun()
         {
-            var app = VZApp.I; string l = Param("vlang") ?? "tr"; VZSave.lang = VZDil.Kod = l; VZSave.sfx = true; VZSave.reduceMotion = false; Vitrin(212); app.EvGoster(); yield return new WaitForSeconds(3f); VZUI.Sil(app.ModalRoot);
+            var app = VZApp.I; string l = Param("vlang") ?? "tr"; if (int.TryParse(Param("vust"), out int vu)) { VZGuvenliAlan.DenemeUst = vu / 1000f; VZDunya.I.Olculeri(); }      // ustte baslik icin bos yer (binde)
+            VZSave.lang = VZDil.Kod = l; VZSave.sfx = true; VZSave.reduceMotion = false; Vitrin(212); app.EvGoster(); yield return new WaitForSeconds(3f); VZUI.Sil(app.ModalRoot);
             IEnumerator Uc(int n, float adim, float ara) { for (int i = 0; i < n && O != null && !O.Bitti; i++) { while (!O.Hazir) yield return null; var y = O.sonsuz ? O.BotSonsuzYol() : O.IpucuBul(out _); if (y == null) yield break; yield return O.BotUc(y, adim); yield return new WaitForSeconds(ara); } }
             // dile gore guzel kelimeli bolumler: (bolum, once ucurulacak kelime). kovan / blossom / honig / abeja ve cicek / rainbow / sonne / naranja
             (int n, int k) a1 = l == "tr" ? (149, 1) : l == "de" ? (230, 3) : l == "es" ? (143, 3) : (125, 2), a2 = l == "tr" ? (250, 5) : l == "de" ? (299, 4) : l == "es" ? (261, 5) : (200, 4);
