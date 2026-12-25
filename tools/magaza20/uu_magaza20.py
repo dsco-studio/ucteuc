@@ -49,6 +49,8 @@ def kare(a):
     ham, cik, boy, dil, n = a; ad, renk = SAHNE[n]; f = f'{ham}/{boy}_{dil}_{ad}.jpg'
     if not os.path.exists(f): return 'YOK ' + f
     im = Image.open(f).convert('RGBA')
+    W, H = BOY[boy]
+    if im.width == W and im.height > H: im = im.crop((0, 0, W, H))       # ana sayfa uzun pencerede cekilir (plan/uu-ev.json): logo, ustanin yuzunu ortmesin; alttaki sekme sirasi kesilir
     if im.size != BOY[boy]: im = im.resize(BOY[boy], Image.LANCZOS)
     tabela(im, boy, renk, YAZI[dil][ad].split('|')).convert('RGB').save(f'{cik}/{boy}_{dil}_{n + 1}.jpg', quality=92, subsampling=0); return None
 if __name__ == '__main__':
