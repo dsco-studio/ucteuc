@@ -6,7 +6,7 @@ import sys, os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 K = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, K); import bal as B
-F = K + '/../../Vizir/Assets/Vizir/Resources/Fonts/Baloo2-ExtraBold.ttf'; ARI = os.environ.get('ARI', '/home/claude/m3/vzs/')
+F = K + '/../../Vizir/Assets/Vizir/Resources/Fonts/Baloo2-ExtraBold.ttf'; ARI = K + '/ari/'
 BOY = {"ios69": (1290, 2796), "play": (1080, 1920), "ipad": (2064, 2752), "tab": (1440, 2560)}
 KAHVE = (78, 38, 8)
 # balin duz kenari (yukseklik orani), yazi alaninin tavani
