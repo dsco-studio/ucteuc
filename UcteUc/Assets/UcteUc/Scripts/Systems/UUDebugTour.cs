@@ -231,13 +231,13 @@ namespace UcteUc
             yield return new WaitForSeconds(7f); ClearModals(); yield return null;          // acilis ve bildirimler kayittan once gecsin
             IEnumerator Bolum(int n, float bekle) { ClearModals(); yield return null; Clean(); app.PlayLevel(n); yield return null; if (bekle >= 0) { app.Board.Yerlestir(); yield return new WaitForSeconds(bekle); } }
             // A oncesi: kisa bolumun ilk hamleleri; kayit ucluler uctugu yerden baslar
-            yield return Bolum(5, .4f); yield return app.Board.VideoPlay(5, 0.25f); yield return new WaitForSeconds(0.8f);
+            UUSave.level = 5; yield return Bolum(5, .4f); yield return app.Board.VideoPlay(5, 0.25f); yield return new WaitForSeconds(0.8f);      // sirasi gelen bolum gibi: kazandin kartinda odul gorunur
             Debug.Log("VIDEO_BASLA"); int kare0 = Time.frameCount;
             void Isaret(string ad) => Debug.Log("VSAHNE|" + ad + "|" + ((Time.frameCount - kare0) / 30f).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture));   // kurgu bu saniyeleri kullanir
             Isaret("uclu"); yield return new WaitForSeconds(0.2f); yield return app.Board.VideoPlay(12, 0.40f); yield return app.Board.VideoPlay(999, 0.16f); if (!app.Board.Won) app.Board.DebugWin();
             Isaret("kazandin"); yield return new WaitForSeconds(4.2f);
             // B: raf dolmak uzere, kurtaran hamleler
-            Isaret("raf"); yield return Bolum(36, .3f); app.Board.DebugRaf(); yield return new WaitForSeconds(1.1f); yield return app.Board.VideoPlay(9, 0.44f); yield return new WaitForSeconds(0.6f);
+            Isaret("raf"); UUSave.level = 212; yield return Bolum(36, .3f); app.Board.DebugRaf(); yield return new WaitForSeconds(1.1f); yield return app.Board.VideoPlay(9, 0.44f); yield return new WaitForSeconds(0.6f);
             // C: tezgaha gelen musteri sevinir, raf uzar
             Isaret("musteri"); yield return Bolum(300, 1.4f); yield return app.Board.VideoPlay(3, 0.36f); app.Board.DebugMusteri(true); yield return new WaitForSeconds(2.6f);
             // D: zincir, cam vitrin, cuval + miknatis
