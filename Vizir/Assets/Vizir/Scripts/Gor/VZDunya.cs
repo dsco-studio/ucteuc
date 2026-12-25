@@ -67,7 +67,7 @@ namespace Vizir
         public Vector2 EkranTuval(Vector2 s) { var b = Tuval; return new Vector2((s.x / Mathf.Max(1, Screen.width) - .5f) * b.x, (s.y / Mathf.Max(1, Screen.height) - .5f) * b.y); }
 
         Vector3 sarsinti; float sars, sarsG; public void Sars(float guc, float sure = .3f) { if (VZSave.reduceMotion) return; sars = sure; sarsG = guc; }
-        Vector2Int sonEkran; Vector2 sonTuval; public int Surum { get; private set; }      // ekran boyu degisince artar
+        Vector2Int sonEkran; Vector2 sonTuval; Rect sonKenar; int otur; public int Surum { get; private set; }      // ekran boyu, tuval ya da guvenli alan degisince artar
         public void Olculeri() => sonEkran = default;      // kenar payi degisince yeniden olc (deneme)
 
         void KameraBolum()
@@ -83,7 +83,9 @@ namespace Vizir
 
         void Update()
         {
-            float dt = VZTime.Dt; Shader.SetGlobalFloat(gZ, VZTime.T % 3600f); var e = new Vector2Int(Screen.width, Screen.height); if (e != sonEkran || (Tuval - sonTuval).sqrMagnitude > .5f) { sonEkran = e; sonTuval = Tuval; Surum++; }
+            float dt = VZTime.Dt; Shader.SetGlobalFloat(gZ, VZTime.T % 3600f); var e = new Vector2Int(Screen.width, Screen.height); var ka = VZGuvenliAlan.Alan;
+            // pencere boyu degisirken tuval, sutun ve kenar payi ayni karede sirayla oturur: iki kare daha olculur, ara halde kalinmaz
+            if (e != sonEkran || (Tuval - sonTuval).sqrMagnitude > .5f || ka != sonKenar) { sonEkran = e; sonTuval = Tuval; sonKenar = ka; Surum++; otur = 2; } else if (otur > 0) { otur--; Surum++; }
             if (sars > 0) { sars -= dt; sarsinti = sars <= 0 ? Vector3.zero : (kamT.right * Random.Range(-1f, 1f) + kamT.up * Random.Range(-1f, 1f)) * sarsG * Mathf.Clamp01(sars * 4); }
             if (Simdi == Bakis.Bolum) { KameraBolum(); BolumAdim(dt); } else if (Simdi == Bakis.Ev) EvAdim(dt); else if (Simdi == Bakis.Koy) KoyAdim(dt); HizBak(dt);
         }

@@ -95,10 +95,12 @@ namespace Vizir
 
         void Yerlestir()
         {
-            var r = alan.rect; if (r.width < 10 || goz == null) return; alanBoy = r.size; surum = VZDunya.I.Surum; alanOrta = VZApp.I.TuvalNokta(alan.TransformPoint(r.center)); int w = S.L.w, h = S.L.h;
+            var r = alan.rect; if (r.width < 10 || goz == null) return; int w = S.L.w, h = S.L.h;
             int x0 = 99, x1 = -1, y0 = 99, y1 = -1; for (int i = 0; i < S.L.N; i++) if (goz[i] != null) { int xx = (i % w) * 2 + (i / w & 1); x0 = Mathf.Min(x0, xx); x1 = Mathf.Max(x1, xx); y0 = Mathf.Min(y0, i / w); y1 = Mathf.Max(y1, i / w); }
             // cerceve citalari: ust 48, alt 38, yan 36 piksel; ustte koyun sokagina yer kalir
-            const float cU = 48, cA = 40, cY = 42; float enS = (x1 - x0) / 2f + 1, boyS = (y1 - y0) * 0.866f + 1.1547f, sokak = Mathf.Clamp(r.height * .13f, 120, 190); hucre = Mathf.Min((r.width - 58) / (enS + .16f), (r.height - sokak - cU - cA - 44) / boyS, 188f);
+            const float cU = 48, cA = 40, cY = 42; float enS = (x1 - x0) / 2f + 1, boyS = (y1 - y0) * 0.866f + 1.1547f, sokak = Mathf.Clamp(r.height * .13f, 120, 190); float yeniH = Mathf.Min((r.width - 58) / (enS + .16f), (r.height - sokak - cU - cA - 44) / boyS, 188f);
+            if (yeniH < 8) return;      // pencere boyu degisirken tuval bir kare geride kalabilir: olculer yazilmaz, sonraki karede yeniden denenir
+            hucre = yeniH; alanBoy = r.size; surum = VZDunya.I.Surum; alanOrta = VZApp.I.TuvalNokta(alan.TransformPoint(r.center));
             float D = boyS * hucre + cU + cA, orta = -r.height / 2 + 34 + cA + boyS * hucre / 2; tahtaOrta = alanOrta + new Vector2(0, orta);
             for (int i = 0; i < S.L.N; i++) { var q = goz[i]; if (q == null) continue; float gx = (i % w) + (i / w & 1) * 0.5f, gy = i / w; q.yer = new Vector2((gx - (x0 + x1) / 4f) * hucre, -(gy - (y0 + y1) / 2f) * hucre * 0.866f); }
             T.Yerlestir(hucre, tahtaOrta, i => goz[i].yer); HepsiniCiz(); ari.anchoredPosition = AriYer(S.ari); CizgiCiz(); var gv = VZApp.I.TuvalNokta(hap.transform.TransformPoint(hap.rectTransform.rect.center)); float ust = alanOrta.y + r.height / 2;
@@ -154,7 +156,7 @@ namespace Vizir
 
         IEnumerator Giris()
         {
-            mesgul = true; yield return null; Yerlestir();
+            mesgul = true; yield return null; Yerlestir(); for (int b = 0; b < 60 && hucre <= 0; b++) { yield return null; Yerlestir(); }
             if (!VZSave.reduceMotion && !VZDebugTour.Wanted)
             {
                 foreach (var q in goz) if (q != null) { q.karoRt.localScale = q.ustRt.localScale = Vector3.zero; } ari.localScale = Vector3.zero;

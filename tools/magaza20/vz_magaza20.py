@@ -41,9 +41,12 @@ def baslik(z, boy, n, dil):
         x0, y0 = int(W * ax - ar.width / 2), int(h + W * ay - ar.height / 2); go = Image.new('RGBA', (W, H)); m = Image.new('L', (W, H), 0); m.paste(ar.getchannel('A').point(lambda v: v * 120 // 255), (x0 + n_ // 40, y0 + n_ // 14)); go = Image.new('RGBA', (W, H), (60, 30, 4, 255)); go.putalpha(m.filter(ImageFilter.GaussianBlur(n_ // 22))); z.alpha_composite(go); kat = Image.new('RGBA', (W, H)); kat.paste(ar, (x0, y0)); z.alpha_composite(kat)
     return z
 def kare(a):
-    ham, cik, boy, dil, n = a; f = f'{ham}/{boy}_{dil}_{SAHNE[n][0]}.jpg'
+    ham, cik, boy, dil, n = a; f = f'{ham}/{boy}_{dil}_{SAHNE[n][0]}.jpg'; e = f'{ham}/{boy}ev_{dil}_ev.jpg'
+    if SAHNE[n][0] == 'ev' and os.path.exists(e): f = e      # ana sayfa kisa pencerede cekilir (logo balin altinda kalmasin): kare alta oturur, ustteki bosluk gokyuzuyle dolar, onu da bal orter
     if not os.path.exists(f): return 'YOK ' + f
-    im = Image.open(f).convert('RGBA'); 
+    im = Image.open(f).convert('RGBA')
+    if f == e:
+        W, H = BOY[boy]; ust = H - im.height; assert im.width == W and 0 < ust < H * UST[boy][0], (f, im.size); z = Image.new('RGBA', (W, H)); z.paste(im.crop((0, 0, W, 6)).resize((W, ust + 2), Image.BILINEAR).filter(ImageFilter.GaussianBlur(9)), (0, 0)); z.paste(im, (0, ust)); im = z
     if im.size != BOY[boy]: im = im.resize(BOY[boy], Image.LANCZOS)
     baslik(im, boy, n, dil).convert('RGB').save(f'{cik}/{boy}_{dil}_{n + 1}.jpg', quality=92, subsampling=0); return None
 if __name__ == '__main__':

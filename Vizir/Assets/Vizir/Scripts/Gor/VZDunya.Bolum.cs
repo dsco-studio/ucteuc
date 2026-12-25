@@ -9,7 +9,7 @@ namespace Vizir
     {
         // yerlesim: tuval pikseli, tuval ortasina gore
         public struct Duzen { public Vector2 tahta; public float W, D, ust, levha, hapUst, hapAlt, hapEn, gucUst; public int tohum, bolge; public bool gece; public bool Ayni(Duzen o) => (tahta - o.tahta).sqrMagnitude < 1 && Mathf.Abs(W - o.W) + Mathf.Abs(D - o.D) + Mathf.Abs(ust - o.ust) + Mathf.Abs(hapUst - o.hapUst) + Mathf.Abs(levha - o.levha) < 2 && tohum == o.tohum && bolge == o.bolge && gece == o.gece; }
-        Transform bolumK, canliK; VZYigin yB = new VZYigin(), yB2 = new VZYigin(); readonly List<Vector3> isik = new List<Vector3>(); float isikT; MeshRenderer yBR, yerR; Material cimM; Duzen dz; bool dzVar; int dzSurum;
+        Transform bolumK, canliK; VZYigin yB = new VZYigin(), yB2 = new VZYigin(); readonly List<Vector3> isik = new List<Vector3>(); float isikT; MeshRenderer yBR, yerR; Material cimM; Duzen dz; bool dzVar; Vector2 dzTuval;
         public VZTahtaG Tahta { get; private set; } public VZAriG Vizir { get; private set; } readonly List<VZKoylu> koylu = new List<VZKoylu>(); readonly List<(Vector3 yer, Vector3 kapi, float s)> evler = new List<(Vector3, Vector3, float)>(); readonly List<Vector3> baca = new List<Vector3>(); readonly List<VZKelebek> kelebek = new List<VZKelebek>();
         float dumanT, dusT, bocekT;
 
@@ -25,7 +25,7 @@ namespace Vizir
         Matrix4x4 Dik(float x, float y, float s, float aci = 0, float yat = .32f) => VZModel.Dik(Zemin(x, y), aci, new Vector3(s, s, s), yat);
         public void BolumKur(Duzen d)
         {
-            BolumHazirla(); if (dzVar && dz.Ayni(d) && dzSurum == Surum) return; dz = d; dzVar = true; dzSurum = Surum; rs = new System.Random(d.tohum * 7919 + 17); var t = d.gece ? Gece : Temalar[d.bolge % Temalar.Length]; Isik(t, d.gece); Kam.backgroundColor = VZRenk.H(t.c2);
+            BolumHazirla(); if (dzVar && dz.Ayni(d) && (dzTuval - Tuval).sqrMagnitude < .5f) return; dz = d; dzVar = true; dzTuval = Tuval; rs = new System.Random(d.tohum * 7919 + 17); var t = d.gece ? Gece : Temalar[d.bolge % Temalar.Length]; Isik(t, d.gece); Kam.backgroundColor = VZRenk.H(t.c2);
             yerR.transform.localScale = new Vector3(70, 1, 70); cimM.SetColor("uRenk1", VZRenk.H(t.c1)); cimM.SetColor("uRenk2", VZRenk.H(t.c2)); cimM.SetColor("uRenk3", VZRenk.H(t.c3));
             foreach (var k in koylu) if (k != null) Destroy(k.gameObject); koylu.Clear(); foreach (var k in kelebek) if (k != null) Destroy(k.gameObject); kelebek.Clear(); evler.Clear(); baca.Clear(); yB.Temizle(); yB2.Temizle(); isik.Clear(); var b = Tuval; float yarX = b.x / 2, yarY = b.y / 2, sol = -yarX - 40, sag = yarX + 40;
             float cw = d.W / PX, cd = d.D / PX / SE; var o = Zemin(d.tahta, .3f); float cUst = d.tahta.y + d.D / 2, cAlt = d.tahta.y - d.D / 2;
