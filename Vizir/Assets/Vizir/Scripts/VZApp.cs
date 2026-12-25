@@ -105,7 +105,12 @@ namespace Vizir
         void OnApplicationQuit() { if (hazir) VZSave.Save(); }      // kayit okunmadan uzerine yazma
         void Update()
         {
-            if (!hazir) return; var k = UnityEngine.InputSystem.Keyboard.current; if (k != null && k.escapeKey.wasPressedThisFrame) Geri();
+            if (!hazir) return;
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if (VZGeriTusu.Al()) Geri();
+#else
+            var k = UnityEngine.InputSystem.Keyboard.current; if (k != null && k.escapeKey.wasPressedThisFrame) Geri();
+#endif
         }
         // ilk basista sorar, 2,5 sn icinde ikinci basista oyun arkaya gecer (kapali test geri bildirimi, 25 Ara 2026)
         float geriZamani = -9f;
