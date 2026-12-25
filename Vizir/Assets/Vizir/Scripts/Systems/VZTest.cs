@@ -43,6 +43,7 @@ namespace Vizir
                     case "u": Shader.SetGlobalVector(s, new Vector4(F(2), F(3), F(4), F(5))); break;                      // isik denemesi
                     case "durum": Debug.Log("DURUM|" + (O != null ? O.n + "|" + O.S.ucus + "/" + O.S.sinir + "|cicek " + O.S.kalanCicek + "|bitti " + O.Bitti + "|hazir " + O.Hazir : "ev")); break;
                     case "say": Say(); break;
+                    case "arayuz": foreach (var c in FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None)) if (c.isRootCanvas) c.enabled = n == 1; break;      // 0: yalniz 3B sahne (gorsel zemini)
                     default: Debug.Log("KOMUT?|" + k); break;
                 }
             }

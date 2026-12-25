@@ -405,7 +405,7 @@ namespace Vizir
         }
         public int[] BotSonsuzYol() => SonsuzIpucu();
         // magaza goruntusu icin: siradaki dogru kelimeyi secili goster
-        public void OrnekSec() { yol.Clear(); yol.AddRange(S.L.cozum[0]); Tazele(); }
+        public void OrnekSec() { var y = sonsuz ? BotSonsuzYol() : S.ucus > 0 ? IpucuBul(out _) : S.L.cozum[0]; if (y == null) return; yol.Clear(); yol.AddRange(y); Tazele(); }      // tur ve magaza kareleri: siradaki kelime cizilmis gorunur
         public void HataDene() { yol.Clear(); yol.Add(S.ari); for (int i = 0; i < S.L.N && yol.Count < 4; i++) if (S.Gecilir(i) && S.KomsuMu(yol[yol.Count - 1], i) && !yol.Contains(i)) { yol.Add(i); i = -1; } Tazele(); StartCoroutine(Yanlis(VZLoc.F("h.yok", S.Ham(yol)))); }
         public void GucDene(int i) => GucBas(i);
         public IEnumerator BotIpucu() { while (mesgul) yield return null; Ipucu(); }
