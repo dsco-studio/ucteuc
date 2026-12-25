@@ -10,7 +10,7 @@ F = K + '/../../Vizir/Assets/Vizir/Resources/Fonts/Baloo2-ExtraBold.ttf'; ARI = 
 BOY = {"ios69": (1290, 2796), "play": (1080, 1920), "ipad": (2064, 2752), "tab": (1440, 2560)}
 KAHVE = (78, 38, 8)
 # balin duz kenari (yukseklik orani), yazi alaninin tavani
-UST = {"ios69": (.128, .030), "play": (.120, .010), "ipad": (.118, .010), "tab": (.118, .010)}
+UST = {"ios69": (.128, .030), "play": (.120, .010), "ipad": (.104, .008), "tab": (.118, .010)}
 # ustte logo ya da pencere basligi olan sahnelerde bal kisa damlar: yazinin uzerine inmez
 KISAB = ('ev', 'petek', 'harita', 'mektup', 'koy'); KISA = ((.297, .024, .046), (.728, .022, .036))
 # sahne: (ad, ari pozu, ari merkezi x orani, y (bal kenarina gore, genislik orani), boy orani, dondurme, tohum)
@@ -40,6 +40,8 @@ def baslik(z, boy, n, dil):
         if don: ar = ar.rotate(don, Image.BICUBIC, expand=True)
         x0, y0 = int(W * ax - ar.width / 2), int(h + W * ay - ar.height / 2); go = Image.new('RGBA', (W, H)); m = Image.new('L', (W, H), 0); m.paste(ar.getchannel('A').point(lambda v: v * 120 // 255), (x0 + n_ // 40, y0 + n_ // 14)); go = Image.new('RGBA', (W, H), (60, 30, 4, 255)); go.putalpha(m.filter(ImageFilter.GaussianBlur(n_ // 22))); z.alpha_composite(go); kat = Image.new('RGBA', (W, H)); kat.paste(ar, (x0, y0)); z.alpha_composite(kat)
     return z
+# tam boy pencereli sahneler: pencerenin tabelasi balin altinda kalmasin diye kare bu kadar piksel asagi oturur
+KAYDIR = {('play', 'petek'): 106, ('play', 'harita'): 125, ('tab', 'petek'): 148, ('tab', 'harita'): 173, ('ipad', 'petek'): 182, ('ipad', 'harita'): 207}
 def kare(a):
     ham, cik, boy, dil, n = a; f = f'{ham}/{boy}_{dil}_{SAHNE[n][0]}.jpg'; e = f'{ham}/{boy}ev_{dil}_ev.jpg'
     if SAHNE[n][0] == 'ev' and os.path.exists(e): f = e      # ana sayfa kisa pencerede cekilir (logo balin altinda kalmasin): kare alta oturur, ustteki bosluk gokyuzuyle dolar, onu da bal orter
@@ -48,6 +50,8 @@ def kare(a):
     if f == e:
         W, H = BOY[boy]; ust = H - im.height; assert im.width == W and 0 < ust < H * UST[boy][0], (f, im.size); z = Image.new('RGBA', (W, H)); z.paste(im.crop((0, 0, W, 6)).resize((W, ust + 2), Image.BILINEAR).filter(ImageFilter.GaussianBlur(9)), (0, 0)); z.paste(im, (0, ust)); im = z
     if im.size != BOY[boy]: im = im.resize(BOY[boy], Image.LANCZOS)
+    k = KAYDIR.get((boy, SAHNE[n][0]), 0)
+    if k: z = Image.new('RGBA', im.size); z.paste(im.crop((0, 0, im.width, 4)).resize((im.width, k + 2), Image.BILINEAR), (0, 0)); z.paste(im.crop((0, 0, im.width, im.height - k)), (0, k)); im = z
     baslik(im, boy, n, dil).convert('RGB').save(f'{cik}/{boy}_{dil}_{n + 1}.jpg', quality=92, subsampling=0); return None
 if __name__ == '__main__':
     if len(sys.argv) < 3:       # hizli deneme
