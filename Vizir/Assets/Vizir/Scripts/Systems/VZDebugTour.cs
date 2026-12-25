@@ -102,13 +102,13 @@ namespace Vizir
             // dile gore guzel kelimeli bolumler: (bolum, once ucurulacak kelime). kovan / blossom / honig / abeja ve cicek / rainbow / sonne / naranja
             (int n, int k) a1 = l == "tr" ? (149, 1) : l == "de" ? (230, 3) : l == "es" ? (143, 3) : (125, 2), a2 = l == "tr" ? (250, 5) : l == "de" ? (299, 4) : l == "es" ? (261, 5) : (200, 4);
             // A oncesi: kisa bolumun ilk kelimesi kayittan once ucar
-            app.Oyna(5); yield return new WaitForSeconds(1.2f); yield return Uc(1, 0, .3f);
+            VZSave.level = 5; app.Oyna(5); yield return new WaitForSeconds(1.2f); yield return Uc(1, 0, .3f);      // sirasi gelen bolum gibi: kazandin kartinda odul gorunur
             Debug.Log("VIDEO_BASLA"); int kare0 = Time.frameCount;
             void Isaret(string ad) => Debug.Log("VSAHNE|" + ad + "|" + ((Time.frameCount - kare0) / 30f).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture));   // kurgu bu saniyeleri kullanir
             Isaret("bas"); yield return new WaitForSeconds(0.2f); yield return Uc(9, 0.13f, .1f);
             Isaret("kazandin"); yield return new WaitForSeconds(4.0f);
             // B, C: buyuk tahtalar; hazir kelimeler hizla ucar, sonra guzel kelime parmakla cizilir
-            Isaret("on1"); app.Oyna(a1.n); yield return new WaitForSeconds(0.8f); yield return Uc(a1.k, 0, 0); Isaret("kelime"); yield return Uc(2, 0.14f, .15f);
+            Isaret("on1"); Vitrin(212); app.Oyna(a1.n); yield return new WaitForSeconds(0.8f); yield return Uc(a1.k, 0, 0); Isaret("kelime"); yield return Uc(2, 0.14f, .15f);
             Isaret("on2"); app.Oyna(a2.n); yield return new WaitForSeconds(0.8f); yield return Uc(a2.k, 0, 0); Isaret("cicek"); yield return Uc(2, 0.14f, .15f);
             // D: Gunun Mektubu
             Isaret("mektup"); app.MektupOyna(); yield return new WaitForSeconds(1.0f); yield return Uc(2, 0.12f, .1f);
