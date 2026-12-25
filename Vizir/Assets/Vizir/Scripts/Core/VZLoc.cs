@@ -190,6 +190,7 @@ namespace Vizir
             { "ky.metin", "Ulaştığın her çayır köyüne yeni bir ev açar. Her ev sabah çiyine +{0} bal ekler.", "Every meadow you reach opens a new home. Each home adds +{0} honey to your morning dew." },
             { "ky.kur", "Kur", "Build" },
             { "ky.susle", "Süsle", "Decorate" },
+            { "geri.cik", "Çıkmak için bir kez daha bas", "Press back again to exit" },
             { "ky.kilitli", "Kovan Köyü {0}. bölümde açılır", "Hive Village opens at level {0}" },
             { "ky.yeni", "{0} kuruldu, köy büyüyor!", "{0} is ready. The village is growing!" },
             { "ns.ad", "Arı Nişanları", "Bee Medals" },

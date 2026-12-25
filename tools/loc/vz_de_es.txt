@@ -240,3 +240,4 @@ bolge.21|Akazienbucht|Bahía de Acacias
 bolge.22|Mohnebene|Meseta de Amapolas
 bolge.23|Glückskleefeld|Campo de la Suerte
 bolge.24|Kornblumenhimmel|Cielo de Acianos
+geri.cik|Zum Beenden nochmal Zurück|Pulsa atrás otra vez para salir

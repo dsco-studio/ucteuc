@@ -180,6 +180,7 @@ namespace Vizir
             { "ky.metin", "Jede erreichte Wiese öffnet ein neues Haus. Jedes Haus bringt +{0} Honig zum Morgentau.", "Cada pradera que alcanzas abre una casa nueva. Cada casa suma +{0} de miel a tu rocío." },
             { "ky.kur", "Bauen", "Construir" },
             { "ky.susle", "Schmücken", "Decorar" },
+            { "geri.cik", "Zum Beenden nochmal Zurück", "Pulsa atrás otra vez para salir" },
             { "ky.kilitli", "Das Bienendorf öffnet bei Level {0}", "Pueblo Colmena se abre en el nivel {0}" },
             { "ky.yeni", "{0} ist fertig. Das Dorf wächst!", "¡{0} ya está en pie! El pueblo crece." },
             { "ns.ad", "Bienenorden", "Medallas de Abeja" },

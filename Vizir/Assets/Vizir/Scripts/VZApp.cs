@@ -77,11 +77,23 @@ namespace Vizir
         {
             var k = UnityEngine.InputSystem.Keyboard.current; if (k != null && k.escapeKey.wasPressedThisFrame) Geri();
         }
+        // ilk basista sorar, 2,5 sn icinde ikinci basista oyun arkaya gecer (kapali test geri bildirimi, 25 Ara 2026)
+        float geriZamani = -9f;
+        void Cik()
+        {
+            if (Application.platform != RuntimePlatform.Android) return;
+            if (Time.unscaledTime - geriZamani > 2.5f) { geriZamani = Time.unscaledTime; VZToast.Show(VZLoc.T("geri.cik"), 2f); return; }
+            geriZamani = -9f; VZSave.Save();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try { using (var up = new AndroidJavaClass("com.unity3d.player.UnityPlayer")) using (var act = up.GetStatic<AndroidJavaObject>("currentActivity")) act.Call<bool>("moveTaskToBack", true); }
+            catch (System.Exception) { Application.Quit(); }
+#endif
+        }
         void Geri()   // Android geri tusu
         {
             VZPencere ust = null; foreach (Transform t in ModalRoot) { var p = t.GetComponent<VZPencere>(); if (p != null) ust = p; }
             if (ust != null) { if (ust.disKapat) ust.Kapat(); return; }
-            if (Oyun != null) Oyun.Duraklat(); else if (Application.platform == RuntimePlatform.Android) Application.Quit();
+            if (Oyun != null) Oyun.Duraklat(); else Cik();
         }
     }
 }
