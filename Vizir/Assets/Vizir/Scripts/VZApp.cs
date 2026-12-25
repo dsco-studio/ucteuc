@@ -128,7 +128,7 @@ namespace Vizir
         void Geri()   // Android geri tusu
         {
             VZPencere ust = null; foreach (Transform t in ModalRoot) { var p = t.GetComponent<VZPencere>(); if (p != null) ust = p; }
-            if (ust != null) { if (ust.disKapat) ust.Kapat(); return; }
+            if (ust != null) { if (ust.geri != null) { var g = ust.geri; ust.geri = null; g(); } else if (ust.disKapat) ust.Kapat(); return; }
             if (Oyun != null) Oyun.Duraklat(); else Cik();
         }
     }

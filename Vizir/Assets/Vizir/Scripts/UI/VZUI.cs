@@ -86,7 +86,7 @@ namespace Vizir
     // Pencere: karartma + ahsap kart (levha baslik, istege bagli kapat)
     public class VZPencere : MonoBehaviour
     {
-        public RectTransform kart; public Transform ic; CanvasGroup g; bool kapandi; public Action kapaninca, kapatGecis; public bool disKapat;
+        public RectTransform kart; public Transform ic; CanvasGroup g; bool kapandi; public Action kapaninca, kapatGecis, geri; public bool disKapat;      // geri: Android geri tusunun yapacagi is (disaridan kapanmayan kartlarda)
         public static VZPencere Ac(string ad, Vector2 boy, string baslik, bool kapat, float y = 0)
         {
             var rt = VZUI.Kutu(VZApp.I.ModalRoot, ad, Vector2.zero, Vector2.zero); VZUI.Doldur(rt); var p = rt.gameObject.AddComponent<VZPencere>();
