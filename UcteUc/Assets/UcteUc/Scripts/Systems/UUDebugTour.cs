@@ -226,7 +226,8 @@ namespace UcteUc
 
         public static IEnumerator VideoRun()
         {
-            var app = UUApp.I; string lang = UrlParam("vlang") ?? "en"; UUSave.lang = lang; UUSave.sfx = true; Showcase(); UUSave.level = 212; Clean(); app.OnLanguageChanged(); app.ShowHome(); UUAchievements.Check();
+            var app = UUApp.I; string lang = UrlParam("vlang") ?? "en"; if (int.TryParse(UrlParam("vust"), out int vu)) UUKenar.DenemeUst = vu / 1000f;      // ustte baslik icin bos yer (binde)
+            UUSave.lang = lang; UUSave.sfx = true; Showcase(); UUSave.level = 212; Clean(); app.OnLanguageChanged(); app.ShowHome(); UUAchievements.Check();
             yield return new WaitForSeconds(7f); ClearModals(); yield return null;          // acilis ve bildirimler kayittan once gecsin
             IEnumerator Bolum(int n, float bekle) { ClearModals(); yield return null; Clean(); app.PlayLevel(n); yield return null; if (bekle >= 0) { app.Board.Yerlestir(); yield return new WaitForSeconds(bekle); } }
             // A oncesi: kisa bolumun ilk hamleleri; kayit ucluler uctugu yerden baslar
