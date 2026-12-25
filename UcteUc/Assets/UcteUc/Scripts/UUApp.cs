@@ -248,8 +248,7 @@ namespace UcteUc
             PowerTick();
 #if UNITY_ANDROID && !UNITY_EDITOR
             // Android geri tusu: acik pencere varsa kapat, oyundaysan ana sayfa, ana sayfadaysan uygulamayi arka plana al
-            var kbA = UnityEngine.InputSystem.Keyboard.current;
-            if (kbA != null && kbA.escapeKey.wasPressedThisFrame) OnBack();
+            if (UUGeriTusu.Al()) OnBack();
 #endif
             if (Screen.width != lastW || Screen.height != lastH)
             {
@@ -306,7 +305,6 @@ namespace UcteUc
 #endif
         void OnBack()
         {
-            if (tutorial != null) return;
             var modals = ModalRoot.GetComponentsInChildren<UUModal>();
             if (modals.Length > 0)
             {
