@@ -40,11 +40,39 @@ namespace UcteUc
             var go = new GameObject("UcteUc");
             DontDestroyOnLoad(go);
             I = go.AddComponent<UUApp>();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            I.StartCoroutine(I.OnAcilis());
+#else
             I.Init();
+#endif
         }
+
+        bool hazir;          // oyun kuruldu mu (Android'de once acilis resmi cizilir)
+#if UNITY_ANDROID && !UNITY_EDITOR
+        // Android: motor acilir acilmaz yalniz acilis resmi cizilir (sistemin duragan resmiyle ayni kare, bkz. UUSplashSetup.AndroidResmi), oyun ondan sonra kurulur:
+        // yukleme ve ilk golgelendirici derlemesi surerken ekranda bos/siyah kare kalmaz.
+        System.Collections.IEnumerator OnAcilis()
+        {
+            var k = Camera.main; if (k != null) k.cullingMask = 0;
+            var spr = Resources.Load<Sprite>("Art/Acilis/acilis_tam"); GameObject g = null;
+            if (spr != null)
+            {
+                g = new GameObject("OnAcilis", typeof(Canvas)); g.transform.SetParent(transform, false); var c = g.GetComponent<Canvas>(); c.renderMode = RenderMode.ScreenSpaceOverlay; c.sortingOrder = 30000;
+                var r = new GameObject("Resim", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>(); r.transform.SetParent(g.transform, false); r.raycastTarget = false; r.texture = spr.texture;
+                var rt = r.rectTransform; rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = rt.offsetMax = Vector2.zero;
+                float a = Screen.width / (float)Mathf.Max(1, Screen.height), ta = spr.texture.width / (float)spr.texture.height;
+                r.uvRect = a < ta ? new Rect(.5f - a / ta * .5f, 0, a / ta, 1) : new Rect(0, .5f - ta / a * .5f, 1, ta / a);
+            }
+            float bas = Time.realtimeSinceStartup; for (int i = 0; i < 8 || Time.realtimeSinceStartup - bas < .25f; i++) yield return null;      // resim gercekten ekrana gelsin, agir isler sonra ekran kartina gitsin
+            Init();
+            for (int i = 0; i < 6; i++) yield return null;      // oyunun kendi acilis kapagi yerine otursun
+            if (g != null) Destroy(g);
+        }
+#endif
 
         void Init()
         {
+            hazir = true;
             Application.targetFrameRate = UUDebugTour.ShotDir != null ? 20 : 60;
             if (UUDebugTour.VideoMode) { Application.targetFrameRate = -1; Time.captureFramerate = 30; }   // v2.0 tanitim videosu: sabit 30 kare/sn, rAF ile
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
@@ -115,7 +143,8 @@ namespace UcteUc
                 float e = UUAnim.InOutCubic(solma), y1 = UUKenar.Ust * H + home.LogoY, b = az ? 1 : Mathf.LerpUnclamped(.55f, 1f, UUAnim.OutBack(beliris, 1.6f)); if (az) e = 0; UUUI.Place(lr, new Vector2(.5f, 1), new Vector2(0, -Mathf.Lerp(y0, y1, e)), boy); lr.localScale = Vector3.one * (Mathf.Lerp(ol, 1, e) * b); ir.localScale = Vector3.one * (1 + .05f * e);
                 grp.alpha = 1 - UUAnim.InOutCubic(solma); lg.alpha = Mathf.Clamp01(beliris * 4) * (az ? 1 - solma : 1);
             }
-            Canvas.ForceUpdateCanvases(); Yer(); yield return null; Yer(); yield return null; Yer();
+            int maske = cam.cullingMask; cam.cullingMask = 0;      // ilk iki kare yalniz bu resim: 3B sokagin golgelendiricileri ilk kez derlenirken (Android) ekranda resim durur
+            Canvas.ForceUpdateCanvases(); Yer(); yield return null; Yer(); yield return null; Yer(); cam.cullingMask = maske;
             Board.SetVisible(true); yield return null; Yer(); yield return null; Yer(); Board.SetVisible(!HomeOpen); yield return null; Yer(); yield return null;
             // adim en cok 1/30 sn: yukleme takilmasi gecisi tek karede bitirmesin
             for (float t = 0; t < .45f;) { t += Mathf.Min(UUTime.Dt, 1f / 30f); beliris = Mathf.Clamp01(t / .45f); Yer(); yield return null; }
@@ -215,6 +244,7 @@ namespace UcteUc
 
         void Update()
         {
+            if (!hazir) return;
             PowerTick();
 #if UNITY_ANDROID && !UNITY_EDITOR
             // Android geri tusu: acik pencere varsa kapat, oyundaysan ana sayfa, ana sayfadaysan uygulamayi arka plana al
@@ -560,6 +590,7 @@ namespace UcteUc
 
         void OnApplicationPause(bool paused)
         {
+            if (!hazir) return;                        // kayit daha okunmadi: uzerine yazma
             AudioListener.pause = paused;              // arka planda ses tamamen durur
             if (!paused) { Wake(); return; }
             UUSave.Save();
@@ -569,6 +600,7 @@ namespace UcteUc
 
         void OnApplicationQuit()
         {
+            if (!hazir) return;
             UUSave.Save();
             UUSave.PushCloud();
             UUPush.Reschedule();

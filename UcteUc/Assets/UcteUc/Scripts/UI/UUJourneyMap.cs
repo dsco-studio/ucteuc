@@ -23,7 +23,7 @@ namespace UcteUc
             BuildBase(new Vector2(980, 1740), true);
             var t = UUUI.Txt(cardBg.transform, UULoc2.T("map.journey"), 56, UUColors.Ink, true, TextAnchor.MiddleCenter);
             UUUI.Place(t.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -54), new Vector2(760, 70), new Vector2(0.5f, 1));
-            t.resizeTextForBestFit = true; t.resizeTextMinSize = 30; t.resizeTextMaxSize = 56;
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 30; t.resizeTextMaxSize = 56; t.verticalOverflow = VerticalWrapMode.Truncate;
             var sub = UUUI.Txt(cardBg.transform, UULoc2.F("map.journeySub", Mathf.Min(UUJourney.CompletedLevels, UUJourney.EndOf(UUJourney.Count - 1)), UUJourney.EndOf(UUJourney.Count - 1)), 30, UUColors.InkSoft, true, TextAnchor.MiddleLeft);
             UUUI.Place(sub.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -122), new Vector2(760, 44), new Vector2(0.5f, 1));
             sub.alignment = TextAnchor.MiddleCenter;

@@ -163,7 +163,7 @@ namespace UcteUc
             var body = Body(UUAlbum.Text(i), -775, 250, 34);
             body.alignment = TextAnchor.UpperCenter;
             body.lineSpacing = 1.08f;
-            body.resizeTextForBestFit = true; body.resizeTextMinSize = 24; body.resizeTextMaxSize = 34;
+            body.resizeTextForBestFit = true; body.resizeTextMinSize = 22; body.resizeTextMaxSize = 34; body.verticalOverflow = VerticalWrapMode.Truncate;
             var pam = UUUsta.Portrait(cardBg.transform, fresh ? UUUsta.Mood.Cheer : UUUsta.Mood.Wink, 150);
             UUUI.Place(pam, new Vector2(0, 1), new Vector2(40, 0), new Vector2(150, 150));
             if (fresh) { UUAudio.Found(); UUHaptics.Play(UUHaptics.Kind.Light); }

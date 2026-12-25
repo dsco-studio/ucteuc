@@ -65,7 +65,7 @@ namespace UcteUc
                 var mb = UUUI.Txt(mc.transform, UULoc2.F("shop.masterB", UUStore.MasterCoins, UUStore.MasterBoosters), 28, UUColors.Cream, false, TextAnchor.UpperLeft);
                 UUUI.Place(mb.rectTransform, new Vector2(0, 1), new Vector2(294, -92), new Vector2(556, 92), new Vector2(0, 1));
                 mb.resizeTextForBestFit = true; mb.resizeTextMinSize = 18; mb.resizeTextMaxSize = 28; mb.verticalOverflow = VerticalWrapMode.Truncate;
-                mt.resizeTextForBestFit = true; mt.resizeTextMinSize = 26; mt.resizeTextMaxSize = 44;
+                mt.resizeTextForBestFit = true; mt.resizeTextMinSize = 26; mt.resizeTextMaxSize = 44; mt.verticalOverflow = VerticalWrapMode.Truncate;
                 PriceButton(mc.transform, UUStore.Price(UUStore.MasterId), new Vector2(1, 0), new Vector2(-170, 60), () => Buy(UUStore.MasterId));
                 y -= 330;
             }
@@ -112,7 +112,7 @@ namespace UcteUc
                 UUUI.Place(ic.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -70), new Vector2(110, 110));
                 var tt = UUUI.Txt(c.transform, it.title, 30, UUColors.Ink, true);
                 UUUI.Place(tt.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -150), new Vector2(390, 50));
-                tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 20; tt.resizeTextMaxSize = 30;
+                tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 20; tt.resizeTextMaxSize = 30; tt.verticalOverflow = VerticalWrapMode.Truncate;
                 string id = it.id;
                 PriceButton(c.transform, UUStore.Price(id), new Vector2(0.5f, 0), new Vector2(0, 58), () => Buy(id));
             }
@@ -139,7 +139,7 @@ namespace UcteUc
                 UUUI.Stretch(x3.rectTransform, 0, 2, 0, 0);
                 var tt = UUUI.Txt(c.transform, UULoc2.T(pk.key), 28, UUColors.Ink, true);
                 UUUI.Place(tt.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -184), new Vector2(190, 56));
-                tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 18; tt.resizeTextMaxSize = 28;
+                tt.resizeTextForBestFit = true; tt.resizeTextMinSize = 18; tt.resizeTextMaxSize = 28; tt.verticalOverflow = VerticalWrapMode.Truncate;
                 // "?" : ne ise yaradigini kisaca gosterir (+1 bardak / baslangic bardagi farki gibi)
                 string dk = pk.key + ".d";
                 var qb = UUUI.RoundButton(c.transform, "Bilgi", "question", 56, UUColors.Cream, UUColors.TeaDark, () => UUToast.Show(UULoc2.T(dk), 2.6f));

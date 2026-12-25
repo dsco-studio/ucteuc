@@ -153,7 +153,7 @@ namespace UcteUc
             UUUI.Place(vi.rectTransform, new Vector2(0, 0.5f), new Vector2(66, 6), new Vector2(78, 78));
             var t = UUUI.Txt(face, text, size, UUColors.Ink, true, TextAnchor.MiddleLeft);
             UUUI.Stretch(t.rectTransform, 118, 12, 20, 0);
-            t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = size;
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = size; t.verticalOverflow = VerticalWrapMode.Truncate;
         }
     }
 
@@ -278,7 +278,7 @@ namespace UcteUc
             tailIn.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
             var t = UUUI.Txt(bub.transform, text, 32, UUColors.Ink, true, TextAnchor.MiddleCenter);
             UUUI.Stretch(t.rectTransform, 28, 12, 24, 10);
-            t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = 32;
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 22; t.resizeTextMaxSize = 32; t.verticalOverflow = VerticalWrapMode.Truncate;
             t.lineSpacing = 0.92f;
             var p = UUUsta.Portrait(row, mood, 124);
             UUUI.Place(p, new Vector2(0, 0.5f), new Vector2(62, 0), new Vector2(124, 124));
@@ -644,7 +644,7 @@ namespace UcteUc
             UUUI.Place(sic.rectTransform, new Vector2(0, 0.5f), new Vector2(50, 8), new Vector2(50, 50));
             var stx = UUUI.Txt(sf, UULoc.T("share.btn"), 34, UUColors.TeaDark, true, TextAnchor.MiddleLeft);
             UUUI.Place(stx.rectTransform, new Vector2(0, 0.5f), new Vector2(86, 8), new Vector2(140, 56), new Vector2(0, 0.5f));
-            stx.resizeTextForBestFit = true; stx.resizeTextMinSize = 22; stx.resizeTextMaxSize = 34;
+            stx.resizeTextForBestFit = true; stx.resizeTextMinSize = 22; stx.resizeTextMaxSize = 34; stx.verticalOverflow = VerticalWrapMode.Truncate;
             share.onClick.AddListener(() => UUApp.I.StartCoroutine(UUShare.ShareScreen(text)));
             StartCoroutine(CountUp(baseReward + bonus));
             AdDouble(-420, baseReward + bonus);
@@ -962,7 +962,7 @@ namespace UcteUc
             }
             var t = UUUI.Txt(cardBg.transform, UULoc2.T(key), 34, UUColors.Ink, false, TextAnchor.MiddleLeft);
             UUUI.Place(t.rectTransform, new Vector2(0, 1), new Vector2(270, y - 110), new Vector2(560, 210), new Vector2(0, 0.5f));
-            t.resizeTextForBestFit = true; t.resizeTextMinSize = 24; t.resizeTextMaxSize = 34;
+            t.resizeTextForBestFit = true; t.resizeTextMinSize = 24; t.resizeTextMaxSize = 34; t.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
         static void KucukKaro(Transform ust, Vector2 yer, string esya, Color renk)

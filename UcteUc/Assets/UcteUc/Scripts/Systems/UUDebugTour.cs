@@ -419,6 +419,11 @@ namespace UcteUc
                     // kucultmeli yazi: yalnizca kesilmisse (tum harfler gorunmuyorsa) tasma say
                     var cg2 = new TextGenerator();                      // cizilmemis (kaydirma disi) yazilar icin de olc
                     cg2.Populate(tx.text, tx.GetGenerationSettings(new Vector2(r.width, r.height)));
+                    if (tx.verticalOverflow == VerticalWrapMode.Overflow && cg2.lineCount > 1)
+                    {
+                        float top = 0; foreach (var ln in cg2.lines) top += ln.height; top /= Mathf.Max(0.0001f, tx.pixelsPerUnit);
+                        if (top > r.height + tx.fontSize * 0.4f && seen.Add(lang + "|D|" + Path(tx.transform) + "|" + tx.text)) { count++; Debug.Log("TASMA|" + lang + "|" + screen + "|" + Path(tx.transform) + "|dikey " + cg2.lineCount + " satir " + Mathf.RoundToInt(top) + "|" + tx.fontSize + "|" + Mathf.RoundToInt(r.width) + "x" + Mathf.RoundToInt(r.height) + "|" + tx.text.Replace("\n", "⏎")); }
+                    }
                     int need = tx.text.Replace("\n", "").Replace(" ", "").Length;
                     int vis = 0;
                     for (int ci = 0; ci < cg2.characterCountVisible && ci < tx.text.Length; ci++) if (tx.text[ci] != ' ' && tx.text[ci] != '\n') vis++;

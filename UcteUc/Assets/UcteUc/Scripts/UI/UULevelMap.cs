@@ -53,7 +53,7 @@ namespace UcteUc
             }
             var hint = UUUI.Txt(cardBg.transform, UULoc.T("map.hint"), 26, UUColors.InkSoft);
             UUUI.Place(hint.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(780, 70));
-            hint.resizeTextForBestFit = true; hint.resizeTextMinSize = 18; hint.resizeTextMaxSize = 26;
+            hint.resizeTextForBestFit = true; hint.resizeTextMinSize = 18; hint.resizeTextMaxSize = 26; hint.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
         void Cell(int num, Vector2 pos, float size)

@@ -51,7 +51,7 @@ namespace UcteUc
             tailIn.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
             bubbleText = UUUI.Txt(bg.transform, "", 36, UUColors.Ink, true);
             UUUI.Stretch(bubbleText.rectTransform, 40, 24, 36, 24);
-            bubbleText.resizeTextForBestFit = true; bubbleText.resizeTextMinSize = 24; bubbleText.resizeTextMaxSize = 36;
+            bubbleText.resizeTextForBestFit = true; bubbleText.resizeTextMinSize = 22; bubbleText.resizeTextMaxSize = 36; bubbleText.verticalOverflow = VerticalWrapMode.Truncate;
             bubbleText.lineSpacing = 0.95f;
             var pam = UUUsta.Portrait(bubble, UUUsta.Mood.Talk, 200);
             UUUI.Place(pam, new Vector2(0, 0.5f), new Vector2(112, 0), new Vector2(200, 200));

@@ -210,7 +210,7 @@ namespace UcteUc
                 UUUI.Fit(t, 18);
                 var d = UUUI.Txt(tile.transform, a.Desc, 23, UUColors.InkSoft, false);
                 UUUI.Place(d.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -248), new Vector2(tw - 26, 56), new Vector2(0.5f, 1));
-                d.resizeTextForBestFit = true; d.resizeTextMinSize = 16; d.resizeTextMaxSize = 23; d.lineSpacing = 0.9f;
+                d.resizeTextForBestFit = true; d.resizeTextMinSize = 16; d.resizeTextMaxSize = 23; d.verticalOverflow = VerticalWrapMode.Truncate; d.lineSpacing = 0.9f;
                 // alt: kazanildi seridi ya da ilerleme cubugu + odul
                 if (has)
                 {

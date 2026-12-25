@@ -26,7 +26,7 @@ namespace UcteUc
             bubble.transform.SetSiblingIndex(usta.GetSiblingIndex());
             var say = UUUI.Txt(cardBg.transform, UULoc.T(UUOrders.ReadyCount() > 0 ? "ord.ready" : "ord.wait"), 32, UUColors.Ink, false, TextAnchor.MiddleLeft);
             UUUI.Place(say.rectTransform, new Vector2(0, 1), new Vector2(240, -255), new Vector2(600, 120), new Vector2(0, 0.5f));
-            say.resizeTextForBestFit = true; say.resizeTextMinSize = 22; say.resizeTextMaxSize = 32;
+            say.resizeTextForBestFit = true; say.resizeTextMinSize = 22; say.resizeTextMaxSize = 32; say.verticalOverflow = VerticalWrapMode.Truncate;
             doneText = UUUI.Txt(cardBg.transform, "", 28, UUColors.InkSoft);
             UUUI.Place(doneText.rectTransform, new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(760, 44));
             Rebuild();
@@ -56,7 +56,7 @@ namespace UcteUc
             int have = Mathf.Min(o.have, o.need);
             var cnt = UUUI.Txt(bg.transform, UULoc.F("ord.sets", have, o.need), 40, UUColors.Ink, true, TextAnchor.MiddleLeft);
             UUUI.Place(cnt.rectTransform, new Vector2(0, 0.5f), new Vector2(240, 46), new Vector2(330, 56), new Vector2(0, 0.5f));
-            cnt.resizeTextForBestFit = true; cnt.resizeTextMinSize = 24; cnt.resizeTextMaxSize = 40;
+            cnt.resizeTextForBestFit = true; cnt.resizeTextMinSize = 24; cnt.resizeTextMaxSize = 40; cnt.verticalOverflow = VerticalWrapMode.Truncate;
             var bar = UUUI.Img(bg.transform, "Cubuk", UUArt.Pill, UUColors.A(UUColors.Night, 0.25f));
             UUUI.Place(bar.rectTransform, new Vector2(0, 0.5f), new Vector2(240, -24), new Vector2(330, 34), new Vector2(0, 0.5f));
             float f = o.need > 0 ? (float)have / o.need : 0;
@@ -72,7 +72,7 @@ namespace UcteUc
                 UUUI.Place((RectTransform)b.transform, new Vector2(1, 0.5f), new Vector2(-125, 0), new Vector2(210, 150));
                 var bl = UUUI.Txt(b.transform, UULoc.T("ord.deliver"), 32, UUColors.Cream, true);
                 UUUI.Place(bl.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0, 34), new Vector2(190, 44));
-                bl.resizeTextForBestFit = true; bl.resizeTextMinSize = 20; bl.resizeTextMaxSize = 32;
+                bl.resizeTextForBestFit = true; bl.resizeTextMinSize = 20; bl.resizeTextMaxSize = 32; bl.verticalOverflow = VerticalWrapMode.Truncate;
                 Reward(b.transform, o.Reward, new Vector2(0, -22), UUColors.Cream);
                 if (!UUSave.reduceMotion) b.gameObject.AddComponent<UUBob>().Amp = 4f;
             }
