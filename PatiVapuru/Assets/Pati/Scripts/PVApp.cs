@@ -15,10 +15,40 @@ namespace PatiVapuru
         public RectTransform Guvenli => guvenli;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        static void Boot() { if (I != null) return; var go = new GameObject("PatiVapuru"); DontDestroyOnLoad(go); I = go.AddComponent<PVApp>(); I.Kur(); }
+        static void Boot() { if (I != null) return; var go = new GameObject("PatiVapuru"); DontDestroyOnLoad(go); I = go.AddComponent<PVApp>();
+#if UNITY_ANDROID && !UNITY_EDITOR
+            I.StartCoroutine(I.OnAcilis());
+#else
+            I.Kur();
+#endif
+        }
+
+        bool hazir;          // oyun kuruldu mu (Android'de once acilis resmi cizilir)
+#if UNITY_ANDROID && !UNITY_EDITOR
+        // Android: motor acilir acilmaz yalniz acilis resmi cizilir (sistemin duragan resmiyle ayni kare, bkz. PVSplashSetup.AndroidResmi), oyun ondan sonra kurulur:
+        // yukleme ve ilk golgelendirici derlemesi surerken ekranda bos/siyah kare kalmaz.
+        System.Collections.IEnumerator OnAcilis()
+        {
+            var k = Camera.main; if (k != null) k.cullingMask = 0;
+            var spr = Resources.Load<Sprite>("Art/acilis_tam"); GameObject g = null;
+            if (spr != null)
+            {
+                g = new GameObject("OnAcilis", typeof(Canvas)); g.transform.SetParent(transform, false); var c = g.GetComponent<Canvas>(); c.renderMode = RenderMode.ScreenSpaceOverlay; c.sortingOrder = 30000;
+                var r = new GameObject("Resim", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>(); r.transform.SetParent(g.transform, false); r.raycastTarget = false; r.texture = spr.texture;
+                var rt = r.rectTransform; rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one; rt.offsetMin = rt.offsetMax = Vector2.zero;
+                float a = Screen.width / (float)Mathf.Max(1, Screen.height), ta = spr.texture.width / (float)spr.texture.height;
+                r.uvRect = a < ta ? new Rect(.5f - a / ta * .5f, 0, a / ta, 1) : new Rect(0, .5f - ta / a * .5f, 1, ta / a);
+            }
+            float bas = Time.realtimeSinceStartup; for (int i = 0; i < 8 || Time.realtimeSinceStartup - bas < .25f; i++) yield return null;      // resim gercekten ekrana gelsin, agir isler sonra ekran kartina gitsin
+            Kur();
+            for (int i = 0; i < 6; i++) yield return null;      // oyunun kendi acilis kapagi yerine otursun
+            if (g != null) Destroy(g);
+        }
+#endif
 
         void Kur()
         {
+            hazir = true;
             Application.targetFrameRate = 60;
             if (PVDebugTour.VideoMode) { Application.targetFrameRate = -1; Time.captureFramerate = 30; }
             PVSave.Load(); PVSutun.Yonler();
@@ -67,11 +97,11 @@ namespace PatiVapuru
         public void Oyna(int n) { if (Oyun != null) PVOlay.BolumBitti(false, Oyun.Sefer, 0, false, Oyun.Kaybetti ? "stuck" : "restart"); Temizle(); if (PVBolumler.GeceMi(n)) PVOlay.BolumBasla(n - PVBolumler.GeceTaban + 1, "night"); else PVOlay.BolumBasla(n, n < PVSave.level ? "replay" : "normal"); Oyun = PVOyun.Kur(EkranRoot, n); PVAudio.SetMusic(PVBolumler.GeceMi(n) ? 2 : n % 2 == 0 ? 3 : 1); if (!PVDebugTour.Sessiz) StartCoroutine(PVAnim.Delay(.55f, () => { if (Oyun != null && Oyun.n == n && ModalRoot.childCount == 0) PVPaneller.BolumBasi(Oyun); })); }
         public void Yenile() { if (Ev != null) Ev.Yenile(); if (Oyun != null) Oyun.Hud.YardimciYaz(); PVPaneller.Yenile(); }
         public void DilDegis(string l) { PVSave.lang = l; PVSave.Save(); EvGoster(); }
-        void OnApplicationPause(bool p) { if (p) { PVSave.Save(); PVSave.PushCloud(); PVPush.Reschedule(); } }
-        void OnApplicationQuit() => PVSave.Save();
+        void OnApplicationPause(bool p) { if (p && hazir) { PVSave.Save(); PVSave.PushCloud(); PVPush.Reschedule(); } }
+        void OnApplicationQuit() { if (hazir) PVSave.Save(); }      // kayit okunmadan uzerine yazma
         void Update()
         {
-            var k = UnityEngine.InputSystem.Keyboard.current; if (k != null && k.escapeKey.wasPressedThisFrame) Geri();
+            if (!hazir) return; var k = UnityEngine.InputSystem.Keyboard.current; if (k != null && k.escapeKey.wasPressedThisFrame) Geri();
         }
         // ilk basista sorar, 2,5 sn icinde ikinci basista oyun arkaya gecer (kapali test geri bildirimi, 25 Ara 2026)
         float geriZamani = -9f;
