@@ -96,23 +96,29 @@ namespace Vizir
         // Tanitim videosu: 30 kare/sn sabit zaman (Time.captureFramerate); disaridaki Chrome her kareyi alir.
         public static IEnumerator VideoRun()
         {
-            var app = VZApp.I; string l = Param("vlang") ?? "tr"; VZSave.lang = VZDil.Kod = l; VZSave.sfx = true; VZSave.reduceMotion = false; Vitrin(34); app.EvGoster(); yield return new WaitForSeconds(2.5f);
-            Debug.Log("VIDEO_BASLA"); yield return new WaitForSeconds(1.6f);
-            // 1: kisa bolum bastan sona
-            app.Oyna(5); yield return new WaitForSeconds(1.3f); foreach (var y in O.S.L.cozum.ToArray()) { yield return O.BotUc(y, 0.13f); yield return new WaitForSeconds(0.25f); } yield return new WaitForSeconds(3.0f);
-            // 2: mum + gonca
-            VZUI.Sil(app.ModalRoot); app.Oyna(47); yield return new WaitForSeconds(1.2f); { var c = O.S.L.cozum; for (int i = 0; i < 3 && i < c.Count; i++) { yield return O.BotUc(c[i], 0.1f); yield return new WaitForSeconds(0.2f); } } yield return new WaitForSeconds(0.6f);
-            // 3: kovan ve ipucu
-            app.Oyna(95); yield return new WaitForSeconds(1.2f); yield return O.BotIpucu(); yield return new WaitForSeconds(1.1f); { var c = O.S.L.cozum; for (int i = 0; i < 2; i++) { yield return O.BotUc(c[i], 0.1f); yield return new WaitForSeconds(0.2f); } } yield return new WaitForSeconds(0.5f);
-            // 4: Uzun Ucus
-            app.SonsuzOyna(); yield return new WaitForSeconds(1.2f); for (int i = 0; i < 3; i++) { while (!O.Hazir) yield return null; yield return O.BotUc(O.BotSonsuzYol(), 0.09f); yield return new WaitForSeconds(0.25f); } yield return new WaitForSeconds(0.4f);
-            // 4b: Gunun Mektubu: gizli kelimeli gunluk bolum, bastan sona
-            app.MektupOyna(); yield return new WaitForSeconds(1.3f); foreach (var y in O.S.L.cozum.ToArray()) { yield return O.BotUc(y, 0.1f); yield return new WaitForSeconds(0.2f); } yield return new WaitForSeconds(3.0f);
-            // 4c: yeni cicekler (320. bolum) ve Kovan Koyu
-            VZUI.Sil(app.ModalRoot); app.Oyna(320); yield return new WaitForSeconds(1.2f); { var c = O.S.L.cozum; for (int i = 0; i < 2 && i < c.Count; i++) { yield return O.BotUc(c[i], 0.1f); yield return new WaitForSeconds(0.2f); } } yield return new WaitForSeconds(0.5f);
-            Vitrin(148); app.EvGoster(); VZKoy.Ac(); yield return new WaitForSeconds(2.4f); VZUI.Sil(app.ModalRoot);
-            // 5: cayirlar + harf petegi + ana ekran
-            Vitrin(148); app.EvGoster(); VZHarita.Ac(); yield return new WaitForSeconds(1.8f); VZUI.Sil(app.ModalRoot); VZHarfPetegi.Ac(); yield return new WaitForSeconds(1.8f); VZUI.Sil(app.ModalRoot); yield return new WaitForSeconds(1.6f);
+            var app = VZApp.I; string l = Param("vlang") ?? "tr"; VZSave.lang = VZDil.Kod = l; VZSave.sfx = true; VZSave.reduceMotion = false; Vitrin(212); app.EvGoster(); yield return new WaitForSeconds(3f); VZUI.Sil(app.ModalRoot);
+            IEnumerator Uc(int n, float adim, float ara) { for (int i = 0; i < n && O != null && !O.Bitti; i++) { while (!O.Hazir) yield return null; var y = O.sonsuz ? O.BotSonsuzYol() : O.IpucuBul(out _); if (y == null) yield break; yield return O.BotUc(y, adim); yield return new WaitForSeconds(ara); } }
+            // dile gore guzel kelimeli bolumler: (bolum, once ucurulacak kelime). kovan / blossom / honig / abeja ve cicek / rainbow / sonne / naranja
+            (int n, int k) a1 = l == "tr" ? (149, 1) : l == "de" ? (230, 3) : l == "es" ? (143, 3) : (125, 2), a2 = l == "tr" ? (250, 5) : l == "de" ? (299, 4) : l == "es" ? (261, 5) : (200, 4);
+            // A oncesi: kisa bolumun ilk kelimesi kayittan once ucar
+            app.Oyna(5); yield return new WaitForSeconds(1.2f); yield return Uc(1, 0, .3f);
+            Debug.Log("VIDEO_BASLA"); int kare0 = Time.frameCount;
+            void Isaret(string ad) => Debug.Log("VSAHNE|" + ad + "|" + ((Time.frameCount - kare0) / 30f).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture));   // kurgu bu saniyeleri kullanir
+            Isaret("bas"); yield return new WaitForSeconds(0.2f); yield return Uc(9, 0.13f, .1f);
+            Isaret("kazandin"); yield return new WaitForSeconds(4.0f);
+            // B, C: buyuk tahtalar; hazir kelimeler hizla ucar, sonra guzel kelime parmakla cizilir
+            Isaret("on1"); app.Oyna(a1.n); yield return new WaitForSeconds(0.8f); yield return Uc(a1.k, 0, 0); Isaret("kelime"); yield return Uc(2, 0.14f, .15f);
+            Isaret("on2"); app.Oyna(a2.n); yield return new WaitForSeconds(0.8f); yield return Uc(a2.k, 0, 0); Isaret("cicek"); yield return Uc(2, 0.14f, .15f);
+            // D: Gunun Mektubu
+            Isaret("mektup"); app.MektupOyna(); yield return new WaitForSeconds(1.0f); yield return Uc(2, 0.12f, .1f);
+            // E: Uzun Ucus (gece)
+            Isaret("gece"); app.SonsuzOyna(); yield return new WaitForSeconds(1.0f); yield return Uc(2, 0.11f, .1f);
+            // F: Kovan Koyu, yeni ev kurulur
+            Vitrin(212); app.EvGoster(); yield return new WaitForSeconds(0.4f); Isaret("koy"); VZKoy.Ac(); yield return new WaitForSeconds(2.0f);
+            foreach (var b in app.ModalRoot.GetComponentsInChildren<Button>()) if (b.name == "Dugme:" + VZLoc.T("ky.kur")) { b.onClick.Invoke(); break; }
+            yield return new WaitForSeconds(2.8f);
+            // G: ana sayfa
+            Isaret("ana"); app.EvGoster(); yield return new WaitForSeconds(2.8f);
             Debug.Log("VIDEO_BITTI");
         }
 
