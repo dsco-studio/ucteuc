@@ -1,0 +1,59 @@
+# Misafir Geliyor — GİZLİ ANAHTARLAR ASLA YÜKLENMEZ
+gizli/
+*.keystore
+*.jks
+*.p8
+*.p12
+*.mobileprovision
+keystore.txt
+
+# Unity'nin yeniden ürettikleri
+MisafirGeliyor/Library/
+MisafirGeliyor/Temp/
+MisafirGeliyor/Logs/
+MisafirGeliyor/obj/
+MisafirGeliyor/UserSettings/
+MisafirGeliyor/MemoryCaptures/
+MisafirGeliyor/.vs/
+MisafirGeliyor/.utmp/
+MisafirGeliyor/*.csproj
+MisafirGeliyor/*.sln
+MisafirGeliyor/*.slnx
+MisafirGeliyor/*.vsconfig
+
+# Derleme çıktıları (yeniden üretilebilir)
+Build/
+Builds/
+MisafirGeliyor/Build/
+MisafirGeliyor/Builds/
+MisafirGeliyor/build/
+MisafirGeliyor/Data/
+*.apk
+*.aab
+*.ipa
+*.tgz
+*.unitypackage
+
+# Unity Version Control (Plastic) artıkları
+.plastic/
+ignore.conf
+
+# Graphify önbelleği (rapor ve grafik depoda kalır)
+graphify-out/cache/
+graphify-out/.graphify_*
+
+# Sistem
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# iOS derleme deposu (ayri depo: dsco-studio/misafir-ios)
+ios-ci/
+
+build/
+magaza/v2/out/
+__pycache__/
+tools/art3/kare/
+tools/art3/model/
+tools/art3/__pycache__/
+tools/levels/out/
