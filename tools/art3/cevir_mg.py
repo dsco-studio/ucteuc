@@ -51,7 +51,7 @@ float gpow(float a, float b){ return pow(max(abs(a),1e-6),b); }
 float3 gpow(float3 a, float3 b){ return pow(max(abs(a),1e-6),b); }
 struct Giris { float3 p : POSITION; float4 n : NORMAL; float4 c : COLOR; float4 e : TEXCOORD0; float2 u : TEXCOORD1; UNITY_VERTEX_INPUT_INSTANCE_ID };
 struct V2F { float4 h : SV_POSITION; float3 vW : TEXCOORD0; float3 vN : TEXCOORD1; float3 vM : TEXCOORD2; float3 vNo : TEXCOORD3; float4 vC : COLOR0; float4 vE : TEXCOORD4; float2 vU : TEXCOORD5; nointerpolation float4 ton : TEXCOORD6; nointerpolation float4 ek : TEXCOORD7; };
-V2F koseler(Giris i, float3 w, float4 ton, float4 ek){ V2F o; o.vW=w; o.h=TransformWorldToHClip(w); o.vN=TransformObjectToWorldNormal(i.n.xyz); o.vM=i.p; o.vNo=i.n.xyz; o.vC=i.c; o.vE=i.e; o.vU=i.u; o.ton=ton; o.ek=ek; return o; }
+V2F koseler(Giris i, float3 w, float4 ton, float4 ek){ V2F o; o.vW=w; o.h=TransformWorldToHClip(w); o.vN=TransformObjectToWorldNormal(i.n.xyz); o.vM=i.p; o.vNo=i.n.xyz; o.vC=i.c; o.vE=i.e; o.vU=float2(i.u.x,1.0-i.u.y); o.ton=ton; o.ek=ek; return o; }
 '''
 open(f'{CIK}/MGOrtak.hlsl','w').write(ORT+o+'\n#endif\n')
 def ana(ad,son):

@@ -29,7 +29,7 @@ for x,(m,t) in zip(SX,(('sepet_hasir',R['kir']),('kasa',R['mav']),('koli',R['har
 for x,a,ts in ((SX[0],'corap',(R['kir'],R['mav'],R['yes'])),(SX[1],'araba',(R['har'],R['kir'])),(SX[2],'kitap2',(R['mor'],R['lac'],R['lac']))):
     for i,t in enumerate(ts): N.append(dict(m=a,p=[x+(i-1)*.55+(.2 if len(ts)==2 else 0),.75+i*.22,SZ+(-.15 if i%2 else .2)],s=.86,r=[25,-30,60][i],rx=[8,-10,12][i],ton=t))
 hedef_z=-.95; hedef=[0,0,hedef_z]
-o=dict(cik='kare/oda.png',w=W,h=H,yol='model',dokular=[['tGur','dok/gurultu.png',0,1],['tOrtam','dok/ortam.png',0,2],['tCerez','dok/cerez.png',0,0],['tAtlas','dok/atlas.png',0,0]],egim=EG,uzak=UZ,yari=YARI,hedef=hedef,gun=[-.55,.86,-.42],gunR=[1.16,1.03,.85],gok=[.42,.43,.50],yer=[.32,.25,.21],cerez=[.060,.56,.44,.55],gBoy=15,gOrta=[0,0,0],yukBoy=[-8,-11,16,22],nesneler=oda+N)
+o=dict(cik='kare/oda.png',w=W,h=H,yol='model',dokular=[['tGur','dok/gurultu.png',0,1],['tOrtam','dok/ortam.png',1,2],['tCerez','dok/cerez.png',0,0],['tAtlas','dok/atlas.png',0,0]],egim=EG,uzak=UZ,yari=YARI,hedef=hedef,gun=[-.55,.86,-.42],gunR=[1.16,1.03,.85],gok=[.42,.43,.50],yer=[.32,.25,.21],cerez=[.060,.56,.44,.55],gBoy=15,gOrta=[0,0,0],yukBoy=[-8,-11,16,22],nesneler=oda+N)
 json.dump(o,open('/tmp/oda.json','w'))
 def ekr(x,y,z): dz=z-hedef_z; Y=CE*y+SE*dz; d=UZ-SE*y+CE*dz; k=UZ/d; return (x*k/(10*W/W/2)*W/2+W/2, H/2-Y*k/YARI*H/2)
 json.dump(dict(W=W,H=H,sepet=[ekr(x,.55,SZ-1.05) for x in SX],dolap=[ekr(-1.95+(i-1)*1.76,.4 if j else 2.85,DZ) for j in (0,1) for i in range(3)],kapi=ekr(2.72,3.6,ZD-.2)),open('kare/oda_yer.json','w'))

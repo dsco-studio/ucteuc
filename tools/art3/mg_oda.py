@@ -92,7 +92,14 @@ def koli():   # karton koli, kapaklari acik
     f=kutu(2*a-.04,.62,.05,.02,1,renk='E3B274',mal=KAGIT,par=.12).yer(0,-.31,0).don('x',38).yer(0,-b+.02,h); L.append(f); f=kutu(2*a-.04,.62,.05,.02,1,renk='E3B274',mal=KAGIT,par=.12).yer(0,.31,0).don('x',-28).yer(0,b-.02,h); L.append(f)
     for s in (1,-1): L.append(kutu(.58,2*b-.08,.05,.02,1,renk='E3B274',mal=KAGIT,par=.12).yer(s*.29,0,0).don('y',s*34).yer(s*(a-.02),0,h))
     L.append(kutu(.42,.012,h-.02,.004,1,renk='FFFFFF',ton=1.,mal=DUZ,par=.5).yer(-.62,-b-.003,h/2)); return L
-ODA={'dolap':dolap,'dolap_kapak':dolap_kapak,'kapi_kasa':kapi_kasa,'kapi':kapi,'paspas':paspas,'hol':hol,'supurgelik':supurgelik,'diafon':diafon,'sepet_hasir':sepet_hasir,'kasa':kasa,'koli':koli}
+def legen():   # plastik camasir legeni: oluklu yan, kalin agiz, iki kulp
+    a,b,h=1.38,1.00,1.34; us=2.7; n=88; se=lambda q:np.sign(q)*np.abs(q)**(2/us)
+    g=lambda U,V:np.stack([se(np.cos(U))*(a*(.78+.22*V)+.028*np.cos(U*22)*np.sin(np.pi*np.clip(V*1.06,0,1))),se(np.sin(U))*(b*(.78+.22*V)+.028*np.cos(U*22)*np.sin(np.pi*np.clip(V*1.06,0,1))),V*h],-1); L=[yuzey(g,n*2,7,(0,2*np.pi),(0,1),ku=True,renk='FFFFFF',ton=1.,mal=LASTIK,par=.55)]
+    L.append(yuzey(lambda U,V:np.stack([se(np.cos(U))*(a*(.78+.22*V)-.07),se(np.sin(U))*(b*(.78+.22*V)-.07),.08+V*(h-.08)],-1),n,3,(0,2*np.pi),(0,1),ku=True,ters=True,renk='FFFFFF',ton=.80,mal=LASTIK,par=.4)); t=oval(a*.78-.07,b*.78-.07,n,us); L.append(O(np.vstack([np.column_stack([t,np.full(n,.09)]),[0,0,.09]]),[(j,(j+1)%n,n) for j in range(n)],np.tile((0,0,1.),(n+1,1)),'FFFFFF',LASTIK,.3,.70))
+    m=np.linspace(0,2*np.pi,n,endpoint=False); C=np.column_stack([se(np.cos(m))*(a-.01),se(np.sin(m))*(b-.01),np.full(n,h)]); L.append(boru(C,.085,8,kap=True,up=(0,0,1),renk='FFFFFF',ton=1.,mal=LASTIK,par=.6)); C2=C*np.array([.985,.985,1])-np.array([0,0,.24]); L.append(boru(C2,.030,5,kap=True,up=(0,0,1),renk='FFF6E6',mal=LASTIK,par=.5))
+    for s in (1,-1): L.append(boru(egri([(s*(a-.06),-.36,h-.04),(s*(a+.20),-.32,h+.02),(s*(a+.27),0,h+.03),(s*(a+.20),.32,h+.02),(s*(a-.06),.36,h-.04)],18),.070,8,renk='FFF6E6',mal=LASTIK,par=.5))
+    return L
+ODA={'legen':legen,'dolap':dolap,'dolap_kapak':dolap_kapak,'kapi_kasa':kapi_kasa,'kapi':kapi,'paspas':paspas,'hol':hol,'supurgelik':supurgelik,'diafon':diafon,'sepet_hasir':sepet_hasir,'kasa':kasa,'koli':koli}
 if __name__=='__main__':
     for ad in (sys.argv[1:] or ODA): yaz(ad,ODA[ad](),CIK,0,.9)
     yaz('hali',kutu(1,1,.05,.02,1).yer(0,0,.025),CIK,aoyok=True); yaz('zemin',O([(-20,-20,0),(20,-20,0),(20,20,0),(-20,20,0)],[(0,1,2),(0,2,3)],np.tile((0,0,1.),(4,1))),CIK,aoyok=True); yaz('duvar',O([(-20,0,0),(20,0,0),(20,0,14),(-20,0,14)],[(0,1,2),(0,2,3)],np.tile((0,-1.,0),(4,1))),CIK,aoyok=True)

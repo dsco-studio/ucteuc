@@ -10,7 +10,7 @@ def noktalar(ad,mod=None):
     _hc[ad]=Q; return Q
 def qcarp(a,b): w,x,y,z=a; W,X,Y,Z=b; return np.array([w*W-x*X-y*Y-z*Z,w*X+x*W+y*Z-z*Y,w*Y-x*Z+y*W+z*X,w*Z+x*Y-y*X+z*W])
 def qeks(ax,d): a=math.radians(d)/2; q=np.zeros(4); q[0]=math.cos(a); q['xyz'.index(ax)+1]=math.sin(a); return q
-def yig(ESYA,alan=(-4.3,4.3,-5.4,5.4),engel=(),tohum=0,durus=None,sure=3.2,ort=.55,duvar=6.,adim=.005):
+def yig(ESYA,alan=(-4.3,4.3,-5.4,5.4),engel=(),tohum=0,durus=None,sure=3.2,ort=.55,duvar=6.,adim=.005,yuz=None,kuv=9.):
     """ESYA: ad listesi (dokulme sirasi). alan: x0,x1,z0,z1. engel: [(merkez xyz, yari boy xyz, y donus)] Unity ekseni. durus[ad]=[(rx,ry,olasilik)]"""
     r=np.random.RandomState(tohum); adlar=sorted(set(ESYA)); x0,x1,z0,z1=alan; m=[]
     for a in adlar: Q=noktalar(a); m.append(f'<mesh name="{a}" vertex="'+' '.join(f'{v:.4f}' for v in Q.ravel())+'"/>')
@@ -29,7 +29,16 @@ def yig(ESYA,alan=(-4.3,4.3,-5.4,5.4),engel=(),tohum=0,durus=None,sure=3.2,ort=.
         w.append(f'<body pos="{x} {y} {z}" quat="{q[0]} {q[1]} {q[2]} {q[3]}"><freejoint/><geom type="mesh" mesh="{a}" density="1" friction=".75 .02 .004" margin=".002"/></body>')
     X=f'<mujoco><compiler angle="degree" inertiafromgeom="true"/><option timestep="{adim}" gravity="0 0 -14" cone="pyramidal" iterations="14" ls_iterations="8" integrator="implicitfast"/><default><geom solref=".012 1" solimp=".92 .98 .004" condim="4"/></default><size memory="256M"/><asset>{"".join(m)}</asset><worldbody>{"".join(w)}</worldbody></mujoco>'
     M=mujoco.MjModel.from_xml_string(X); M.dof_damping[:]=0; D=mujoco.MjData(M); N=int(sure/adim)
+    # her esyanin okunan yuzu (yuz[ad]: yerel yonler; None: fark etmez) kameraya donsun diye hafif tork
+    YY=np.zeros((n,4,3)); VAR=np.zeros((n,4),bool); hed=np.array([0,-.42,1.]); hed/=np.linalg.norm(hed); kut=M.body_mass[1:n+1].copy()
+    for i,a in enumerate(ESYA):
+        for j,v in enumerate((yuz or {}).get(a) or []): YY[i,j]=v; VAR[i,j]=True
+    tv=VAR.any(1)
     for t in range(N):
+        if yuz and t%2==0:
+            if t<N*.82:
+                R_=D.xmat[1:n+1].reshape(n,3,3); W=np.einsum('nij,nkj->nki',R_,YY); d=np.where(VAR,W@hed,-9.); j=d.argmax(1); w=W[np.arange(n),j]; dd=d[np.arange(n),j]; c=np.cross(w,hed); c=np.where((dd<-.9)[:,None],np.array([1.,.2,0]),c); D.xfrc_applied[1:n+1,3:6]=c*(kuv*kut*tv*np.clip(1.25-dd,0,1))[:,None]
+            else: D.xfrc_applied[:]=0
         mujoco.mj_step(M,D); 
         if t%4==0:
             Q=D.qvel.reshape(-1,6); k=.985 if t<N*.55 else .94; Q[:,:3]*=k; Q[:,3:]*=.90 if t<N*.55 else .90

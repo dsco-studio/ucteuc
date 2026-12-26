@@ -1,4 +1,4 @@
-# Esya tablosu: SIRA = KIMLIK (bolum verisi buna gore yazilir). (ad, tonlar, duruslar [(rx,ry,olasilik)], okunan yuz yonleri (yerel, z yukari), odalar, kap 0 hasir 1 kasa 2 koli, vitrin durusu (rx,ry,rz: dolapta ve simgede))
+# Esya tablosu: SIRA = KIMLIK (bolum verisi buna gore yazilir). (ad, tonlar, duruslar [(rx,ry,olasilik)], okunan yuz yonleri (yerel, z yukari), odalar, kap 0 hasir 1 kasa 2 koli 3 legen, vitrin durusu (rx,ry,rz: dolapta ve simgede))
 # odalar: 0 salon 1 cocuk 2 yatak 3 mutfak 4 banyo 5 balkon
 KIR,MAV,YES,HAR,MOR,PEM,LAC,TUR,KRM,TRK='E8503A','3C7DD9','2F9E8F','F6B432','8E5BB5','F2709C','2B3A67','F28C38','FFE9C4','49B8C9'
 T=[
@@ -18,6 +18,66 @@ T=[
  ('top',[KIR,MAV,YES],[(25,20,1)],'*',(1,5),1,(22, 0, 0)),
  ('saat',[YES,KIR,MAV],[(80,0,.85),(0,0,.15)],'-y',(2,0),2,(0, 0, 0)),
  ('semsiye',[KIR,MOR,MAV],[(0,0,1)],'*',(0,5),2,(-30, 32, 0)),
+ # --- mutfak
+ ('kupa',[KIR,MAV,YES,HAR],[(0,0,1)],'z-y',(3,0),2,(0,-28,0)),
+ ('cezve',['E08A4A'],[(0,0,1)],'z',(3,),2,(-14,20,0)),
+ ('demlik',[KIR,MAV,YES],[(0,0,1)],'z-y',(3,),2,(0,-15,0)),
+ ('limon',['FFD633'],[(0,0,1)],'*',(3,),0,(0,0,0)),
+ ('domates',['F0402C'],[(0,0,1)],'*',(3,),0,(-12,0,0)),
+ ('muz',['FFD23E'],[(0,0,1)],'z-z',(3,),0,(-42,0,0)),
+ ('simit',['C9742E'],[(0,0,1)],'z-z',(3,5),0,(-46,0,0)),
+ ('sut',[MAV],[(0,0,.5),(80,0,.5)],'*',(3,),2,(0,22,0)),
+ ('kavanoz',[KIR,MOR,HAR],[(0,0,.6),(80,0,.4)],'z-y',(3,),2,(0,0,0)),
+ ('tava',[YES,KIR,HAR],[(0,0,1)],'z',(3,),2,(-40,0,28)),
+ ('merdane',[KIR,MAV,YES],[(0,0,1)],'*',(3,),2,(-35,42,0)),
+ ('karpuz',['F2453C'],[(90,0,.5),(-90,0,.4),(0,0,.1)],'y-y',(3,5),0,(0,-12,0)),
+ ('havuc',['FF8A2B'],[(0,0,1)],'*',(3,),0,(-40,32,0)),
+ ('tabak',[MAV,KIR,YES],[(0,0,1)],'z',(3,),2,(-58,0,0)),
+ ('kek',[MOR,MAV,KIR],[(0,0,1)],'z-y',(3,),2,(0,0,0)),
+ # --- cocuk
+ ('blok',[MAV,KIR,HAR,YES],[(0,0,1)],'*',(1,),1,(-10,28,0)),
+ ('robot',[KIR,MAV,YES],[(78,0,.75),(0,0,.25)],'-yz',(1,),1,(0,0,0)),
+ ('ucak',[KIR,MAV,YES],[(0,0,1)],'z',(1,),1,(-36,32,0)),
+ ('dino',['49B06A',MOR,TUR],[(0,0,.65),(0,90,.35)],'zx-x',(1,),1,(-6,38,0)),
+ ('topac',[KIR,MOR,MAV],[(0,0,.5),(70,0,.5)],'*',(1,),1,(-8,0,14)),
+ ('ordek',['FFD02E'],[(0,0,1)],'zx-x-y',(1,4),1,(0,28,0)),
+ ('pastel',[MOR,KIR,MAV,YES],[(0,0,1)],'*',(1,),1,(-35,38,0)),
+ ('tren',[YES,KIR,MAV],[(0,0,.85),(0,90,.15)],'zx-x-y',(1,),1,(0,38,0)),
+ ('roket',[KIR,MAV,TUR],[(80,0,1)],'*',(1,),1,(0,0,24)),
+ # --- banyo
+ ('kolonya',['D9E45A'],[(80,0,.7),(0,0,.3)],'-yz',(4,0),2,(0,0,0)),
+ ('sabun',[PEM,'8FD0A0',HAR],[(0,0,1)],'z',(4,),3,(-34,18,0)),
+ ('disfirca',[MAV,PEM,YES],[(0,0,1)],'zx-x',(4,),3,(-38,35,0)),
+ ('macun',[KIR,MAV,YES],[(0,0,1)],'z-z',(4,),3,(-45,28,0)),
+ ('havlu',[TRK,PEM,HAR],[(0,0,1)],'*',(4,2),3,(-30,40,0)),
+ ('tas',['E08A4A','C9CDD9'],[(0,0,1)],'z',(4,),3,(-18,0,0)),
+ ('kagitrulo',[PEM,TRK],[(0,0,1)],'*',(4,),3,(-12,38,0)),
+ ('sampuan',[YES,PEM,MOR],[(80,0,.7),(0,0,.3)],'-yz',(4,),3,(0,0,0)),
+ ('kurutma',[PEM,TRK,HAR],[(80,0,.5),(-80,0,.5)],'y-y',(4,2),3,(0,22,0)),
+ ('tarak',[MAV,PEM,YES],[(0,0,1)],'z-z',(4,2),3,(-46,32,0)),
+ ('sunger',['49B06A',MAV],[(0,0,1)],'*',(4,3),3,(-28,20,0)),
+ # --- yatak
+ ('gozluk',[KIR,MAV,HAR],[(0,0,1)],'*',(2,5),0,(0,14,0)),
+ ('sapka',[KIR,MAV,YES],[(0,0,1)],'z',(5,2),0,(-22,0,0)),
+ ('canta',[KIR,YES,HAR],[(70,0,.7),(0,0,.3)],'-yz',(2,0),0,(0,16,0)),
+ ('kulaklik',[MOR,KIR,TRK],[(0,0,1)],'*',(2,1),0,(-62,0,0)),
+ # --- balkon
+ ('sulama',['49B06A',MAV,HAR],[(0,0,1)],'z-y',(5,),2,(0,14,0)),
+ ('fener',[MAV,KIR,YES],[(80,0,.4),(0,0,.6)],'*',(5,),2,(0,0,0)),
+ ('kusevi',[KIR,MAV,YES],[(0,0,.7),(75,0,.3)],'z-y',(5,),2,(0,22,0)),
+ ('mandal',[TUR,MAV,PEM,YES],[(90,0,.7),(0,0,.3)],'*',(5,4),3,(-10,28,0)),
+ ('aycicegi',[TUR,MAV],[(0,0,.7),(65,0,.3)],'z-y',(5,3),2,(0,0,0)),
+ ('kurek',[KIR,YES,MAV],[(0,0,1)],'z-z',(5,),2,(-46,32,0)),
+ ('yelpaze',[KIR,MOR,TRK],[(0,0,1)],'z-z',(5,2),0,(-50,0,0)),
+ # --- salon
+ ('telefon',[KIR,YES,'FFF0D0'],[(0,0,1)],'z-y',(0,2),2,(0,20,0)),
+ ('kamera',['B9703A',LAC,YES],[(70,0,.6),(0,0,.4)],'-yz',(0,2),2,(0,16,0)),
+ ('tavla',['8A4F2A'],[(0,0,1)],'z',(0,5),2,(-46,12,0)),
+ ('radyo',[YES,KIR,HAR],[(60,0,.5),(0,0,.5)],'-yz',(0,),2,(0,16,0)),
+ ('vazo',[TRK,LAC,YES],[(0,0,.7),(70,0,.3)],'z-y',(0,2),2,(0,0,0)),
+ ('kol',['F2EFE6',LAC,KIR],[(0,0,1)],'z',(1,0),1,(-44,10,0)),
+ ('nazar',['2B6FC9'],[(80,0,.5),(-80,0,.5)],'-yy',(0,2),2,(0,0,0)),
+ ('saz',['C9743A','8A3F2A'],[(0,0,1)],'z',(0,1),2,(-44,-32,0)),
 ]
 AD=[t[0] for t in T]; KIMLIK={a:i for i,a in enumerate(AD)}
 def yonler(s):

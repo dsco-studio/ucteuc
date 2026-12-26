@@ -131,6 +131,44 @@ def hali_kose(w=256,h=216):
     for x,y in ((44,44),(120,44),(44,100),(120,100)): s.f(basamak(x,y,3,9),hx('F7E6C4')); s.f(basamak(x,y,2,9),hx('2E8C86')); s.f(basamak(x,y,1,8),hx('F6B432'))
     return s
 ekle('hali_kose',hali_kose())
+def sut(w=200,h=250):
+    s=S(w,h,hx('FFFFFF'),0.); s.f(yol((0,150),(50,120,90,180,140,150),(170,132,190,140,200,146),(200,250),(0,250)),hx('3C7DD9')); s.f(yol((0,166),(50,136,90,196,140,166),(170,148,190,156,200,162),(200,250),(0,250)),hx('2A62BC'))
+    # inek yuzu
+    s.f(dai(100,84,42),hx('FFFFFF')); s.f(dai(100,84,42),SI,cizgi=5); s.f(dai(76,66,16),SI); s.f(yol((58,52),(40,36,34,56,52,66)),SI); s.f(yol((142,52),(160,36,166,56,148,66)),hx('F2B0A0')); s.f(dik(72,90,56,32,16),hx('F6A99A')); s.f(dai(88,106,4.5),SI); s.f(dai(112,106,4.5),SI); s.f(dai(84,76,5.5),SI); s.f(dai(118,76,5.5),SI); s.f(dai(83,74,2),BE)
+    s.f(dik(46,196,108,14,7),hx('FFFFFF')); s.f(dik(66,220,68,9,4),hx('BFD8F6')); return s
+ekle('sut',sut())
+def recel(w=420,h=70):
+    s=S(w,h,hx('FFF6E2'),0.); s.f(dik(0,0,w,7),hx('E8503A')); s.f(dik(0,h-7,w,7),hx('E8503A'))
+    for i in range(7):
+        x=30+i*60; s.f(yol((x,54),(x-24,40,x-16,18,x,22),(x+16,18,x+24,40,x,54)),hx('E8362C')); s.f(yol((x-10,22),(x-4,12,x+4,12,x+10,22),(x+2,28,x-2,28,x-10,22)),hx('4DB06A'))
+        for dx,dy in ((-5,32),(5,32),(0,42)): s.f(dai(x+dx,dy,1.6),hx('FFE9A0'))
+    return s
+ekle('recel',recel())
+def kolonya(w=170,h=150):   # limonlu etiket (yazisiz)
+    s=S(w,h,hx('FFFBEA'),0.); s.f(dik(5,5,w-10,h-10,14),hx('E9B44C'),cizgi=5); s.f(dik(13,13,w-26,h-26,9),hx('2F9E8F'),cizgi=2.5)
+    s.f(yol((38,84),(44,44,110,34,130,78),(120,112,60,120,38,84)),hx('FFD633')); s.f(yol((128,74),(140,76,144,84,138,88),(134,90,130,88,126,86)),hx('FFD633')); s.f(yol((50,74),(58,56,82,50,98,52),(82,56,64,64,56,78)),hx('FFEC96'))
+    for a,b in ((1,-26),(-1,-10)): s.f(yol((66,50),(56+a*8,20+b*.2,30,22,24,30),(34,46,52,52,66,50)) if a>0 else yol((70,50),(74,26,96,14,112,16),(104,36,90,48,70,50)),hx('4DB06A'))
+    return s
+ekle('kolonya',kolonya())
+def tavla(w=420,h=320):
+    s=S(w,h,hx('8A4F2A'),0.); 
+    for k in (0,1):
+        x=14+k*200; s.f(dik(x,14,192,h-28,4),hx('F3DDB0'))
+        for i in range(6):
+            a=x+i*32; q=hx('B23A2E') if i%2 else hx('2B3A67'); r=hx('2B3A67') if i%2 else hx('B23A2E'); s.f(cok([(a+1,14),(a+31,14),(a+16,136)]),q); s.f(cok([(a+1,h-14),(a+31,h-14),(a+16,h-136)]),r)
+    s.f(dik(206,8,8,h-16),hx('6B3A1E')); return s
+ekle('tavla',tavla())
+def sampuan(w=170,h=190):
+    s=S(w,h,hx('FFFFFF'),0.); s.f(dik(7,7,w-14,h-14,20),hx('F6B432'),cizgi=5)
+    s.f(yol((85,34),(118,80,130,98,130,116),(130,144,108,158,85,158),(62,158,40,144,40,116),(40,98,52,80,85,34)),hx('7CCBE8')); s.f(yol((62,112),(62,132,74,142,88,144),(70,148,54,134,54,116),(54,108,60,106,62,112)),hx('FFFFFF'))
+    s.f(dai(104,104,9),hx('FFFFFF')); s.f(dai(118,128,5),hx('FFFFFF')); return s
+ekle('sampuan',sampuan())
+def nakis(w=512,h=96):   # vazo kusagi: lale motifli
+    s=S(w,h,hx('FFF6E2'),0.); s.f(dik(0,0,w,8),hx('2B3A67')); s.f(dik(0,h-8,w,8),hx('2B3A67'))
+    for i in range(8):
+        x=32+i*64; q=hx('E8503A') if i%2 else hx('2B6FC9'); s.f(yol((x,78),(x-26,70,x-20,34,x-16,20),(x-10,28,x-6,32,x,18),(x+6,32,x+10,28,x+16,20),(x+20,34,x+26,70,x,78)),q); s.f(yol((x+32,72),(x+22,60,x+26,44,x+32,34),(x+38,44,x+42,60,x+32,72)),hx('4DB06A'))
+    return s
+ekle('nakis',nakis())
 def paketle(N=2048,p=6):
     im=np.zeros((N,N,4),np.uint8); im[...,3]=255; R={}; x=y=p; sat=0
     for ad,a in sorted(PAR.items(),key=lambda t:-t[1].shape[0]):

@@ -81,10 +81,11 @@ def okunur(ad,R):
     y=yonler(T[KIMLIK[ad]][3])
     if y is None: return 1.
     Ru=S@R@S; return max(float((Ru@np.array(v,float))@np.array([0,-CE,SE])) for v in y)   # z yukari eksende kamera yonu: (0,-cos,sin)
+YUZ={t[0]:yonler(t[3]) for t in T}
 def yerlestir(L,tohum,alan,engel=(),dene=4):
     en=None
     for k in range(dene):
-        s,v=yig(L,alan=alan,tohum=tohum*31+k,durus={t[0]:t[2] for t in T},ort=.6,engel=engel); P=np.array([t for t,_ in s]); kotu=sum(1 for a,(t,R) in zip(L,s) if okunur(a,R)<.12); dis=sum(1 for t,_ in s if not (alan[0]-.4<t[0]<alan[1]+.4 and alan[2]-.5<t[2]<alan[3]+.5) or t[1]<-.2 or t[1]>4.6); puan=kotu+dis*20+max(0,v-.5)*2
+        s,v=yig(L,alan=alan,tohum=tohum*31+k,durus={t[0]:t[2] for t in T},ort=.6,engel=engel,yuz=YUZ); P=np.array([t for t,_ in s]); kotu=sum(1 for a,(t,R) in zip(L,s) if okunur(a,R)<.12); dis=sum(1 for t,_ in s if not (alan[0]-.4<t[0]<alan[1]+.4 and alan[2]-.5<t[2]<alan[3]+.5) or t[1]<-.2 or t[1]>4.6); puan=kotu+dis*20+max(0,v-.5)*2
         if en is None or puan<en[0]: en=(puan,s,kotu,dis)
         if puan<=len(L)*.03: break
     return en
@@ -92,9 +93,22 @@ def quat(R):
     q=np.zeros(4); mujoco.mju_mat2Quat(q,np.asarray(R,float).ravel()); return q
 
 # ---------------- bolum plani ----------------
+# daireler (kat kat): her dairenin bolum sayisi. Program ve oyun da ayni listeyi kullanir (Core/MGDaire.cs)
+DB=[5,7,8,10,10,12,12,14,14,16,16,16,18,18,18,20,20,20,20,20,20,20,20,20,26]
+def daire(n):   # -> (daire sirasi, daire icindeki sira 0.., dairedeki bolum sayisi)
+    n-=1
+    for d,k in enumerate(DB):
+        if n<k: return d,n,k
+        n-=k
+    return len(DB)-1,DB[-1]-1,DB[-1]
+def oda_(n):
+    d,i,k=daire(n)
+    if i==k-1: return 0            # son misafir salonda agirlanir
+    if d==0: return [0,0,3,1][i]
+    return [0,3,1,4,2,0,5,3,1,2,4,0,5][(i+d*3)%13]
 def plan(n):
     """esya sayisi, tur sayisi, acik sepet, dolap gozu, zorluk, hedef bot orani"""
-    z=2 if n%10==0 and n>=20 else 1 if n%5==0 and n>=10 else 0
+    d,i,k=daire(n); z=2 if (n%10==0 and n>=20) else 1 if (n%5==0 and n>=10) or (i==k-1 and n>=12) else 0
     N=[9,12,18,24,30][n-1] if n<=5 else int(np.interp(n,[6,10,20,40,80,150,400],[34,44,56,68,78,84,90])); r=np.random.RandomState(n*77+5)
     if n>5: N=int(N*[1.,1.10,1.22][z]*r.uniform(.92,1.08))
     tur=[3,4,5,5,6][n-1] if n<=5 else int(round(np.interp(n,[6,20,60,150,400],[6,8,10,12,13])+z*.7+r.uniform(-.6,.6)))
@@ -104,14 +118,14 @@ def plan(n):
 def alan_(N,n):
     a=N*2.35/np.interp(n,[1,5,10,30,100],[1.05,1.35,1.7,2.1,2.35]); en=min(9.1,max(5.2,math.sqrt(a*1.0))); boy=min(9.0,max(4.2,a/en)); return (-en/2,en/2,-.5-boy/2,-.5+boy/2)
 def bolum(n):
-    p=plan(n); r=np.random.RandomState(n*991+3); oda=[0,1,2][(n-1)//10%3]; hav=[i for i,t in enumerate(T) if oda in t[4]]; dig=[i for i in range(len(T)) if i not in hav]; r.shuffle(hav); r.shuffle(dig); tur=(hav+dig)[:min(p['tur'],len(T))]
+    p=plan(n); r=np.random.RandomState(n*991+3); oda=oda_(n); hav=[i for i,t in enumerate(T) if oda in t[4]]; dig=[i for i in range(len(T)) if i not in hav]; r.shuffle(hav); r.shuffle(dig); tur=(hav+dig)[:min(p['tur'],len(T))]
     # adetler: her tur en az 3; kalani dagit (sepetler 3..6)
     ad={t:3 for t in tur}; k=p['N']-3*len(tur)
     while k>0:
         t=tur[r.randint(len(tur))]; e=3 if (k>=3 and ad[t]%3==0 and r.uniform()<.5) else 1; ad[t]+=min(e,k); k-=e
     L=[AD[t] for t,c in ad.items() for _ in range(c)]; r.shuffle(L); _,s,kotu,dis=yerlestir(L,n,alan_(len(L),n)); ust,gz,gor=iliski(L,s); Y=[]
     for i,(a,(t,R)) in enumerate(zip(L,s)): Y.append(dict(t=KIMLIK[a],r=int(r.randint(len(T[KIMLIK[a]][1]))),o=0,b=-1,p=[round(float(v),4) for v in list(t)+[quat(R)[1],quat(R)[2],quat(R)[3],quat(R)[0]]],u=[int(u) for u in ust[i]],g=gor[i],z=gz[i]))
-    return dict(no=n,oda=oda,palet=(n-1)//10%4,goz=p['goz'],acik=p['acik'],zorluk=p['zorluk'],misafir=int(r.randint(4)),hedef=p['hedef'],kotu=kotu,dis=dis,y=Y)
+    return dict(no=n,oda=oda,palet=daire(n)[0],goz=p['goz'],acik=p['acik'],zorluk=p['zorluk'],misafir=int(r.randint(4)),hedef=p['hedef'],kotu=kotu,dis=dis,y=Y)
 if __name__=='__main__':
     from multiprocessing import Pool; import time
     c,a,b=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); t=time.time()

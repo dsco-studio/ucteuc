@@ -1,7 +1,7 @@
 # Saydam ikon: python3 ikon.py <boy> <cikis klasoru> <ad[:ton[:rx[:ry[:rz]]]]=dosya> ...  (iki zeminle cizip alfayi cozer, kirpip ortalar)
 import json,sys,subprocess,os,numpy as np,cv2
 K=os.path.dirname(os.path.abspath(__file__))
-DOKU_=[['tGur','dok/gurultu.png',0,1],['tOrtam','dok/ortam.png',0,2],['tCerez','dok/cerez.png',0,0],['tAtlas','dok/atlas.png',0,0]]
+DOKU_=[['tGur','dok/gurultu.png',0,1],['tOrtam','dok/ortam.png',1,2],['tCerez','dok/cerez.png',0,0],['tAtlas','dok/atlas.png',0,0]]
 lin=lambda x:np.where(x<=.04045,x/12.92,((x+.055)/1.055)**2.4); srg=lambda x:np.where(x<=.0031308,x*12.92,1.055*np.maximum(x,1e-9)**(1/2.4)-.055)
 def coz(b,w):
     b=lin(cv2.imread(b)[...,:3].astype(np.float32)/255); w=lin(cv2.imread(w)[...,:3].astype(np.float32)/255); a=np.clip(1-(w-b).mean(-1),0,1); c=np.clip(b/np.maximum(a,1e-3)[...,None],0,1); return np.dstack([srg(c),a])
